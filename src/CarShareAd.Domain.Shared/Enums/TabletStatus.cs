@@ -6,8 +6,9 @@ namespace CarShareAd.Enums
 {
     public enum TabletStatus
     {
-        Normal = 1,
-        Stolen = 2,
-        Damaged = 3
+        Active = 1,
+        InActive = 2,
+        Stolen = 3,
+        Damaged = 4
     }
 }

@@ -1,6 +1,7 @@
 ﻿using CarShareAd.AdvertisementCounts;
 using CarShareAd.AdvertisementLeads;
 using CarShareAd.Advertisements;
+using CarShareAd.AdvertisementsSettings;
 using CarShareAd.Advertisers;
 using CarShareAd.Tablets;
 using CarShareAd.VehicleGeolocations;
@@ -65,6 +66,7 @@ public class CarShareAdDbContext :
     public DbSet<Tablet> Tablets { get; set; }
     public DbSet<VehicleGeolocation> VehicleGeolocations { get; set; }
     public DbSet<AdvertisementCount> AdvertisementCounts { get; set; }
+    public DbSet<AdvertisementSetting> AdvertisementsSettings { get; set; }
 
     #endregion
 
