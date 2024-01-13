@@ -187,7 +187,10 @@ namespace CarShareAd.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("CarShownCount")
+                    b.Property<Guid>("AdvertiserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("AdvertismentType")
                         .HasColumnType("int");
 
                     b.Property<string>("ConcurrencyStamp")
@@ -249,9 +252,6 @@ namespace CarShareAd.Migrations
 
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("datetime2");
-
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
 
