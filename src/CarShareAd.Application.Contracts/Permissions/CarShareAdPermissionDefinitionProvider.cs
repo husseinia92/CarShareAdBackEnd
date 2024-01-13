@@ -11,6 +11,10 @@ public class CarShareAdPermissionDefinitionProvider : PermissionDefinitionProvid
         var myGroup = context.AddGroup(CarShareAdPermissions.GroupName);
         //Define your own permissions here. Example:
         //myGroup.AddPermission(CarShareAdPermissions.MyPermission1, L("Permission:MyPermission1"));
+        var booksPermission = myGroup.AddPermission(CarShareAdPermissions.Advertisers.Default, L("Permission:Advertisers"));
+        booksPermission.AddChild(CarShareAdPermissions.Advertisers.Create, L("Permission:Advertisers.Create"));
+        booksPermission.AddChild(CarShareAdPermissions.Advertisers.Edit, L("Permission:Advertisers.Edit"));
+        booksPermission.AddChild(CarShareAdPermissions.Advertisers.Delete, L("Permission:Advertisers.Delete"));
     }
 
     private static LocalizableString L(string name)
