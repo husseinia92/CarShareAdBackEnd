@@ -15,7 +15,7 @@ namespace CarShareAd.Advertisers
         public string CommercialNumber { get; set; }
         public string PhoneNumber { get; set; }
         public string Email { get; set; }
-        public string LineOfBusiness { get; set; }
+        public string LineOfBusiness { get; set; } 
         public string Address { get; set; }
         [AllowNull]
         public ICollection<IdentityUser>? Users { get; set; }
