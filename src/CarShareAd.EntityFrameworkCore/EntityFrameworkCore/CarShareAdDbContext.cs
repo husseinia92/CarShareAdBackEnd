@@ -67,7 +67,7 @@ public class CarShareAdDbContext :
     public DbSet<VehicleGeolocation> VehicleGeolocations { get; set; }
     public DbSet<AdvertisementCount> AdvertisementCounts { get; set; }
     public DbSet<AdvertisementSetting> AdvertisementsSettings { get; set; }
-
+    public DbSet<Advertiser> Advertisers { get; set; }
     #endregion
 
     public CarShareAdDbContext(DbContextOptions<CarShareAdDbContext> options)
@@ -110,7 +110,7 @@ public class CarShareAdDbContext :
             b.ToTable(CarShareAdConsts.DbTablePrefix + "Vehicles", CarShareAdConsts.DbSchema);
             b.ConfigureByConvention(); //auto configure for the base class props
             b.HasMany(s => s.Tablets).WithOne().HasForeignKey(f => f.VehicleId).OnDelete(DeleteBehavior.NoAction);
-            b.HasOne(s => s.VehicleGeolocation).WithOne().HasForeignKey<VehicleGeolocation>(f=>f.VehicleId).OnDelete(DeleteBehavior.NoAction);
+            b.HasOne(s => s.VehicleGeolocation).WithOne().HasForeignKey<VehicleGeolocation>(f => f.VehicleId).OnDelete(DeleteBehavior.NoAction);
         });
         builder.Entity<Tablet>(b =>
         {

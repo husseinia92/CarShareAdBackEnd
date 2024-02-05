@@ -221,6 +221,9 @@ namespace CarShareAd.Migrations
                     b.Property<string>("EnableLeadFormEmail")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("EnableVoucher")
+                        .HasColumnType("bit");
+
                     b.Property<DateTime>("EndDate")
                         .HasColumnType("datetime2");
 
