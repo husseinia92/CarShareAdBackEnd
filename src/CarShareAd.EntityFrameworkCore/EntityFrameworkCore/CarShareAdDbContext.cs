@@ -67,7 +67,7 @@ public class CarShareAdDbContext :
     public DbSet<VehicleGeolocation> VehicleGeolocations { get; set; }
     public DbSet<AdvertisementCount> AdvertisementCounts { get; set; }
     public DbSet<AdvertisementSetting> AdvertisementsSettings { get; set; }
-    public DbSet<Advertiser> Advertisers { get; set; }  
+    public DbSet<Advertiser> Advertisers { get; set; }  // 
     #endregion
 
     public CarShareAdDbContext(DbContextOptions<CarShareAdDbContext> options)
