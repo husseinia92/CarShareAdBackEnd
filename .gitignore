@@ -256,7 +256,7 @@ src/CarShareAd.Web/Logs/*
 src/CarShareAd.Web.Host/Logs/*
 src/CarShareAd.AuthServer/Logs/*
 src/CarShareAd.HttpApi.Host/Logs/*
-src/CarShareAd.HttpApi.Host/Logs/*
+src/CarShareAd.HttpApi.HostWithIds/Logs/*
 src/CarShareAd.DbMigrator/Logs/*
 src/CarShareAd.Blazor.Server/Logs/*
 src/CarShareAd.Blazor.Server.Tiered/Logs/*

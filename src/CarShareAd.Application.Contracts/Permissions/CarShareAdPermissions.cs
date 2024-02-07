@@ -6,6 +6,7 @@ public static class CarShareAdPermissions
 
     //Add your own permission names. Example:
     //public const string MyPermission1 = GroupName + ".MyPermission1";
+
     public static class Advertisers
     {
         public const string Default = GroupName + ".Advertisers";

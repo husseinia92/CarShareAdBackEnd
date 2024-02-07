@@ -1,0 +1,17 @@
+﻿@page
+@using CarShareAd.Localization
+@using Microsoft.Extensions.Localization
+@model CarShareAd.Web.Pages.Advertisers.IndexModel
+@inject IStringLocalizer<CarShareAdResource> L
+@section scripts
+{
+    <abp-script src="/Pages/Advertisers/Index.js" />
+}
+<abp-card>
+    <abp-card-header>
+        <h2>@L["Advertisers"]</h2>
+    </abp-card-header>
+    <abp-card-body>
+        <abp-table striped-rows="true" id="AdvertisersTable"></abp-table>
+    </abp-card-body>
+</abp-card>

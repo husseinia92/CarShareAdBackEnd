@@ -1,0 +1,64 @@
+﻿using System.Threading.Tasks;
+using CarShareAd.Localization;
+using CarShareAd.MultiTenancy;
+using Volo.Abp.Identity.Web.Navigation;
+using Volo.Abp.SettingManagement.Web.Navigation;
+using Volo.Abp.TenantManagement.Web.Navigation;
+using Volo.Abp.UI.Navigation;
+
+namespace CarShareAd.Web.Menus;
+
+public class CarShareAdMenuContributor : IMenuContributor
+{
+    public async Task ConfigureMenuAsync(MenuConfigurationContext context)
+    {
+        if (context.Menu.Name == StandardMenus.Main)
+        {
+            await ConfigureMainMenuAsync(context);
+        }
+    }
+
+    private Task ConfigureMainMenuAsync(MenuConfigurationContext context)
+    {
+        var administration = context.Menu.GetAdministration();
+        var l = context.GetLocalizer<CarShareAdResource>();
+
+        context.Menu.Items.Insert(
+            0,
+            new ApplicationMenuItem(
+                CarShareAdMenus.Home,
+                l["Menu:Home"],
+                "~/",
+                icon: "fas fa-home",
+                order: 0
+            )
+        );
+        context.Menu.AddItem(
+    new ApplicationMenuItem(
+        "Advertisers",
+        l["Menu:Advertisers"],
+        icon: "fa-solid fa-user-tie"
+    ).AddItem(
+        new ApplicationMenuItem(
+            "Advertiser.Advertisers",
+            l["Menu:Advertisers"],
+            url: "/Advertisers"
+        )
+    )
+);
+
+        if (MultiTenancyConsts.IsEnabled)
+        {
+            administration.SetSubItemOrder(TenantManagementMenuNames.GroupName, 1);
+        }
+        else
+        {
+            administration.TryRemoveMenuItem(TenantManagementMenuNames.GroupName);
+        }
+
+        administration.SetSubItemOrder(IdentityMenuNames.GroupName, 2);
+        administration.SetSubItemOrder(SettingManagementMenuNames.GroupName, 3);
+
+        return Task.CompletedTask;
+    }
+}
