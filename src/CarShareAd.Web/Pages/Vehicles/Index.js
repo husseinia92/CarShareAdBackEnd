@@ -1,0 +1,109 @@
+﻿$(function () {
+    var l = abp.localization.getResource('CarShareAd');
+    var createModal = new abp.ModalManager(abp.appPath + 'Vehicles/CreateModal');
+    var editModal = new abp.ModalManager(abp.appPath + 'Vehicles/EditModal');
+    var getFilter = function () {
+        return {
+            filter: $("input[name='Search']").val(),
+        };
+    };
+
+    var dataTable = $('#VehiclesTable').DataTable(
+        abp.libs.datatables.normalizeConfiguration({
+            serverSide: true,
+            paging: true,
+            order: [[0, "desc"]],
+            searching: true,
+            scrollX: true,
+            ajax: abp.libs.datatables.createAjax(carShareAd.vehicles.vehicle.getList, getFilter),
+            columnDefs: [
+                {
+                    title: l('UniqueNumber'),
+                    data: "uniqueNumber"
+                },
+                {
+                    title: l('DriverName'),
+                    data: "driverName"
+                },
+                {
+                    title: l('DriverPhoneNumber'),
+                    data: "driverPhoneNumber"
+                },
+                {
+                    title: l('TabletsCount'),
+                    data: "tabletsCount"
+                },
+                {
+                    title: l('AvgDailyWorkingHours'),
+                    data: "avgDailyWorkingHours"
+                },
+                {
+                    title: l('CreationTime'), data: "creationTime", 
+                    render: function (data) {
+                        return luxon
+                            .DateTime
+                            .fromISO(data, {
+                                locale: abp.localization.currentCulture.name
+                            }).toLocaleString(luxon.DateTime.DATETIME_SHORT);
+                    }
+                },
+                {
+                    title: l('Status'),
+                    data: "status",
+                    render: function (data) {
+                        return l('Enum:DriverStatus.' + data);
+                    }
+                },
+                {
+                    title: l('Actions'),
+                    rowAction: {
+                        items:
+                            [
+                                {
+                                    text: l('Edit'),
+                                    visible: abp.auth.isGranted('CarShareAd.Vehicles.Edit'),
+                                    action: function (data) {
+                                        editModal.open({ id: data.record.id });
+                                    }
+                                },
+                                {
+                                    text: l('Delete'),
+                                    visible: abp.auth.isGranted('CarShareAd.Vehicles.Delete'),
+                                    confirmMessage: function (data) {
+                                        return l('VehicleDeletionConfirmationMessage', data.record.driverName);
+                                    },
+                                    action: function (data) {
+                                        carShareAd.vehicles.vehicle
+                                            .delete(data.record.id)
+                                            .then(function () {
+                                                abp.notify.info(l('SuccessfullyDeleted'));
+                                                dataTable.ajax.reload();
+                                            });
+                                    }
+                                }
+                            ]
+                    }
+                }
+            ]
+        })
+    );
+
+    $("input[name='Search'").change(function () {
+        dataTable.ajax.reload();
+    });
+
+    createModal.onResult(function () {
+        abp.notify.info(l('SuccessfullyAdded'));
+        dataTable.ajax.reload();
+    });
+
+    editModal.onResult(function () {
+        abp.notify.info(l('SuccessfullyEdited'));
+        dataTable.ajax.reload();
+    });
+
+    $('#NewVehicleButton').click(function (e) {
+        e.preventDefault();
+        createModal.open();
+    });
+});

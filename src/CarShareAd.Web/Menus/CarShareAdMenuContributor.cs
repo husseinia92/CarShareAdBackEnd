@@ -1,6 +1,8 @@
 ﻿using System.Threading.Tasks;
 using CarShareAd.Localization;
 using CarShareAd.MultiTenancy;
+using CarShareAd.Permissions;
+using Volo.Abp.Authorization.Permissions;
 using Volo.Abp.Identity.Web.Navigation;
 using Volo.Abp.SettingManagement.Web.Navigation;
 using Volo.Abp.TenantManagement.Web.Navigation;
@@ -33,17 +35,32 @@ public class CarShareAdMenuContributor : IMenuContributor
                 order: 0
             )
         );
+
         context.Menu.AddItem(
-    new ApplicationMenuItem(
-        "Advertisers",
-        l["Menu:Advertisers"],
-        icon: "fa-solid fa-user-tie"
-    ).AddItem(
-        new ApplicationMenuItem(
-            "Advertiser.Advertisers",
+            new ApplicationMenuItem(
+            "Advertisers",
             l["Menu:Advertisers"],
-            url: "/Advertisers"
-        )
+            icon: "fas fa-user-tie"
+                ).AddItem(
+                new ApplicationMenuItem(
+                "Advertiser.Advertisers",
+                l["Menu:Advertisers"],
+                url: "/Advertisers"
+                    )
+                )
+          );
+
+        context.Menu.AddItem(
+            new ApplicationMenuItem(
+        "Vehicles",
+        l["Menu:Vehicles"],
+        icon: "fas fa-car"
+        ).AddItem(
+            new ApplicationMenuItem(
+            "Vehicle.Vehicles",
+            l["Menu:Vehicles"],
+            url: "/Vehicles"
+    ).RequirePermissions(CarShareAdPermissions.Vehicles.Default) 
     )
 );
 

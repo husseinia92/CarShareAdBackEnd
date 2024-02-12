@@ -39,6 +39,8 @@ using Volo.Abp.UI.Navigation.Urls;
 using Volo.Abp.UI;
 using Volo.Abp.UI.Navigation;
 using Volo.Abp.VirtualFileSystem;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using CarShareAd.Permissions;
 
 namespace CarShareAd.Web;
 
@@ -111,6 +113,7 @@ public class CarShareAdWebModule : AbpModule
         ConfigureNavigationServices();
         ConfigureAutoApiControllers();
         ConfigureSwaggerServices(context.Services);
+        ConfigurePages(configuration);
     }
 
     private void ConfigureAuthentication(ServiceConfigurationContext context)
@@ -193,6 +196,16 @@ public class CarShareAdWebModule : AbpModule
                 options.CustomSchemaIds(type => type.FullName);
             }
         );
+    }
+
+    private void ConfigurePages(IConfiguration configuration)
+    {
+        Configure<RazorPagesOptions>(options =>
+        {
+            options.Conventions.AuthorizePage("/Vehicles/Index", CarShareAdPermissions.Vehicles.Default);
+            options.Conventions.AuthorizePage("/Vehicles/CreateModal", CarShareAdPermissions.Vehicles.Create);
+            options.Conventions.AuthorizePage("/Vehicles/EditModal", CarShareAdPermissions.Vehicles.Edit);
+        });
     }
 
     public override void OnApplicationInitialization(ApplicationInitializationContext context)
