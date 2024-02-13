@@ -1,0 +1,35 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Volo.Abp.TextTemplating;
+
+namespace CarShareAd.Emailing
+{
+    public class EmailTemplateDefinitionProvider : TemplateDefinitionProvider
+    {
+        public override void Define(ITemplateDefinitionContext context)
+        {
+            context.Add(
+                new TemplateDefinition(
+                    EmailTemplates.Layout,
+                    isLayout: true
+                ).WithVirtualFilePath(
+                    "/Emailing/Templates/Layout.tpl",
+                    isInlineLocalized: true
+                )
+            );
+
+            context.Add(
+                new TemplateDefinition(
+                    EmailTemplates.NewAdvertiser,
+                    layout: EmailTemplates.Layout
+                ).WithVirtualFilePath(
+                    "/Emailing/Templates/NewAdvertiser.tpl",
+                    isInlineLocalized: true
+                )
+            );
+        }
+    }
+}

@@ -1,15 +1,32 @@
 ﻿@page
 @using CarShareAd.Localization
+@using CarShareAd.Permissions
+@using Microsoft.AspNetCore.Authorization
 @using Microsoft.Extensions.Localization
 @model CarShareAd.Web.Pages.Advertisers.IndexModel
 @inject IStringLocalizer<CarShareAdResource> L
+@inject IAuthorizationService AuthorizationService
 @section scripts
 {
     <abp-script src="/Pages/Advertisers/Index.js" />
 }
 <abp-card>
     <abp-card-header>
-        <h2>@L["Advertisers"]</h2>
+        <abp-row>
+            <abp-column size-md="_6">
+                <abp-card-title>@L["Advertisers"]</abp-card-title>
+            </abp-column>
+            <abp-column size-md="_6" class="text-end">
+                @if (await AuthorizationService.IsGrantedAsync(CarShareAdPermissions.Advertisers.Create))
+                {
+                    <abp-button id="NewAdvertiserButton"
+                                text="@L["NewAdvertiser"].Value"
+                                icon="plus"
+                                button-type="Primary" />
+                }
+                
+            </abp-column>
+        </abp-row>
     </abp-card-header>
     <abp-card-body>
         <abp-table striped-rows="true" id="AdvertisersTable"></abp-table>

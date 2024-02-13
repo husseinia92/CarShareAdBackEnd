@@ -36,6 +36,12 @@
     "Permission:Vehicles.Edit": "تعديل مركبة",
     "Permission:Vehicles.Delete": "حذف مركبة",
     "SuccessfullyAdded": "تم إضافة المركبة بنجاح",
-    "SuccessfullyEdited": "تم تعديل المركبة بنجاح"
+    "SuccessfullyEdited": "تم تعديل المركبة بنجاح",
+    "CommercialNumber": "رقم تسجيل الشركة",
+    "Advertisers": "المعلنين",
+    "Name": "الاسم",
+    "Email": "االبريد الالكتروني",
+    "PhoneNumber": "رقم الهاتف",
+    "AdvertiserDeletionConfirmationMessage": "Are you sure to delete the Advertiser '{0}'?"
   }
 }

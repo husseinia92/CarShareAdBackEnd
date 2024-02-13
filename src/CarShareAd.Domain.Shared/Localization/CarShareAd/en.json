@@ -36,6 +36,12 @@
     "Permission:Vehicles.Edit": "Edit vehicle",
     "Permission:Vehicles.Delete": "Delete vehicle",
     "SuccessfullyAdded": "Vehicle successfully added!",
-    "SuccessfullyEdited": "Vehicle successfully updated!"
+    "SuccessfullyEdited": "Vehicle successfully updated!",
+    "Advertisers": "Advertisers",
+    "CommercialNumber": "Commercial Number",
+    "Name": "Name",
+    "Email": "Email",
+    "PhoneNumber": "Phone Number",
+    "AdvertiserDeletionConfirmationMessage": "Are you sure to delete the Advertiser '{0}'?"
   }
 }

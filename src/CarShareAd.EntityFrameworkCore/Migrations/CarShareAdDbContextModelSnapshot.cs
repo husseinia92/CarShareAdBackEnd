@@ -36,7 +36,7 @@ namespace CarShareAd.Migrations
 
                     b.HasIndex("TabletsId");
 
-                    b.ToTable("AdvertisementTablet");
+                    b.ToTable("AdvertisementTablet", (string)null);
                 });
 
             modelBuilder.Entity("CarShareAd.AdvertisementCounts.AdvertisementCount", b =>
@@ -325,7 +325,7 @@ namespace CarShareAd.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("AdvertisementsSettings");
+                    b.ToTable("AdvertisementsSettings", (string)null);
                 });
 
             modelBuilder.Entity("CarShareAd.Advertisers.Advertiser", b =>
