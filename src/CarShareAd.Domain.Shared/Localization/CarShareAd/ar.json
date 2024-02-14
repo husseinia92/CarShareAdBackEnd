@@ -42,6 +42,25 @@
     "Name": "الاسم",
     "Email": "االبريد الالكتروني",
     "PhoneNumber": "رقم الهاتف",
-    "AdvertiserDeletionConfirmationMessage": "Are you sure to delete the Advertiser '{0}'?"
+    "AdvertiserDeletionConfirmationMessage": "Are you sure to delete the Advertiser '{0}'?",
+    "Permission:Tablets": "عرض الأجهزة اللّوحية",
+    "Permission:Tablets.Edit": "تعديل جهاز لوحي",
+    "Permission:Tablets.Delete": "حذف جهاز لوحي",
+    "TabletsSuccessfullyEdited": "تم تعديل جهاز لوحي بنجاح",
+    "TabletsSuccessfullyDeleted": "تم حذف الجهاز اللّوحي بنجاح",
+    "TabletDeletionConfirmationMessage": "هل أنت متأكد من حذف الجهاز اللوحي '{0}' برقم تعريف '{1}' للسائق '{2}'؟",
+    "UpdateTablet": "تعديل الجهاز اللّوحي",
+    "BrandName": "اسم العلامة التجارية",
+    "InstallationPlacement": "مكان التثبيت",
+    "Enum:InstallationPlacement.1": "المقعد الامامي",
+    "Enum:InstallationPlacement.2": "المقعد الخلفي الأيمن",
+    "Enum:InstallationPlacement.3": "المقعد الخلفي الأيسر",
+    "Enum:TabletStatus.1": "فعّال",
+    "Enum:TabletStatus.2": "غير فعّال",
+    "Enum:TabletStatus.3": "مسروق",
+    "Enum:TabletStatus.4": "تالف",
+    "Menu:Tablets": "الأجهزة اللّوحية",
+    "Tablets": "الأجهزة اللّوحية",
+    "AdvertisementsLastSyncDate": "تاريخ آخر مزامنة للإعلانات"
   }
 }

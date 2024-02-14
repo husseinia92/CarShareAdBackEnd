@@ -60,8 +60,22 @@ public class CarShareAdMenuContributor : IMenuContributor
             "Vehicle.Vehicles",
             l["Menu:Vehicles"],
             url: "/Vehicles"
-    ).RequirePermissions(CarShareAdPermissions.Vehicles.Default) 
+        ).RequirePermissions(CarShareAdPermissions.Vehicles.Default)
     )
+);
+
+        context.Menu.AddItem(
+           new ApplicationMenuItem(
+       "Tablets",
+       l["Menu:Tablets"],
+       icon: "fas fa-tablet"
+       ).AddItem(
+           new ApplicationMenuItem(
+           "Tablet.Tablets",
+           l["Menu:Tablets"],
+           url: "/Tablets"
+       ).RequirePermissions(CarShareAdPermissions.Vehicles.Default)
+   )
 );
 
         if (MultiTenancyConsts.IsEnabled)

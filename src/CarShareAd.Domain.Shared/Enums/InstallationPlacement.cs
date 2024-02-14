@@ -8,7 +8,6 @@ namespace CarShareAd.Enums
     {
         FrontSeat = 1, 
         BackRightSeat = 2,
-        BackLeftSeat = 3,
-
+        BackLeftSeat = 3
     }
 }

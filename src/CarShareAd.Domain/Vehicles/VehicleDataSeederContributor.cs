@@ -33,17 +33,37 @@ namespace CarShareAd.Vehicles
                     DriverAppRating = 4.78,
                     DriverName = "انس شطناوي",
                     DriverPhoneNumber = "0795020121",
-                    LastModificationTime = DateTime.Now,
-                    LastModifierId = Guid.Parse("916321FA-F75D-1A8E-08D2-3A109EB1162D"),
                     PlateNumber = "36-63952",
                     Status = Enums.DriverStatus.Active,
-                    UniqueNumber = 10000,
+                    UniqueNumber = 1,
                     WorkingStartDate = DateTime.Now,
-                    DriverAppUserName = "daun",
-                    TabletsCount = 0
+                    DriverAppUserName = "user1",
+                    TabletsCount = 1
                 },
                 autoSave: true
             );
+
+            await _vehicleRepository.InsertAsync(
+               new Vehicle
+               {
+                   AvgDailyWorkingHours = 8.5,
+                   ConcurrencyStamp = "",
+                   CreationTime = DateTime.Now,
+                   CreatorId = Guid.Parse("916321FA-F75D-1A8E-08D2-3A109EB1162D"),
+                   DriverAddress = "شفابدران - عمان",
+                   DriverAppName = "اوبر- تكسي اف - جيني",
+                   DriverAppRating = 92,
+                   DriverName = "حسيني",
+                   DriverPhoneNumber = "0795020121",
+                   PlateNumber = "36-63952",
+                   Status = Enums.DriverStatus.Active,
+                   UniqueNumber = 2,
+                   WorkingStartDate = DateTime.Now,
+                   DriverAppUserName = "user2",
+                   TabletsCount = 0
+               },
+               autoSave: true
+           );
         }
     }
 }
