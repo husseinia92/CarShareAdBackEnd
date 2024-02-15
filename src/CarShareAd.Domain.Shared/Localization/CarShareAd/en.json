@@ -61,6 +61,8 @@
     "Enum:TabletStatus.4": "Damaged",
     "Menu:Tablets": "Tablets",
     "Tablets": "Tablets",
-    "AdvertisementsLastSyncDate": "Advertisements last sync date"
+    "AdvertisementsLastSyncDate": "Advertisements last sync date",
+    "VehicleUniqueNumber": "Vehicle unique number",
+    "WrongVehicleUniqueNumber": "Wrong vehicle unique number"
   }
 }

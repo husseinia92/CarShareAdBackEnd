@@ -25,14 +25,20 @@
                     data: "brandName"
                 },
                 {
-                    title: l('DriverName'),
-                    data: "driverName"
-                },
-                {
                     title: l('InstallationPlacement'),
                     data: "installationPlacement",
                     render: function (data) {
                         return l('Enum:InstallationPlacement.' + data);
+                    }
+                },
+                {
+                    title: l('CreationTime'), data: "creationTime",
+                    render: function (data) {
+                        return luxon
+                            .DateTime
+                            .fromISO(data, {
+                                locale: abp.localization.currentCulture.name
+                            }).toLocaleString(luxon.DateTime.DATETIME_SHORT);
                     }
                 },
                 {
@@ -53,6 +59,18 @@
                     }
                 },
                 {
+                    title: l('DriverName'),
+                    data: "driverName"
+                },
+                {
+                    title: l('DriverPhoneNumber'),
+                    data: "driverPhoneNumber"
+                },
+                {
+                    title: l('VehicleUniqueNumber'),
+                    data: "vehicleUniqueNumber"
+                },
+                {
                     title: l('Actions'),
                     rowAction: {
                         items:
@@ -69,12 +87,12 @@
                                     visible: abp.auth.isGranted('CarShareAd.Tablets.Delete'),
                                     confirmMessage: function (data) {
                                         return l('TabletDeletionConfirmationMessage',
-                                            data.record.installationPlacement,
+                                            l('Enum:InstallationPlacement.' + data.record.installationPlacement),
                                             data.record.uniqueNumber,
                                             data.record.driverName);
                                     },
                                     action: function (data) {
-                                        carShareAd.vehicles.vehicle
+                                        carShareAd.tablets.tablet
                                             .delete(data.record.id)
                                             .then(function () {
                                                 abp.notify.info(l('TabletsSuccessfullyDeleted'));
@@ -96,10 +114,5 @@
     editModal.onResult(function () {
         abp.notify.info(l('TabletsSuccessfullyEdited'));
         dataTable.ajax.reload();
-    });
-
-    $('#NewVehicleButton').click(function (e) {
-        e.preventDefault();
-        createModal.open();
     });
 });

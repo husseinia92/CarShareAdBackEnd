@@ -15,5 +15,7 @@ namespace CarShareAd.Tablets
         public InstallationPlacement InstallationPlacement { get; set; }
         [Required]
         public TabletStatus Status { get; set; }
+        [Required]
+        public int VehicleUniqueNumber { get; set; }
     }
 }

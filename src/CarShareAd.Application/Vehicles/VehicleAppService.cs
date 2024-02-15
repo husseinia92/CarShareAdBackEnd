@@ -1,5 +1,6 @@
 ﻿using CarShareAd.Enums;
 using CarShareAd.Permissions;
+using CarShareAd.Tablets;
 using Microsoft.AspNetCore.Authorization;
 using System;
 using System.Collections.Generic;
@@ -42,7 +43,7 @@ namespace CarShareAd.Vehicles
            vehicle => vehicle.DriverName.ToLower().Contains(input.Filter.Trim().ToLower())
            || vehicle.DriverPhoneNumber.ToLower().Contains(input.Filter.Trim().ToLower())
            || vehicle.UniqueNumber == filter)
-           .OrderByDescending(vehicle => vehicle.UniqueNumber)
+           .OrderBy(vehicle => input.Sorting ?? nameof(Vehicle.UniqueNumber).ToLower())
            .PageBy(input);
 
             var count = await AsyncExecuter
@@ -98,6 +99,13 @@ namespace CarShareAd.Vehicles
             await Repository.UpdateAsync(vehicle, true);
             await base.DeleteAsync(id);
             return;
+        }
+
+        public async Task<VehicleDto> GetByUniqueNumberAsync(int uniqueNumber)
+        {
+            var vehicle = await Repository
+                .FirstOrDefaultAsync(e => e.UniqueNumber == uniqueNumber && !e.IsDeleted);
+            return ObjectMapper.Map<Vehicle, VehicleDto>(vehicle);
         }
     }
 }

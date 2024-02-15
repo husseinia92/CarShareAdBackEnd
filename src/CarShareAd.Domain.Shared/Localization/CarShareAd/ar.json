@@ -46,9 +46,9 @@
     "Permission:Tablets": "عرض الأجهزة اللّوحية",
     "Permission:Tablets.Edit": "تعديل جهاز لوحي",
     "Permission:Tablets.Delete": "حذف جهاز لوحي",
-    "TabletsSuccessfullyEdited": "تم تعديل جهاز لوحي بنجاح",
+    "TabletsSuccessfullyEdited": "تم تعديل الجهاز لوحي بنجاح",
     "TabletsSuccessfullyDeleted": "تم حذف الجهاز اللّوحي بنجاح",
-    "TabletDeletionConfirmationMessage": "هل أنت متأكد من حذف الجهاز اللوحي '{0}' برقم تعريف '{1}' للسائق '{2}'؟",
+    "TabletDeletionConfirmationMessage": "هل أنت متأكد من حذف الجهاز اللوحي المثبت على '{0}' برقم تعريف '{1}' للسائق '{2}'؟",
     "UpdateTablet": "تعديل الجهاز اللّوحي",
     "BrandName": "اسم العلامة التجارية",
     "InstallationPlacement": "مكان التثبيت",
@@ -61,6 +61,8 @@
     "Enum:TabletStatus.4": "تالف",
     "Menu:Tablets": "الأجهزة اللّوحية",
     "Tablets": "الأجهزة اللّوحية",
-    "AdvertisementsLastSyncDate": "تاريخ آخر مزامنة للإعلانات"
+    "AdvertisementsLastSyncDate": "تاريخ آخر مزامنة للإعلانات",
+    "VehicleUniqueNumber": "رقم التعريف للمركبة",
+    "WrongVehicleUniqueNumber": "رقم تعريف المركبة خاطىء"
   }
 }
