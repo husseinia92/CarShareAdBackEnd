@@ -1,4 +1,5 @@
 ﻿using AutoMapper.Internal;
+using CarShareAd.Enums;
 using CarShareAd.Permissions;
 using CarShareAd.Vehicles;
 using Microsoft.AspNetCore.Authorization;
@@ -6,15 +7,11 @@ using Microsoft.Extensions.Localization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using Volo.Abp;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
 using Volo.Abp.Domain.Repositories;
-using Volo.Abp.EventBus;
-using Volo.Abp.ObjectMapping;
 
 namespace CarShareAd.Tablets
 {
@@ -87,7 +84,7 @@ namespace CarShareAd.Tablets
             {
                 var vehicle = await _vehicleAppService.GetAsync(Guid.Parse(tablet.DriverName));
                 if (vehicle != null)
-                {                 
+                {
                     tablet.DriverName = vehicle.DriverName;
                     tablet.DriverPhoneNumber = vehicle.DriverPhoneNumber;
                     tablet.VehicleUniqueNumber = vehicle.UniqueNumber;
@@ -98,7 +95,7 @@ namespace CarShareAd.Tablets
             tabletsDto.TotalCount = count;
             List<TabletDto> tabletDtos = new List<TabletDto>();
 
-            if (input != null && !string.IsNullOrWhiteSpace(input.Filter)) 
+            if (input != null && !string.IsNullOrWhiteSpace(input.Filter))
             {
                 var vehicleSearchFilterDto = ObjectMapper
                 .Map<TabletSearchFilterDto, VehicleSearchFilterDto>(input);
@@ -154,26 +151,62 @@ namespace CarShareAd.Tablets
         public override async Task<TabletDto> UpdateAsync(Guid id, UpdateTabletDto input)
         {
             var tablet = await Repository.GetAsync(id, true);
-            var vehicle = await _vehicleAppService.GetAsync(tablet.VehicleId);
-            var test = _l["WrongVehicleUniqueNumber"];
-            if (vehicle != null)
+            var currentVehicle = await _vehicleAppService.GetAsync(tablet.VehicleId);
+            Guid oldVehicleId = Guid.Empty;
+            Guid newVehicleId = Guid.Empty;
+            int oldUniqueNumber = tablet.UniqueNumber;
+
+            if (currentVehicle != null)
             {
-                if (vehicle.UniqueNumber != input.VehicleUniqueNumber)
+                if (currentVehicle.UniqueNumber != input.VehicleUniqueNumber)
                 {
                     var newVehicle = await _vehicleAppService
-                        .GetByUniqueNumberAsync(input.VehicleUniqueNumber);
-                    if (newVehicle == null)
-                        throw new UserFriendlyException(
-                            _l["WrongVehicleUniqueNumber"]);
-                    tablet.VehicleId = newVehicle.Id;
+                        .GetByUniqueNumberAsync(input.VehicleUniqueNumber)
+                        ?? throw new WrongVehicleUniqueNumberException(input.VehicleUniqueNumber);
+                    if (input.Status != TabletStatus.Active) throw new WrongTabletStatusException();
+
+                    oldVehicleId = tablet.VehicleId;
+                    newVehicleId = newVehicle.Id;
+                    // Increase tablets count for the new vehicle if the new status is active
+                    var updatedNewVehicleInfo = new UpdateVehicleTabletsDto() {
+                        DriverStatus = newVehicle.Status,
+                        TabletsCount = newVehicle.TabletsCount + 1,
+                    };
+                    await _vehicleAppService.UpdateVehicleTabletsInfoAsync(newVehicleId,
+                        updatedNewVehicleInfo);
                 }
+
+                tablet.VehicleId = newVehicleId == Guid.Empty ? tablet.VehicleId : newVehicleId;
+                tablet.BrandName = input.BrandName;
+                tablet.InstallationPlacement = input.InstallationPlacement;
+                tablet.Status = input.Status;
+                // Reduce tablets count for the current vehicle if the new status is inactive
+                if (input.Status == TabletStatus.InActive)
+                    currentVehicle.TabletsCount--;
+                // Check if the tablet is the last active one associated with the current vehicle,
+                // If it's the case, mark driver status as inactive
+                // And set working hours end inside the update
+                var vehicleTablets = await GetTabletsByVehicleIdAsync(oldVehicleId);
+                if (!vehicleTablets.Any(e => e.Status == TabletStatus.Active 
+                    && e.UniqueNumber != oldUniqueNumber))
+                    currentVehicle.Status = DriverStatus.InActive;
+                var updatedCurrentVehicleInfo = new UpdateVehicleTabletsDto()
+                {
+                    DriverStatus = currentVehicle.Status,
+                    TabletsCount = currentVehicle.TabletsCount,
+                };
+                await _vehicleAppService.UpdateVehicleTabletsInfoAsync(oldVehicleId,
+                    updatedCurrentVehicleInfo);
             }
 
-            tablet.BrandName = input.BrandName;
-            tablet.InstallationPlacement = input.InstallationPlacement;
-            tablet.Status = input.Status;
             await Repository.UpdateAsync(tablet, true);
             return ObjectMapper.Map<Tablet, TabletDto>(tablet);
+        }
+
+        public async Task<List<TabletDto>> GetTabletsByVehicleIdAsync(Guid id)
+        {
+            var tablets = await Repository.GetListAsync(e => e.VehicleId == id && !e.IsDeleted);
+            return ObjectMapper.Map<List<Tablet>, List<TabletDto>>(tablets);
         }
     }
 }

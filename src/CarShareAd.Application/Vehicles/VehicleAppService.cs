@@ -107,5 +107,16 @@ namespace CarShareAd.Vehicles
                 .FirstOrDefaultAsync(e => e.UniqueNumber == uniqueNumber && !e.IsDeleted);
             return ObjectMapper.Map<Vehicle, VehicleDto>(vehicle);
         }
+
+        public async Task<VehicleDto> UpdateVehicleTabletsInfoAsync(Guid vehicleId, UpdateVehicleTabletsDto input)
+        {
+            var vehicle = await Repository.GetAsync(vehicleId);
+            vehicle.TabletsCount = input.TabletsCount;
+            vehicle.Status = input.DriverStatus;
+            if (input.DriverStatus == DriverStatus.InActive) 
+                vehicle.WorkingEndDate = DateTime.Now;
+            await Repository.UpdateAsync(vehicle, true);
+            return ObjectMapper.Map<Vehicle, VehicleDto>(vehicle);
+        }
     }
 }

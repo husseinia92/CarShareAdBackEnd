@@ -14,5 +14,6 @@ namespace CarShareAd.Vehicles
         CreateUpdateVehicleDto>
     { 
         Task<VehicleDto> GetByUniqueNumberAsync(int uniqueNumber);
+        Task<VehicleDto> UpdateVehicleTabletsInfoAsync (Guid vehicleId, UpdateVehicleTabletsDto input);
     }
 }

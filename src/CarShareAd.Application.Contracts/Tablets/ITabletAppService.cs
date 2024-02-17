@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Threading.Tasks;
 using Volo.Abp.Application.Services;
 
 namespace CarShareAd.Tablets
@@ -10,5 +11,7 @@ namespace CarShareAd.Tablets
         Guid,
         TabletSearchFilterDto,
         UpdateTabletDto>
-    { }
+    {
+        Task<List<TabletDto>> GetTabletsByVehicleIdAsync(Guid id);
+    }
 }

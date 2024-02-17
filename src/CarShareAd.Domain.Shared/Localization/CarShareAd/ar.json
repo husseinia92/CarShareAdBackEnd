@@ -63,6 +63,7 @@
     "Tablets": "الأجهزة اللّوحية",
     "AdvertisementsLastSyncDate": "تاريخ آخر مزامنة للإعلانات",
     "VehicleUniqueNumber": "رقم التعريف للمركبة",
-    "WrongVehicleUniqueNumber": "رقم تعريف المركبة خاطىء"
+    "CarShareAd:00001": "المركبة برقم التعريف: {uniqueNumber} غير موجودة أو غير فعّالة",
+    "CarShareAd:00002": "خطأ في تعيين حالة الجهاز اللّوحي للمركبة الجديدة, يجب أن يكون فعّال"
   }
 }

@@ -63,6 +63,7 @@
     "Tablets": "Tablets",
     "AdvertisementsLastSyncDate": "Advertisements last sync date",
     "VehicleUniqueNumber": "Vehicle unique number",
-    "WrongVehicleUniqueNumber": "Wrong vehicle unique number"
+    "CarShareAd:00001": "Vehicle with unique number: {uniqueNumber} does not exists or inactive",
+    "CarShareAd:00002": "Wrong tablet status to be assigned for new vehicle, is should be active only"
   }
 }

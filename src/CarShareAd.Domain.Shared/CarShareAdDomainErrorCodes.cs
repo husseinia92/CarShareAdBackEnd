@@ -3,4 +3,6 @@
 public static class CarShareAdDomainErrorCodes
 {
     /* You can add your business exception error codes here, as constants */
+    public const string WrongVehicleUniqueNumber = "CarShareAd:00001";
+    public const string WrongTabletStatusForNewVehicle = "CarShareAd:00002";
 }
