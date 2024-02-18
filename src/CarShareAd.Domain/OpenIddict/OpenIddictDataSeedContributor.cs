@@ -125,6 +125,22 @@ public class OpenIddictDataSeedContributor : IDataSeedContributor, ITransientDep
                 clientUri: swaggerRootUrl
             );
         }
+
+        // Swagger Client
+        var tabletClientId = configurationSection["CarShareAd_Tablet:ClientId"];
+        if (!tabletClientId.IsNullOrWhiteSpace())
+        {
+            await CreateApplicationAsync(
+                name: tabletClientId!,
+                type: OpenIddictConstants.ClientTypes.Confidential,
+                consentType: OpenIddictConstants.ConsentTypes.Implicit,
+                displayName: "Tablet Application",
+                secret: configurationSection["CarShareAd_Tablet:ClientSecret"],
+                grantTypes: new List<string> { OpenIddictConstants.GrantTypes.ClientCredentials, },
+                scopes: commonScopes,
+                permissions: ["CarShareAd.Tablets.Create"]
+            );
+        }
     }
 
     private async Task CreateApplicationAsync(

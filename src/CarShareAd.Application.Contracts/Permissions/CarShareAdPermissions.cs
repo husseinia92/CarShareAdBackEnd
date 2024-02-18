@@ -30,6 +30,7 @@ public static class CarShareAdPermissions
     public static class Tablets
     {
         public const string Default = GroupName + ".Tablets";
+        public const string Create = Default + ".Create";
         public const string Edit = Default + ".Edit";
         public const string Delete = Default + ".Delete";
     }
