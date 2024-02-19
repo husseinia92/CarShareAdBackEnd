@@ -12,7 +12,7 @@ namespace CarShareAd.Web.Pages.Tablets
         public Guid Id { get; set; }
 
         [BindProperty]
-        public UpdateTabletDto Tablet { get; set; }
+        public CreateUpdateTabletDto Tablet { get; set; }
 
         private readonly ITabletAppService _tabletAppService;
 
@@ -24,7 +24,7 @@ namespace CarShareAd.Web.Pages.Tablets
         public async Task OnGetAsync()
         {
             var tabletDto = await _tabletAppService.GetAsync(Id);
-            Tablet = ObjectMapper.Map<TabletDto, UpdateTabletDto>(tabletDto);
+            Tablet = ObjectMapper.Map<TabletDto, CreateUpdateTabletDto>(tabletDto);
         }
 
         public async Task<IActionResult> OnPostAsync()

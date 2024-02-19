@@ -116,6 +116,7 @@ public class CarShareAdDbContext :
         {
             b.ToTable(CarShareAdConsts.DbTablePrefix + "Tablets", CarShareAdConsts.DbSchema);
             b.ConfigureByConvention(); //auto configure for the base class props
+            b.Property(e => e.UniqueNumber).ValueGeneratedOnAdd();
             b.HasMany(m => m.Advertisements).WithMany(x => x.Tablets);
         });
         builder.Entity<VehicleGeolocation>(b =>

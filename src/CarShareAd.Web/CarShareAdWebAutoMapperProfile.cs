@@ -12,6 +12,6 @@ public class CarShareAdWebAutoMapperProfile : Profile
         //Define your AutoMapper configuration here for the Web project.
         CreateMap<AdvertiserDto, CreateUpdateAdvertiserDto>();
         CreateMap<VehicleDto, CreateUpdateVehicleDto>();
-        CreateMap<TabletDto, UpdateTabletDto>();
+        CreateMap<TabletDto, CreateUpdateTabletDto>();
     }
 }

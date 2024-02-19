@@ -138,7 +138,7 @@ public class OpenIddictDataSeedContributor : IDataSeedContributor, ITransientDep
                 secret: configurationSection["CarShareAd_Tablet:ClientSecret"],
                 grantTypes: new List<string> { OpenIddictConstants.GrantTypes.ClientCredentials, },
                 scopes: commonScopes,
-                permissions: ["CarShareAd.Tablets.Create"]
+                permissions: ["CarShareAd.Tablets.Create", "CarShareAd.Tablets"]
             );
         }
     }

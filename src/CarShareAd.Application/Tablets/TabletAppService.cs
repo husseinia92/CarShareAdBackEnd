@@ -22,14 +22,14 @@ namespace CarShareAd.Tablets
         TabletDto,
         Guid,
         TabletSearchFilterDto,
-        UpdateTabletDto>,
+        CreateUpdateTabletDto>,
     ITabletAppService
     {
         private readonly IVehicleAppService _vehicleAppService;
         private readonly IStringLocalizer<TabletAppService> _l;
-
+        IRepository<Vehicle, Guid> _vehicleRepository;
         public TabletAppService(IRepository<Tablet, Guid> repository,
-            IVehicleAppService vehicleAppService, IStringLocalizer<TabletAppService> l) : base(repository)
+            IVehicleAppService vehicleAppService, IStringLocalizer<TabletAppService> l, IRepository<Vehicle, Guid> vehicleRepository) : base(repository)
         {
             GetPolicyName = CarShareAdPermissions.Tablets.Default;
             GetListPolicyName = CarShareAdPermissions.Tablets.Default;
@@ -37,6 +37,7 @@ namespace CarShareAd.Tablets
             DeletePolicyName = CarShareAdPermissions.Tablets.Delete;
             _vehicleAppService = vehicleAppService;
             _l = l;
+            this._vehicleRepository = vehicleRepository;
         }
 
         public override async Task<PagedResultDto<TabletDto>> GetListAsync(TabletSearchFilterDto input)
@@ -147,8 +148,27 @@ namespace CarShareAd.Tablets
             tabletDto.VehicleUniqueNumber = vehicle.UniqueNumber;
             return tabletDto;
         }
+        [Authorize(CarShareAdPermissions.Tablets.Create)]
+        public override async Task<TabletDto> CreateAsync(CreateUpdateTabletDto input)
+        {
 
-        public override async Task<TabletDto> UpdateAsync(Guid id, UpdateTabletDto input)
+            var vehicle = await _vehicleRepository
+            .FirstOrDefaultAsync(e => e.UniqueNumber == input.VehicleUniqueNumber && !e.IsDeleted)
+                   ?? throw new WrongVehicleUniqueNumberException(input.VehicleUniqueNumber);
+
+            vehicle.TabletsCount = vehicle.TabletsCount + 1;
+
+            var tablet = await Repository.InsertAsync(new Tablet()
+            {
+                AdvertisementsLastSyncDate = DateTime.Now,
+                BrandName = input.BrandName,
+                InstallationPlacement = input.InstallationPlacement,
+                Status = input.Status,
+                VehicleId = vehicle.Id
+            });
+            return ObjectMapper.Map<Tablet, TabletDto>(tablet);
+        }
+        public override async Task<TabletDto> UpdateAsync(Guid id, CreateUpdateTabletDto input)
         {
             var tablet = await Repository.GetAsync(id, true);
             var currentVehicle = await _vehicleAppService.GetAsync(tablet.VehicleId);
@@ -168,7 +188,8 @@ namespace CarShareAd.Tablets
                     oldVehicleId = tablet.VehicleId;
                     newVehicleId = newVehicle.Id;
                     // Increase tablets count for the new vehicle if the new status is active
-                    var updatedNewVehicleInfo = new UpdateVehicleTabletsDto() {
+                    var updatedNewVehicleInfo = new UpdateVehicleTabletsDto()
+                    {
                         DriverStatus = newVehicle.Status,
                         TabletsCount = newVehicle.TabletsCount + 1,
                     };
@@ -187,7 +208,7 @@ namespace CarShareAd.Tablets
                 // If it's the case, mark driver status as inactive
                 // And set working hours end inside the update
                 var vehicleTablets = await GetTabletsByVehicleIdAsync(oldVehicleId);
-                if (!vehicleTablets.Any(e => e.Status == TabletStatus.Active 
+                if (!vehicleTablets.Any(e => e.Status == TabletStatus.Active
                     && e.UniqueNumber != oldUniqueNumber))
                     currentVehicle.Status = DriverStatus.InActive;
                 var updatedCurrentVehicleInfo = new UpdateVehicleTabletsDto()
