@@ -1,9 +1,31 @@
 ﻿$(function () {
     var l = abp.localization.getResource('CarShareAd');
     var editModal = new abp.ModalManager(abp.appPath + 'Tablets/EditModal');
+
+    $(document).ready(function () {
+        var urlParams = new URLSearchParams(window.location.search);
+        var driverPhoneNumber = urlParams.get('driverPhoneNumber');
+        $("input.form-control.form-control-sm").val(driverPhoneNumber);
+        $("input.form-control.form-control-sm").focus();
+        var event = jQuery.Event("keyup");
+        event.which = 13;
+        $("input.form-control.form-control-sm").trigger(event);
+
+        var updateUrlWithoutQueryParams = function () {
+            var currentUrl = new URL(window.location.href);
+            currentUrl.searchParams.delete('driverPhoneNumber');
+            var newUrl = currentUrl.toString();
+            history.replaceState(null, null, newUrl);
+        };
+
+        $("input.form-control.form-control-sm").on('input', function () {
+            updateUrlWithoutQueryParams();
+        });
+    });
+
     var getFilter = function () {
         return {
-            filter: $("input[name='Search']").val(),
+            filter: $("input[name='Search']").val()
         };
     };
 

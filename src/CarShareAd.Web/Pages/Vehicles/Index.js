@@ -4,7 +4,7 @@
     var editModal = new abp.ModalManager(abp.appPath + 'Vehicles/EditModal');
     var getFilter = function () {
         return {
-            filter: $("input[name='Search']").val(),
+            filter: $("input[name='Search']").val()
         };
     };
 
@@ -79,6 +79,14 @@
                                                 abp.notify.info(l('SuccessfullyDeleted'));
                                                 dataTable.ajax.reload();
                                             });
+                                    }
+                                },
+                                {
+                                    text: l('ViewVehicleTablets'),
+                                    visible: abp.auth.isGranted('CarShareAd.Vehicles.Edit'),
+                                    action: function (data) {
+                                        window.location.href = "Tablets?driverPhoneNumber="
+                                            + data.record.driverPhoneNumber;
                                     }
                                 }
                             ]
