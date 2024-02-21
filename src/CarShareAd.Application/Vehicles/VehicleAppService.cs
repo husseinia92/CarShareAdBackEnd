@@ -1,6 +1,7 @@
 ﻿using CarShareAd.Enums;
 using CarShareAd.Permissions;
 using CarShareAd.Tablets;
+using CarShareAd.Utilities;
 using Microsoft.AspNetCore.Authorization;
 using System;
 using System.Collections.Generic;
@@ -70,8 +71,13 @@ namespace CarShareAd.Vehicles
             });
 
             var result = ObjectMapper.Map<List<Vehicle>, List<VehicleDto>>(vehicles);
+            var vehiclesDto = new PagedResultDto<VehicleDto> { Items = result, TotalCount = count };
+            List<VehicleDto> orderedVehicles = [];
+            GeneralUtility utility = new();
+            orderedVehicles = await utility.OrderListAsync(vehiclesDto, input.Sorting);
+            vehiclesDto.Items = orderedVehicles;
 
-            return new PagedResultDto<VehicleDto> { Items = result, TotalCount = count };
+            return vehiclesDto;
         }
 
         [Authorize(CarShareAdPermissions.Vehicles.Create)]

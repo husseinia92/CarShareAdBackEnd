@@ -1,12 +1,16 @@
 ﻿using AutoMapper.Internal;
 using CarShareAd.Enums;
 using CarShareAd.Permissions;
+using CarShareAd.Utilities;
 using CarShareAd.Vehicles;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Localization;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
+using System.Linq.Dynamic.Core;
+using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using Volo.Abp.Application.Dtos;
@@ -135,6 +139,11 @@ namespace CarShareAd.Tablets
                 tabletsDto.TotalCount += tabletDtos.Count;
             }
 
+            List<TabletDto> orderedTablets = [];
+            GeneralUtility utility = new();
+            orderedTablets = await utility.OrderListAsync(tabletsDto, input.Sorting);            
+            tabletsDto.Items = orderedTablets;
+
             return tabletsDto;
         }
 
@@ -171,7 +180,8 @@ namespace CarShareAd.Tablets
 
                     newVehicleId = newVehicle.Id;
                     // Increase tablets count for the new vehicle if the new status is active
-                    var updatedNewVehicleInfo = new UpdateVehicleTabletsDto() {
+                    var updatedNewVehicleInfo = new UpdateVehicleTabletsDto()
+                    {
                         DriverStatus = newVehicle.Status,
                         TabletsCount = newVehicle.TabletsCount + 1,
                     };
@@ -189,8 +199,8 @@ namespace CarShareAd.Tablets
                 // And set working hours end inside the update
                 var vehicleTablets = await GetTabletsByVehicleIdAsync(oldVehicleId);
                 if (!vehicleTablets.Any(e => e.Status == TabletStatus.Active
-                    && input.Status == TabletStatus.InActive 
-                    ? e.UniqueNumber != oldUniqueNumber 
+                    && input.Status == TabletStatus.InActive
+                    ? e.UniqueNumber != oldUniqueNumber
                     : true))
                 {
                     currentVehicle.Status = DriverStatus.InActive;
@@ -205,7 +215,7 @@ namespace CarShareAd.Tablets
                     needToUpdateCurrentVehicle = true;
                 }
 
-                if (needToUpdateCurrentVehicle) 
+                if (needToUpdateCurrentVehicle)
                 {
                     var updatedCurrentVehicleInfo = new UpdateVehicleTabletsDto()
                     {

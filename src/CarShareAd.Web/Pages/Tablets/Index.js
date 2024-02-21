@@ -3,23 +3,25 @@
     var editModal = new abp.ModalManager(abp.appPath + 'Tablets/EditModal');
 
     $(document).ready(function () {
-        var urlParams = new URLSearchParams(window.location.search);
-        var driverPhoneNumber = urlParams.get('driverPhoneNumber');
-        $("input.form-control.form-control-sm").val(driverPhoneNumber);
-        $("input.form-control.form-control-sm").focus();
-        var event = jQuery.Event("keyup");
-        event.which = 13;
-        $("input.form-control.form-control-sm").trigger(event);
-
+        var hasQueryString = window.location.search !== '';
+        if (hasQueryString) {
+            var urlParams = new URLSearchParams(window.location.search);
+            var driverPhoneNumber = urlParams.get('driverPhoneNumber');
+            $("input.form-control.form-control-sm").val(driverPhoneNumber);
+            $("input.form-control.form-control-sm").focus();
+            var event = jQuery.Event("keyup");
+            event.which = 13;
+            $("input.form-control.form-control-sm").trigger(event);
+        }
+        
         var removeQueryString = function () {
-            var hasQueryString = window.location.search !== '';
-            if (hasQueryString) {
-                window.location.href = "Tablets";
-            }
+            window.location.href = "Tablets";
         };
 
         $("input.form-control.form-control-sm").on('input', function () {
-            removeQueryString();
+            if (hasQueryString) {
+                removeQueryString();
+            }
         });
     });
 
