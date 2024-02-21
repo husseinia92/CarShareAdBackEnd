@@ -11,15 +11,15 @@
         event.which = 13;
         $("input.form-control.form-control-sm").trigger(event);
 
-        var updateUrlWithoutQueryParams = function () {
-            var currentUrl = new URL(window.location.href);
-            currentUrl.searchParams.delete('driverPhoneNumber');
-            var newUrl = currentUrl.toString();
-            history.replaceState(null, null, newUrl);
+        var removeQueryString = function () {
+            var hasQueryString = window.location.search !== '';
+            if (hasQueryString) {
+                window.location.href = "Tablets";
+            }
         };
 
         $("input.form-control.form-control-sm").on('input', function () {
-            updateUrlWithoutQueryParams();
+            removeQueryString();
         });
     });
 
