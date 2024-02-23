@@ -13,6 +13,7 @@ using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
 using Volo.Abp.Domain.Entities;
 using Volo.Abp.Domain.Repositories;
+using Volo.Abp.ObjectMapping;
 using Volo.Abp.Uow;
 
 namespace CarShareAd.Vehicles
@@ -56,20 +57,6 @@ namespace CarShareAd.Vehicles
             var count = await AsyncExecuter
                 .CountAsync(string.IsNullOrWhiteSpace(input.Filter) ? queryable : query);
             var vehicles = await AsyncExecuter.ToListAsync(query);
-
-            var cts = new CancellationTokenSource();
-            ParallelOptions parallelOptions = new()
-            {
-                MaxDegreeOfParallelism = 1,
-                CancellationToken = cts.Token
-            };
-
-            await Parallel.ForEachAsync(vehicles, parallelOptions, async (vehicle, ct) =>
-            {
-                var tabletsCount = await _tabletRepository.GetListAsync(e => e.VehicleId == vehicle.Id);
-                vehicle.TabletsCount = tabletsCount.Count;
-            });
-
             var result = ObjectMapper.Map<List<Vehicle>, List<VehicleDto>>(vehicles);
             var vehiclesDto = new PagedResultDto<VehicleDto> { Items = result, TotalCount = count };
             List<VehicleDto> orderedVehicles = [];
@@ -123,20 +110,20 @@ namespace CarShareAd.Vehicles
         public override async Task DeleteAsync(Guid id)
         {
             var vehicle = await Repository.GetAsync(id, true);
-            var tablets = await _tabletRepository
-                .GetListAsync(e => e.VehicleId == id && e.Status == TabletStatus.Active, true);
-            if (vehicle.Tablets.Any())
+            var tablets = await _tabletRepository.GetListAsync(e => e.VehicleId == id, true);
+            if (tablets.Any(t => t.Status != TabletStatus.InActive))
+            {
                 throw new WrongVehicleTabletsStatusException(vehicle.UniqueNumber,
                     vehicle.DriverName);
+            }
 
             vehicle.WorkingEndDate = DateTime.Now;
             await Repository.UpdateAsync(vehicle, true);
             await base.DeleteAsync(id);
-            return;
         }
 
         [Authorize(CarShareAdPermissions.Vehicles.Default)]
-        public async Task<VehicleDto> GetByUniqueNumberAsync(int uniqueNumber)
+        public async Task<VehicleDto> GetVehicleByUniqueNumberAsync(int uniqueNumber)
         {
             var vehicle = await Repository
                 .FirstOrDefaultAsync(e => e.UniqueNumber == uniqueNumber && !e.IsDeleted);
@@ -144,15 +131,26 @@ namespace CarShareAd.Vehicles
         }
 
         [Authorize(CarShareAdPermissions.Vehicles.Edit)]
-        public async Task<VehicleDto> UpdateVehicleTabletsInfoAsync(Guid vehicleId, UpdateVehicleTabletsDto input)
+        public async Task<VehicleDto> UpdateVehicleTabletsInfoAsync(UpdateVehicleTabletsDto input)
         {
-            var vehicle = await Repository.GetAsync(vehicleId, true);
-            vehicle.TabletsCount = input.TabletsCount;
+            var vehicle = await Repository.GetAsync(input.VehicleId, true);
             vehicle.Status = input.DriverStatus;
-            if (input.DriverStatus == DriverStatus.InActive)
+            vehicle.TabletsCount = input.TabletsCount;
+            if (input.DriverStatus == DriverStatus.InActive) 
+            {
                 vehicle.WorkingEndDate = DateTime.Now;
-            var updated = await Repository.UpdateAsync(vehicle);
-            await CurrentUnitOfWork.SaveChangesAsync();
+            }
+            else
+            {
+                vehicle.WorkingEndDate = DateTime.MinValue;
+            }
+            if (input.IsNewVehicle) 
+            {
+                var tablet = await _tabletRepository.GetAsync(input.TabletId, true);
+                tablet.VehicleId = input.VehicleId;
+                await _tabletRepository.UpdateAsync(tablet, true);
+            }
+            var updated = await Repository.UpdateAsync(vehicle, true);
             return ObjectMapper.Map<Vehicle, VehicleDto>(updated);
         }
     }

@@ -13,7 +13,7 @@ namespace CarShareAd.Vehicles
         VehicleSearchFilterDto,
         CreateUpdateVehicleDto>
     { 
-        Task<VehicleDto> GetByUniqueNumberAsync(int uniqueNumber);
-        Task<VehicleDto> UpdateVehicleTabletsInfoAsync (Guid vehicleId, UpdateVehicleTabletsDto input);
+        Task<VehicleDto> GetVehicleByUniqueNumberAsync(int uniqueNumber);
+        Task<VehicleDto> UpdateVehicleTabletsInfoAsync (UpdateVehicleTabletsDto input);
     }
 }
