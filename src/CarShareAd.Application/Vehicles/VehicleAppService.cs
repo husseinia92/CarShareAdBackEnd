@@ -4,6 +4,7 @@ using CarShareAd.Tablets;
 using CarShareAd.Utilities;
 using Microsoft.AspNetCore.Authorization;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -152,6 +153,13 @@ namespace CarShareAd.Vehicles
             }
             var updated = await Repository.UpdateAsync(vehicle, true);
             return ObjectMapper.Map<Vehicle, VehicleDto>(updated);
+        }
+
+        public async Task<List<VehicleDto>> GetAllVehiclesAsync()
+        {
+            var queryable = await Repository.GetQueryableAsync();
+            var vehicles = await AsyncExecuter.ToListAsync(queryable);
+            return ObjectMapper.Map<List<Vehicle>, List<VehicleDto>>(vehicles);
         }
     }
 }

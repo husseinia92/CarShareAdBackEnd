@@ -179,12 +179,13 @@ namespace CarShareAd.Tablets
                 if (input.Status != TabletStatus.Active) throw new WrongTabletStatusException();
 
                 newVehicleId = newVehicle.Id;
+                bool isFirstActiveTablet = newVehicle.TabletsCount == 0;
 
                 // Increase tablets count for the new vehicle if the new status is active
                 // And link tablet with the new vehicle
                 var updatedNewVehicleInfo = new UpdateVehicleTabletsDto()
                 {
-                    DriverStatus = newVehicle.Status,
+                    DriverStatus = isFirstActiveTablet ? DriverStatus.Active : newVehicle.Status,
                     TabletsCount = newVehicle.TabletsCount + 1,
                     IsNewVehicle = true,
                     TabletId = id,
@@ -197,33 +198,45 @@ namespace CarShareAd.Tablets
             #region Current Vehicle
             var vehicleTablets = await GetTabletsByVehicleIdAsync(oldVehicleId);
             var tabletToUpdate = vehicleTablets.FirstOrDefault(t => t.Id == id);
-            if (tabletToUpdate.Status == TabletStatus.Active)
+            // Check if the tablet was the last active one associated with the current vehicle
+            // If it's the case, mark driver status as inactive
+            // And set working hours end to datetime now inside the UpdateVehicleTabletsInfoAsync
+            if (!vehicleTablets.Any(t => t.Status == TabletStatus.Active && t.Id != id))
             {
-                // Check if the tablet was the last active one associated with the current vehicle
-                // If it's the case, mark driver status as inactive
-                // And set working hours end to datetime now inside the UpdateVehicleTabletsInfoAsync
-                if (!vehicleTablets.Any(t => t.Status == TabletStatus.Active && t.Id != id))
-                {
-                    currentVehicle.Status = DriverStatus.InActive;
-                    needToUpdateCurrentVehicle = true;
-                }
-
-                // Reduce tablets count for the current vehicle if the new status is inactive
-                // Or the tablet assigned for different vehicle
-                if (input.Status == TabletStatus.InActive || isDifferentVehicle)
-                {
-                    currentVehicle.TabletsCount--;
-                    needToUpdateCurrentVehicle = true;
-                }
+                currentVehicle.Status = DriverStatus.InActive;
+                needToUpdateCurrentVehicle = true;
             }
-            else if (tabletToUpdate.Status == TabletStatus.InActive)
+
+            if (isDifferentVehicle)
             {
-                // Increase tablets count for the current vehicle if tablet status is active
-                if (input.Status == TabletStatus.Active)
+                // Reduce tablets count for the current vehicle if the tablet assigned for different vehicle
+                currentVehicle.TabletsCount--;
+                needToUpdateCurrentVehicle = true;
+            }
+            else
+            {
+                if (tabletToUpdate != null)
                 {
-                    currentVehicle.TabletsCount++;
-                    currentVehicle.Status = DriverStatus.Active;
-                    needToUpdateCurrentVehicle = true;
+                    if (tabletToUpdate.Status == TabletStatus.Active)
+                    {
+                        // Reduce tablets count for the current vehicle if the new status is inactive
+                        // Or the tablet assigned for different vehicle
+                        if (input.Status == TabletStatus.InActive)
+                        {
+                            currentVehicle.TabletsCount--;
+                            needToUpdateCurrentVehicle = true;
+                        }
+                    }
+                    if (tabletToUpdate.Status == TabletStatus.InActive)
+                    {
+                        // Increase tablets count for the current vehicle if tablet status is active
+                        if (input.Status == TabletStatus.Active)
+                        {
+                            currentVehicle.TabletsCount++;
+                            currentVehicle.Status = DriverStatus.Active;
+                            needToUpdateCurrentVehicle = true;
+                        }
+                    }
                 }
             }
 
@@ -262,27 +275,21 @@ namespace CarShareAd.Tablets
         [Authorize(CarShareAdPermissions.Tablets.Delete)]
         public override async Task DeleteAsync(Guid id)
         {
-            bool isLastActiveTablet = false;
             var tablet = await Repository.GetAsync(id, true);
             var vehicleTablets = await GetTabletsByVehicleIdAsync(tablet.VehicleId);
-            if (tablet.Status == TabletStatus.Active)
+            if (tablet.Status != TabletStatus.InActive)
             {
-                if (!vehicleTablets.Any(t => t.Status == TabletStatus.Active && t.Id != id))
+                if (!vehicleTablets.Any(t => t.Status != TabletStatus.InActive && t.Id != id))
                 {
-                    // Update driver working hours end, tablets count & driver status using UpdateVehicleTabletsInfoAsync
-                    isLastActiveTablet = true;
-                }
-            }
-
-            await _vehicleAppService.UpdateVehicleTabletsInfoAsync(
+                    await _vehicleAppService.UpdateVehicleTabletsInfoAsync(
                        new UpdateVehicleTabletsDto()
                        {
-                           DriverStatus = isLastActiveTablet
-                            ? DriverStatus.InActive
-                            : DriverStatus.Active,
+                           DriverStatus = DriverStatus.InActive,
                            TabletsCount = vehicleTablets.Count - 1,
                            VehicleId = tablet.VehicleId
                        });
+                }
+            }
 
             await base.DeleteAsync(id);
         }

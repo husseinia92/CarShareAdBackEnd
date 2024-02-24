@@ -64,9 +64,10 @@
     "AdvertisementsLastSyncDate": "Advertisements last sync date",
     "VehicleUniqueNumber": "Vehicle unique number",
     "CarShareAd:00001": "Vehicle with unique number '{uniqueNumber}' does not exists or inactive",
-    "CarShareAd:00002": "Wrong tablet status to be assigned for new vehicle, is should be active only",
+    "CarShareAd:00002": "Wrong tablet status to be assigned for the new vehicle, it should be active only",
     "CarShareAd:00003": "Vehicle for driver '{driverName}' with unique number '{uniqueNumber}' can not be deleted, because it contains one or more linked tablets",
     "ViewVehicleTablets": "View tablets",
-    "VehicleTablets": "Vehicle tablets"
+    "VehicleTablets": "Vehicle tablets",
+    "Vehicle": "Vehicle"
   }
 }
