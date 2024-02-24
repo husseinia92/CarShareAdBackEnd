@@ -68,6 +68,15 @@
     "CarShareAd:00003": "Vehicle for driver '{driverName}' with unique number '{uniqueNumber}' can not be deleted, because it contains one or more linked tablets",
     "ViewVehicleTablets": "View tablets",
     "VehicleTablets": "Vehicle tablets",
-    "Vehicle": "Vehicle"
+    "Vehicle": "Vehicle",
+    "Menu:Advertisers": "Advertisers",
+    "NewAdvertiser": "New advertiser",
+    "LineOfBusiness": "Line Of Business",
+    "Address": "Address",
+    "Permission:Advertisers": "View advertisers",
+    "Permission:Advertisers.Create": "Create advertiser",
+    "Permission:Advertisers.Edit": "Edit advertiser",
+    "Permission:Advertisers.Delete": "Delete advertiser",
+    "Permission:Tablets.Create": "Create tablet"
   }
 }

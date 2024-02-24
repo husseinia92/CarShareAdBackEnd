@@ -26,14 +26,12 @@ namespace CarShareAd.Web.Pages.Tablets
 
         private readonly ITabletAppService _tabletAppService;
         private readonly IVehicleAppService _vehicleAppService;
-        private readonly IStringLocalizer<EditModalModel> _localizer;
 
         public EditModalModel(ITabletAppService tabletAppService,
-            IVehicleAppService vehicleAppService, IStringLocalizer<EditModalModel> localizer)
+            IVehicleAppService vehicleAppService)
         {
             _tabletAppService = tabletAppService;
             _vehicleAppService = vehicleAppService;
-            _localizer = localizer;
         }
 
         public async Task OnGetAsync()
@@ -62,7 +60,7 @@ namespace CarShareAd.Web.Pages.Tablets
 
         public async Task<IActionResult> OnPostAsync()
         {
-            var tablet = ObjectMapper.Map<UpdateTabletDtoViewModel, UpdateTabletDto>(Tablet);
+            var tablet = ObjectMapper.Map<UpdateTabletDtoViewModel, CreateUpdateTabletDto>(Tablet);
             await _tabletAppService.UpdateAsync(Id, tablet);
             return NoContent();
         }

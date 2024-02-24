@@ -14,11 +14,10 @@ public class CarShareAdWebAutoMapperProfile : Profile
         //Define your AutoMapper configuration here for the Web project.
         CreateMap<AdvertiserDto, CreateUpdateAdvertiserDto>();
         CreateMap<VehicleDto, CreateUpdateVehicleDto>();
-        CreateMap<TabletDto, UpdateTabletDto>();
+        CreateMap<TabletDto, CreateUpdateTabletDto>();
         CreateMap<TabletDto, UpdateTabletDtoViewModel>().ForMember(dest => dest.Vehicle,
             opt => opt.MapFrom(src => src.VehicleUniqueNumber));
-        CreateMap<UpdateTabletDtoViewModel, UpdateTabletDto>().ForMember(dest => dest.VehicleUniqueNumber,
+        CreateMap<UpdateTabletDtoViewModel, CreateUpdateTabletDto>().ForMember(dest => dest.VehicleUniqueNumber,
             opt => opt.MapFrom(src => src.Vehicle));
-        CreateMap<TabletDto, CreateUpdateTabletDto>();
     }
 }

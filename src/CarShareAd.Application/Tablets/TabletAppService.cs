@@ -31,15 +31,18 @@ namespace CarShareAd.Tablets
     ITabletAppService
     {
         private readonly IVehicleAppService _vehicleAppService;
+        private readonly IRepository<Vehicle> _vehicleRepository;
 
         public TabletAppService(IRepository<Tablet, Guid> repository,
-            IVehicleAppService vehicleAppService) : base(repository)
+            IVehicleAppService vehicleAppService, IRepository<Vehicle> vehicleRepository) : base(repository)
         {
             GetPolicyName = CarShareAdPermissions.Tablets.Default;
             GetListPolicyName = CarShareAdPermissions.Tablets.Default;
             UpdatePolicyName = CarShareAdPermissions.Tablets.Edit;
             DeletePolicyName = CarShareAdPermissions.Tablets.Delete;
+            CreatePolicyName = CarShareAdPermissions.Tablets.Create;
             _vehicleAppService = vehicleAppService;
+            _vehicleRepository = vehicleRepository;
         }
 
         [Authorize(CarShareAdPermissions.Tablets.Default)]
@@ -157,10 +160,10 @@ namespace CarShareAd.Tablets
             tabletDto.VehicleUniqueNumber = vehicle.UniqueNumber;
             return tabletDto;
         }
+
         [Authorize(CarShareAdPermissions.Tablets.Create)]
         public override async Task<TabletDto> CreateAsync(CreateUpdateTabletDto input)
         {
-
             var vehicle = await _vehicleRepository
             .FirstOrDefaultAsync(e => e.UniqueNumber == input.VehicleUniqueNumber && !e.IsDeleted)
                    ?? throw new WrongVehicleUniqueNumberException(input.VehicleUniqueNumber);

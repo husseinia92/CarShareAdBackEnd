@@ -46,7 +46,7 @@ public class CarShareAdMenuContributor : IMenuContributor
                 "Advertiser.Advertisers",
                 l["Menu:Advertisers"],
                 url: "/Advertisers"
-                    )
+                    ).RequirePermissions(CarShareAdPermissions.Advertisers.Default)
                 )
           );
 
