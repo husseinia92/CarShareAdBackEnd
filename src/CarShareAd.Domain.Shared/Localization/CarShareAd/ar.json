@@ -77,6 +77,16 @@
     "Permission:Advertisers.Create": "إضافة معلن",
     "Permission:Advertisers.Edit": "تعديل معلن",
     "Permission:Advertisers.Delete": "حذف معلن",
-    "Permission:Tablets.Create": "إضافة جهاز لوحي"
+    "Permission:Tablets.Create": "إضافة جهاز لوحي",
+    "Permission:AdvertisementsSettings": "عرض إعدادات الإعلانات",
+    "Permission:AdvertisementsSettings.Create": "إضافة إعدادات الإعلان",
+    "Permission:AdvertisementsSettings.Edit": "تعديل إعدادات الإعلان",
+    "Permission:AdvertisementsSettings.Delete": "حذف إعدادات الإعلان",
+    "Menu:AdvertisementsSettings": "إعدادات الإعلانات",
+    "AdvertisementsSettings": "إعدادات الإعلانات",
+    "NewAdvertisementSetting": "إعدادات إعلان جديد",
+    "DurationBetweenAdvertisementsInSeconds": "المدة بين الإعلانات بالثواني",
+    "NewsFeedUrls": "عناوين الأخبار",
+    "WeatherUrls": "عناوين الطقس"
   }
 }

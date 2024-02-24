@@ -77,6 +77,16 @@
     "Permission:Advertisers.Create": "Create advertiser",
     "Permission:Advertisers.Edit": "Edit advertiser",
     "Permission:Advertisers.Delete": "Delete advertiser",
-    "Permission:Tablets.Create": "Create tablet"
+    "Permission:Tablets.Create": "Create tablet",
+    "Permission:AdvertisementsSettings": "View advertisements settings",
+    "Permission:AdvertisementsSettings.Create": "Create advertisement setting",
+    "Permission:AdvertisementsSettings.Edit": "Edit advertisement setting",
+    "Permission:AdvertisementsSettings.Delete": "Delete advertisement setting",
+    "Menu:AdvertisementsSettings": "Advertisements settings",
+    "AdvertisementsSettings": "Advertisements settings",
+    "NewAdvertisementSetting": "New advertisement setting",
+    "DurationBetweenAdvertisementsInSeconds": "Duration between advertisements in seconds",
+    "NewsFeedUrls": "News feed URLs",
+    "WeatherUrls": "Weather URLs"
   }
 }

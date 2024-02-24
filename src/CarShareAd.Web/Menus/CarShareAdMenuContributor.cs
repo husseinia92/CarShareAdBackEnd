@@ -78,6 +78,20 @@ public class CarShareAdMenuContributor : IMenuContributor
    )
 );
 
+        context.Menu.AddItem(
+          new ApplicationMenuItem(
+      "AdvertisementsSettings",
+      l["Menu:AdvertisementsSettings"],
+      icon: "fas fa-bars"
+      ).AddItem(
+          new ApplicationMenuItem(
+          "AdvertisementSetting.AdvertisementsSettings",
+          l["Menu:AdvertisementsSettings"],
+          url: "/AdvertisementsSettings"
+      ).RequirePermissions(CarShareAdPermissions.AdvertisementsSettings.Default)
+  )
+);
+
         if (MultiTenancyConsts.IsEnabled)
         {
             administration.SetSubItemOrder(TenantManagementMenuNames.GroupName, 1);

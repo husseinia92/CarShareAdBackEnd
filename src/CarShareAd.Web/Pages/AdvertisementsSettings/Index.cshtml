@@ -1,0 +1,96 @@
+﻿@page
+@using CarShareAd.Localization
+@using Microsoft.Extensions.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Layout
+@using Microsoft.AspNetCore.Authorization
+@using CarShareAd.Permissions
+@model CarShareAd.Web.Pages.AdvertisementsSettings.IndexModel
+@inject IStringLocalizer<CarShareAdResource> L
+@inject IPageLayout PageLayout
+@{
+    PageLayout.Content.MenuItemName = "AdvertisementsSettings";
+    PageLayout.Content.Title = L["AdvertisementsSettings"].Value;
+}
+@inject IAuthorizationService AuthorizationService
+@section scripts
+{
+    <abp-script src="/Pages/AdvertisementsSettings/Index.js" />
+}
+@section content_toolbar {
+    @if (await AuthorizationService.IsGrantedAsync(CarShareAdPermissions.AdvertisementsSettings.Create))
+    {
+        <abp-button id="NewAdvertisementSettingButton" text="@L["NewAdvertisementSetting"].Value" icon="plus" size="Small" button-type="Primary" />
+    }
+}
+
+<abp-card>
+    <abp-card-header>
+        <h2>@L["AdvertisementsSettings"]</h2>
+    </abp-card-header>
+    <abp-card-body>
+        <abp-form-row>
+            <div class="mb-3">
+                <label for="durationInput" class="form-label">Duration Between Advertisements (seconds):</label>
+                <input type="number" class="form-control" id="durationInput" name="durationInput" min="1" required>
+            </div>
+
+            <div class="mb-4">
+                <h2>News Feed URLs:</h2>
+                <div class="mb-3">
+                    <label for="newsUrl1" class="form-label">URL 1:</label>
+                    <input type="url" class="form-control" id="newsUrl1" name="newsUrl1" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="newsUrl2" class="form-label">URL 2:</label>
+                    <input type="url" class="form-control" id="newsUrl2" name="newsUrl2" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="newsUrl3" class="form-label">URL 3:</label>
+                    <input type="url" class="form-control" id="newsUrl3" name="newsUrl3" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="newsUrl4" class="form-label">URL 4:</label>
+                    <input type="url" class="form-control" id="newsUrl4" name="newsUrl4" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="newsUrl5" class="form-label">URL 5:</label>
+                    <input type="url" class="form-control" id="newsUrl5" name="newsUrl5" required>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <h2>Weather URLs:</h2>
+                <div class="mb-3">
+                    <label for="weatherUrl1" class="form-label">URL 1:</label>
+                    <input type="url" class="form-control" id="weatherUrl1" name="weatherUrl1" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="weatherUrl2" class="form-label">URL 2:</label>
+                    <input type="url" class="form-control" id="weatherUrl2" name="weatherUrl2" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="weatherUrl3" class="form-label">URL 3:</label>
+                    <input type="url" class="form-control" id="weatherUrl3" name="weatherUrl3" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="weatherUrl4" class="form-label">URL 4:</label>
+                    <input type="url" class="form-control" id="weatherUrl4" name="weatherUrl4" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="weatherUrl5" class="form-label">URL 5:</label>
+                    <input type="url" class="form-control" id="weatherUrl5" name="weatherUrl5" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+        </abp-form-row>
+    </abp-card-body>
+</abp-card>

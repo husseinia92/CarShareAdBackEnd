@@ -13,10 +13,10 @@ public class CarShareAdPermissionDefinitionProvider : PermissionDefinitionProvid
         //myGroup.AddPermission(CarShareAdPermissions.Dashboard.Host, L("Permission:Dashboard"), MultiTenancySides.Host);
         //myGroup.AddPermission(CarShareAdPermissions.Dashboard.Tenant, L("Permission:Dashboard"), MultiTenancySides.Tenant);
 
-        var vehiclesPermission = myGroup.AddPermission(CarShareAdPermissions.Vehicles.Default, L("Permission:Vehicles"));
-        vehiclesPermission.AddChild(CarShareAdPermissions.Vehicles.Create, L("Permission:Vehicles.Create"));
-        vehiclesPermission.AddChild(CarShareAdPermissions.Vehicles.Edit, L("Permission:Vehicles.Edit"));
-        vehiclesPermission.AddChild(CarShareAdPermissions.Vehicles.Delete, L("Permission:Vehicles.Delete"));
+        var vehiclePermission = myGroup.AddPermission(CarShareAdPermissions.Vehicles.Default, L("Permission:Vehicles"));
+        vehiclePermission.AddChild(CarShareAdPermissions.Vehicles.Create, L("Permission:Vehicles.Create"));
+        vehiclePermission.AddChild(CarShareAdPermissions.Vehicles.Edit, L("Permission:Vehicles.Edit"));
+        vehiclePermission.AddChild(CarShareAdPermissions.Vehicles.Delete, L("Permission:Vehicles.Delete"));
 
         var advertiserPermission = myGroup.AddPermission(CarShareAdPermissions.Advertisers.Default, L("Permission:Advertisers"));
         advertiserPermission.AddChild(CarShareAdPermissions.Advertisers.Create, L("Permission:Advertisers.Create"));
@@ -27,6 +27,11 @@ public class CarShareAdPermissionDefinitionProvider : PermissionDefinitionProvid
         tabletPermission.AddChild(CarShareAdPermissions.Tablets.Create, L("Permission:Tablets.Create"));
         tabletPermission.AddChild(CarShareAdPermissions.Tablets.Edit, L("Permission:Tablets.Edit"));
         tabletPermission.AddChild(CarShareAdPermissions.Tablets.Delete, L("Permission:Tablets.Delete"));
+
+        var advertisementSettingPermission = myGroup.AddPermission(CarShareAdPermissions.AdvertisementsSettings.Default, L("Permission:AdvertisementsSettings"));
+        advertisementSettingPermission.AddChild(CarShareAdPermissions.AdvertisementsSettings.Create, L("Permission:AdvertisementsSettings.Create"));
+        advertisementSettingPermission.AddChild(CarShareAdPermissions.AdvertisementsSettings.Edit, L("Permission:AdvertisementsSettings.Edit"));
+        advertisementSettingPermission.AddChild(CarShareAdPermissions.AdvertisementsSettings.Delete, L("Permission:AdvertisementsSettings.Delete"));
     }
 
     private static LocalizableString L(string name)
