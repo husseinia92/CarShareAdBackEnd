@@ -27,7 +27,7 @@ namespace CarShareAd.Tablets
         TabletDto,
         Guid,
         TabletSearchFilterDto,
-        UpdateTabletDto>,
+        CreateUpdateTabletDto>,
     ITabletAppService
     {
         private readonly IVehicleAppService _vehicleAppService;
@@ -157,9 +157,27 @@ namespace CarShareAd.Tablets
             tabletDto.VehicleUniqueNumber = vehicle.UniqueNumber;
             return tabletDto;
         }
+        [Authorize(CarShareAdPermissions.Tablets.Create)]
+        public override async Task<TabletDto> CreateAsync(CreateUpdateTabletDto input)
+        {
 
-        [Authorize(CarShareAdPermissions.Tablets.Edit)]
-        public override async Task<TabletDto> UpdateAsync(Guid id, UpdateTabletDto input)
+            var vehicle = await _vehicleRepository
+            .FirstOrDefaultAsync(e => e.UniqueNumber == input.VehicleUniqueNumber && !e.IsDeleted)
+                   ?? throw new WrongVehicleUniqueNumberException(input.VehicleUniqueNumber);
+
+            vehicle.TabletsCount = vehicle.TabletsCount + 1;
+
+            var tablet = await Repository.InsertAsync(new Tablet()
+            {
+                AdvertisementsLastSyncDate = DateTime.Now,
+                BrandName = input.BrandName,
+                InstallationPlacement = input.InstallationPlacement,
+                Status = input.Status,
+                VehicleId = vehicle.Id
+            });
+            return ObjectMapper.Map<Tablet, TabletDto>(tablet);
+        }
+        public override async Task<TabletDto> UpdateAsync(Guid id, CreateUpdateTabletDto input)
         {
             var tablet = await Repository.GetAsync(id, true);
             var currentVehicle = await _vehicleAppService.GetAsync(tablet.VehicleId);

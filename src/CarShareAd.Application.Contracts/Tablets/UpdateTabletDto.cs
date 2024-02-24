@@ -6,7 +6,7 @@ using System.Text;
 
 namespace CarShareAd.Tablets
 {
-    public class UpdateTabletDto
+    public class CreateUpdateTabletDto
     {
         [Required]
         [StringLength(100)]

@@ -22,7 +22,7 @@ public class CarShareAdApplicationAutoMapperProfile : Profile
             .Ignore(x => x.VehicleGeolocation);
         CreateMap<Tablet, TabletDto>()
                         .ForMember(dest => dest.DriverName, opt => opt.MapFrom(src => src.VehicleId));
-        CreateMap<UpdateTabletDto, Tablet>().Ignore(x => x.Advertisements);
+        CreateMap<CreateUpdateTabletDto, Tablet>().Ignore(x => x.Advertisements);
         CreateMap<TabletSearchFilterDto, VehicleSearchFilterDto>();
     }
 }
