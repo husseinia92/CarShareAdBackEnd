@@ -3,6 +3,7 @@ using CarShareAd.Vehicles;
 using CarShareAd.Advertisers;
 using CarShareAd.Tablets;
 using static CarShareAd.Web.Pages.Tablets.EditModalModel;
+using static CarShareAd.Web.Pages.Vehicles.EditModalModel;
 
 namespace CarShareAd.Web;
 

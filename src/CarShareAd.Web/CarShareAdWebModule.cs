@@ -222,6 +222,15 @@ public class CarShareAdWebModule : AbpModule
 
         app.UseAbpRequestLocalization();
 
+        app.Use(async (httpContext, next) =>
+        {
+            if (System.Threading.Thread.CurrentThread.CurrentCulture.Name == "ar")
+            {
+                System.Threading.Thread.CurrentThread.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+            }
+            await next(httpContext);
+        });
+
         if (!env.IsDevelopment())
         {
             app.UseErrorPage();
