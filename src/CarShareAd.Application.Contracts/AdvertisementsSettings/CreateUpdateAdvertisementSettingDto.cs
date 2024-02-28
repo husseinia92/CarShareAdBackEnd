@@ -22,11 +22,5 @@ namespace CarShareAd.AdvertisementsSettings
         public string WeatherUrl1 { get; set; }
         public string WeatherUrl2 { get; set; }
         public string WeatherUrl3 { get; set; }
-        //[Required]
-        //[StringLength(1000)]
-        //public List<string> NewsFeedUrls { get; set; }
-        //[Required]
-        //[StringLength(1000)]
-        //public List<string> WeatherUrls { get; set; }
     }
 }

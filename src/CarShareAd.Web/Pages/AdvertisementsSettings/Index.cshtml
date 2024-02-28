@@ -12,111 +12,14 @@
     PageLayout.Content.MenuItemName = "AdvertisementsSettings";
     PageLayout.Content.Title = L["AdvertisementsSettings"].Value;
 }
-@inject IAuthorizationService AuthorizationService
-@* @section scripts
-{
-    <abp-script src="/Pages/AdvertisementsSettings/Index.js" />
-} *@
 
 <abp-dynamic-form abp-model="AdvertisementSetting" asp-page="/AdvertisementsSettings/Index">
     <h2>@L["AdvertisementsSettings"]</h2>
     <br />
     <abp-modal-body>
+        <abp-input asp-for="Id" />
         <abp-form-content />
-        @* <abp-button button-type="Primary" text="@L["SaveAdvertisementsSettings"]" action="/OnPost"></abp-button> *@
         <button type="submit" class="btn btn-primary">@L["SaveAdvertisementsSettings"]</button>
     </abp-modal-body>
 </abp-dynamic-form>
 
-@* <abp-card>
-    <abp-card-header>
-        <h2>@L["AdvertisementsSettings"]</h2>
-    </abp-card-header>
-    <abp-card-body>
-            <abp-form-content />
-        <form action="AdvertisementsSettings" method="post" novalidate>
-            <div class="mb-3">
-                <label for="DurationBetweenAdvertisementsInSeconds" class="form-label">@L["DurationBetweenAdvertisementsInSeconds"]</label>
-                <input type="number" class="form-control" id="DurationBetweenAdvertisementsInSeconds" name="DurationBetweenAdvertisementsInSeconds" min="1" required>
-            </div>
-
-            <div class="mb-3">
-                <label for="DurationBetweenAdvertisementsSyncInSeconds" class="form-label">@L["DurationBetweenAdvertisementsSyncInSeconds"]</label>
-                <input type="number" class="form-control" id="DurationBetweenAdvertisementsSyncInSeconds" name="DurationBetweenAdvertisementsSyncInSeconds" min="1" required>
-            </div>
-
-            <div class="mb-3">
-                <label for="DurationBetweenGeolocationUpdateInSeconds" class="form-label">@L["DurationBetweenGeolocationUpdateInSeconds"]</label>
-                <input type="number" class="form-control" id="DurationBetweenGeolocationUpdateInSeconds" name="DurationBetweenGeolocationUpdateInSeconds" min="1" required>
-            </div>
-
-            <div class="mb-3">
-                <label for="DurationBetweenAdvertisementsDisplayStatisticUpdateInSeconds" class="form-label">@L["DurationBetweenAdvertisementsDisplayStatisticUpdateInSeconds"]</label>
-                <input type="number" class="form-control" id="DurationBetweenAdvertisementsDisplayStatisticUpdateInSeconds" name="DurationBetweenAdvertisementsDisplayStatisticUpdateInSeconds" min="1" required>
-            </div>
-
-            <div class="mb-3">
-                <label for="DurationBetweenBatteryChargePercentageUpdateInSeconds" class="form-label">@L["DurationBetweenBatteryChargePercentageUpdateInSeconds"]</label>
-                <input type="number" class="form-control" id="DurationBetweenBatteryChargePercentageUpdateInSeconds" name="DurationBetweenBatteryChargePercentageUpdateInSeconds" min="1" required>
-            </div>
-
-            <div class="mb-3">
-                <label for="DurationBetweenScreenBrightnessPercentageUpdateInSeconds" class="form-label">@L["DurationBetweenScreenBrightnessPercentageUpdateInSeconds"]</label>
-                <input type="number" class="form-control" id="DurationBetweenScreenBrightnessPercentageUpdateInSeconds" name="DurationBetweenScreenBrightnessPercentageUpdateInSeconds" min="1" required>
-            </div>
-
-            <div class="mb-3">
-                <label for="FirstThresholdBatteryChargePercentageValue" class="form-label">@L["FirstThresholdBatteryChargePercentageValue"]</label>
-                <input type="number" class="form-control" id="FirstThresholdBatteryChargePercentageValue" name="FirstThresholdBatteryChargePercentageValue" min="1" required>
-            </div>
-
-            <div class="mb-3">
-                <label for="SecondThresholdBatteryChargePercentageValue" class="form-label">@L["SecondThresholdBatteryChargePercentageValue"]</label>
-                <input type="number" class="form-control" id="SecondThresholdBatteryChargePercentageValue" name="SecondThresholdBatteryChargePercentageValue" min="1" required>
-            </div>
-
-            <div class="mb-3">
-                <label for="ThirdThresholdBatteryChargePercentageValue" class="form-label">@L["ThirdThresholdBatteryChargePercentageValue"]</label>
-                <input type="number" class="form-control" id="ThirdThresholdBatteryChargePercentageValue" name="ThirdThresholdBatteryChargePercentageValue" min="1" required>
-            </div>
-
-            <div class="mb-4">
-                <h4>@L["NewsFeedUrls"]</h4>
-                <div class="mb-3">
-                    <label for="newsUrl1" class="form-label">@L["URL1"]</label>
-                    <input type="url" class="form-control" id="newsUrl1" name="newsUrl1" required>
-                </div>
-
-                <div class="mb-3">
-                    <label for="newsUrl2" class="form-label">@L["URL2"]</label>
-                    <input type="url" class="form-control" id="newsUrl2" name="newsUrl2" required>
-                </div>
-
-                <div class="mb-3">
-                    <label for="newsUrl3" class="form-label">@L["URL3"]</label>
-                    <input type="url" class="form-control" id="newsUrl3" name="newsUrl3" required>
-                </div>
-            </div>
-
-            <div class="mb-4">
-                <h4>@L["WeatherUrls"]</h4>
-                <div class="mb-3">
-                    <label for="weatherUrl1" class="form-label">@L["URL1"]</label>
-                    <input type="url" class="form-control" id="weatherUrl1" name="weatherUrl1" required>
-                </div>
-
-                <div class="mb-3">
-                    <label for="weatherUrl2" class="form-label">@L["URL2"]</label>
-                    <input type="url" class="form-control" id="weatherUrl2" name="weatherUrl2" required>
-                </div>
-
-                <div class="mb-3">
-                    <label for="weatherUrl3" class="form-label">@L["URL3"]</label>
-                    <input type="url" class="form-control" id="weatherUrl3" name="weatherUrl3" required>
-                </div>
-            </div>
-
-            <button type="submit" class="btn btn-primary" onclick="alert('1')">@L["SaveAdvertisementsSettings"]</button>
-        </form>
-    </abp-card-body>
-</abp-card> *@
