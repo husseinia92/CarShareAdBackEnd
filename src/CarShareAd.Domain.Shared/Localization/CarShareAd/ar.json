@@ -87,6 +87,21 @@
     "NewAdvertisementSetting": "إعدادات إعلان جديد",
     "DurationBetweenAdvertisementsInSeconds": "المدة بين الإعلانات بالثواني",
     "NewsFeedUrls": "عناوين الأخبار",
-    "WeatherUrls": "عناوين الطقس"
+    "WeatherUrls": "عناوين الطقس",
+    "DurationBetweenAdvertisementsSyncInSeconds": "المدة بين مزامنة الإعلانات بالثواني",
+    "DurationBetweenGeolocationUpdateInSeconds": "المدة بين تحديث الموقع الجغرافي بالثواني",
+    "DurationBetweenAdvertisementsDisplayStatisticsUpdateInSeconds": "المدة بين تحديث إحصائيات الإعلانات بالثواني",
+    "DurationBetweenBatteryChargePercentageUpdateInSeconds": "المدة بين تحديث نسبة شحن البطارية بالثواني",
+    "DurationBetweenScreenBrightnessPercentageUpdateInSeconds": "المدة بين تحديث نسبة سطوع الشاشة بالثواني",
+    "FirstThresholdBatteryChargePercentageValue": "العتبة الأولى لقيمة النسبة المئوية لشحن البطارية",
+    "SecondThresholdBatteryChargePercentageValue": "العتبة الثانية لقيمة النسبة المئوية لشحن البطارية",
+    "ThirdThresholdBatteryChargePercentageValue": "العتبة الثالثة لقيمة النسبة المئوية لشحن البطارية",
+    "NewsFeedUrl1": "عنوان الأخبار رقم 1",
+    "NewsFeedUrl2": "عنوان الأخبار رقم 2",
+    "NewsFeedUrl3": "عنوان الأخبار رقم 3",
+    "WeatherUrl1": "عنوان الطقس رقم 1",
+    "WeatherUrl2": "عنوان الطقس رقم 2",
+    "WeatherUrl3": "عنوان الطقس رقم 3",
+    "SaveAdvertisementsSettings": "حفظ إعدادات الإعلانات"
   }
 }

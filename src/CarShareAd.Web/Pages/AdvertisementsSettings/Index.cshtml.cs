@@ -1,6 +1,8 @@
 using CarShareAd.AdvertisementsSettings;
+using CarShareAd.Vehicles;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.Threading.Tasks;
 
 namespace CarShareAd.Web.Pages.AdvertisementsSettings
 {
@@ -11,6 +13,11 @@ namespace CarShareAd.Web.Pages.AdvertisementsSettings
         public void OnGet()
         {
             AdvertisementSetting = new CreateUpdateAdvertisementSettingDto();
+        }
+
+        public async Task<IActionResult> OnPostAsync()
+        {
+            return NoContent();
         }
     }
 }

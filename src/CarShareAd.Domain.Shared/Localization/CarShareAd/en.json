@@ -87,6 +87,21 @@
     "NewAdvertisementSetting": "New advertisement setting",
     "DurationBetweenAdvertisementsInSeconds": "Duration between advertisements in seconds",
     "NewsFeedUrls": "News feed URLs",
-    "WeatherUrls": "Weather URLs"
+    "WeatherUrls": "Weather URLs",
+    "DurationBetweenAdvertisementsSyncInSeconds": "Duration between advertisements sync in seconds",
+    "DurationBetweenGeolocationUpdateInSeconds": "Duration between geolocation update in seconds",
+    "DurationBetweenAdvertisementsDisplayStatisticsUpdateInSeconds": "Duration between advertisements display statistics update in seconds",
+    "DurationBetweenBatteryChargePercentageUpdateInSeconds": "Duration between battery charge percentage update in seconds",
+    "DurationBetweenScreenBrightnessPercentageUpdateInSeconds": "Duration between screen brightness percentage update in seconds",
+    "FirstThresholdBatteryChargePercentageValue": "First threshold battery charge percentage value",
+    "SecondThresholdBatteryChargePercentageValue": "Second threshold battery charge percentage value",
+    "ThirdThresholdBatteryChargePercentageValue": "Third threshold battery charge percentage value",
+    "NewsFeedUrl1": "News feed URL 1",
+    "NewsFeedUrl2": "News feed URL 2",
+    "NewsFeedUrl3": "News feed URL 3",
+    "WeatherUrl1": "Weather URL 1",
+    "WeatherUrl2": "Weather URL 2",
+    "WeatherUrl3": "Weather URL 3",
+    "SaveAdvertisementsSettings": "Save advertisements settings"
   }
 }
