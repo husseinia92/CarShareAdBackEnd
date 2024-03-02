@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using CarShareAd.Advertisements;
 using CarShareAd.Advertisers;
+using CarShareAd.Tablets;
 using CarShareAd.Vehicles;
 using Volo.Abp.AutoMapper;
 
@@ -28,5 +29,9 @@ public class CarShareAdApplicationAutoMapperProfile : Profile
             .Ignore(x => x.Tablets)
             .Ignore(x => x.AdvertisementLeads);
 
+        CreateMap<Tablet, TabletDto>()
+                        .ForMember(dest => dest.DriverName, opt => opt.MapFrom(src => src.VehicleId));
+        CreateMap<CreateUpdateTabletDto, Tablet>().Ignore(x => x.Advertisements);
+        CreateMap<TabletSearchFilterDto, VehicleSearchFilterDto>();
     }
 }

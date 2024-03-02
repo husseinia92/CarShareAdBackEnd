@@ -15,7 +15,9 @@ namespace CarShareAd.Advertisers
         public string PhoneNumber { get; set; }
         [Required]
         public string Email { get; set; }
-        public string LineOfBusiness { get; set; }
-        public string Address { get; set; }
+        [Required]
+        public string? LineOfBusiness { get; set; }
+        [Required]
+        public string? Address { get; set; }
     }
 }

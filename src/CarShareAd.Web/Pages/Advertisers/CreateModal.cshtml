@@ -1,0 +1,19 @@
+﻿@page
+@using CarShareAd.Localization
+@using CarShareAd.Web.Pages.Advertisers
+@using Microsoft.Extensions.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Modal
+@model CreateModalModel
+@inject IStringLocalizer<CarShareAdResource> L
+@{
+    Layout = null;
+}
+<abp-dynamic-form abp-model="CreateUpdateAdvertiserDto" asp-page="/Advertisers/CreateModal">
+    <abp-modal>
+        <abp-modal-header title="@L["NewAdvertiser"].Value"></abp-modal-header>
+        <abp-modal-body>
+            <abp-form-content />
+        </abp-modal-body>
+        <abp-modal-footer buttons="@(AbpModalButtons.Cancel|AbpModalButtons.Save)"></abp-modal-footer>
+    </abp-modal>
+</abp-dynamic-form>

@@ -219,6 +219,8 @@ public class CarShareAdWebModule : AbpModule
             options.Conventions.AuthorizePage("/Vehicles/Index", CarShareAdPermissions.Vehicles.Default);
             options.Conventions.AuthorizePage("/Vehicles/CreateModal", CarShareAdPermissions.Vehicles.Create);
             options.Conventions.AuthorizePage("/Vehicles/EditModal", CarShareAdPermissions.Vehicles.Edit);
+            options.Conventions.AuthorizePage("/Tablets/Index", CarShareAdPermissions.Tablets.Default);
+            options.Conventions.AuthorizePage("/Tablets/EditModal", CarShareAdPermissions.Tablets.Edit);
         });
     }
 
@@ -233,6 +235,15 @@ public class CarShareAdWebModule : AbpModule
         }
 
         app.UseAbpRequestLocalization();
+
+        app.Use(async (httpContext, next) =>
+        {
+            if (System.Threading.Thread.CurrentThread.CurrentCulture.Name == "ar")
+            {
+                System.Threading.Thread.CurrentThread.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+            }
+            await next(httpContext);
+        });
 
         if (!env.IsDevelopment())
         {

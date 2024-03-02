@@ -9,6 +9,20 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Emailing\Templates\Layout.tpl" />
+    <None Remove="Emailing\Templates\NewAdvertiser.tpl" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Emailing\Templates\Layout.tpl">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Emailing\Templates\NewAdvertiser.tpl">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\CarShareAd.Domain.Shared\CarShareAd.Domain.Shared.csproj" />
   </ItemGroup>
 
