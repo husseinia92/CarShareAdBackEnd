@@ -26,7 +26,6 @@ namespace CarShareAd.Web.Pages.AdvertisementsSettings
         {
             _advertisementSettingRepository = advertisementSettingRepository;
             _advertisementSettingAppService = advertisementSettingAppService;
-
         }
         public async Task OnGetAsync()
         {

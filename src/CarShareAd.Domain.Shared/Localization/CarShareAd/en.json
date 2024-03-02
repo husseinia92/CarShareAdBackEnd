@@ -27,7 +27,7 @@
     "Edit": "Edit",
     "Delete": "Delete",
     "VehicleDeletionConfirmationMessage": "Are you sure to delete the vehicle for driver '{0}'?",
-    "VehicleSuccessfullyDeleted": "Vehicle successfully deleted!",
+    "VehicleSuccessfullyDeleted": "Vehicle successfully deleted",
     "Search": "Search",
     "Permission:CarShareAd": "CarShareAd",
     "Permission:Dashboard": "Dashboard",
@@ -102,6 +102,7 @@
     "WeatherUrl1": "Weather URL 1",
     "WeatherUrl2": "Weather URL 2",
     "WeatherUrl3": "Weather URL 3",
-    "SaveAdvertisementsSettings": "Save advertisements settings"
+    "SaveAdvertisementsSettings": "Save advertisements settings",
+    "SuccessSaveAdvertisementsSettingsMessage": "Advertisements settings saved Successfully"
   }
 }

@@ -27,5 +27,10 @@ namespace CarShareAd.Utilities
                 return await Task.FromResult(items.Items.OrderBy(t => propertyInfo.GetValue(t, null)).ToList());
             }
         }
+
+        public bool IsValidUrl(string url)
+        {
+            return Uri.TryCreate(url, UriKind.Absolute, out var uriResult) && (uriResult.Scheme == Uri.UriSchemeHttps);
+        }
     }
 }

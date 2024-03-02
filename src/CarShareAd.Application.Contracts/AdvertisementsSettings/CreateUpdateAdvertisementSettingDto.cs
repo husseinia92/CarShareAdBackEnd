@@ -7,15 +7,24 @@ namespace CarShareAd.AdvertisementsSettings
 {
     public class CreateUpdateAdvertisementSettingDto
     {
-        public int? DurationBetweenAdvertisementsInSeconds { get; set; }
-        public int? DurationBetweenAdvertisementsSyncInSeconds { get; set; }
-        public int? DurationBetweenGeolocationUpdateInSeconds { get; set; }
-        public int? DurationBetweenAdvertisementsDisplayStatisticsUpdateInSeconds { get; set; }
-        public int? DurationBetweenBatteryChargePercentageUpdateInSeconds { get; set; }
-        public int? DurationBetweenScreenBrightnessPercentageUpdateInSeconds { get; set; }
-        public int? FirstThresholdBatteryChargePercentageValue { get; set; }
-        public int? SecondThresholdBatteryChargePercentageValue { get; set; }
-        public int? ThirdThresholdBatteryChargePercentageValue { get; set; }
+        [Required]
+        public int DurationBetweenAdvertisementsInSeconds { get; set; }
+        [Required]
+        public int DurationBetweenAdvertisementsSyncInSeconds { get; set; }
+        [Required]
+        public int DurationBetweenGeolocationUpdateInSeconds { get; set; }
+        [Required]
+        public int DurationBetweenAdvertisementsDisplayStatisticsUpdateInSeconds { get; set; }
+        [Required]
+        public int DurationBetweenBatteryChargePercentageUpdateInSeconds { get; set; }
+        [Required]
+        public int DurationBetweenScreenBrightnessPercentageUpdateInSeconds { get; set; }
+        [Required]
+        public int FirstThresholdBatteryChargePercentageValue { get; set; }
+        [Required]
+        public int SecondThresholdBatteryChargePercentageValue { get; set; }
+        [Required]
+        public int ThirdThresholdBatteryChargePercentageValue { get; set; }
         public string? NewsFeedUrl1 { get; set; }
         public string? NewsFeedUrl2 { get; set; }
         public string? NewsFeedUrl3 { get; set; }

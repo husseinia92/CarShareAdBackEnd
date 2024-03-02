@@ -27,7 +27,7 @@
     "Edit": "تعديل",
     "Delete": "حذف",
     "VehicleDeletionConfirmationMessage": "هل أنت متأكد من حذف المركبة للسائق '{0}'؟",
-    "VehicleSuccessfullyDeleted": "تم حذف المركبة بنجاح!",
+    "VehicleSuccessfullyDeleted": "تم حذف المركبة بنجاح",
     "Search": "بحث",
     "Permission:CarShareAd": "CarShareAd",
     "Permission:Dashboard": "لوحة القيادة",
@@ -102,6 +102,7 @@
     "WeatherUrl1": "عنوان الطقس رقم 1",
     "WeatherUrl2": "عنوان الطقس رقم 2",
     "WeatherUrl3": "عنوان الطقس رقم 3",
-    "SaveAdvertisementsSettings": "حفظ إعدادات الإعلانات"
+    "SaveAdvertisementsSettings": "حفظ إعدادات الإعلانات",
+    "SuccessSaveAdvertisementsSettingsMessage": "تم حفظ إعدادات الإعلانات بنجاح"
   }
 }
