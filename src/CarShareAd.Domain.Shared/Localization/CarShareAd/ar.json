@@ -36,6 +36,18 @@
     "Permission:Vehicles.Edit": "تعديل مركبة",
     "Permission:Vehicles.Delete": "حذف مركبة",
     "SuccessfullyAdded": "تم إضافة المركبة بنجاح",
-    "SuccessfullyEdited": "تم تعديل المركبة بنجاح"
+    "SuccessfullyEdited": "تم تعديل المركبة بنجاح",
+    "Menu:Advertisements": "الإعلانات",
+    "Advertisements": "الإعلانات",
+    "AdvertismentName": "اسم الإعلان",
+    "AdvertisementType": "نوع الإعلان",
+    "StartDate": "تاريخ البداية",
+    "EndDate": "تاريخ النهاية",
+    "AdvertiserName": "المعلن",
+    "Url": "رابط الإعلان",
+    "NewAdvertisement": "إعلان جديد",
+    "Duration": "مدة الإعلان",
+    "Price": "سعر الإعلان",
+    "EndDateStartDateValidation": "تاريخ النهاية يجب أن يكون أكبر من تاريخ البداية"
   }
 }

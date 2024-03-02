@@ -36,6 +36,18 @@
     "Permission:Vehicles.Edit": "Edit vehicle",
     "Permission:Vehicles.Delete": "Delete vehicle",
     "SuccessfullyAdded": "Vehicle successfully added!",
-    "SuccessfullyEdited": "Vehicle successfully updated!"
+    "SuccessfullyEdited": "Vehicle successfully updated!",
+    "Menu:Advertisements": "Advertisements",
+    "Advertisements": "Advertisements",
+    "AdvertismentName": "Name",
+    "AdvertisementType": "Type",
+    "StartDate": "Start Date",
+    "EndDate": "End Date",
+    "AdvertiserName": "Advertiser",
+    "Url": "Link",
+    "NewAdvertisement": "New Advertisement",
+    "Duration": "Duration",
+    "Price": "Price",
+    "EndDateStartDateValidation": "End Date must be greater or equal to Start Date"
   }
 }

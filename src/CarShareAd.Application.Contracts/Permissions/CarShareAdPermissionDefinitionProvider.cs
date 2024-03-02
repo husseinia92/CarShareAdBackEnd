@@ -22,6 +22,11 @@ public class CarShareAdPermissionDefinitionProvider : PermissionDefinitionProvid
         advertiserPermission.AddChild(CarShareAdPermissions.Advertisers.Create, L("Permission:Advertisers.Create"));
         advertiserPermission.AddChild(CarShareAdPermissions.Advertisers.Edit, L("Permission:Advertisers.Edit"));
         advertiserPermission.AddChild(CarShareAdPermissions.Advertisers.Delete, L("Permission:Advertisers.Delete"));
+
+        var advertisementsPermission = myGroup.AddPermission(CarShareAdPermissions.Advertisements.Default, L("Permission:Advertisements"));
+        advertisementsPermission.AddChild(CarShareAdPermissions.Advertisements.Create, L("Permission:Advertisements.Create"));
+        advertisementsPermission.AddChild(CarShareAdPermissions.Advertisements.Edit, L("Permission:Advertisements.Edit"));
+        advertisementsPermission.AddChild(CarShareAdPermissions.Advertisements.Delete, L("Permission:Advertisements.Delete"));
     }
 
     private static LocalizableString L(string name)

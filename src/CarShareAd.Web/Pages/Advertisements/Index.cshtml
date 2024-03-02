@@ -1,0 +1,29 @@
+﻿@page
+@using CarShareAd.Localization
+@using CarShareAd.Permissions
+@using Microsoft.Extensions.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Layout
+@using Microsoft.AspNetCore.Authorization
+@using CarShareAd.Web.Pages
+@inject IStringLocalizer<CarShareAdResource> L
+@inject IAuthorizationService AuthorizationService
+
+@model IndexModel
+@section scripts
+{
+    <abp-script src="/Pages/Advertisements/Index.js" />
+}
+@section content_toolbar {
+    @if (await AuthorizationService.IsGrantedAsync(CarShareAdPermissions.Advertisements.Create))
+    {
+        <abp-button id="NewAdvertisementButton" text="@L["NewAdvertisement"].Value" icon="plus" size="Small" button-type="Primary" />
+    }
+}
+<abp-card>
+    <abp-card-header>
+        <h2>@L["Advertisements"]</h2>
+    </abp-card-header>
+    <abp-card-body>
+        <abp-table striped-rows="true" id="AdvertisementsTable"></abp-table>
+    </abp-card-body>
+</abp-card>

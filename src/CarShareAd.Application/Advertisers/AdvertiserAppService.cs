@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Dynamic.Core;
 using System.Text;
 using System.Threading.Tasks;
 using Volo.Abp.Application.Dtos;
@@ -22,6 +23,8 @@ namespace CarShareAd.Advertisers
         IAdvertiserAppService //implement the IBookAppService
 
     {
+        private readonly IRepository<Advertiser, Guid> _advertiserRepository;
+
         public AdvertiserAppService(IRepository<Advertiser, Guid> repository) : base(repository)
         {
             GetPolicyName = CarShareAdPermissions.Advertisers.Default;
@@ -29,6 +32,14 @@ namespace CarShareAd.Advertisers
             CreatePolicyName = CarShareAdPermissions.Advertisers.Create;
             UpdatePolicyName = CarShareAdPermissions.Advertisers.Edit;
             DeletePolicyName = CarShareAdPermissions.Advertisers.Delete;
+            _advertiserRepository = repository;
+        }
+
+        public async Task<List<AdvertiserDto>> GetAllActiveAsync()
+        {
+            var advertisersQryable = await _advertiserRepository.GetQueryableAsync();
+            var advertisers = advertisersQryable.Where(s=> !s.IsDeleted).ToList();
+            return ObjectMapper.Map<List<Advertiser>, List<AdvertiserDto>>(advertisers);
         }
     }
 }
