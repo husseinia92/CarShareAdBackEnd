@@ -43,7 +43,6 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using CarShareAd.Permissions;
 using Volo.Abp.BlobStoring;
 using Volo.Abp.BlobStoring.FileSystem;
-using CarShareAd.Web.Containers;
 
 namespace CarShareAd.Web;
 
@@ -120,11 +119,12 @@ public class CarShareAdWebModule : AbpModule
         ConfigurePages(configuration);
         Configure<AbpBlobStoringOptions>(options =>
         {
-            options.Containers.Configure<AdvertisementContainerConfiguration>(container =>
+            options.Containers.ConfigureDefault(container =>
             {
+                container.IsMultiTenant = false;
                 container.UseFileSystem(fileSystem =>
                 {
-                    fileSystem.BasePath = configuration["BlobStorage:BasePath"]; // Read base path from appsettings.json
+                    fileSystem.BasePath = configuration["BlobStorage:BasePath"]; ;
                 });
             });
         });

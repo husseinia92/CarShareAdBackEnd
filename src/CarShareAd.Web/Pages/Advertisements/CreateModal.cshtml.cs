@@ -1,12 +1,13 @@
 using CarShareAd.Advertisements;
 using CarShareAd.Advertisers;
 using CarShareAd.Enums;
-using CarShareAd.Web.Containers;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Collections.Generic;
+using System.IO;
 using System.Threading.Tasks;
 using Volo.Abp.BlobStoring;
+using Volo.Abp.Users;
 
 namespace CarShareAd.Web.Pages.Advertisements
 {
@@ -17,15 +18,14 @@ namespace CarShareAd.Web.Pages.Advertisements
 
         private readonly IAdvertisementAppService _advertisementAppService;
         private readonly IAdvertiserAppService _advertiserAppService;
-        private readonly IBlobContainer<AdvertisementContainerConfiguration> _blobContainer;
+        private readonly IBlobContainer _blobContainer;
 
         public List<SelectListItem> advertisersList { get; set; }
-
-        public CreateModalModel(IAdvertisementAppService advertisementAppService, IAdvertiserAppService advertiserAppService, IBlobContainer<AdvertisementContainerConfiguration> blobContainer)
+        public CreateModalModel(IAdvertisementAppService advertisementAppService, IAdvertiserAppService advertiserAppService, IBlobContainerFactory blobContainerFactory)
         {
             _advertisementAppService = advertisementAppService;
             _advertiserAppService = advertiserAppService;
-            _blobContainer = blobContainer;
+            _blobContainer = blobContainerFactory.Create("default");
         }
         public async Task<IActionResult> OnGetAsync()
         {
@@ -33,7 +33,6 @@ namespace CarShareAd.Web.Pages.Advertisements
             advertisersList = await GetAdvertisers();
             return Page();
         }
-
         private async Task<List<SelectListItem>> GetAdvertisers()
         {
             var advertisers = await _advertiserAppService.GetAllActiveAsync();
@@ -57,14 +56,40 @@ namespace CarShareAd.Web.Pages.Advertisements
 
             return selectList;
         }
-
+        private async Task SaveFileAsync(byte[] bytes,string voucherOrAdvertisimenet)
+        {
+            var blobName = string.Concat(Advertisement.AdvertiserId, voucherOrAdvertisimenet, Path.GetExtension(Advertisement.AdvertisementFile.FileName)).ToString();
+            await _blobContainer.SaveAsync(blobName, bytes);
+        }
         public async Task<IActionResult> OnPostAsync()
         {
+            using var stream = new MemoryStream();
+            Advertisement.AdvertisementFile.CopyTo(stream);
+            var bytes = stream.ToArray();
 
-            await _advertisementAppService.CreateAsync(Advertisement);
+            await SaveFileAsync(bytes, "_advertisiment");
+            try
+            {
+                await _advertisementAppService.CreateAsync(Advertisement);
+
+                if (Advertisement.EnableVoucher && Advertisement.VoucherFile.Length > 0)
+                {
+                    using var voucherStream = new MemoryStream();
+                    Advertisement.VoucherFile.CopyTo(voucherStream);
+                    var voucherBytes = voucherStream.ToArray();
+
+                    await SaveFileAsync(voucherBytes, "_voucher");
+                }
+
+            }
+            catch (System.Exception ex)
+            {
+
+                throw;
+            }
+
             return NoContent();
 
         }
-
     }
 }

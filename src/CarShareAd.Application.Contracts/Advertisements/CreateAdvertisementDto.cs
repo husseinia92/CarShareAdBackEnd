@@ -40,8 +40,6 @@ namespace CarShareAd.Advertisements
 
         public string? EnableLeadFormEmail { get; set; }
 
-        public string? Url { get; set; }
-
         [Required]
         [Display(Name = "{AdvertisementFile}")]
         public IFormFile AdvertisementFile { get; set; }

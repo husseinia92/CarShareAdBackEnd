@@ -36,7 +36,7 @@ namespace CarShareAd.Migrations
 
                     b.HasIndex("TabletsId");
 
-                    b.ToTable("AdvertisementTablet", (string)null);
+                    b.ToTable("AdvertisementTablet");
                 });
 
             modelBuilder.Entity("CarShareAd.AdvertisementCounts.AdvertisementCount", b =>
@@ -256,10 +256,6 @@ namespace CarShareAd.Migrations
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("Url")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.HasKey("Id");
 
                     b.ToTable("Advertisements", (string)null);
@@ -325,7 +321,7 @@ namespace CarShareAd.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("AdvertisementsSettings", (string)null);
+                    b.ToTable("AdvertisementsSettings");
                 });
 
             modelBuilder.Entity("CarShareAd.Advertisers.Advertiser", b =>
@@ -465,7 +461,10 @@ namespace CarShareAd.Migrations
                         .HasColumnType("int");
 
                     b.Property<int>("UniqueNumber")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UniqueNumber"));
 
                     b.Property<Guid>("VehicleId")
                         .HasColumnType("uniqueidentifier");
