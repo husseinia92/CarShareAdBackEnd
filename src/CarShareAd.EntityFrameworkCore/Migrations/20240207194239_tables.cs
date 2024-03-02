@@ -127,7 +127,7 @@ namespace CarShareAd.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    UniqueNumber = table.Column<int>(type: "int", nullable: false),
+                    UniqueNumber = table.Column<int>(type: "int", nullable: false).Annotation("SqlServer:Identity", "1, 1"),
                     DriverName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     DriverPhoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     DriverAddress = table.Column<string>(type: "nvarchar(max)", nullable: false),
@@ -191,7 +191,7 @@ namespace CarShareAd.Migrations
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     VehicleId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    UniqueNumber = table.Column<int>(type: "int", nullable: false),
+                    UniqueNumber = table.Column<int>(type: "int", nullable: false).Annotation("SqlServer:Identity", "1, 1"),
                     BrandName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     InstallationPlacement = table.Column<int>(type: "int", nullable: false),
                     AdvertisementsLastSyncDate = table.Column<DateTime>(type: "datetime2", nullable: false),

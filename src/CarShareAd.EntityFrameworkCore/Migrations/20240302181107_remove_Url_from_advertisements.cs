@@ -14,27 +14,27 @@ namespace CarShareAd.Migrations
                 name: "Url",
                 table: "Advertisements");
 
-            migrationBuilder.AlterColumn<int>(
-                name: "UniqueNumber",
-                table: "Tablets",
-                type: "int",
-                nullable: false,
-                oldClrType: typeof(int),
-                oldType: "int")
-                .Annotation("SqlServer:Identity", "1, 1");
+            //migrationBuilder.AlterColumn<int>(
+            //    name: "UniqueNumber",
+            //    table: "Tablets",
+            //    type: "int",
+            //    nullable: false,
+            //    oldClrType: typeof(int),
+            //    oldType: "int")
+            //    .Annotation("SqlServer:Identity", "1, 1");
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.AlterColumn<int>(
-                name: "UniqueNumber",
-                table: "Tablets",
-                type: "int",
-                nullable: false,
-                oldClrType: typeof(int),
-                oldType: "int")
-                .OldAnnotation("SqlServer:Identity", "1, 1");
+            //migrationBuilder.AlterColumn<int>(
+            //    name: "UniqueNumber",
+            //    table: "Tablets",
+            //    type: "int",
+            //    nullable: false,
+            //    oldClrType: typeof(int),
+            //    oldType: "int")
+            //    .OldAnnotation("SqlServer:Identity", "1, 1");
 
             migrationBuilder.AddColumn<string>(
                 name: "Url",
