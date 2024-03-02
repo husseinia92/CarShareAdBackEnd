@@ -12,14 +12,24 @@
     PageLayout.Content.MenuItemName = "AdvertisementsSettings";
     PageLayout.Content.Title = L["AdvertisementsSettings"].Value;
 }
+@section scripts
+{
+    <abp-script src="/Pages/AdvertisementsSettings/Index.js" />
+}
 
 <abp-dynamic-form abp-model="AdvertisementSetting" asp-page="/AdvertisementsSettings/Index">
     <h2>@L["AdvertisementsSettings"]</h2>
     <br />
     <abp-modal-body>
         <abp-input asp-for="Id" />
-        <abp-form-content />
+        <abp-form-content class="custom-input" />
         <button type="submit" class="btn btn-primary">@L["SaveAdvertisementsSettings"]</button>
     </abp-modal-body>
 </abp-dynamic-form>
+
+<style>
+    .custom-input {
+        text-align: center;
+    }
+</style>
 

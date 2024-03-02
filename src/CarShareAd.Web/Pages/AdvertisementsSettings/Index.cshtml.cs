@@ -17,24 +17,36 @@ namespace CarShareAd.Web.Pages.AdvertisementsSettings
 
         [BindProperty]
         public CreateUpdateAdvertisementSettingDto AdvertisementSetting { get; set; }
+
         private readonly IRepository<AdvertisementSetting> _advertisementSettingRepository;
         private readonly IAdvertisementSettingAppService _advertisementSettingAppService;
-        public IndexModel(IRepository<AdvertisementSetting> advertisementSettingRepository, IAdvertisementSettingAppService advertisementSettingAppService)
+
+        public IndexModel(IRepository<AdvertisementSetting> advertisementSettingRepository,
+            IAdvertisementSettingAppService advertisementSettingAppService)
         {
             _advertisementSettingRepository = advertisementSettingRepository;
             _advertisementSettingAppService = advertisementSettingAppService;
 
         }
-        public async void OnGet()
+        public async Task OnGetAsync()
         {
             var advertisementSetting = await _advertisementSettingRepository.FirstOrDefaultAsync();
-            var advertisementSettingDto = ObjectMapper.Map<AdvertisementSetting, CreateUpdateAdvertisementSettingDto>(advertisementSetting);
-            AdvertisementSetting = advertisementSettingDto;
+            Id = advertisementSetting.Id;
+            AdvertisementSetting = ObjectMapper.Map<AdvertisementSetting, CreateUpdateAdvertisementSettingDto>(advertisementSetting);
+            await Task.Delay(1000);
         }
 
         public async Task<IActionResult> OnPostAsync()
         {
-            await _advertisementSettingAppService.UpdateAsync(GuidGenerator.Create(), AdvertisementSetting);
+            if (Id == Guid.Empty)
+            {
+                await _advertisementSettingAppService.CreateAsync(AdvertisementSetting);
+            }
+            else
+            {
+                await _advertisementSettingAppService.UpdateAsync(Id, AdvertisementSetting);
+            }
+
             return NoContent();
         }
     }

@@ -15,10 +15,10 @@ namespace CarShareAd.AdvertisementsSettings
         public int DurationBetweenAdvertisementsDisplayStatisticsUpdateInSeconds { get; set; }
         public int DurationBetweenBatteryChargePercentageUpdateInSeconds { get; set; }
         public int DurationBetweenScreenBrightnessPercentageUpdateInSeconds { get; set; }
-        public decimal FirstThresholdBatteryChargePercentageValue { get; set; }
-        public decimal SecondThresholdBatteryChargePercentageValue { get; set; }
-        public decimal ThirdThresholdBatteryChargePercentageValue { get; set; }
-        public List<string> NewsFeedUrls { get; set; }
-        public List<string> WeatherUrls { get; set; }
+        public int FirstThresholdBatteryChargePercentageValue { get; set; }
+        public int SecondThresholdBatteryChargePercentageValue { get; set; }
+        public int ThirdThresholdBatteryChargePercentageValue { get; set; }
+        public string? NewsFeedUrls { get; set; }
+        public string? WeatherUrls { get; set; }
     }
 }

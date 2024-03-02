@@ -4,6 +4,7 @@ using CarShareAd.Advertisers;
 using CarShareAd.Tablets;
 using static CarShareAd.Web.Pages.Tablets.EditModalModel;
 using static CarShareAd.Web.Pages.Vehicles.EditModalModel;
+using CarShareAd.AdvertisementsSettings;
 
 namespace CarShareAd.Web;
 
@@ -19,5 +20,31 @@ public class CarShareAdWebAutoMapperProfile : Profile
             opt => opt.MapFrom(src => src.VehicleUniqueNumber));
         CreateMap<UpdateTabletDtoViewModel, CreateUpdateTabletDto>().ForMember(dest => dest.VehicleUniqueNumber,
             opt => opt.MapFrom(src => src.Vehicle));
+        CreateMap<AdvertisementSetting, CreateUpdateAdvertisementSettingDto>()
+            .ForMember(
+                dest => dest.NewsFeedUrl1,
+                opt => opt.MapFrom(src => GetNthUrl(src.NewsFeedUrls, 1)))
+            .ForMember(
+                dest => dest.NewsFeedUrl2,
+                opt => opt.MapFrom(src => GetNthUrl(src.NewsFeedUrls, 2)))
+            .ForMember(
+                dest => dest.NewsFeedUrl3,
+                opt => opt.MapFrom(src => GetNthUrl(src.NewsFeedUrls, 3)))
+             .ForMember(
+                dest => dest.WeatherUrl1,
+                opt => opt.MapFrom(src => GetNthUrl(src.WeatherUrls, 1)))
+            .ForMember(
+                dest => dest.WeatherUrl2,
+                opt => opt.MapFrom(src => GetNthUrl(src.WeatherUrls, 2)))
+            .ForMember(
+                dest => dest.WeatherUrl3,
+                opt => opt.MapFrom(src => GetNthUrl(src.WeatherUrls, 3)))
+            .ReverseMap();
+    }
+
+    private static string GetNthUrl(string urls, int n)
+    {
+        var urlArray = urls?.Split(',');
+        return urlArray != null && n > 0 && n <= urlArray.Length ? urlArray[n - 1].Trim() : string.Empty;
     }
 }

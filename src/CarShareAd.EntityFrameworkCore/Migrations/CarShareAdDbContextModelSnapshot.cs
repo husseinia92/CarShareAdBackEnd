@@ -36,7 +36,7 @@ namespace CarShareAd.Migrations
 
                     b.HasIndex("TabletsId");
 
-                    b.ToTable("AdvertisementTablet", (string)null);
+                    b.ToTable("AdvertisementTablet");
                 });
 
             modelBuilder.Entity("CarShareAd.AdvertisementCounts.AdvertisementCount", b =>
@@ -293,13 +293,31 @@ namespace CarShareAd.Migrations
                         .HasColumnType("datetime2")
                         .HasColumnName("DeletionTime");
 
-                    b.Property<int>("DurationBetweenAdvertisements")
+                    b.Property<int>("DurationBetweenAdvertisementsDisplayStatisticsUpdateInSeconds")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DurationBetweenAdvertisementsInSeconds")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DurationBetweenAdvertisementsSyncInSeconds")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DurationBetweenBatteryChargePercentageUpdateInSeconds")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DurationBetweenGeolocationUpdateInSeconds")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DurationBetweenScreenBrightnessPercentageUpdateInSeconds")
                         .HasColumnType("int");
 
                     b.Property<string>("ExtraProperties")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("ExtraProperties");
+
+                    b.Property<int>("FirstThresholdBatteryChargePercentageValue")
+                        .HasColumnType("int");
 
                     b.Property<bool>("IsDeleted")
                         .ValueGeneratedOnAdd()
@@ -316,16 +334,20 @@ namespace CarShareAd.Migrations
                         .HasColumnName("LastModifierId");
 
                     b.Property<string>("NewsFeedUrls")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("SecondThresholdBatteryChargePercentageValue")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ThirdThresholdBatteryChargePercentageValue")
+                        .HasColumnType("int");
+
                     b.Property<string>("WeatherUrls")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
-                    b.ToTable("AdvertisementsSettings", (string)null);
+                    b.ToTable("AdvertisementsSettings");
                 });
 
             modelBuilder.Entity("CarShareAd.Advertisers.Advertiser", b =>
@@ -465,7 +487,10 @@ namespace CarShareAd.Migrations
                         .HasColumnType("int");
 
                     b.Property<int>("UniqueNumber")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UniqueNumber"));
 
                     b.Property<Guid>("VehicleId")
                         .HasColumnType("uniqueidentifier");
