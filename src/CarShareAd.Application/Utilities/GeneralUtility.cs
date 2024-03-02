@@ -28,9 +28,14 @@ namespace CarShareAd.Utilities
             }
         }
 
-        public bool IsValidUrl(string url)
+        public async Task<bool> IsValidUrlAsync(string url)
         {
-            return Uri.TryCreate(url, UriKind.Absolute, out var uriResult) && (uriResult.Scheme == Uri.UriSchemeHttps);
+            if (string.IsNullOrWhiteSpace(url))
+            {
+                return true;
+            }
+
+            return await Task.FromResult(Uri.TryCreate(url, UriKind.Absolute, out var uriResult) && (uriResult.Scheme == Uri.UriSchemeHttps));
         }
     }
 }

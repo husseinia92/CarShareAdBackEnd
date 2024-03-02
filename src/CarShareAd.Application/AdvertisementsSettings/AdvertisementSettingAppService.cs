@@ -1,4 +1,6 @@
 ﻿using CarShareAd.Permissions;
+using CarShareAd.Utilities;
+using CarShareAd.Vehicles;
 using Microsoft.AspNetCore.Authorization;
 using System;
 using System.Text;
@@ -32,7 +34,33 @@ namespace CarShareAd.AdvertisementsSettings
 
             if (advertisementSetting != null)
             {
+                GeneralUtility generalUtility = new();
                 StringBuilder sb = new();
+                if (!await generalUtility.IsValidUrlAsync(input.NewsFeedUrl1)) 
+                {
+                    throw new InvalidURLException(input.NewsFeedUrl1);
+                }
+                if (!await generalUtility.IsValidUrlAsync(input.NewsFeedUrl2))
+                {
+                    throw new InvalidURLException(input.NewsFeedUrl2);
+                }
+                if (!await generalUtility.IsValidUrlAsync(input.NewsFeedUrl3))
+                {
+                    throw new InvalidURLException(input.NewsFeedUrl3);
+                }
+                if (!await generalUtility.IsValidUrlAsync(input.WeatherUrl1))
+                {
+                    throw new InvalidURLException(input.WeatherUrl1);
+                }
+                if (!await generalUtility.IsValidUrlAsync(input.WeatherUrl2))
+                {
+                    throw new InvalidURLException(input.WeatherUrl2);
+                }
+                if (!await generalUtility.IsValidUrlAsync(input.WeatherUrl3))
+                {
+                    throw new InvalidURLException(input.WeatherUrl3);
+                }
+
 
                 if (!string.IsNullOrWhiteSpace(input.NewsFeedUrl1))
                 {

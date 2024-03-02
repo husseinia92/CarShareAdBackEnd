@@ -103,6 +103,7 @@
     "WeatherUrl2": "عنوان الطقس رقم 2",
     "WeatherUrl3": "عنوان الطقس رقم 3",
     "SaveAdvertisementsSettings": "حفظ إعدادات الإعلانات",
-    "SuccessSaveAdvertisementsSettingsMessage": "تم حفظ إعدادات الإعلانات بنجاح"
+    "SuccessSaveAdvertisementsSettingsMessage": "تم حفظ إعدادات الإعلانات بنجاح",
+    "CarShareAd:00004": "عنوان خاطىء '{url}'"
   }
 }

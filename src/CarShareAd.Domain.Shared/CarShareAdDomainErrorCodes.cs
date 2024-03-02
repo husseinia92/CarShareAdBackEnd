@@ -6,4 +6,5 @@ public static class CarShareAdDomainErrorCodes
     public const string WrongVehicleUniqueNumber = "CarShareAd:00001";
     public const string WrongTabletStatusForNewVehicle = "CarShareAd:00002";
     public const string WrongVehicleTabletsStatus = "CarShareAd:00003";
+    public const string InvalidURL = "CarShareAd:00004";
 }
