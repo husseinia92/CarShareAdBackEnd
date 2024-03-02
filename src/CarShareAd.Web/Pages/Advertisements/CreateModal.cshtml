@@ -60,9 +60,9 @@
             
             <abp-select asp-for="Advertisement.AdvertiserId" asp-items="Model.advertisersList" label="@L["AdvertiserName"].Value" />
             
-            <abp-date-picker asp-for="@Model.Advertisement.StartDate" label="@L["StartDate"].Value" />
+            <abp-date-picker time-picker=true asp-for="@Model.Advertisement.StartDate" label="@L["StartDate"].Value" />
 
-            <abp-date-picker asp-for="@Model.Advertisement.EndDate" label="@L["EndDate"].Value" />
+            <abp-date-picker time-picker=true asp-for="@Model.Advertisement.EndDate" label="@L["EndDate"].Value" />
             
             <abp-input type="number" min="0" asp-for="@Model.Advertisement.Duration" asp-format="{0:n2}"  label="@L["Duration"].Value" />
             
@@ -72,7 +72,7 @@
                 <abp-input asp-for="Advertisement.EnableLeadFormEmail" label="@L["LeadFormEmail"].Value" />
             </div>
 
-            <abp-input asp-for="Advertisement.AdvertisementFile" label="@L["AdvertisementFile"].Value" />
+            <abp-input asp-for="Advertisement.AdvertisementFile" label="@L["AdvertisementFile"].Value" accept="image/*,video/*" />
 
             <abp-input asp-for="Advertisement.EnableVoucher" id="enableVoucherCheckbox" onchange="toggleEnableVoucherVisibility()" label="@L["EnableVoucher"].Value" />
 

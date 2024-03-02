@@ -48,8 +48,7 @@
     "NewAdvertisement": "إعلان جديد",
     "Duration": "مدة الإعلان",
     "Price": "سعر الإعلان",
-    "EndDateStartDateValidation": "تاريخ النهاية يجب أن يكون أكبر من تاريخ البداية"
-    "SuccessfullyEdited": "تم تعديل المركبة بنجاح",
+    "EndDateStartDateValidation": "تاريخ النهاية يجب أن يكون أكبر من تاريخ البداية",
     "CommercialNumber": "رقم تسجيل الشركة",
     "Advertisers": "المعلنين",
     "Name": "الاسم",

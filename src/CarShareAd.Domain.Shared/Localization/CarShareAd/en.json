@@ -77,9 +77,7 @@
     "Permission:Advertisers.Create": "Create advertiser",
     "Permission:Advertisers.Edit": "Edit advertiser",
     "Permission:Advertisers.Delete": "Delete advertiser",
-    "Permission:Tablets.Create": "Create tablet"
-    "SuccessfullyAdded": "Vehicle successfully added!",
-    "SuccessfullyEdited": "Vehicle successfully updated!",
+    "Permission:Tablets.Create": "Create tablet",
     "Menu:Advertisements": "Advertisements",
     "Advertisements": "Advertisements",
     "AdvertismentName": "Name",

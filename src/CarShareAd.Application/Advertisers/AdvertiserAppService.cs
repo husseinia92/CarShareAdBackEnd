@@ -126,5 +126,13 @@ namespace CarShareAd.Advertisers
                 (await _identityUserManager.SetRolesAsync(user, input.RoleNames)).CheckErrors();
             }
         }
+
+        public async Task<List<AdvertiserDto>> GetAllActiveAsync()
+        {
+            var queryable = await Repository.GetQueryableAsync();
+            var activeAdvertisers =  queryable.Where(s => !s.IsDeleted).ToList();
+            var activeAdvertisersDto = ObjectMapper.Map<List<Advertiser>, List<AdvertiserDto>>(activeAdvertisers);
+            return activeAdvertisersDto;
+        }
     }
 }
