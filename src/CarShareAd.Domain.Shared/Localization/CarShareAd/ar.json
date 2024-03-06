@@ -104,6 +104,9 @@
     "WeatherUrl3": "عنوان الطقس رقم 3",
     "SaveAdvertisementsSettings": "حفظ إعدادات الإعلانات",
     "SuccessSaveAdvertisementsSettingsMessage": "تم حفظ إعدادات الإعلانات بنجاح",
-    "FailedSaveAdvertisementsSettingsMessage": "فشل في حفظ إعدادات الإعلانات"
+    "FailedSaveAdvertisementsSettingsMessage": "فشل في حفظ إعدادات الإعلانات",
+    "EntertainmentUrl1": "عنوان الترفيه رقم 1",
+    "EntertainmentUrl2": "عنوان الترفيه رقم 2",
+    "EntertainmentUrl3": "عنوان الترفيه رقم 3"
   }
 }

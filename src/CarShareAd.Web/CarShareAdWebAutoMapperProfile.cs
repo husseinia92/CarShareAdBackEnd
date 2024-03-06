@@ -39,6 +39,15 @@ public class CarShareAdWebAutoMapperProfile : Profile
             .ForMember(
                 dest => dest.WeatherUrl3,
                 opt => opt.MapFrom(src => GetNthUrl(src.WeatherUrls, 3)))
+             .ForMember(
+                dest => dest.EntertainmentUrl1,
+                opt => opt.MapFrom(src => GetNthUrl(src.EntertainmentUrls, 1)))
+            .ForMember(
+                dest => dest.EntertainmentUrl2,
+                opt => opt.MapFrom(src => GetNthUrl(src.EntertainmentUrls, 2)))
+             .ForMember(
+                dest => dest.EntertainmentUrl3,
+                opt => opt.MapFrom(src => GetNthUrl(src.EntertainmentUrls, 3)))
             .ReverseMap();
     }
 

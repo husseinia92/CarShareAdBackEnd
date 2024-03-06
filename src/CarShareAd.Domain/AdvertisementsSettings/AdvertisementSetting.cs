@@ -20,5 +20,6 @@ namespace CarShareAd.AdvertisementsSettings
         public int ThirdThresholdBatteryChargePercentageValue { get; set; }
         public string? NewsFeedUrls { get; set; }
         public string? WeatherUrls { get; set; }
+        public string? EntertainmentUrls { get; set; }
     }
 }

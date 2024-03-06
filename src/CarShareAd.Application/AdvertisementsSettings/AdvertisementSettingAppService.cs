@@ -37,7 +37,7 @@ namespace CarShareAd.AdvertisementsSettings
             {
                 advertisementSetting.NewsFeedUrls = CombineUrls(input.NewsFeedUrl1, input.NewsFeedUrl2, input.NewsFeedUrl3);
                 advertisementSetting.WeatherUrls = CombineUrls(input.WeatherUrl1, input.WeatherUrl2, input.WeatherUrl3);
-
+                advertisementSetting.EntertainmentUrls = CombineUrls(input.EntertainmentUrl1, input.EntertainmentUrl2, input.EntertainmentUrl3);
                 advertisementSetting.DurationBetweenAdvertisementsInSeconds = input.DurationBetweenAdvertisementsInSeconds;
                 advertisementSetting.DurationBetweenAdvertisementsSyncInSeconds = input.DurationBetweenAdvertisementsSyncInSeconds;
                 advertisementSetting.DurationBetweenGeolocationUpdateInSeconds = input.DurationBetweenGeolocationUpdateInSeconds;
@@ -60,6 +60,7 @@ namespace CarShareAd.AdvertisementsSettings
             {
                 NewsFeedUrls = CombineUrls(input.NewsFeedUrl1, input.NewsFeedUrl2, input.NewsFeedUrl3),
                 WeatherUrls = CombineUrls(input.WeatherUrl1, input.WeatherUrl2, input.WeatherUrl3),
+                EntertainmentUrls = CombineUrls(input.EntertainmentUrl1, input.EntertainmentUrl2, input.EntertainmentUrl3),
                 DurationBetweenAdvertisementsInSeconds = input.DurationBetweenAdvertisementsInSeconds,
                 DurationBetweenAdvertisementsSyncInSeconds = input.DurationBetweenAdvertisementsSyncInSeconds,
                 DurationBetweenGeolocationUpdateInSeconds = input.DurationBetweenGeolocationUpdateInSeconds,

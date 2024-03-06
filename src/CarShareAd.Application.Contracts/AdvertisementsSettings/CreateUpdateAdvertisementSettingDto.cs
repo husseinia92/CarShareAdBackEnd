@@ -46,5 +46,11 @@ namespace CarShareAd.AdvertisementsSettings
         public string? WeatherUrl2 { get; set; }
         [DataType(DataType.Url)]
         public string? WeatherUrl3 { get; set; }
+        [DataType(DataType.Url)]
+        public string? EntertainmentUrl1 { get; set; }
+        [DataType(DataType.Url)]
+        public string? EntertainmentUrl2 { get; set; }
+        [DataType(DataType.Url)]
+        public string? EntertainmentUrl3 { get; set; }
     }
 }

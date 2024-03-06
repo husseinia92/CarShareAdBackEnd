@@ -104,6 +104,9 @@
     "WeatherUrl3": "Weather URL 3",
     "SaveAdvertisementsSettings": "Save advertisements settings",
     "SuccessSaveAdvertisementsSettingsMessage": "Advertisements settings saved Successfully",
-    "FailedSaveAdvertisementsSettingsMessage": "Failed to save advertisements settings"
+    "FailedSaveAdvertisementsSettingsMessage": "Failed to save advertisements settings",
+    "EntertainmentUrl1": "Entertainment URL 1",
+    "EntertainmentUrl2": "Entertainment URL 2",
+    "EntertainmentUrl3": "Entertainment URL 3"
   }
 }

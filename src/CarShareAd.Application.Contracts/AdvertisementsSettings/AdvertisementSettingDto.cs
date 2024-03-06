@@ -22,5 +22,8 @@ namespace CarShareAd.AdvertisementsSettings
         public string? WeatherUrl1 { get; set; }
         public string? WeatherUrl2 { get; set; }
         public string? WeatherUrl3 { get; set; }
+        public string? EntertainmentUrl1 { get; set; }
+        public string? EntertainmentUrl2 { get; set; }
+        public string? EntertainmentUrl3 { get; set; }
     }
 }

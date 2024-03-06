@@ -311,6 +311,9 @@ namespace CarShareAd.Migrations
                     b.Property<int>("DurationBetweenScreenBrightnessPercentageUpdateInSeconds")
                         .HasColumnType("int");
 
+                    b.Property<string>("EntertainmentUrls")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("ExtraProperties")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)")
