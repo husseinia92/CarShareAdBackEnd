@@ -104,6 +104,6 @@
     "WeatherUrl3": "Weather URL 3",
     "SaveAdvertisementsSettings": "Save advertisements settings",
     "SuccessSaveAdvertisementsSettingsMessage": "Advertisements settings saved Successfully",
-    "CarShareAd:00004": "Invalid url '{url}'"
+    "FailedSaveAdvertisementsSettingsMessage": "Failed to save advertisements settings"
   }
 }

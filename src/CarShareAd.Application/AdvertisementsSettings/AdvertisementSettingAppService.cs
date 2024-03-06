@@ -3,6 +3,7 @@ using CarShareAd.Utilities;
 using CarShareAd.Vehicles;
 using Microsoft.AspNetCore.Authorization;
 using System;
+using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Volo.Abp.Application.Dtos;
@@ -34,79 +35,8 @@ namespace CarShareAd.AdvertisementsSettings
 
             if (advertisementSetting != null)
             {
-                GeneralUtility generalUtility = new();
-                StringBuilder sb = new();
-                if (!await generalUtility.IsValidUrlAsync(input.NewsFeedUrl1)) 
-                {
-                    throw new InvalidURLException(input.NewsFeedUrl1);
-                }
-                if (!await generalUtility.IsValidUrlAsync(input.NewsFeedUrl2))
-                {
-                    throw new InvalidURLException(input.NewsFeedUrl2);
-                }
-                if (!await generalUtility.IsValidUrlAsync(input.NewsFeedUrl3))
-                {
-                    throw new InvalidURLException(input.NewsFeedUrl3);
-                }
-                if (!await generalUtility.IsValidUrlAsync(input.WeatherUrl1))
-                {
-                    throw new InvalidURLException(input.WeatherUrl1);
-                }
-                if (!await generalUtility.IsValidUrlAsync(input.WeatherUrl2))
-                {
-                    throw new InvalidURLException(input.WeatherUrl2);
-                }
-                if (!await generalUtility.IsValidUrlAsync(input.WeatherUrl3))
-                {
-                    throw new InvalidURLException(input.WeatherUrl3);
-                }
-
-
-                if (!string.IsNullOrWhiteSpace(input.NewsFeedUrl1))
-                {
-                    sb.Append(input.NewsFeedUrl1);
-                }
-                if (!string.IsNullOrWhiteSpace(input.NewsFeedUrl2))
-                {
-                    if (sb.Length > 0)
-                    {
-                        sb.Append(',');
-                    }
-                    sb.Append(input.NewsFeedUrl2);
-                }
-                if (!string.IsNullOrWhiteSpace(input.NewsFeedUrl3))
-                {
-                    if (sb.Length > 0)
-                    {
-                        sb.Append(',');
-                    }
-                    sb.Append(input.NewsFeedUrl3);
-                }
-                advertisementSetting.NewsFeedUrls = sb.Length > 0 ? sb.ToString() : string.Empty;
-
-                sb = new StringBuilder();
-
-                if (!string.IsNullOrWhiteSpace(input.WeatherUrl1))
-                {
-                    sb.Append(input.WeatherUrl1);
-                }
-                if (!string.IsNullOrWhiteSpace(input.WeatherUrl2))
-                {
-                    if (sb.Length > 0)
-                    {
-                        sb.Append(',');
-                    }
-                    sb.Append(input.WeatherUrl2);
-                }
-                if (!string.IsNullOrWhiteSpace(input.WeatherUrl3))
-                {
-                    if (sb.Length > 0)
-                    {
-                        sb.Append(',');
-                    }
-                    sb.Append(input.WeatherUrl3);
-                }
-                advertisementSetting.WeatherUrls = sb.Length > 0 ? sb.ToString() : string.Empty;
+                advertisementSetting.NewsFeedUrls = CombineUrls(input.NewsFeedUrl1, input.NewsFeedUrl2, input.NewsFeedUrl3);
+                advertisementSetting.WeatherUrls = CombineUrls(input.WeatherUrl1, input.WeatherUrl2, input.WeatherUrl3);
 
                 advertisementSetting.DurationBetweenAdvertisementsInSeconds = input.DurationBetweenAdvertisementsInSeconds;
                 advertisementSetting.DurationBetweenAdvertisementsSyncInSeconds = input.DurationBetweenAdvertisementsSyncInSeconds;
@@ -114,14 +44,42 @@ namespace CarShareAd.AdvertisementsSettings
                 advertisementSetting.DurationBetweenAdvertisementsDisplayStatisticsUpdateInSeconds = input.DurationBetweenAdvertisementsDisplayStatisticsUpdateInSeconds;
                 advertisementSetting.DurationBetweenBatteryChargePercentageUpdateInSeconds = input.DurationBetweenBatteryChargePercentageUpdateInSeconds;
                 advertisementSetting.DurationBetweenScreenBrightnessPercentageUpdateInSeconds = input.DurationBetweenScreenBrightnessPercentageUpdateInSeconds;
-                advertisementSetting.FirstThresholdBatteryChargePercentageValue = input.FirstThresholdBatteryChargePercentageValue; 
+                advertisementSetting.FirstThresholdBatteryChargePercentageValue = input.FirstThresholdBatteryChargePercentageValue;
                 advertisementSetting.SecondThresholdBatteryChargePercentageValue = input.SecondThresholdBatteryChargePercentageValue;
-                advertisementSetting.ThirdThresholdBatteryChargePercentageValue = input.ThirdThresholdBatteryChargePercentageValue;    
+                advertisementSetting.ThirdThresholdBatteryChargePercentageValue = input.ThirdThresholdBatteryChargePercentageValue;
 
                 await Repository.UpdateAsync(advertisementSetting, autoSave: true);
             }
 
             return ObjectMapper.Map<AdvertisementSetting, AdvertisementSettingDto>(advertisementSetting);
+        }
+
+        public override async Task<AdvertisementSettingDto> CreateAsync(CreateUpdateAdvertisementSettingDto input)
+        {
+            AdvertisementSetting advertisementSetting = new()
+            {
+                NewsFeedUrls = CombineUrls(input.NewsFeedUrl1, input.NewsFeedUrl2, input.NewsFeedUrl3),
+                WeatherUrls = CombineUrls(input.WeatherUrl1, input.WeatherUrl2, input.WeatherUrl3),
+                DurationBetweenAdvertisementsInSeconds = input.DurationBetweenAdvertisementsInSeconds,
+                DurationBetweenAdvertisementsSyncInSeconds = input.DurationBetweenAdvertisementsSyncInSeconds,
+                DurationBetweenGeolocationUpdateInSeconds = input.DurationBetweenGeolocationUpdateInSeconds,
+                DurationBetweenAdvertisementsDisplayStatisticsUpdateInSeconds = input.DurationBetweenAdvertisementsDisplayStatisticsUpdateInSeconds,
+                DurationBetweenBatteryChargePercentageUpdateInSeconds = input.DurationBetweenBatteryChargePercentageUpdateInSeconds,
+                DurationBetweenScreenBrightnessPercentageUpdateInSeconds = input.DurationBetweenScreenBrightnessPercentageUpdateInSeconds,
+                FirstThresholdBatteryChargePercentageValue = input.FirstThresholdBatteryChargePercentageValue,
+                SecondThresholdBatteryChargePercentageValue = input.SecondThresholdBatteryChargePercentageValue,
+                ThirdThresholdBatteryChargePercentageValue = input.ThirdThresholdBatteryChargePercentageValue
+            };
+
+            await Repository.InsertAsync(advertisementSetting, autoSave: true);
+
+            return ObjectMapper.Map<AdvertisementSetting, AdvertisementSettingDto>(advertisementSetting);
+        }
+
+        private static string CombineUrls(params string[] urls)
+        {
+            var nonEmptyUrls = urls.Where(url => !string.IsNullOrWhiteSpace(url));
+            return string.Join(',', nonEmptyUrls);
         }
     }
 }

@@ -22,14 +22,20 @@
     <br />
     <abp-modal-body>
         <abp-input asp-for="Id" />
-        <abp-form-content class="custom-input" />
+        <abp-form-content id="AdvertisementsSettingsForm" />
         <button id="saveAdvertisementsSettings" type="submit" class="btn btn-primary">@L["SaveAdvertisementsSettings"]</button>
     </abp-modal-body>
 </abp-dynamic-form>
 
 <style>
-    .custom-input {
-        text-align: center;
+    .rtl input {
+        text-align: right;
     }
 </style>
+
+@if (TempData.ContainsKey("SuccessMessage"))
+{
+    <input type="hidden" id="successMessage" value="@TempData["SuccessMessage"]" />
+}
+
 

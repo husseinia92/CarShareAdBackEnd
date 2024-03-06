@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System;
 using System.Threading.Tasks;
+using Volo.Abp;
 using Volo.Abp.Domain.Repositories;
 using Volo.Abp.ObjectMapping;
 
@@ -30,7 +31,14 @@ namespace CarShareAd.Web.Pages.AdvertisementsSettings
         public async Task OnGetAsync()
         {
             var advertisementSetting = await _advertisementSettingRepository.FirstOrDefaultAsync();
-            Id = advertisementSetting.Id;
+            if (advertisementSetting == null)
+            {
+                Id = Guid.Empty;
+            }
+            else
+            {
+                Id = advertisementSetting.Id;
+            }
             AdvertisementSetting = ObjectMapper.Map<AdvertisementSetting, CreateUpdateAdvertisementSettingDto>(advertisementSetting);
             await Task.Delay(1000);
         }
@@ -46,7 +54,9 @@ namespace CarShareAd.Web.Pages.AdvertisementsSettings
                 await _advertisementSettingAppService.UpdateAsync(Id, AdvertisementSetting);
             }
 
-            return NoContent();
+
+            TempData["SuccessMessage"] = "Success";
+            return RedirectToAction("Index", "AdvertisementsSettings");
         }
     }
 }
