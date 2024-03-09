@@ -28,6 +28,11 @@ public class CarShareAdPermissionDefinitionProvider : PermissionDefinitionProvid
         tabletPermission.AddChild(CarShareAdPermissions.Tablets.Edit, L("Permission:Tablets.Edit"));
         tabletPermission.AddChild(CarShareAdPermissions.Tablets.Delete, L("Permission:Tablets.Delete"));
 
+        var advertisementsPermission = myGroup.AddPermission(CarShareAdPermissions.Advertisements.Default, L("Permission:Advertisements"));
+        advertisementsPermission.AddChild(CarShareAdPermissions.Advertisements.Create, L("Permission:Advertisements.Create"));
+        advertisementsPermission.AddChild(CarShareAdPermissions.Advertisements.Edit, L("Permission:Advertisements.Edit"));
+        advertisementsPermission.AddChild(CarShareAdPermissions.Advertisements.Delete, L("Permission:Advertisements.Delete"));
+
         var advertisementSettingPermission = myGroup.AddPermission(CarShareAdPermissions.AdvertisementsSettings.Default, L("Permission:AdvertisementsSettings"));
         advertisementSettingPermission.AddChild(CarShareAdPermissions.AdvertisementsSettings.Create, L("Permission:AdvertisementsSettings.Create"));
         advertisementSettingPermission.AddChild(CarShareAdPermissions.AdvertisementsSettings.Edit, L("Permission:AdvertisementsSettings.Edit"));

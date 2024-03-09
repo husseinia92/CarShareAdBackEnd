@@ -9,6 +9,7 @@ using PasswordGenerator;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Dynamic.Core;
 using System.Text;
 using System.Threading.Tasks;
 using Volo.Abp.Application.Dtos;
@@ -124,6 +125,14 @@ namespace CarShareAd.Advertisers
             {
                 (await _identityUserManager.SetRolesAsync(user, input.RoleNames)).CheckErrors();
             }
+        }
+
+        public async Task<List<AdvertiserDto>> GetAllActiveAsync()
+        {
+            var queryable = await Repository.GetQueryableAsync();
+            var activeAdvertisers =  queryable.Where(s => !s.IsDeleted).ToList();
+            var activeAdvertisersDto = ObjectMapper.Map<List<Advertiser>, List<AdvertiserDto>>(activeAdvertisers);
+            return activeAdvertisersDto;
         }
     }
 }

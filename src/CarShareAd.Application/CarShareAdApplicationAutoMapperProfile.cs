@@ -1,5 +1,5 @@
 ﻿using AutoMapper;
-using CarShareAd.AdvertisementsSettings;
+using CarShareAd.Advertisements;
 using CarShareAd.Advertisers;
 using CarShareAd.Tablets;
 using CarShareAd.Vehicles;
@@ -17,11 +17,19 @@ public class CarShareAdApplicationAutoMapperProfile : Profile
          * into multiple profile classes for a better organization. */
 
         CreateMap<Advertiser, AdvertiserDto>();
-        CreateMap<CreateUpdateAdvertiserDto, Advertiser>().Ignore(x => x.Users);
+        CreateMap<CreateUpdateAdvertiserDto, Advertiser>()
+            .Ignore(x => x.Users);
+        
         CreateMap<Vehicle, VehicleDto>();
         CreateMap<CreateUpdateVehicleDto, Vehicle>()
             .Ignore(x => x.Tablets)
             .Ignore(x => x.VehicleGeolocation);
+
+        CreateMap<Advertisement, AdvertisementDto>();
+        CreateMap<CreateAdvertisementDto, Advertisement>()
+            .Ignore(x => x.Tablets)
+            .Ignore(x => x.AdvertisementLeads);
+
         CreateMap<Tablet, TabletDto>()
                         .ForMember(dest => dest.DriverName, opt => opt.MapFrom(src => src.VehicleId));
         CreateMap<CreateUpdateTabletDto, Tablet>().Ignore(x => x.Advertisements);

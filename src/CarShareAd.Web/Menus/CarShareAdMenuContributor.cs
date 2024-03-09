@@ -52,6 +52,20 @@ public class CarShareAdMenuContributor : IMenuContributor
 
         context.Menu.AddItem(
             new ApplicationMenuItem(
+            name: "Advertisements",
+            displayName: l["Menu:Advertisements"],
+            icon: "fas fa-user-tie"
+                ).AddItem(
+                new ApplicationMenuItem(
+                "Advertisement.Advertisements",
+                l["Menu:Advertisements"],
+                url: "/Advertisements"
+                    )
+                )
+          );
+
+        context.Menu.AddItem(
+            new ApplicationMenuItem(
         "Vehicles",
         l["Menu:Vehicles"],
         icon: "fas fa-car"

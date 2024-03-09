@@ -1,0 +1,21 @@
+﻿using System;
+using System.Collections.Generic;
+using Volo.Abp.Application.Dtos;
+
+namespace CarShareAd.Advertisements
+{
+    public class AdvertisementDto : AuditedEntityDto<Guid>
+    {
+        public int AdvertismentType { get; set; }
+        public int Duration { get; set; }
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
+        public decimal Price { get; set; }
+        public Guid AdvertiserId { get; set; }
+        public bool EnableLeadForm { get; set; }
+        public string? EnableLeadFormEmail { get; set; }
+        public string Url { get; set; }
+        public bool EnableVoucher { get; set; }
+        public string Name { get; set; }
+    }
+}

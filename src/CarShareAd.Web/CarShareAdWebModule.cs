@@ -41,6 +41,8 @@ using Volo.Abp.UI.Navigation;
 using Volo.Abp.VirtualFileSystem;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using CarShareAd.Permissions;
+using Volo.Abp.BlobStoring;
+using Volo.Abp.BlobStoring.FileSystem;
 
 namespace CarShareAd.Web;
 
@@ -55,7 +57,8 @@ namespace CarShareAd.Web;
     typeof(AbpAspNetCoreMvcUiLeptonXLiteThemeModule),
     typeof(AbpTenantManagementWebModule),
     typeof(AbpAspNetCoreSerilogModule),
-    typeof(AbpSwashbuckleModule)
+    typeof(AbpSwashbuckleModule),
+    typeof(AbpBlobStoringFileSystemModule)
     )]
 public class CarShareAdWebModule : AbpModule
 {
@@ -114,6 +117,17 @@ public class CarShareAdWebModule : AbpModule
         ConfigureAutoApiControllers();
         ConfigureSwaggerServices(context.Services);
         ConfigurePages(configuration);
+        Configure<AbpBlobStoringOptions>(options =>
+        {
+            options.Containers.ConfigureDefault(container =>
+            {
+                container.IsMultiTenant = false;
+                container.UseFileSystem(fileSystem =>
+                {
+                    fileSystem.BasePath = configuration["BlobStorage:BasePath"]; ;
+                });
+            });
+        });
     }
 
     private void ConfigureAuthentication(ServiceConfigurationContext context)

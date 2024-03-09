@@ -20,7 +20,6 @@ namespace CarShareAd.Advertisements
         public Guid AdvertiserId { get; set; }
         public bool EnableLeadForm { get; set; }
         public string? EnableLeadFormEmail { get; set; }
-        public string Url { get; set; }
         public bool EnableVoucher { get; set; }
         public string Name { get; set; }
         public ICollection<AdvertisementLead> AdvertisementLeads { get; set; }
