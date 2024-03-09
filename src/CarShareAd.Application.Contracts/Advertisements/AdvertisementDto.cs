@@ -1,12 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
+using CarShareAd.Enums;
 using Volo.Abp.Application.Dtos;
 
 namespace CarShareAd.Advertisements
 {
     public class AdvertisementDto : AuditedEntityDto<Guid>
     {
-        public int AdvertismentType { get; set; }
+        public AdvertismentType AdvertismentType { get; set; }
         public int Duration { get; set; }
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }

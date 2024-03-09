@@ -57,8 +57,7 @@ namespace CarShareAd.Web;
     typeof(AbpAspNetCoreMvcUiLeptonXLiteThemeModule),
     typeof(AbpTenantManagementWebModule),
     typeof(AbpAspNetCoreSerilogModule),
-    typeof(AbpSwashbuckleModule),
-    typeof(AbpBlobStoringFileSystemModule)
+    typeof(AbpSwashbuckleModule)
     )]
 public class CarShareAdWebModule : AbpModule
 {
@@ -117,17 +116,7 @@ public class CarShareAdWebModule : AbpModule
         ConfigureAutoApiControllers();
         ConfigureSwaggerServices(context.Services);
         ConfigurePages(configuration);
-        Configure<AbpBlobStoringOptions>(options =>
-        {
-            options.Containers.ConfigureDefault(container =>
-            {
-                container.IsMultiTenant = false;
-                container.UseFileSystem(fileSystem =>
-                {
-                    fileSystem.BasePath = configuration["BlobStorage:BasePath"]; ;
-                });
-            });
-        });
+        
     }
 
     private void ConfigureAuthentication(ServiceConfigurationContext context)
