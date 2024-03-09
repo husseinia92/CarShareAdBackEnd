@@ -107,6 +107,9 @@
     "FailedSaveAdvertisementsSettingsMessage": "Failed to save advertisements settings",
     "EntertainmentUrl1": "Entertainment URL 1",
     "EntertainmentUrl2": "Entertainment URL 2",
-    "EntertainmentUrl3": "Entertainment URL 3"
+    "EntertainmentUrl3": "Entertainment URL 3",
+    "AdvertisementLead_EitherPhoneNumberOrEmailIsRequired": "Phone number or email is required",
+    "AdvertisementLead_InvalidEmailAddress": "Invalid email address",
+    "AdvertisementLead_InvalidPhoneNumber": "Invalid phone number"
   }
 }

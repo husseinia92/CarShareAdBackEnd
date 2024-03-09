@@ -54,7 +54,6 @@ namespace CarShareAd.Web.Pages.AdvertisementsSettings
                 await _advertisementSettingAppService.UpdateAsync(Id, AdvertisementSetting);
             }
 
-
             TempData["SuccessMessage"] = "Success";
             return RedirectToAction("Index", "AdvertisementsSettings");
         }

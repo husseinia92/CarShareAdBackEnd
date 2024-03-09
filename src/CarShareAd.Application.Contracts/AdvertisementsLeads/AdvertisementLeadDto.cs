@@ -1,0 +1,16 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using Volo.Abp.Application.Dtos;
+
+namespace CarShareAd.AdvertisementsLeads
+{
+    public class AdvertisementLeadDto : AuditedEntityDto<Guid>
+    {
+        public Guid AdvertisementId { get; set; }
+        public string LeadName { get; set; }
+        public string EmailAddress { get; set; }
+        public string PhoneNumber { get; set; }
+        public string? Notes { get; set; }
+    }
+}

@@ -42,4 +42,12 @@ public static class CarShareAdPermissions
         public const string Edit = Default + ".Edit";
         public const string Delete = Default + ".Delete";
     }
+
+    public static class AdvertisementsLeads
+    {
+        public const string Default = GroupName + ".AdvertisementsLeads";
+        public const string Create = Default + ".Create";
+        public const string Edit = Default + ".Edit";
+        public const string Delete = Default + ".Delete";
+    }
 }
