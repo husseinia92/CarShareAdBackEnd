@@ -3,6 +3,7 @@ using CarShareAd.Enums;
 using CarShareAd.Tablets;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -22,6 +23,7 @@ namespace CarShareAd.Advertisements
         public string? EnableLeadFormEmail { get; set; }
         public bool EnableVoucher { get; set; }
         public string Name { get; set; }
+        public string FileName { get; set; }
         public ICollection<AdvertisementLead> AdvertisementLeads { get; set; }
         public ICollection<Tablet> Tablets { get; set; }
     }
