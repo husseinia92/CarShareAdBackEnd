@@ -8,8 +8,8 @@ namespace CarShareAd.AdvertisementsLeads
 {
     public interface IAdvertisementLeadAppService : ICrudAppService< 
             AdvertisementLeadDto, 
-            Guid, 
-            PagedAndSortedResultRequestDto, 
+            Guid,
+            AdvertisementLeadSearchFilterDto, 
             CreateUpdateAdvertisementLeadDto> 
     {
     }

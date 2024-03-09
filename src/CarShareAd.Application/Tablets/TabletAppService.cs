@@ -59,7 +59,7 @@ namespace CarShareAd.Tablets
             var query = queryable
             .WhereIf(!string.IsNullOrWhiteSpace(input.Filter),
             tablet => tablet.UniqueNumber == filter)
-           .OrderBy(tablet => input.Sorting ?? nameof(Tablet.UniqueNumber).ToLower())
+            .OrderBy(tablet => input.Sorting ?? nameof(Tablet.UniqueNumber).ToLower())
             .PageBy(input);
 
             var count = await AsyncExecuter

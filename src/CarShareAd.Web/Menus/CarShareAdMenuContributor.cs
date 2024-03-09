@@ -54,14 +54,15 @@ public class CarShareAdMenuContributor : IMenuContributor
             new ApplicationMenuItem(
             name: "Advertisements",
             displayName: l["Menu:Advertisements"],
-            icon: "fas fa-user-tie"
+            icon: "fas fa-image"
                 ).AddItem(
                 new ApplicationMenuItem(
                 "Advertisement.Advertisements",
                 l["Menu:Advertisements"],
                 url: "/Advertisements"
                     )
-                )
+                      ).RequirePermissions(CarShareAdPermissions.Advertisements.Default)
+
           );
 
         context.Menu.AddItem(
@@ -103,6 +104,20 @@ public class CarShareAdMenuContributor : IMenuContributor
           l["Menu:AdvertisementsSettings"],
           url: "/AdvertisementsSettings"
       ).RequirePermissions(CarShareAdPermissions.AdvertisementsSettings.Default)
+  )
+);
+
+        context.Menu.AddItem(
+          new ApplicationMenuItem(
+      "AdvertisementsLeads",
+      l["Menu:AdvertisementsLeads"],
+      icon: "fas fa-magnet"
+      ).AddItem(
+          new ApplicationMenuItem(
+          "AdvertisementLead.AdvertisementsLeads",
+          l["Menu:AdvertisementsLeads"],
+          url: "/AdvertisementsLeads"
+      ).RequirePermissions(CarShareAdPermissions.AdvertisementsLeads.Default)
   )
 );
 

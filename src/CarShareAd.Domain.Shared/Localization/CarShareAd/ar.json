@@ -122,6 +122,18 @@
     "EntertainmentUrl3": "عنوان الترفيه رقم 3",
     "AdvertisementLead_EitherPhoneNumberOrEmailIsRequired": "رقم الهاتف أو البريد الالكتروني إجباري",
     "AdvertisementLead_InvalidEmailAddress": "عنوان البريد الالكتروني خاطىء",
-    "AdvertisementLead_InvalidPhoneNumber": "رقم هاتف خاطىء"
+    "AdvertisementLead_InvalidPhoneNumber": "رقم هاتف خاطىء",
+    "AdvertisementsLeads": "المهتمين بالإعلانات",
+    "Menu:AdvertisementsLeads": "المهتمين بالإعلانات",
+    "AdvertisementLead.AdvertisementsLeads": "المهتمين بالإعلانات",
+    "Permission:AdvertisementsLeads": "عرض قائمة المهتمين بالإعلانات",
+    "Permission:AdvertisementsLeads.Create": "إضافة اهتمام جديد للإعلان",
+    "Permission:AdvertisementsLeads.Edit": "تعديل اهتمام بالإعلان",
+    "Permission:AdvertisementsLeads.Delete": "حذف اهتمام بالإعلان",
+    "AdvertisementName": "اسم الإعلان",
+    "LeadName": "اسم المهتم بالإعلان",
+    "EmailAddress": "عنوان البريد الإلكتروني للشخص",
+    "Notes": "ملاحظات",
+    "LeadAdditionTime": "التاريخ و الوقت"
   }
 }

@@ -122,6 +122,18 @@
     "EntertainmentUrl3": "Entertainment URL 3",
     "AdvertisementLead_EitherPhoneNumberOrEmailIsRequired": "Phone number or email is required",
     "AdvertisementLead_InvalidEmailAddress": "Invalid email address",
-    "AdvertisementLead_InvalidPhoneNumber": "Invalid phone number"
+    "AdvertisementLead_InvalidPhoneNumber": "Invalid phone number",
+    "AdvertisementsLeads": "Advertisements leads",
+    "Menu:AdvertisementsLeads": "Advertisements leads",
+    "AdvertisementLead.AdvertisementsLeads": "Advertisements leads",
+    "Permission:AdvertisementsLeads": "View advertisements leads",
+    "Permission:AdvertisementsLeads.Create": "Create advertisement lead",
+    "Permission:AdvertisementsLeads.Edit": "Edit advertisement lead",
+    "Permission:AdvertisementsLeads.Delete": "Delete advertisement lead",
+    "AdvertisementName": "Advertisement name",
+    "LeadName": "Lead name",
+    "EmailAddress": "Email address",
+    "Notes": "Notes",
+    "LeadAdditionTime": "Date and time"
   }
 }

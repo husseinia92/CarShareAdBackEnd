@@ -1,5 +1,7 @@
 ﻿using AutoMapper;
+using CarShareAd.AdvertisementLeads;
 using CarShareAd.Advertisements;
+using CarShareAd.AdvertisementsLeads;
 using CarShareAd.AdvertisementsSettings;
 using CarShareAd.Advertisers;
 using CarShareAd.Tablets;
@@ -36,5 +38,10 @@ public class CarShareAdApplicationAutoMapperProfile : Profile
         CreateMap<CreateUpdateTabletDto, Tablet>().Ignore(x => x.Advertisements);
         CreateMap<TabletSearchFilterDto, VehicleSearchFilterDto>();
         CreateMap<AdvertisementSetting, AdvertisementSettingDto>();
+        CreateMap<AdvertisementLead, AdvertisementLeadDto>()
+            .ForMember(d => d.AdvertisementName,
+            opt => opt.MapFrom(s => s.AdvertisementId.ToString()))
+            .ForMember(d => d.LeadAdditionTime,
+            opt => opt.MapFrom(s => s.CreationTime));
     }
 }
