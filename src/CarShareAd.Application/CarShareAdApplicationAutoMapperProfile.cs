@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using CarShareAd.Advertisements;
+using CarShareAd.AdvertisementsSettings;
 using CarShareAd.Advertisers;
 using CarShareAd.Tablets;
 using CarShareAd.Vehicles;
