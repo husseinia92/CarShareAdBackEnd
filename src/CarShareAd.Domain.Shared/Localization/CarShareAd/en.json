@@ -89,8 +89,7 @@
     "NewAdvertisement": "New Advertisement",
     "Duration": "Duration",
     "Price": "Price",
-    "EndDateStartDateValidation": "End Date must be greater or equal to Start Date"
-    "Permission:Tablets.Create": "Create tablet",
+    "EndDateStartDateValidation": "End Date must be greater or equal to Start Date",
     "Permission:AdvertisementsSettings": "View advertisements settings",
     "Permission:AdvertisementsSettings.Create": "Create advertisement setting",
     "Permission:AdvertisementsSettings.Edit": "Edit advertisement setting",
