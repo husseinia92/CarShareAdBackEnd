@@ -7,7 +7,6 @@ namespace CarShareAd.AdvertisementsLeads
 {
     public class AdvertisementLeadDto : AuditedEntityDto<Guid>
     {
-        public string AdvertisementName { get; set; }
         public string LeadName { get; set; }
         public string EmailAddress { get; set; }
         public string PhoneNumber { get; set; }

@@ -130,10 +130,13 @@
     "Permission:AdvertisementsLeads.Create": "إضافة اهتمام جديد للإعلان",
     "Permission:AdvertisementsLeads.Edit": "تعديل اهتمام بالإعلان",
     "Permission:AdvertisementsLeads.Delete": "حذف اهتمام بالإعلان",
-    "AdvertisementName": "اسم الإعلان",
     "LeadName": "اسم المهتم بالإعلان",
     "EmailAddress": "عنوان البريد الإلكتروني للشخص",
     "Notes": "ملاحظات",
-    "LeadAdditionTime": "التاريخ و الوقت"
+    "LeadAdditionTime": "التاريخ و الوقت",
+    "NoDataFound": "لا توجد بيانات متاحة في الجدول",
+    "AdvertisementId": "قائمة الإعلانات:",
+    "AllAdvertisementsSelectItem": "كل الإعلانات",
+    "CarShareAd:00005": "ليس لديك صلاحية"
   }
 }

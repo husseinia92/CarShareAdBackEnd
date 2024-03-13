@@ -130,10 +130,13 @@
     "Permission:AdvertisementsLeads.Create": "Create advertisement lead",
     "Permission:AdvertisementsLeads.Edit": "Edit advertisement lead",
     "Permission:AdvertisementsLeads.Delete": "Delete advertisement lead",
-    "AdvertisementName": "Advertisement name",
     "LeadName": "Lead name",
     "EmailAddress": "Email address",
     "Notes": "Notes",
-    "LeadAdditionTime": "Date and time"
+    "LeadAdditionTime": "Date and time",
+    "NoDataFound": "No matching records found",
+    "AdvertisementId": "Advertisements list:",
+    "AllAdvertisementsSelectItem": "All advertisements",
+    "CarShareAd:00005": "You are not authorized"
   }
 }

@@ -2,19 +2,16 @@
 using CarShareAd.Advertisements;
 using CarShareAd.Advertisers;
 using CarShareAd.Permissions;
-using CarShareAd.Tablets;
 using CarShareAd.Utilities;
-using CarShareAd.Vehicles;
 using Microsoft.AspNetCore.Authorization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading;
 using System.Threading.Tasks;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
 using Volo.Abp.Domain.Repositories;
+using Volo.Abp.Users;
 
 namespace CarShareAd.AdvertisementsLeads
 {
@@ -30,9 +27,12 @@ namespace CarShareAd.AdvertisementsLeads
     IAdvertisementLeadAppService
     {
         private readonly IRepository<Advertisement> _advertisementRepository;
+        private readonly ICurrentUser _currentUser;
+        private readonly IRepository<Advertiser> _advertiserRepository;
 
         public AdvertisementLeadAppService(IRepository<AdvertisementLead, Guid> repository,
-            IRepository<Advertisement> advertisementRepository) : base(repository)
+            IRepository<Advertisement> advertisementRepository, ICurrentUser currentUser,
+            IRepository<Advertiser> advertiserRepository) : base(repository)
         {
             GetPolicyName = CarShareAdPermissions.AdvertisementsLeads.Default;
             GetListPolicyName = CarShareAdPermissions.AdvertisementsLeads.Default;
@@ -40,65 +40,52 @@ namespace CarShareAd.AdvertisementsLeads
             DeletePolicyName = CarShareAdPermissions.AdvertisementsLeads.Delete;
             CreatePolicyName = CarShareAdPermissions.AdvertisementsLeads.Create;
             _advertisementRepository = advertisementRepository;
+            _currentUser = currentUser;
+            _advertiserRepository = advertiserRepository;
         }
 
         [Authorize(CarShareAdPermissions.AdvertisementsLeads.Default)]
         public override async Task<PagedResultDto<AdvertisementLeadDto>> GetListAsync(AdvertisementLeadSearchFilterDto input)
         {
             PagedResultDto<AdvertisementLeadDto> leadsDto = new();
-            List<Guid> advertiserAds = [];
-            List<string> adsNames = [];
-            if (input.IsFilteringByAdvertiser)
+            List<Guid> adsIds = [];
+            bool isAdmin = false;
+
+            if (!_currentUser.IsInRole("admin"))
             {
-                var advertisements = await _advertisementRepository
-                    .GetListAsync(e => e.AdvertiserId == input.AdvertiserId);
-                foreach (var advertisement in advertisements)
+                var advertiser = await _advertiserRepository
+                    .GetAsync(e => e.Email.ToLower() == _currentUser.UserName.ToLower());
+                if (advertiser == null || advertiser.Id != input.AdvertiserId)
                 {
-                    advertiserAds.Add(advertisement.Id);
+                    throw new NotAuthorizedException();
                 }
             }
-
-            var allAds = await _advertisementRepository.GetListAsync();
-            foreach (var advertisement in allAds)
+            else
             {
-                adsNames.Add(advertisement.Name.ToLower());
+                isAdmin = true;
             }
+
+            adsIds = (await _advertisementRepository
+                .GetListAsync(e => isAdmin || e.AdvertiserId == input.AdvertiserId))
+                .Select(ad => ad.Id)
+                .ToList();
 
             var queryable = await Repository.GetQueryableAsync();
             var query = queryable
-            .WhereIf(!string.IsNullOrWhiteSpace(input.Filter),
-            lead => lead.LeadName.ToLower().Contains(input.Filter.ToLower())
-            || lead.PhoneNumber.ToLower().Contains(input.Filter.ToLower())
-            || lead.EmailAddress.ToLower().Contains(input.Filter.ToLower())
-            || adsNames.Contains(input.Filter.ToLower()))
-            .WhereIf(input.IsFilteringByAdvertiser, lead => advertiserAds.Contains(input.AdvertisementId))
-            .WhereIf(input.IsFilteringByAdvertisement, lead => lead.AdvertisementId == input.AdvertisementId)
-            .OrderBy(tablet => input.Sorting ?? nameof(AdvertisementLead.CreationTime).ToLower())
-            .PageBy(input);
+                .WhereIf(!string.IsNullOrWhiteSpace(input.Filter),
+                    lead => lead.LeadName.ToLower().Contains(input.Filter.ToLower())
+                         || lead.PhoneNumber.ToLower().Contains(input.Filter.ToLower())
+                         || lead.EmailAddress.ToLower().Contains(input.Filter.ToLower()))
+                .WhereIf(input.IsFilteringByAdvertisement, lead => lead.AdvertisementId == input.AdvertisementId)
+                .WhereIf(input.IsFilteringByAdvertiser || isAdmin, lead => adsIds.Contains(lead.AdvertisementId))
+                .OrderBy(tablet => input.Sorting ?? nameof(AdvertisementLead.CreationTime).ToLower())
+                .PageBy(input);
+
 
             var count = await AsyncExecuter
                 .CountAsync(input.IsAnyFilterApplied ? queryable : query);
             var leadsList = await AsyncExecuter.ToListAsync(query);
-            var result = ObjectMapper.Map<List<AdvertisementLead>, List<AdvertisementLeadDto>>(leadsList);
-
-            var cts = new CancellationTokenSource();
-            ParallelOptions parallelOptions = new()
-            {
-                MaxDegreeOfParallelism = 1,
-                CancellationToken = cts.Token
-            };
-
-            await Parallel.ForEachAsync(result, parallelOptions, async (leadDto, ct) =>
-            {
-                var ad = await _advertisementRepository
-                    .FirstOrDefaultAsync(e => e.Id == Guid.Parse(leadDto.AdvertisementName));
-                if (ad != null)
-                {
-                    leadDto.AdvertisementName = ad.Name;
-                }
-            });
-
-            leadsDto.Items = result;
+            leadsDto.Items = ObjectMapper.Map<List<AdvertisementLead>, List<AdvertisementLeadDto>>(leadsList);
             leadsDto.TotalCount = count;
 
             List<AdvertisementLeadDto> orderedLeads = [];

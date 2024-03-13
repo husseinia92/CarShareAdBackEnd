@@ -21,7 +21,16 @@
     <abp-card-header>
         <h2>@L["AdvertisementsLeads"]</h2>
     </abp-card-header>
+    <abp-input asp-for="AdvertiserId" />
+    <br />
+    <abp-select asp-for="@Model.AdvertisementId" abp-id-name="AdvertisementId" size="Medium" asp-items="@Model.Advertisements" />
     <abp-card-body>
         <abp-table striped-rows="true" id="AdvertisementsLeadsTable"></abp-table>
     </abp-card-body>
 </abp-card>
+
+<style>
+    .form-label {
+        font-weight:bold
+    }
+</style>

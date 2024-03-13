@@ -39,8 +39,6 @@ public class CarShareAdApplicationAutoMapperProfile : Profile
         CreateMap<TabletSearchFilterDto, VehicleSearchFilterDto>();
         CreateMap<AdvertisementSetting, AdvertisementSettingDto>();
         CreateMap<AdvertisementLead, AdvertisementLeadDto>()
-            .ForMember(d => d.AdvertisementName,
-            opt => opt.MapFrom(s => s.AdvertisementId.ToString()))
             .ForMember(d => d.LeadAdditionTime,
             opt => opt.MapFrom(s => s.CreationTime));
     }

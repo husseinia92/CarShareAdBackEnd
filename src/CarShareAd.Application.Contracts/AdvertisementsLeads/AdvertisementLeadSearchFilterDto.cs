@@ -7,8 +7,8 @@ namespace CarShareAd.AdvertisementsLeads
 {
     public class AdvertisementLeadSearchFilterDto : PagedAndSortedResultRequestDto
     {
-        public Guid AdvertisementId { get; set; }
         public Guid AdvertiserId { get; set; }
+        public Guid AdvertisementId { get; set; }
         public string? Filter { get; set; }
         public bool IsFilteringByAdvertiser
         {
@@ -28,7 +28,7 @@ namespace CarShareAd.AdvertisementsLeads
         {
             get
             {
-                return IsFilteringByAdvertiser || IsFilteringByAdvertisement || !string.IsNullOrWhiteSpace(Filter); 
+                return IsFilteringByAdvertisement || IsFilteringByAdvertiser || !string.IsNullOrWhiteSpace(Filter); 
             }
         }
     }
