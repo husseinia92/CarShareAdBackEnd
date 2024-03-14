@@ -71,17 +71,17 @@ namespace CarShareAd.Vehicles
         [Authorize(CarShareAdPermissions.Vehicles.Create)]
         public override async Task<VehicleDto> CreateAsync(CreateUpdateVehicleDto input)
         {
-            int nextUniqueNumber = 1;
-            var queryable = await base.Repository.GetQueryableAsync();
-            var query = queryable.OrderByDescending(vehicle => vehicle.UniqueNumber);
-            var recentVehicle = await AsyncExecuter.FirstAsync(query);
-            if (recentVehicle != null)
-                nextUniqueNumber = recentVehicle.UniqueNumber + 1;
+            //int nextUniqueNumber = 1;
+            //var queryable = await base.Repository.GetQueryableAsync();
+            //var query = queryable.OrderByDescending(vehicle => vehicle.UniqueNumber);
+            //var recentVehicle = await AsyncExecuter.FirstAsync(query);
+            //if (recentVehicle != null)
+            //    nextUniqueNumber = recentVehicle.UniqueNumber + 1;
 
             var vehicle = ObjectMapper.Map<CreateUpdateVehicleDto, Vehicle>(input);
             vehicle.CreationTime = DateTime.Now;
             vehicle.Status = DriverStatus.Active;
-            vehicle.UniqueNumber = nextUniqueNumber;
+            //vehicle.UniqueNumber = nextUniqueNumber;
             await Repository.InsertAsync(vehicle);
             return ObjectMapper.Map<Vehicle, VehicleDto>(vehicle);
         }
