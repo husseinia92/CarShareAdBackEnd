@@ -109,6 +109,7 @@ public class CarShareAdDbContext :
         {
             b.ToTable(CarShareAdConsts.DbTablePrefix + "Vehicles", CarShareAdConsts.DbSchema);
             b.ConfigureByConvention(); //auto configure for the base class props
+            b.Property(e => e.UniqueNumber).ValueGeneratedOnAdd();
             b.HasMany(s => s.Tablets).WithOne().HasForeignKey(f => f.VehicleId).OnDelete(DeleteBehavior.NoAction);
             b.HasOne(s => s.VehicleGeolocation).WithOne().HasForeignKey<VehicleGeolocation>(f => f.VehicleId).OnDelete(DeleteBehavior.NoAction);
         });
