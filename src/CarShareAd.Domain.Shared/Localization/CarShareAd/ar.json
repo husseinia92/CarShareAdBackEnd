@@ -135,8 +135,12 @@
     "Notes": "ملاحظات",
     "LeadAdditionTime": "التاريخ و الوقت",
     "NoDataFound": "لا توجد بيانات متاحة في الجدول",
-    "AdvertisementId": "قائمة الإعلانات:",
+    "AdvertisementId": "اختر من إعلاناتك",
     "AllAdvertisementsSelectItem": "كل الإعلانات",
-    "CarShareAd:00005": "ليس لديك صلاحية"
+    "CarShareAd:00005": "ليس لديك صلاحية",
+    "NoAdvertisementsSelectItem": "لا توجد إعلانات حتى الآن",
+    "CarShareAd:00006": "يجب أن يكون تاريخ نهاية البحث أكبر من تاريخ بدء البحث",
+    "LeadStartDate": "تاريخ بدء البحث",
+    "LeadEndDate": "تاريخ نهاية البحث"
   }
 }

@@ -10,6 +10,8 @@ namespace CarShareAd.AdvertisementsLeads
         public Guid AdvertiserId { get; set; }
         public Guid AdvertisementId { get; set; }
         public string? Filter { get; set; }
+        public DateTime? StartDate { get; set; }
+        public DateTime? EndDate { get; set; }
         public bool IsFilteringByAdvertiser
         {
             get
@@ -28,7 +30,21 @@ namespace CarShareAd.AdvertisementsLeads
         {
             get
             {
-                return IsFilteringByAdvertisement || IsFilteringByAdvertiser || !string.IsNullOrWhiteSpace(Filter); 
+                return IsFilteringByAdvertisement || IsFilteringByAdvertiser || IsFilteringByStartDate || IsFilteringByEndDate || !string.IsNullOrWhiteSpace(Filter); 
+            }
+        }
+        public bool IsFilteringByStartDate
+        {
+            get
+            {
+                return StartDate != null && StartDate != DateTime.MinValue && StartDate != DateTime.MaxValue;
+            }
+        }
+        public bool IsFilteringByEndDate
+        {
+            get
+            {
+                return EndDate != null && EndDate != DateTime.MinValue && EndDate != DateTime.MaxValue;
             }
         }
     }

@@ -4,7 +4,9 @@
         return {
             filter: $("input[name='Search']").val(),
             advertisementId: $("#AdvertisementId").val(),
-            advertiserId: $("#AdvertiserId").val() 
+            advertiserId: $("#AdvertiserId").val(),
+            startDate: $("#StartDate").val(),
+            endDate: $("#EndDate").val()
         };
     };
     function updateEmptyTableMessage(customMessage) {
@@ -59,6 +61,14 @@
         });
 
         $("select[name='AdvertisementId']").change(function () {
+            dataTable.ajax.reload();
+        });
+
+        $("#StartDate").change(function () {
+            dataTable.ajax.reload();
+        });
+
+        $("#EndDate").change(function () {
             dataTable.ajax.reload();
         });
     }

@@ -11,7 +11,6 @@
     PageLayout.Content.MenuItemName = "AdvertisementsLeads";
     PageLayout.Content.Title = L["AdvertisementsLeads"].Value;
 }
-@inject IAuthorizationService AuthorizationService
 @section scripts
 {
     <abp-script src="/Pages/AdvertisementsLeads/Index.js" />
@@ -22,15 +21,20 @@
         <h2>@L["AdvertisementsLeads"]</h2>
     </abp-card-header>
     <abp-input asp-for="AdvertiserId" />
-    <br />
-    <abp-select asp-for="@Model.AdvertisementId" abp-id-name="AdvertisementId" size="Medium" asp-items="@Model.Advertisements" />
+    <div class="row">
+        <div class="col-md-4">
+            <abp-select asp-for="@Model.AdvertisementId" abp-id-name="AdvertisementId" asp-items="@Model.Advertisements" />
+        </div>
+        <div class="col-md-4">
+            <abp-date-picker id="StartDate" date-format="MM/DD/YYYY" asp-for="@Model.LeadStartDate" label="@L["LeadStartDate"].Value" />
+        </div>
+        <div class="col-md-4">
+            <abp-date-picker id="EndDate" date-format="MM/DD/YYYY" asp-for="@Model.LeadEndDate" label="@L["LeadEndDate"].Value" />
+        </div>
+    </div>
     <abp-card-body>
         <abp-table striped-rows="true" id="AdvertisementsLeadsTable"></abp-table>
     </abp-card-body>
 </abp-card>
 
-<style>
-    .form-label {
-        font-weight:bold
-    }
-</style>
+

@@ -7,6 +7,8 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Localization;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Volo.Abp.Domain.Repositories;
@@ -22,6 +24,10 @@ namespace CarShareAd.Web.Pages.AdvertisementsLeads
         [HiddenInput]
         [BindProperty(SupportsGet = true)]
         public Guid AdvertiserId { get; set; }
+        [DataType(DataType.DateTime)]
+        public DateTime LeadStartDate { get; set; }
+        [DataType(DataType.DateTime)]
+        public DateTime LeadEndDate { get; set; }
         private readonly ICurrentUser _currentUser;
         private readonly IRepository<Advertiser> _advertiserRepository;
         private readonly IRepository<Advertisement> _advertisementRepository;
@@ -52,7 +58,7 @@ namespace CarShareAd.Web.Pages.AdvertisementsLeads
                 advertisements = await _advertisementRepository
                     .GetListAsync(e => e.AdvertiserId == advertiser.Id && !e.IsDeleted);
             }
-           
+
             var cts = new CancellationTokenSource();
             ParallelOptions parallelOptions = new()
             {
@@ -60,10 +66,13 @@ namespace CarShareAd.Web.Pages.AdvertisementsLeads
                 CancellationToken = cts.Token
             };
 
-            Advertisements.Add(new SelectListItem() { 
+            Advertisements.Add(new SelectListItem()
+            {
                 Value = Guid.Empty.ToString(),
                 Selected = true,
-                Text = _stringLocalizer.GetString("AllAdvertisementsSelectItem")
+                Text = advertisements.Count > 0
+                    ? _stringLocalizer.GetString("AllAdvertisementsSelectItem")
+                    : _stringLocalizer.GetString("NoAdvertisementsSelectItem")
             });
             await Parallel.ForEachAsync(advertisements, parallelOptions, async (advertisement, ct) =>
             {

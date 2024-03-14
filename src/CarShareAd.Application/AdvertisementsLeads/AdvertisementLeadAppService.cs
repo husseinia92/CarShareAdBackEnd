@@ -51,6 +51,14 @@ namespace CarShareAd.AdvertisementsLeads
             List<Guid> adsIds = [];
             bool isAdmin = false;
 
+            if (input.IsFilteringByEndDate && input.IsFilteringByStartDate)
+            {
+                if (input.StartDate > input.EndDate)
+                {
+                    throw new WrongEndDateException();
+                }
+            }
+
             if (!_currentUser.IsInRole("admin"))
             {
                 var advertiser = await _advertiserRepository
@@ -78,9 +86,10 @@ namespace CarShareAd.AdvertisementsLeads
                          || lead.EmailAddress.ToLower().Contains(input.Filter.ToLower()))
                 .WhereIf(input.IsFilteringByAdvertisement, lead => lead.AdvertisementId == input.AdvertisementId)
                 .WhereIf(input.IsFilteringByAdvertiser || isAdmin, lead => adsIds.Contains(lead.AdvertisementId))
+                .WhereIf(input.IsFilteringByStartDate, lead => lead.CreationTime >=  input.StartDate)
+                .WhereIf(input.IsFilteringByEndDate, lead => lead.CreationTime <= input.EndDate.GetValueOrDefault().AddDays(1).AddSeconds(-1))
                 .OrderBy(tablet => input.Sorting ?? nameof(AdvertisementLead.CreationTime).ToLower())
                 .PageBy(input);
-
 
             var count = await AsyncExecuter
                 .CountAsync(input.IsAnyFilterApplied ? queryable : query);

@@ -101,12 +101,12 @@
     });
 
     createModal.onResult(function () {
-        abp.notify.info(l('SuccessfullyAdded'));
+        abp.notify.success(l('SuccessfullyAdded'));
         dataTable.ajax.reload();
     });
 
     editModal.onResult(function () {
-        abp.notify.info(l('SuccessfullyEdited'));
+        abp.notify.success(l('SuccessfullyEdited'));
         dataTable.ajax.reload();
     });
 

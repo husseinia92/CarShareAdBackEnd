@@ -135,8 +135,12 @@
     "Notes": "Notes",
     "LeadAdditionTime": "Date and time",
     "NoDataFound": "No matching records found",
-    "AdvertisementId": "Advertisements list:",
+    "AdvertisementId": "Choose from your advertisements",
     "AllAdvertisementsSelectItem": "All advertisements",
-    "CarShareAd:00005": "You are not authorized"
+    "CarShareAd:00005": "You are not authorized",
+    "NoAdvertisementsSelectItem": "No advertisements yet",
+    "CarShareAd:00006": "End date must be greater than start date",
+    "LeadStartDate": "Lead start date",
+    "LeadEndDate": "Lead end date"
   }
 }
