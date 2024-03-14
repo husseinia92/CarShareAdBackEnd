@@ -6,6 +6,7 @@ using CarShareAd.AdvertisementsSettings;
 using CarShareAd.Advertisers;
 using CarShareAd.Tablets;
 using CarShareAd.Vehicles;
+using System;
 using System.Linq;
 using Volo.Abp.AutoMapper;
 
@@ -41,5 +42,9 @@ public class CarShareAdApplicationAutoMapperProfile : Profile
         CreateMap<AdvertisementLead, AdvertisementLeadDto>()
             .ForMember(d => d.LeadAdditionTime,
             opt => opt.MapFrom(s => s.CreationTime));
+        CreateMap<AdvertisementSetting, AdvertisementSettingMobileDto>()
+            .Ignore(e => e.NewsFeedUrls)
+            .Ignore(e => e.WeatherUrls)
+            .Ignore(e => e.EntertainmentUrls);
     }
 }
