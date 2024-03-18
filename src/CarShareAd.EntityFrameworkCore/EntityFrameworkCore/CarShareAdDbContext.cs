@@ -4,6 +4,7 @@ using CarShareAd.Advertisements;
 using CarShareAd.AdvertisementsSettings;
 using CarShareAd.Advertisers;
 using CarShareAd.Tablets;
+using CarShareAd.TabletsHealth;
 using CarShareAd.VehicleGeolocations;
 using CarShareAd.Vehicles;
 using Microsoft.EntityFrameworkCore;
@@ -67,7 +68,8 @@ public class CarShareAdDbContext :
     public DbSet<VehicleGeolocation> VehicleGeolocations { get; set; }
     public DbSet<AdvertisementCount> AdvertisementCounts { get; set; }
     public DbSet<AdvertisementSetting> AdvertisementsSettings { get; set; }
-    public DbSet<Advertiser> Advertisers { get; set; }  // //
+    public DbSet<Advertiser> Advertisers { get; set; }
+    public DbSet<TabletHealth> TabletsHealth { get; set; }
     #endregion
 
     public CarShareAdDbContext(DbContextOptions<CarShareAdDbContext> options)
@@ -135,6 +137,11 @@ public class CarShareAdDbContext :
         builder.Entity<AdvertisementCount>(b =>
         {
             b.ToTable(CarShareAdConsts.DbTablePrefix + "AdvertisementCounts", CarShareAdConsts.DbSchema);
+            b.ConfigureByConvention(); //auto configure for the base class props
+        });
+        builder.Entity<TabletHealth>(b =>
+        {
+            b.ToTable(CarShareAdConsts.DbTablePrefix + "TabletsHealth", CarShareAdConsts.DbSchema);
             b.ConfigureByConvention(); //auto configure for the base class props
         });
     }

@@ -16,10 +16,10 @@ namespace CarShareAd.Advertisements
     {
         protected readonly IRepository<Advertisement, Guid> _repository;
         protected readonly IRepository<Tablet, Guid> _tabletRepository;
-        private readonly IBlobContainer _blobContainer;
+        private readonly IBlobContainer<AdvertisementContainer> _blobContainer;
         public AdvertisementMobileAppService(IRepository<Advertisement, Guid> repository,
                                              IRepository<Tablet, Guid> tabletRepository,
-                                             IBlobContainer blobContainer)
+                                             IBlobContainer<AdvertisementContainer> blobContainer)
         {
             _repository = repository;
             _tabletRepository = tabletRepository;
@@ -41,7 +41,7 @@ namespace CarShareAd.Advertisements
         public async Task<DownloadAdvertisementDto> Download(Guid id)
         {
             var advertisement = await _repository.GetAsync(id);
-            var blobName = string.Concat(advertisement.Id, "_advertisiment", Path.GetExtension(advertisement.FileName)).ToString();
+            var blobName = string.Concat(advertisement.Id, "_advertisement", Path.GetExtension(advertisement.FileName)).ToString();
             var stream = await _blobContainer.GetAsync(blobName);
             return new DownloadAdvertisementDto()
             {
@@ -49,5 +49,6 @@ namespace CarShareAd.Advertisements
                 FileName = advertisement.FileName
             };
         }
+        
     }
 }
