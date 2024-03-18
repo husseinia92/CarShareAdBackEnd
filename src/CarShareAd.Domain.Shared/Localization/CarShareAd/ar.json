@@ -141,6 +141,7 @@
     "NoAdvertisementsSelectItem": "لا توجد إعلانات حتى الآن",
     "CarShareAd:00006": "يجب أن يكون تاريخ نهاية البحث أكبر من تاريخ بدء البحث",
     "LeadStartDate": "تاريخ بدء البحث",
-    "LeadEndDate": "تاريخ نهاية البحث"
+    "LeadEndDate": "تاريخ نهاية البحث",
+    "DurationBetweenAdvertisementSettingSyncInSeconds": "المدة بين مزامنة إعدادات الإعلانات بالثواني"
   }
 }

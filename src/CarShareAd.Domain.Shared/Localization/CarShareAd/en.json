@@ -141,6 +141,7 @@
     "NoAdvertisementsSelectItem": "No advertisements yet",
     "CarShareAd:00006": "End date must be greater than start date",
     "LeadStartDate": "Lead start date",
-    "LeadEndDate": "Lead end date"
+    "LeadEndDate": "Lead end date",
+    "DurationBetweenAdvertisementSettingSyncInSeconds": "Duration between advertisements settings sync in seconds"
   }
 }

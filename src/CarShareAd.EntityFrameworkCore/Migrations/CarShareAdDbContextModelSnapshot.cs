@@ -293,6 +293,9 @@ namespace CarShareAd.Migrations
                         .HasColumnType("datetime2")
                         .HasColumnName("DeletionTime");
 
+                    b.Property<int>("DurationBetweenAdvertisementSettingSyncInSeconds")
+                        .HasColumnType("int");
+
                     b.Property<int>("DurationBetweenAdvertisementsDisplayStatisticsUpdateInSeconds")
                         .HasColumnType("int");
 
@@ -625,7 +628,10 @@ namespace CarShareAd.Migrations
                         .HasColumnType("int");
 
                     b.Property<int>("UniqueNumber")
+                        .ValueGeneratedOnAdd()
                         .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UniqueNumber"));
 
                     b.Property<DateTime>("WorkingEndDate")
                         .HasColumnType("datetime2");
