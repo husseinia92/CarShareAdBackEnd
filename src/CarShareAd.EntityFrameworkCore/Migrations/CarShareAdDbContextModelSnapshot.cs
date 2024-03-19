@@ -263,6 +263,11 @@ namespace CarShareAd.Migrations
                     b.Property<string>("VoucherFileName")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("VoucherScanCount")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(0);
+
                     b.HasKey("Id");
 
                     b.ToTable("Advertisements", (string)null);
