@@ -27,13 +27,14 @@ namespace CarShareAd.Advertisements
     {
         private readonly IBlobContainer<AdvertisementContainer> _blobContainer;
         private readonly IUnitOfWorkManager _unitOfWorkManager;
-        public AdvertisementAppService(IRepository<Advertisement, Guid> repository, IBlobContainer<AdvertisementContainer> blobContainer, IUnitOfWorkManager unitOfWorkManager)
+        
         private readonly IRepository<Advertisement, Guid> _repository;
 
-        public AdvertisementAppService(IRepository<Advertisement, Guid> repository) 
+        public AdvertisementAppService(IRepository<Advertisement, Guid> repository, IBlobContainer<AdvertisementContainer> blobContainer, IUnitOfWorkManager unitOfWorkManager)
             : base(repository)
         {
-
+            _blobContainer = blobContainer;
+            _unitOfWorkManager = unitOfWorkManager;
             _repository = repository;
         }
 
@@ -55,8 +56,7 @@ namespace CarShareAd.Advertisements
                 TotalCount = totalCount,
                 Items = ObjectMapper.Map<List<Advertisement>, List<AdvertisementDto>>(ads)
             };
-            _blobContainer = blobContainer;
-            _unitOfWorkManager = unitOfWorkManager;
+           
         }
 
         [AllowAnonymous]
