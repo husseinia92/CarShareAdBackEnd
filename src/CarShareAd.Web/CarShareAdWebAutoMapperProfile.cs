@@ -5,6 +5,7 @@ using CarShareAd.Tablets;
 using static CarShareAd.Web.Pages.Tablets.EditModalModel;
 using static CarShareAd.Web.Pages.Vehicles.EditModalModel;
 using CarShareAd.AdvertisementsSettings;
+using CarShareAd.Advertisements;
 
 namespace CarShareAd.Web;
 
@@ -14,6 +15,8 @@ public class CarShareAdWebAutoMapperProfile : Profile
     {
         //Define your AutoMapper configuration here for the Web project.
         CreateMap<AdvertiserDto, CreateUpdateAdvertiserDto>();
+        CreateMap<AdvertisementDto, CreateAdvertisementDto>();
+        CreateMap<AdvertisementDto, UpdateAdvertisementDto>();
         CreateMap<VehicleDto, CreateUpdateVehicleDto>();
         CreateMap<TabletDto, CreateUpdateTabletDto>();
         CreateMap<TabletDto, UpdateTabletDtoViewModel>().ForMember(dest => dest.Vehicle,

@@ -77,7 +77,7 @@
             <abp-input asp-for="Advertisement.EnableVoucher" id="enableVoucherCheckbox" onchange="toggleEnableVoucherVisibility()" label="@L["EnableVoucher"].Value" />
 
             <div id="enableVoucherFileWrapper" style="display:none;">
-                <abp-input asp-for="Advertisement.VoucherFile" label="@L["VoucherFile"].Value" />
+                <abp-input asp-for="Advertisement.VoucherFile" label="@L["VoucherFile"].Value" required-symbol=false />
             </div>
 
             <abp-input asp-for="Advertisement.Price" label="@L["Price"].Value" />

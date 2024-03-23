@@ -116,7 +116,7 @@ public class CarShareAdWebModule : AbpModule
         ConfigureAutoApiControllers();
         ConfigureSwaggerServices(context.Services);
         ConfigurePages(configuration);
-        
+
     }
 
     private void ConfigureAuthentication(ServiceConfigurationContext context)

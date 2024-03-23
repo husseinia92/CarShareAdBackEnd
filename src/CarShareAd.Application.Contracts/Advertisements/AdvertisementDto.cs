@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using CarShareAd.Advertisers;
 using CarShareAd.Enums;
+using Microsoft.AspNetCore.Http;
 using Volo.Abp.Application.Dtos;
 
 namespace CarShareAd.Advertisements
@@ -8,6 +10,7 @@ namespace CarShareAd.Advertisements
     public class AdvertisementDto : AuditedEntityDto<Guid>
     {
         public AdvertismentType AdvertismentType { get; set; }
+        public AdvertiserDto Advertiser { get; set; }
         public int Duration { get; set; }
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
@@ -15,8 +18,8 @@ namespace CarShareAd.Advertisements
         public Guid AdvertiserId { get; set; }
         public bool EnableLeadForm { get; set; }
         public string? EnableLeadFormEmail { get; set; }
-        public string Url { get; set; }
         public bool EnableVoucher { get; set; }
         public string Name { get; set; }
+        public string FileName { get; set; }
     }
 }

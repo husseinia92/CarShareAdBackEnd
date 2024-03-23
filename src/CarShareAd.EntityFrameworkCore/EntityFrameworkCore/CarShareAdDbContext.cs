@@ -97,7 +97,7 @@ public class CarShareAdDbContext :
         {
             b.ToTable(CarShareAdConsts.DbTablePrefix + "Advertisements", CarShareAdConsts.DbSchema);
             b.HasMany(s => s.AdvertisementLeads).WithOne().HasForeignKey(x => x.AdvertisementId).OnDelete(DeleteBehavior.NoAction);
-
+            b.HasOne(s => s.Advertiser);
             b.ConfigureByConvention(); //auto configure for the base class props
         });
         builder.Entity<AdvertisementLead>(b =>

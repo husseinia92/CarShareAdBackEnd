@@ -141,6 +141,15 @@
     "NoAdvertisementsSelectItem": "لا توجد إعلانات حتى الآن",
     "CarShareAd:00006": "يجب أن يكون تاريخ نهاية البحث أكبر من تاريخ بدء البحث",
     "LeadStartDate": "تاريخ بدء البحث",
-    "LeadEndDate": "تاريخ نهاية البحث"
+    "LeadEndDate": "تاريخ نهاية البحث",
+    "EnableLeadForm": "تفعيل نموذج العميل المحتمل ",
+    "LeadFormEmail": "بريد إستقبال النماذج",
+    "AdvertisementFile": "ملف الإعلان",
+    "EnableVoucher": "تفعيل كوبونات الخصم",
+    "VoucherFile": "كوبون الخصم",
+    "Enum:AdvertisementTypes.1": "صورة",
+    "Enum:AdvertisementTypes.2": "فيديو",
+    "AdvertisementDeletionConfirmationMessage": "هل أنت متأكد من حذف الإعلان '{0}'؟",
+    "StartDateValidation": "تاريخ البداية لا يمكن أن يكون تاريخ مستقبلي"
   }
 }

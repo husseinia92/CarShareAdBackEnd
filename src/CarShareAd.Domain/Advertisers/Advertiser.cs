@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CarShareAd.Advertisements;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
@@ -19,10 +20,5 @@ namespace CarShareAd.Advertisers
         public string Address { get; set; }
         [AllowNull]
         public ICollection<IdentityUser>? Users { get; set; }
-
-
-        
-
-
     }
 }

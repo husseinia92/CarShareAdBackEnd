@@ -35,7 +35,7 @@ namespace CarShareAd.Vehicles
                     DriverPhoneNumber = "0795020121",
                     PlateNumber = "36-63952",
                     Status = Enums.DriverStatus.Active,
-                    UniqueNumber = 1,
+                    //UniqueNumber = 1,
                     WorkingStartDate = DateTime.Now,
                     DriverAppUserName = "user1",
                     TabletsCount = 1
@@ -57,7 +57,7 @@ namespace CarShareAd.Vehicles
                    DriverPhoneNumber = "0795020121",
                    PlateNumber = "36-63952",
                    Status = Enums.DriverStatus.Active,
-                   UniqueNumber = 2,
+                   //UniqueNumber = 2,
                    WorkingStartDate = DateTime.Now,
                    DriverAppUserName = "user2",
                    TabletsCount = 0

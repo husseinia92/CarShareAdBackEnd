@@ -33,6 +33,11 @@ public class CarShareAdApplicationAutoMapperProfile : Profile
         CreateMap<CreateAdvertisementDto, Advertisement>()
             .Ignore(x => x.Tablets)
             .Ignore(x => x.AdvertisementLeads);
+        
+        CreateMap<UpdateAdvertisementDto, Advertisement>()
+            .Ignore(x => x.Tablets)
+            .Ignore(x => x.AdvertisementLeads);
+        
 
         CreateMap<Tablet, TabletDto>()
                         .ForMember(dest => dest.DriverName, opt => opt.MapFrom(src => src.VehicleId));

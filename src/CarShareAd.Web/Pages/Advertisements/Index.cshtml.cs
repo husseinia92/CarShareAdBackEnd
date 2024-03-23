@@ -7,6 +7,7 @@ namespace CarShareAd.Web.Pages.Advertisements
     {
         public void OnGet()
         {
+		
         }
     }
 }

@@ -141,6 +141,17 @@
     "NoAdvertisementsSelectItem": "No advertisements yet",
     "CarShareAd:00006": "End date must be greater than start date",
     "LeadStartDate": "Lead start date",
-    "LeadEndDate": "Lead end date"
+    "LeadEndDate": "Lead end date",
+    "EnableLeadForm": "Enable Lead Form",
+    "LeadFormEmail": "Lead Form Email",
+    "AdvertisementFile": "Advertisement file",
+    "EnableVoucher": "Enable Voucher",
+    "VoucherFile": "Voucher File",
+    "Enum:AdvertisementTypes.1": "Image",
+    "Enum:AdvertisementTypes.2": "Video",
+    "AdvertisementDeletionConfirmationMessage": "Are you sure to delete the advertisement '{0}'?",
+    "StartDateValidation": "Start Date cannot be set to a future date"
+
+
   }
 }

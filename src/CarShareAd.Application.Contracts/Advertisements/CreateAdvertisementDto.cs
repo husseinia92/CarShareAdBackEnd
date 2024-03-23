@@ -16,7 +16,7 @@ namespace CarShareAd.Advertisements
         public string Name { get; set; }
 
         [Required]
-        public int? Duration { get; set; }
+        public int Duration { get; set; }
 
         [Required]
         [DataType(DataType.DateTime)]
@@ -44,9 +44,8 @@ namespace CarShareAd.Advertisements
         [Display(Name = "{AdvertisementFile}")]
         public IFormFile AdvertisementFile { get; set; }
 
-        [Required]
         [Display(Name = "{VoucherFile}")]
-        public IFormFile VoucherFile { get; set; }
+        public IFormFile? VoucherFile { get; set; }
 
         [Required]
         public bool EnableVoucher { get; set; } = false;

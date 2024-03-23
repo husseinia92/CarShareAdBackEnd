@@ -1,19 +1,17 @@
 ﻿using CarShareAd.AdvertisementLeads;
+using CarShareAd.Advertisers;
 using CarShareAd.Enums;
 using CarShareAd.Tablets;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations.Schema;
 using Volo.Abp.Domain.Entities.Auditing;
 
 namespace CarShareAd.Advertisements
 {
     public class Advertisement : FullAuditedAggregateRoot<Guid>
     {
-        public AdvertismentType AdvertismentType { get; set; }
+        public AdvertismentType AdvertismentType { get; set; }  
         public int Duration { get; set; }
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
@@ -24,6 +22,10 @@ namespace CarShareAd.Advertisements
         public bool EnableVoucher { get; set; }
         public string Name { get; set; }
         public string FileName { get; set; }
+
+        [ForeignKey("AdvertiserId")]
+        public Advertiser Advertiser { get; set; }
+
         public ICollection<AdvertisementLead> AdvertisementLeads { get; set; }
         public ICollection<Tablet> Tablets { get; set; }
     }

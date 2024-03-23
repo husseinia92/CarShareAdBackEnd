@@ -23,6 +23,10 @@
                     }
                 },
                 {
+                    title: l('AdvertiserName'),
+                    data: "advertiser.name"
+                },
+                {
                     title: l('Duration'),
                     data: "duration",
                 },
@@ -51,14 +55,6 @@
                     data: "price"
                 },
                 {
-                    title: l('AdvertiserId'),
-                    data: "advertiserId"
-                },
-                {
-                    title: l('Url'),
-                    data: "url"
-                },
-                {
                     title: l('Actions'),
                     rowAction: {
                         items:
@@ -74,10 +70,10 @@
                                     text: l('Delete'),
                                     visible: abp.auth.isGranted('CarShareAd.Advertisements.Delete'),
                                     confirmMessage: function (data) {
-                                        return l('VehicleDeletionConfirmationMessage', data.record.driverName);
+                                        return l('AdvertisementDeletionConfirmationMessage', data.record.name);
                                     },
                                     action: function (data) {
-                                        carShareAd.vehicles.vehicle
+                                        carShareAd.advertisements.advertisement
                                             .delete(data.record.id)
                                             .then(function () {
                                                 abp.notify.info(l('SuccessfullyDeleted'));

@@ -8,7 +8,7 @@ namespace CarShareAd.Advertisements
         AdvertisementDto,
         Guid,
         PagedAndSortedResultRequestDto,
-        CreateAdvertisementDto>
+        CreateAdvertisementDto, UpdateAdvertisementDto>
     {
     }
 }
