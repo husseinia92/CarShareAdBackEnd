@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.AspNetCore.Http;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
@@ -19,5 +20,6 @@ namespace CarShareAd.Advertisers
         public string? LineOfBusiness { get; set; }
         [Required]
         public string? Address { get; set; }
+        public IFormFile? Logo { get; set; }
     }
 }

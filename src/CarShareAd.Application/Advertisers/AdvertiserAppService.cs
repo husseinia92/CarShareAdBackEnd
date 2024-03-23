@@ -1,5 +1,7 @@
-﻿using CarShareAd.Emailing;
+﻿using CarShareAd.Advertisements;
+using CarShareAd.Emailing;
 using CarShareAd.Permissions;
+using CarShareAd.Utilities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
@@ -8,12 +10,14 @@ using Microsoft.Extensions.Options;
 using PasswordGenerator;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Linq.Dynamic.Core;
 using System.Text;
 using System.Threading.Tasks;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
+using Volo.Abp.BlobStoring;
 using Volo.Abp.Data;
 using Volo.Abp.Domain.Repositories;
 using Volo.Abp.Emailing;
@@ -26,12 +30,12 @@ namespace CarShareAd.Advertisers
     [Authorize(CarShareAdPermissions.Advertisers.Default)]
     public class AdvertiserAppService :
         CrudAppService<
-            Advertiser, //The Book entity
-            AdvertiserDto, //Used to show books
-            Guid, //Primary key of the book entity
-            PagedAndSortedResultRequestDto, //Used for paging/sorting
-            CreateUpdateAdvertiserDto>, //Used to create/update a book
-        IAdvertiserAppService //implement the IBookAppService
+            Advertiser, 
+            AdvertiserDto, 
+            Guid,
+            AdvertiserSearchFilterDto, 
+            CreateUpdateAdvertiserDto>, 
+        IAdvertiserAppService 
 
     {
         private readonly IEmailSender _emailSender;
@@ -39,12 +43,14 @@ namespace CarShareAd.Advertisers
         protected IOptions<IdentityOptions> IdentityOptions { get; }
         private readonly ITemplateRenderer _templateRenderer;
         private readonly IConfiguration _configuration;
+        private readonly IBlobContainer<AdvertiserContainer> _blobContainer;
         public AdvertiserAppService(IRepository<Advertiser, Guid> repository,
                                     IEmailSender emailSender,
                                     IdentityUserManager identityUserManager,
                                     IOptions<IdentityOptions> identityOptions,
                                     ITemplateRenderer templateRenderer,
-                                    IConfiguration configuration) : base(repository)
+                                    IConfiguration configuration,
+                                    IBlobContainer<AdvertiserContainer> blobContainer) : base(repository)
         {
             GetPolicyName = CarShareAdPermissions.Advertisers.Default;
             GetListPolicyName = CarShareAdPermissions.Advertisers.Default;
@@ -56,10 +62,22 @@ namespace CarShareAd.Advertisers
             IdentityOptions = identityOptions;
             _templateRenderer = templateRenderer;
             _configuration = configuration;
+            _blobContainer = blobContainer;
         }
         public override async Task<AdvertiserDto> CreateAsync(CreateUpdateAdvertiserDto input)
         {
             var createDto = await base.CreateAsync(input);
+
+            if (input.Logo != null && input.Logo.Length > 0)
+            {
+                var blobName = string.Concat(createDto.Id, "_logo",
+                    Path.GetExtension(input.Logo.FileName)).ToString();
+                using var stream = new MemoryStream();
+                input.Logo.CopyTo(stream);
+                var bytes = stream.ToArray();
+                await _blobContainer.SaveAsync(blobName, bytes, true);
+            }
+
             await IdentityOptions.SetAsync();
 
             var user = new IdentityUser(
@@ -102,6 +120,46 @@ namespace CarShareAd.Advertisers
                 "Welcome To CarSharAdd", text
             );
             return createDto;
+        }
+
+        public override async Task<AdvertiserDto> UpdateAsync(Guid id, CreateUpdateAdvertiserDto input)
+        {
+            if (input.Logo != null && input.Logo.Length > 0)
+            {
+                var blobName = string.Concat(id, "_logo", Path.GetExtension(input.Logo.FileName)).ToString();
+                using var stream = new MemoryStream();
+                input.Logo.CopyTo(stream);
+                var bytes = stream.ToArray();
+                await _blobContainer.SaveAsync(blobName, bytes, true);
+            }
+
+            return await base.UpdateAsync(id, input);
+        }
+
+        public override async Task<PagedResultDto<AdvertiserDto>> GetListAsync(AdvertiserSearchFilterDto input)
+        {
+            int.TryParse(input.Filter, out int filter);
+            var queryable = await base.Repository.GetQueryableAsync();
+            var query = queryable
+           .WhereIf(!string.IsNullOrWhiteSpace(input.Filter),
+           e => e.CommercialNumber.ToLower().Contains(input.Filter.Trim().ToLower())
+           || e.Email.ToLower().Contains(input.Filter.Trim().ToLower())
+           || e.Name.ToLower().Contains(input.Filter.Trim().ToLower())
+           || e.PhoneNumber.ToLower().Contains(input.Filter.Trim().ToLower()))
+           .OrderBy(e => input.Sorting ?? nameof(e.CreationTime))
+           .PageBy(input);
+
+            var count = await AsyncExecuter
+                .CountAsync(string.IsNullOrWhiteSpace(input.Filter) ? queryable : query);
+            var advertisers = await AsyncExecuter.ToListAsync(query);
+            var result = ObjectMapper.Map<List<Advertiser>, List<AdvertiserDto>>(advertisers);
+            var advertisersDto = new PagedResultDto<AdvertiserDto> { Items = result, TotalCount = count };
+            List<AdvertiserDto> orderedAdvertisers = [];
+            GeneralUtility utility = new();
+            orderedAdvertisers = await utility.OrderListAsync(advertisersDto, input.Sorting);
+            advertisersDto.Items = orderedAdvertisers;
+
+            return advertisersDto;
         }
         protected virtual async Task UpdateUserByInput(IdentityUser user, IdentityUserCreateOrUpdateDtoBase input)
         {

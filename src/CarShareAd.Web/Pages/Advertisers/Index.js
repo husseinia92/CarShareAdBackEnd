@@ -2,6 +2,11 @@
     var l = abp.localization.getResource('CarShareAd');
     var createModal = new abp.ModalManager(abp.appPath + 'Advertisers/CreateModal');
     var editModal = new abp.ModalManager(abp.appPath + 'Advertisers/EditModal');
+    var getFilter = function () {
+        return {
+            filter: $("input[name='Search']").val()
+        };
+    };
     var dataTable = $('#AdvertisersTable').DataTable(
         abp.libs.datatables.normalizeConfiguration({
             serverSide: true,
@@ -9,7 +14,7 @@
             order: [[1, "asc"]],
             searching: true,
             scrollX: true,
-            ajax: abp.libs.datatables.createAjax(carShareAd.advertisers.advertiser.getList),
+            ajax: abp.libs.datatables.createAjax(carShareAd.advertisers.advertiser.getList, getFilter),
             columnDefs: [
                 {
                     title: l('Name'),
@@ -41,7 +46,7 @@
                                 },
                                 {
                                     text: l('Delete'),
-                                    visible: abp.auth.isGranted('CarShareAd.Advertisers.Delete'), //CHECK for the PERMISSION
+                                    visible: abp.auth.isGranted('CarShareAd.Advertisers.Delete'), 
                                     confirmMessage: function (data) {
                                         return l(
                                             'AdvertiserDeletionConfirmationMessage',
@@ -49,11 +54,11 @@
                                         );
                                     },
                                     action: function (data) {
-                                        acme.bookStore.books.book
+                                        carShareAd.advertisers.advertiser
                                             .delete(data.record.id)
                                             .then(function () {
-                                                abp.notify.info(
-                                                    l('SuccessfullyDeleted')
+                                                abp.notify.success(
+                                                    l('AdvertiserSuccessfullyDeleted')
                                                 );
                                                 dataTable.ajax.reload();
                                             });
@@ -66,12 +71,15 @@
         })
     );
 
-   
-
+    $("input[name='Search'").change(function () {
+        dataTable.ajax.reload();
+    });
     createModal.onResult(function () {
+        abp.notify.success(l('AdvertiserSuccessfullyAdded'));
         dataTable.ajax.reload();
     });
     editModal.onResult(function () {
+        abp.notify.success(l('AdvertiserSuccessfullyEdited'));
         dataTable.ajax.reload();
     });
     $('#NewAdvertiserButton').click(function (e) {
