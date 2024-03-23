@@ -5,6 +5,7 @@ using CarShareAd.AdvertisementsLeads;
 using CarShareAd.AdvertisementsSettings;
 using CarShareAd.Advertisers;
 using CarShareAd.Tablets;
+using CarShareAd.TabletsHealth;
 using CarShareAd.Vehicles;
 using System;
 using System.Linq;
@@ -51,5 +52,6 @@ public class CarShareAdApplicationAutoMapperProfile : Profile
             .Ignore(e => e.NewsFeedUrls)
             .Ignore(e => e.WeatherUrls)
             .Ignore(e => e.EntertainmentUrls);
+        CreateMap<TabletsHealthCreateDto, TabletHealth>();
     }
 }

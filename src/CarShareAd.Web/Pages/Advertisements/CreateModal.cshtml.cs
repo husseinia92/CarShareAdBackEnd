@@ -27,7 +27,6 @@ namespace CarShareAd.Web.Pages.Advertisements
             _advertisementAppService = advertisementAppService;
             _advertiserAppService = advertiserAppService;
             _blobContainer = blobContainer;
-            //_blobContainer = blobContainerFactory.Create("default");
         }
         public async Task<IActionResult> OnGetAsync()
         {
@@ -58,9 +57,9 @@ namespace CarShareAd.Web.Pages.Advertisements
 
             return selectList;
         }
-        private async Task SaveFileAsync(Guid id,byte[] bytes, string voucherOrAdvertisimenet)
+        private async Task SaveFileAsync(Guid id,byte[] bytes, string voucherOrAdvertisimenet,string fileName)
         {
-            var blobName = string.Concat(id, voucherOrAdvertisimenet, Path.GetExtension(Advertisement.AdvertisementFile.FileName)).ToString();
+            var blobName = string.Concat(id, voucherOrAdvertisimenet, Path.GetExtension(fileName)).ToString();
             await _blobContainer.SaveAsync(blobName, bytes);
         }
         public async Task<IActionResult> OnPostAsync()
@@ -69,18 +68,18 @@ namespace CarShareAd.Web.Pages.Advertisements
             try
             {
                 Advertisement.FileName = Advertisement.AdvertisementFile.FileName;
+                Advertisement.VoucherFileName = Advertisement.VoucherFile.FileName;
                 var advertisement = await _advertisementAppService.CreateAsync(Advertisement);
                 using var stream = new MemoryStream();
                 Advertisement.AdvertisementFile.CopyTo(stream);
                 var bytes = stream.ToArray();
-                await SaveFileAsync(advertisement.Id,bytes, "_advertisiment");
+                await SaveFileAsync(advertisement.Id,bytes, "_advertisement", Advertisement.AdvertisementFile.FileName);
                 if (Advertisement.EnableVoucher && Advertisement.VoucherFile.Length > 0)
                 {
                     using var voucherStream = new MemoryStream();
                     Advertisement.VoucherFile.CopyTo(voucherStream);
                     var voucherBytes = voucherStream.ToArray();
-
-                    await SaveFileAsync(advertisement.Id, voucherBytes, "_voucher");
+                    await SaveFileAsync(advertisement.Id, voucherBytes, "_voucher", Advertisement.VoucherFile.FileName);
                 }
 
             }

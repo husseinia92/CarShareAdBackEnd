@@ -44,6 +44,8 @@ namespace CarShareAd.AdvertisementsSettings
                 advertisementSetting.DurationBetweenAdvertisementsDisplayStatisticsUpdateInSeconds = input.DurationBetweenAdvertisementsDisplayStatisticsUpdateInSeconds;
                 advertisementSetting.DurationBetweenBatteryChargePercentageUpdateInSeconds = input.DurationBetweenBatteryChargePercentageUpdateInSeconds;
                 advertisementSetting.DurationBetweenScreenBrightnessPercentageUpdateInSeconds = input.DurationBetweenScreenBrightnessPercentageUpdateInSeconds;
+                advertisementSetting.DurationBetweenAdvertisementsSyncInSeconds = input.DurationBetweenAdvertisementsSyncInSeconds;
+                advertisementSetting.DurationBetweenAdvertisementSettingSyncInSeconds = input.DurationBetweenAdvertisementSettingSyncInSeconds;
                 advertisementSetting.FirstThresholdBatteryChargePercentageValue = input.FirstThresholdBatteryChargePercentageValue;
                 advertisementSetting.SecondThresholdBatteryChargePercentageValue = input.SecondThresholdBatteryChargePercentageValue;
                 advertisementSetting.ThirdThresholdBatteryChargePercentageValue = input.ThirdThresholdBatteryChargePercentageValue;
@@ -67,6 +69,7 @@ namespace CarShareAd.AdvertisementsSettings
                 DurationBetweenAdvertisementsDisplayStatisticsUpdateInSeconds = input.DurationBetweenAdvertisementsDisplayStatisticsUpdateInSeconds,
                 DurationBetweenBatteryChargePercentageUpdateInSeconds = input.DurationBetweenBatteryChargePercentageUpdateInSeconds,
                 DurationBetweenScreenBrightnessPercentageUpdateInSeconds = input.DurationBetweenScreenBrightnessPercentageUpdateInSeconds,
+                DurationBetweenAdvertisementSettingSyncInSeconds = input.DurationBetweenAdvertisementSettingSyncInSeconds,
                 FirstThresholdBatteryChargePercentageValue = input.FirstThresholdBatteryChargePercentageValue,
                 SecondThresholdBatteryChargePercentageValue = input.SecondThresholdBatteryChargePercentageValue,
                 ThirdThresholdBatteryChargePercentageValue = input.ThirdThresholdBatteryChargePercentageValue

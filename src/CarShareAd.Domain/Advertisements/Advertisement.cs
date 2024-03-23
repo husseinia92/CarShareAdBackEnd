@@ -22,11 +22,13 @@ namespace CarShareAd.Advertisements
         public bool EnableVoucher { get; set; }
         public string Name { get; set; }
         public string FileName { get; set; }
+        public string? VoucherFileName { get; set; }
 
         [ForeignKey("AdvertiserId")]
         public Advertiser Advertiser { get; set; }
 
         public ICollection<AdvertisementLead> AdvertisementLeads { get; set; }
         public ICollection<Tablet> Tablets { get; set; }
+        public int VoucherScanCount { get; set; }
     }
 }

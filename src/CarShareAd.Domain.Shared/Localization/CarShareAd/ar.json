@@ -150,6 +150,7 @@
     "Enum:AdvertisementTypes.1": "صورة",
     "Enum:AdvertisementTypes.2": "فيديو",
     "AdvertisementDeletionConfirmationMessage": "هل أنت متأكد من حذف الإعلان '{0}'؟",
-    "StartDateValidation": "تاريخ البداية لا يمكن أن يكون تاريخ مستقبلي"
+    "StartDateValidation": "تاريخ البداية لا يمكن أن يكون تاريخ مستقبلي",
+    "DurationBetweenAdvertisementSettingSyncInSeconds": "المدة بين مزامنة إعدادات الإعلانات بالثواني"
   }
 }

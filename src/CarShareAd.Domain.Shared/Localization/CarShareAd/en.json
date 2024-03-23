@@ -150,8 +150,9 @@
     "Enum:AdvertisementTypes.1": "Image",
     "Enum:AdvertisementTypes.2": "Video",
     "AdvertisementDeletionConfirmationMessage": "Are you sure to delete the advertisement '{0}'?",
-    "StartDateValidation": "Start Date cannot be set to a future date"
+    "StartDateValidation": "Start Date cannot be set to a future date",
 
 
+    "DurationBetweenAdvertisementSettingSyncInSeconds": "Duration between advertisements settings sync in seconds"
   }
 }

@@ -26,6 +26,9 @@ namespace CarShareAd.AdvertisementsSettings
         [Range(1, 3600)]
         public int DurationBetweenScreenBrightnessPercentageUpdateInSeconds { get; set; }
         [Required]
+        [Range(1, 2592000)]
+        public int DurationBetweenAdvertisementSettingSyncInSeconds { get; set; }
+        [Required]
         [Range(30, 50)]
         public int FirstThresholdBatteryChargePercentageValue { get; set; }
         [Required]
