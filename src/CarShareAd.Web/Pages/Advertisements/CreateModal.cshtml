@@ -65,6 +65,10 @@
             <abp-date-picker time-picker=true asp-for="@Model.Advertisement.EndDate" label="@L["EndDate"].Value" />
             
             <abp-input type="number" min="0" asp-for="@Model.Advertisement.Duration" asp-format="{0:n2}"  label="@L["Duration"].Value" />
+
+            <abp-input asp-for="Advertisement.AdvertisementFile" label="@L["AdvertisementFile"].Value" accept="image/*,video/*" />
+
+            <abp-input asp-for="Advertisement.Price" label="@L["Price"].Value" />
             
             <abp-input asp-for="Advertisement.EnableLeadForm" id="enableLeadFormCheckbox" onchange="toggleEnableLeadFormEmailVisibility()" label="@L["EnableLeadForm"].Value" />
 
@@ -72,15 +76,11 @@
                 <abp-input asp-for="Advertisement.EnableLeadFormEmail" label="@L["LeadFormEmail"].Value" />
             </div>
 
-            <abp-input asp-for="Advertisement.AdvertisementFile" label="@L["AdvertisementFile"].Value" accept="image/*,video/*" />
-
             <abp-input asp-for="Advertisement.EnableVoucher" id="enableVoucherCheckbox" onchange="toggleEnableVoucherVisibility()" label="@L["EnableVoucher"].Value" />
 
             <div id="enableVoucherFileWrapper" style="display:none;">
                 <abp-input asp-for="Advertisement.VoucherFile" label="@L["VoucherFile"].Value" required-symbol=false />
             </div>
-
-            <abp-input asp-for="Advertisement.Price" label="@L["Price"].Value" />
 
         </abp-modal-body>
         <abp-modal-footer buttons="@(AbpModalButtons.Cancel|AbpModalButtons.Save)"></abp-modal-footer>
