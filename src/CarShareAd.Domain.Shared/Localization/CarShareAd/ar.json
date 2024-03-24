@@ -155,6 +155,7 @@
     "AdvertiserSuccessfullyAdded": "تم إضافة المعلن بنجاح",
     "AdvertiserSuccessfullyEdited": "تم تعديل المعلن بنجاح",
     "Logo": "شعار الشركة الرسمي",
-    "AdvertiserSuccessfullyDeleted": "تم حذف المعلن بنجاح"
+    "AdvertiserSuccessfullyDeleted": "تم حذف المعلن بنجاح",
+    "DefaultDurationUpdateSyncInSeconds": "المدة الافتراضية لعمليات التحديث أو المزامنة بالثواني"
   }
 }

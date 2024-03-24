@@ -16,6 +16,7 @@ namespace CarShareAd.AdvertisementsSettings
         public int DurationBetweenBatteryChargePercentageUpdateInSeconds { get; set; }
         public int DurationBetweenScreenBrightnessPercentageUpdateInSeconds { get; set; }
         public int DurationBetweenAdvertisementSettingSyncInSeconds { get; set; }
+        public int DefaultDurationUpdateSyncInSeconds { get; set; }
         public int FirstThresholdBatteryChargePercentageValue { get; set; }
         public int SecondThresholdBatteryChargePercentageValue { get; set; }
         public int ThirdThresholdBatteryChargePercentageValue { get; set; }

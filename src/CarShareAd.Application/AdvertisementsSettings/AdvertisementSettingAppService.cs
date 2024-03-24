@@ -46,6 +46,7 @@ namespace CarShareAd.AdvertisementsSettings
                 advertisementSetting.DurationBetweenScreenBrightnessPercentageUpdateInSeconds = input.DurationBetweenScreenBrightnessPercentageUpdateInSeconds;
                 advertisementSetting.DurationBetweenAdvertisementsSyncInSeconds = input.DurationBetweenAdvertisementsSyncInSeconds;
                 advertisementSetting.DurationBetweenAdvertisementSettingSyncInSeconds = input.DurationBetweenAdvertisementSettingSyncInSeconds;
+                advertisementSetting.DefaultDurationUpdateSyncInSeconds = input.DefaultDurationUpdateSyncInSeconds;
                 advertisementSetting.FirstThresholdBatteryChargePercentageValue = input.FirstThresholdBatteryChargePercentageValue;
                 advertisementSetting.SecondThresholdBatteryChargePercentageValue = input.SecondThresholdBatteryChargePercentageValue;
                 advertisementSetting.ThirdThresholdBatteryChargePercentageValue = input.ThirdThresholdBatteryChargePercentageValue;
@@ -70,6 +71,7 @@ namespace CarShareAd.AdvertisementsSettings
                 DurationBetweenBatteryChargePercentageUpdateInSeconds = input.DurationBetweenBatteryChargePercentageUpdateInSeconds,
                 DurationBetweenScreenBrightnessPercentageUpdateInSeconds = input.DurationBetweenScreenBrightnessPercentageUpdateInSeconds,
                 DurationBetweenAdvertisementSettingSyncInSeconds = input.DurationBetweenAdvertisementSettingSyncInSeconds,
+                DefaultDurationUpdateSyncInSeconds = input.DefaultDurationUpdateSyncInSeconds,
                 FirstThresholdBatteryChargePercentageValue = input.FirstThresholdBatteryChargePercentageValue,
                 SecondThresholdBatteryChargePercentageValue = input.SecondThresholdBatteryChargePercentageValue,
                 ThirdThresholdBatteryChargePercentageValue = input.ThirdThresholdBatteryChargePercentageValue

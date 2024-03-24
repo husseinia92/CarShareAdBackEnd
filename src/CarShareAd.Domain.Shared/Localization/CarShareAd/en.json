@@ -155,6 +155,7 @@
     "AdvertiserSuccessfullyAdded": "Advertiser successfully added",
     "AdvertiserSuccessfullyEdited": "Advertiser successfully updated",
     "Logo": "Official company logo",
-    "AdvertiserSuccessfullyDeleted": "Advertiser successfully deleted"
+    "AdvertiserSuccessfullyDeleted": "Advertiser successfully deleted",
+    "DefaultDurationUpdateSyncInSeconds": "Default duration for update or sync processes in seconds"
   }
 }
