@@ -1,0 +1,76 @@
+﻿@page
+@using CarShareAd.Localization
+@using Microsoft.Extensions.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Layout
+@using Microsoft.AspNetCore.Authorization
+@using CarShareAd.Permissions
+@model CarShareAd.Web.Pages.AdvertisementsLeads.InfoModel
+@{
+    Layout = null;
+}
+@inject IStringLocalizer<CarShareAdResource> L
+@section scripts
+{
+    <abp-script src="/Pages/AdvertisementsLeads/Index.js" />
+}
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+<abp-card>
+    <abp-card-header>
+        <h2>@L["AdvertisementsLeads"]</h2>
+    </abp-card-header>
+    <abp-input asp-for="AdvertisementId" />
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-md-2">
+                <img src="~/images/logo/leptonx/logo-dark.png" class="logo" />
+            </div>
+            <div class="col-md-10">
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla luctus mi et nisi lacinia, vitae convallis nisi aliquet.</p>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 offset-md-3">
+                <form action="#" method="post">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" class="form-control" id="name" name="name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" class="form-control" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">Notes</label>
+                        <textarea class="form-control" id="notes" name="notes" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <abp-card-body>
+    </abp-card-body>
+</abp-card>
+
+<style>
+    .logo {
+        max-width: 100px;
+        height: auto;
+        margin-right: 20px;
+    }
+
+    .card-header {
+        text-align: center;
+    }
+</style>
+
+
+

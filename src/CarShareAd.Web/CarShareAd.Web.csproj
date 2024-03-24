@@ -23,6 +23,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Content Remove="Pages\AdvertisementsLeads\Info.cshtml" />
+  </ItemGroup>
+
+  <ItemGroup>
     <None Update="Pages\**\*.js">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -59,6 +63,18 @@
     <PackageReference Include="Volo.Abp.Account.Web.OpenIddict" Version="8.0.3" />
     <PackageReference Include="Volo.Abp.TenantManagement.Web" Version="8.0.3" />
     <PackageReference Include="Volo.Abp.SettingManagement.Web" Version="8.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <UpToDateCheckInput Remove="Pages\AdvertisementsLeads\Info.cshtml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <_ContentIncludedByDefault Remove="Pages\AdvertisementsLeads\Info.cshtml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Pages\AdvertisementsLeads\Info.cshtml" />
   </ItemGroup>
 
 </Project>
