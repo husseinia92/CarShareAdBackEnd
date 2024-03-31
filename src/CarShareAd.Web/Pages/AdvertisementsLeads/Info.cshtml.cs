@@ -32,17 +32,17 @@ namespace CarShareAd.Web.Pages.AdvertisementsLeads
         [BindProperty]
         public AddLeadDto AddLeadDto { get; set; }
 
-        public async Task OnGet([FromRoute] Guid Id)
+        public async Task OnGet(Guid Id)
         {
             var isRefresh = Request.Cookies["isRefresh"];
             AdvertisementId = Id;
             LogoUrl = "/images/logo/leptonx/logo-dark.png";
             Description = _stringLocalizer.GetString("LeadPageDescription");
-            var downloadLogo = await _advertisementAppService.DownloadVoucher(Id);
+            var downloadLogo = await _advertisementAppService.DownloadResource(Id, "_logo");
             using (var memoryStream = new MemoryStream())
             {
-                downloadVoucherDto.File.CopyTo(memoryStream);
-                Image = "data:image/jpeg;base64," + Convert.ToBase64String(memoryStream.ToArray());
+                downloadLogo.File.CopyTo(memoryStream);
+                LogoUrl = "data:image/jpeg;base64," + Convert.ToBase64String(memoryStream.ToArray());
             }
 
             if (string.IsNullOrEmpty(isRefresh))

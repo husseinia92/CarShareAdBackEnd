@@ -20,5 +20,6 @@ namespace CarShareAd.Advertisers
         public string Address { get; set; }
         [AllowNull]
         public ICollection<IdentityUser>? Users { get; set; }
+        public string? LogoFileName { get; set; }
     }
 }

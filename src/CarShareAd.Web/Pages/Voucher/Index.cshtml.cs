@@ -27,7 +27,7 @@ namespace CarShareAd.Web.Pages.Voucher
         public async Task OnGet([FromRoute] Guid Id)
         {
             var isRefresh = Request.Cookies["isRefresh"];
-            var downloadVoucherDto = await _advertisementAppService.DownloadVoucher(Id);
+            var downloadVoucherDto = await _advertisementAppService.DownloadResource(Id, "_voucher");
             using (var memoryStream = new MemoryStream())
             {
                 downloadVoucherDto.File.CopyTo(memoryStream);

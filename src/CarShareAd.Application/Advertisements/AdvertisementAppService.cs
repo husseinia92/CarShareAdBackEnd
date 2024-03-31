@@ -11,6 +11,7 @@ using Volo.Abp.Application.Services;
 using Volo.Abp.BlobStoring;
 using Volo.Abp.Domain.Repositories;
 using Volo.Abp.Uow;
+using CarShareAd.Advertisers;
 
 namespace CarShareAd.Advertisements
 {
@@ -24,23 +25,30 @@ namespace CarShareAd.Advertisements
             CreateAdvertisementDto, UpdateAdvertisementDto>, 
         IAdvertisementAppService
     {
-        private readonly IBlobContainer<AdvertisementContainer> _blobContainer;
+        private readonly IBlobContainer<AdvertisementContainer> _blobAdvertisementContainer;
+        private readonly IBlobContainer<AdvertiserContainer> _blobAdvertiserContainer;
         private readonly IUnitOfWorkManager _unitOfWorkManager;
-        
-        private readonly IRepository<Advertisement, Guid> _repository;
+        private readonly IRepository<Advertisement, Guid> _advertisementRepository;
+        private readonly IRepository<Advertiser, Guid> _advertiserRepository;
 
-        public AdvertisementAppService(IRepository<Advertisement, Guid> repository, IBlobContainer<AdvertisementContainer> blobContainer, IUnitOfWorkManager unitOfWorkManager)
-            : base(repository)
+        public AdvertisementAppService(IRepository<Advertisement, Guid> advertisementRepository,
+            IBlobContainer<AdvertisementContainer> blobAdvertisementContainer,
+            IUnitOfWorkManager unitOfWorkManager,
+            IBlobContainer<AdvertiserContainer> blobAdvertiserContainer,
+            IRepository<Advertiser, Guid> advertiserRepository)  
+            : base(advertisementRepository)
         {
-            _blobContainer = blobContainer;
+            _blobAdvertisementContainer = blobAdvertisementContainer;
             _unitOfWorkManager = unitOfWorkManager;
-            _repository = repository;
+            _advertisementRepository = advertisementRepository;
+            _blobAdvertiserContainer = blobAdvertiserContainer;
+            _advertiserRepository = advertiserRepository;
         }
 
         [Authorize(CarShareAdPermissions.Advertisements.Default)]
         public override async Task<PagedResultDto<AdvertisementDto>> GetListAsync(PagedAndSortedResultRequestDto input)
         {
-            var queryable = await _repository.WithDetailsAsync(s => s.Advertiser);
+            var queryable = await _advertisementRepository.WithDetailsAsync(s => s.Advertiser);
             queryable = queryable
                 .OrderBy(input.Sorting ?? "Id")
                 .Skip(input.SkipCount)
@@ -48,35 +56,62 @@ namespace CarShareAd.Advertisements
 
             var ads = await AsyncExecuter.ToListAsync(queryable);
 
-            var totalCount = await _repository.GetCountAsync();
+            var totalCount = await _advertisementRepository.GetCountAsync();
 
             return new PagedResultDto<AdvertisementDto>
             {
                 TotalCount = totalCount,
                 Items = ObjectMapper.Map<List<Advertisement>, List<AdvertisementDto>>(ads)
             };
-           
         }
 
         [AllowAnonymous]
-        public async Task<DownloadAdvertisementDto> DownloadVoucher(Guid id)
+        public async Task<DownloadResourceDto> DownloadResource(Guid id, string resourceType)
         {
-            using (var uow = _unitOfWorkManager.Begin(requiresNew: true, isTransactional: true))
+            using var uow = _unitOfWorkManager.Begin(requiresNew: true, isTransactional: true);
+            var advertisement = await Repository.GetAsync(id);
+            string fileName = string.Empty;
+            string identifier = string.Empty;
+            Stream stream = new MemoryStream();
+
+            switch (resourceType)
             {
-                var advertisement = await Repository.GetAsync(id);
-                var blobName = string.Concat(advertisement.Id, "_voucher", Path.GetExtension(advertisement.VoucherFileName)).ToString();
-                var stream = await _blobContainer.GetAsync(blobName);
-                return new DownloadAdvertisementDto()
+                case "_voucher":
+                    fileName = advertisement.VoucherFileName;
+                    identifier = advertisement.Id.ToString();
+                    break;
+                case "_logo":
+                    var advertiser = await _advertiserRepository.GetAsync(advertisement.AdvertiserId);
+                    fileName = advertiser.LogoFileName;
+                    identifier = advertiser.Id.ToString();
+                    break;
+                default:
+                    break;
+            }
+
+            var blobName = $"{identifier}{resourceType}{Path.GetExtension(fileName)}";
+
+            try
+            {
+                if (resourceType == "_voucher")
+                {
+                    stream = await _blobAdvertisementContainer.GetAsync(blobName);
+                }
+                else if (resourceType == "_logo")
+                {
+                    stream = await _blobAdvertiserContainer.GetAsync(blobName);
+                }
+
+                return new DownloadResourceDto
                 {
                     File = stream,
-                    FileName = advertisement.FileName
+                    FileName = fileName
                 };
-            }     
-        }
-
-        public Task<Guid> GetAdvertiserIdByAdvertisementId(Guid id)
-        {
-            throw new NotImplementedException();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error occurred while downloading the resource.", ex);
+            }
         }
     }
 }

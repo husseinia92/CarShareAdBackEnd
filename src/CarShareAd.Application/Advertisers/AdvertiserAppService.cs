@@ -30,12 +30,12 @@ namespace CarShareAd.Advertisers
     [Authorize(CarShareAdPermissions.Advertisers.Default)]
     public class AdvertiserAppService :
         CrudAppService<
-            Advertiser, 
-            AdvertiserDto, 
+            Advertiser,
+            AdvertiserDto,
             Guid,
-            AdvertiserSearchFilterDto, 
-            CreateUpdateAdvertiserDto>, 
-        IAdvertiserAppService 
+            AdvertiserSearchFilterDto,
+            CreateUpdateAdvertiserDto>,
+        IAdvertiserAppService
 
     {
         private readonly IEmailSender _emailSender;
@@ -86,7 +86,7 @@ namespace CarShareAd.Advertisers
                 input.Email,
                 CurrentTenant.Id
             );
-            
+
             user.SetProperty("AdvertiserId", createDto.Id);
             var pwd = new Password(12).IncludeLowercase().IncludeUppercase().IncludeSpecial().IncludeNumeric();
             var password = pwd.Next();
@@ -100,17 +100,20 @@ namespace CarShareAd.Advertisers
                 UserName = input.Email,
                 Password = password,
                 Surname = input.Email,
-                LockoutEnabled= true,
+                LockoutEnabled = true,
                 RoleNames = [_configuration["DefaultRole"]]
             });
             (await _identityUserManager.UpdateAsync(user)).CheckErrors();
 
             await CurrentUnitOfWork.SaveChangesAsync();
             var advertiser = await Repository.GetAsync(createDto.Id);
-
+            if (input.Logo != null && input.Logo.Length > 0)
+            {
+                advertiser.LogoFileName = input.Logo.FileName;
+            }
             var model = new
             {
-                Name = input.Name,
+                input.Name,
                 UserName = input.Email,
                 Password = password,
             };
@@ -131,6 +134,8 @@ namespace CarShareAd.Advertisers
                 input.Logo.CopyTo(stream);
                 var bytes = stream.ToArray();
                 await _blobContainer.SaveAsync(blobName, bytes, true);
+                var advertiser = await Repository.GetAsync(id);
+                advertiser.LogoFileName = input.Logo.FileName;
             }
 
             return await base.UpdateAsync(id, input);
@@ -188,7 +193,7 @@ namespace CarShareAd.Advertisers
         public async Task<List<AdvertiserDto>> GetAllActiveAsync()
         {
             var queryable = await Repository.GetQueryableAsync();
-            var activeAdvertisers =  queryable.Where(s => !s.IsDeleted).ToList();
+            var activeAdvertisers = queryable.Where(s => !s.IsDeleted).ToList();
             var activeAdvertisersDto = ObjectMapper.Map<List<Advertiser>, List<AdvertiserDto>>(activeAdvertisers);
             return activeAdvertisersDto;
         }

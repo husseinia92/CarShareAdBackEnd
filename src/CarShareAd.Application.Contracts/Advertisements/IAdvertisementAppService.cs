@@ -11,7 +11,6 @@ namespace CarShareAd.Advertisements
         PagedAndSortedResultRequestDto,
         CreateAdvertisementDto, UpdateAdvertisementDto>
     {
-        Task<DownloadAdvertisementDto> DownloadVoucher(Guid id);
-        Task<Guid> GetAdvertiserIdByAdvertisementId(Guid id);
+        Task<DownloadResourceDto> DownloadResource(Guid id, string resourceType);
     }
 }

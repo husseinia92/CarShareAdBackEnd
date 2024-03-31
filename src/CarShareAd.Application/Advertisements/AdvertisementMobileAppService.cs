@@ -38,12 +38,12 @@ namespace CarShareAd.Advertisements
             return ObjectMapper.Map<List<Advertisement>, List<AdvertisementDto>>(List);
         }
 
-        public async Task<DownloadAdvertisementDto> Download(Guid id)
+        public async Task<DownloadResourceDto> Download(Guid id)
         {
             var advertisement = await _repository.GetAsync(id);
             var blobName = string.Concat(advertisement.Id, "_advertisement", Path.GetExtension(advertisement.FileName)).ToString();
             var stream = await _blobContainer.GetAsync(blobName);
-            return new DownloadAdvertisementDto()
+            return new DownloadResourceDto()
             {
                 File = stream,
                 FileName = advertisement.FileName

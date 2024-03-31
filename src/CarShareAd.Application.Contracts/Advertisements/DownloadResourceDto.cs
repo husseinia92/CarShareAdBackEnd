@@ -2,7 +2,7 @@
 
 namespace CarShareAd.Advertisements
 {
-    public class DownloadAdvertisementDto
+    public class DownloadResourceDto
     {
         public string FileName { get; set; }
         public Stream File { get; set; }
