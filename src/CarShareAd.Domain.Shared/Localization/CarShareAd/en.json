@@ -156,6 +156,9 @@
     "AdvertiserSuccessfullyEdited": "Advertiser successfully updated",
     "Logo": "Official company logo",
     "AdvertiserSuccessfullyDeleted": "Advertiser successfully deleted",
-    "DefaultDurationUpdateSyncInSeconds": "Default duration for update or sync processes in seconds"
+    "DefaultDurationUpdateSyncInSeconds": "Default duration for update or sync processes in seconds",
+    "LeadEmailAddress": "Email",
+    "LeadPhoneNumber": "Phone number",
+    "LeadPageDescription": "We kindly request that you provide your contact information here so that we can promptly reach out to you. You may enter either your phone number, email address, or both"
   }
 }

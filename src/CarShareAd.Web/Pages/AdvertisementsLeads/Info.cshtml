@@ -23,34 +23,17 @@
                 <img src="@Model.LogoUrl" class="logo" />
             </div>
             <div class="col-md-10">
-                <h6>We kindly request that you provide your contact information here so that we can promptly reach out to you. You may enter either your phone number, email address, or both.</h6>
+                <h6>@Model.Description</h6>
             </div>
         </div>
         <br />
-        <div class="row">
-            <div class="col-md-6 offset-md-3">
-                <form id="contactForm" action="#" method="post">
-                    <input type="hidden" id="advertisementId" name="advertisementId" value="E762CA5F-ADDE-9AE8-54AC-3A117F22E56C">
-                    <div class="form-group">
-                        <label for="leadName">Name <small class="text-muted">(Optional)</small></label>
-                        <input type="text" class="form-control" id="leadName" name="leadName">
-                    </div>
-                    <div class="form-group">
-                        <label for="emailAddress">Email <small class="text-muted">(You could enter your email or phone number)</small></label>
-                        <input type="email" class="form-control" id="emailAddress" name="emailAddress">
-                    </div>
-                    <div class="form-group">
-                        <label for="phoneNumber">Phone <small class="text-muted">(You could enter your email or phone number)</small></label>
-                        <input type="tel" class="form-control" id="phoneNumber" name="phoneNumber">
-                    </div>
-                    <div class="form-group">
-                        <label for="notes">Notes <small class="text-muted">(Optional)</small></label>
-                        <textarea class="form-control" id="notes" name="notes" rows="3"></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Submit</button>
-                </form>
-            </div>
-        </div>
+        <abp-dynamic-form abp-model="AddLeadDto" asp-page="/AdvertisementsLeads/Info">
+            <abp-modal-body>
+                <abp-input asp-for="AdvertisementId" />
+                <abp-form-content id="AdvertisementsLeadsForm" />
+                <button id="saveAdvertisementsLeads" type="submit" class="btn btn-primary">@L["Save"]</button>
+            </abp-modal-body>
+        </abp-dynamic-form>
     </div>
     <abp-card-body>
     </abp-card-body>
@@ -72,26 +55,26 @@
     }
 </style>
 
-<script>
+@* <script>
     $(document).ready(function () {
         $('#contactForm').submit(function (event) {
             event.preventDefault(); // Prevent default form submission
 
             // Get form data
             const formData = {
-                AdvertisementId: $('#advertisementId').val(),
-                LeadName: $('#leadName').val(),
-                EmailAddress: $('#emailAddress').val(),
-                PhoneNumber: $('#phoneNumber').val(),
-                Notes: $('#notes').val()
+                advertisementId: $('#advertisementId').val(),
+                leadName: $('#leadName').val(),
+                emailAddress: $('#emailAddress').val(),
+                phoneNumber: $('#phoneNumber').val(),
+                notes: $('#notes').val()
             };
 
-            alert(JSON.stringify(formData));
+            console.log(JSON.stringify(formData));
 
             // Send POST request to API
             $.ajax({
                 type: 'POST',
-                url: '/api/app/advertisement-lead',
+                url: 'https://localhost:44374/api/app/advertisement-lead/lead',
                 contentType: 'application/json',
                 data: JSON.stringify(formData),
                 success: function (data) {
@@ -99,12 +82,12 @@
                     // Handle success response
                 },
                 error: function (xhr, status, error) {
-                    console.error('Error:', JSON.stringify(error));
+                    console.error('Error:', error);
                     // Handle error response
                 }
             });
         });
     });
-</script>
+</script> *@
 
 

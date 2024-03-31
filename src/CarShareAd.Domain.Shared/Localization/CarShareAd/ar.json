@@ -156,6 +156,9 @@
     "AdvertiserSuccessfullyEdited": "تم تعديل المعلن بنجاح",
     "Logo": "شعار الشركة الرسمي",
     "AdvertiserSuccessfullyDeleted": "تم حذف المعلن بنجاح",
-    "DefaultDurationUpdateSyncInSeconds": "المدة الافتراضية لعمليات التحديث أو المزامنة بالثواني"
+    "DefaultDurationUpdateSyncInSeconds": "المدة الافتراضية لعمليات التحديث أو المزامنة بالثواني",
+    "LeadEmailAddress": "البريد الإلكتروني",
+    "LeadPhoneNumber": "رقم الهاتف",
+    "LeadPageDescription": "نرجوا منك تقديم معلومات الاتصال الخاصة بك هنا حتى نتمكن من التواصل معك على الفور. يمكنك إدخال رقم هاتفك أو عنوان بريدك الإلكتروني أو كليهما"
   }
 }

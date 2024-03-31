@@ -6,7 +6,6 @@ using System.Linq;
 using System.Linq.Dynamic.Core;
 using System.Threading.Tasks;
 using System.IO;
-using System.Threading.Tasks;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
 using Volo.Abp.BlobStoring;
@@ -72,8 +71,12 @@ namespace CarShareAd.Advertisements
                     File = stream,
                     FileName = advertisement.FileName
                 };
-            }
-                
+            }     
+        }
+
+        public Task<Guid> GetAdvertiserIdByAdvertisementId(Guid id)
+        {
+            throw new NotImplementedException();
         }
     }
 }
