@@ -107,7 +107,7 @@ namespace CarShareAd.AdvertisementsLeads
 
         [AllowAnonymous]
         public override async Task<AdvertisementLeadDto> CreateAsync(CreateUpdateAdvertisementLeadDto input)
-        {
+        {   
             return await base.CreateAsync(input);
         }
     }

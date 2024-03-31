@@ -9,46 +9,42 @@
     Layout = null;
 }
 @inject IStringLocalizer<CarShareAdResource> L
-@section scripts
-{
-    <abp-script src="/Pages/AdvertisementsLeads/Index.js" />
-}
 <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 
 <abp-card>
     <abp-card-header>
         <h2>@L["AdvertisementsLeads"]</h2>
     </abp-card-header>
-    <abp-input asp-for="AdvertisementId" />
     <div class="container mt-5">
         <div class="row">
             <div class="col-md-2">
-                <img src="~/images/logo/leptonx/logo-dark.png" class="logo" />
+                <img src="@Model.LogoUrl" class="logo" />
             </div>
             <div class="col-md-10">
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla luctus mi et nisi lacinia, vitae convallis nisi aliquet.</p>
+                <h6>We kindly request that you provide your contact information here so that we can promptly reach out to you. You may enter either your phone number, email address, or both.</h6>
             </div>
         </div>
-
+        <br />
         <div class="row">
             <div class="col-md-6 offset-md-3">
-                <form action="#" method="post">
+                <form id="contactForm" action="#" method="post">
+                    <input type="hidden" id="advertisementId" name="advertisementId" value="E762CA5F-ADDE-9AE8-54AC-3A117F22E56C">
                     <div class="form-group">
-                        <label for="name">Name</label>
-                        <input type="text" class="form-control" id="name" name="name">
+                        <label for="leadName">Name <small class="text-muted">(Optional)</small></label>
+                        <input type="text" class="form-control" id="leadName" name="leadName">
                     </div>
                     <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" class="form-control" id="email" name="email" required>
+                        <label for="emailAddress">Email <small class="text-muted">(You could enter your email or phone number)</small></label>
+                        <input type="email" class="form-control" id="emailAddress" name="emailAddress">
                     </div>
                     <div class="form-group">
-                        <label for="phone">Phone</label>
-                        <input type="tel" class="form-control" id="phone" name="phone" required>
+                        <label for="phoneNumber">Phone <small class="text-muted">(You could enter your email or phone number)</small></label>
+                        <input type="tel" class="form-control" id="phoneNumber" name="phoneNumber">
                     </div>
                     <div class="form-group">
-                        <label for="notes">Notes</label>
+                        <label for="notes">Notes <small class="text-muted">(Optional)</small></label>
                         <textarea class="form-control" id="notes" name="notes" rows="3"></textarea>
                     </div>
                     <button type="submit" class="btn btn-primary">Submit</button>
@@ -70,7 +66,45 @@
     .card-header {
         text-align: center;
     }
+
+    .text-muted {
+        font-size: 0.8em; 
+    }
 </style>
 
+<script>
+    $(document).ready(function () {
+        $('#contactForm').submit(function (event) {
+            event.preventDefault(); // Prevent default form submission
+
+            // Get form data
+            const formData = {
+                AdvertisementId: $('#advertisementId').val(),
+                LeadName: $('#leadName').val(),
+                EmailAddress: $('#emailAddress').val(),
+                PhoneNumber: $('#phoneNumber').val(),
+                Notes: $('#notes').val()
+            };
+
+            alert(JSON.stringify(formData));
+
+            // Send POST request to API
+            $.ajax({
+                type: 'POST',
+                url: '/api/app/advertisement-lead',
+                contentType: 'application/json',
+                data: JSON.stringify(formData),
+                success: function (data) {
+                    console.log('Success:', data);
+                    // Handle success response
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error:', JSON.stringify(error));
+                    // Handle error response
+                }
+            });
+        });
+    });
+</script>
 
 
