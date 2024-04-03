@@ -12,5 +12,6 @@ namespace CarShareAd.Emailing
 
         public const string NewAdvertiser = "CarSharAd.NewAdvertiser";
         public const string TabletHealthIssue = "CarSharAd.TabletHealthIssue";
+        public const string NewLead = "CarSharAd.NewLead";
     }
 }

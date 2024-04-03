@@ -1,9 +1,11 @@
 ﻿using CarShareAd.AdvertisementLeads;
 using CarShareAd.Advertisements;
 using CarShareAd.Advertisers;
+using CarShareAd.Emailing;
 using CarShareAd.Permissions;
 using CarShareAd.Utilities;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.Extensions.Localization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,6 +13,8 @@ using System.Threading.Tasks;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
 using Volo.Abp.Domain.Repositories;
+using Volo.Abp.Emailing;
+using Volo.Abp.TextTemplating;
 using Volo.Abp.Users;
 
 namespace CarShareAd.AdvertisementsLeads
@@ -29,10 +33,15 @@ namespace CarShareAd.AdvertisementsLeads
         private readonly IRepository<Advertisement> _advertisementRepository;
         private readonly ICurrentUser _currentUser;
         private readonly IRepository<Advertiser> _advertiserRepository;
+        private readonly ITemplateRenderer _templateRenderer;
+        private readonly IEmailSender _emailSender;
+        private readonly IStringLocalizer<Localization.CarShareAdResource> _stringLocalizer;
 
         public AdvertisementLeadAppService(IRepository<AdvertisementLead, Guid> repository,
             IRepository<Advertisement> advertisementRepository, ICurrentUser currentUser,
-            IRepository<Advertiser> advertiserRepository) : base(repository)
+            IRepository<Advertiser> advertiserRepository, ITemplateRenderer templateRenderer,
+            IEmailSender emailSender, IStringLocalizer<Localization.CarShareAdResource> stringLocalizer) 
+            : base(repository)
         {
             GetPolicyName = CarShareAdPermissions.AdvertisementsLeads.Default;
             GetListPolicyName = CarShareAdPermissions.AdvertisementsLeads.Default;
@@ -42,6 +51,40 @@ namespace CarShareAd.AdvertisementsLeads
             _advertisementRepository = advertisementRepository;
             _currentUser = currentUser;
             _advertiserRepository = advertiserRepository;
+            _templateRenderer = templateRenderer;
+            _emailSender = emailSender;
+            _stringLocalizer = stringLocalizer;
+        }
+
+        [AllowAnonymous]
+        public async Task<bool> AddLead(AddLeadDto input, Guid advertisementId)
+        {
+            var advertisement = await _advertisementRepository.FirstOrDefaultAsync(e => e.Id == advertisementId);
+            if (advertisement == null) 
+                return false;
+            var leadEntity = ObjectMapper.Map<AddLeadDto, AdvertisementLead>(input);
+            leadEntity.AdvertisementId = advertisementId;
+            var insertedLead = await Repository.InsertAsync(leadEntity, true);
+            var advertiser = await _advertiserRepository.FirstOrDefaultAsync(e => e.Id == advertisement.AdvertiserId);
+            if (insertedLead == null 
+                || advertiser == null 
+                || string.IsNullOrWhiteSpace(advertiser.Email))
+                return false;
+
+            var model = new
+            {
+                Name = input.LeadName,
+                Email = input.LeadEmailAddress,
+                Phone = input.LeadPhoneNumber,
+                input.Notes
+            };
+            //var text = await _templateRenderer.RenderAsync(EmailTemplates.NewLead, model);
+            //await _emailSender.SendAsync(advertiser.Email,
+            //    _stringLocalizer.GetString("LeadEmailSubject"), text);
+            var theLead = await Repository.FirstOrDefaultAsync(e => e.Id == insertedLead.Id);
+            theLead.IsEmailSent = true;
+
+            return true;
         }
 
         [Authorize(CarShareAdPermissions.AdvertisementsLeads.Default)]

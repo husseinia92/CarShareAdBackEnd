@@ -12,21 +12,53 @@
 <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
 <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <abp-card>
     <abp-card-header>
         <h2>@L["AdvertisementsLeads"]</h2>
     </abp-card-header>
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <script>
+            $(document).ready(function () {
+                Swal.fire({
+                    icon: 'success',
+                    title: '@L["SuccessAdvertisementLeadAdditionMessage"]',
+                    showConfirmButton: false,
+                    timer: 5000
+                });
+            });
+        </script>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <script>
+            $(document).ready(function () {
+                Swal.fire({
+                    icon: 'error',
+                    title: '@L["ErrorAdvertisementLeadAdditionMessage"]',
+                    showConfirmButton: false,
+                    timer: 5000 
+                });
+            });
+        </script>
+    }
+
     <div class="container mt-5">
-        <div class="row">
-            <div class="col-md-2">
-                <img src="@Model.LogoUrl" class="logo" />
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-12 text-center mb-4">
+                    <img src="@Model.LogoUrl" class="logo" />
+                </div>
             </div>
-            <div class="col-md-10">
-                <h6>@Model.Description</h6>
+            <div class="row justify-content-center">
+                <div class="col-md-12 text-center">
+                    <h6>@Model.Description</h6>
+                </div>
             </div>
         </div>
-        <br />
         <abp-dynamic-form abp-model="AddLeadDto" asp-page="/AdvertisementsLeads/Info">
             <abp-modal-body>
                 <abp-input asp-for="AdvertisementId" />
@@ -42,8 +74,11 @@
 <style>
     .logo {
         max-width: 100px;
-        height: auto;
+        height: 100px;
         margin-right: 20px;
+        width: 100px;
+        border-radius: 50%;
+        overflow: hidden; 
     }
 
     .card-header {
@@ -51,43 +86,9 @@
     }
 
     .text-muted {
-        font-size: 0.8em; 
+        font-size: 0.8em;
     }
 </style>
 
-@* <script>
-    $(document).ready(function () {
-        $('#contactForm').submit(function (event) {
-            event.preventDefault(); // Prevent default form submission
-
-            // Get form data
-            const formData = {
-                advertisementId: $('#advertisementId').val(),
-                leadName: $('#leadName').val(),
-                emailAddress: $('#emailAddress').val(),
-                phoneNumber: $('#phoneNumber').val(),
-                notes: $('#notes').val()
-            };
-
-            console.log(JSON.stringify(formData));
-
-            // Send POST request to API
-            $.ajax({
-                type: 'POST',
-                url: 'https://localhost:44374/api/app/advertisement-lead/lead',
-                contentType: 'application/json',
-                data: JSON.stringify(formData),
-                success: function (data) {
-                    console.log('Success:', data);
-                    // Handle success response
-                },
-                error: function (xhr, status, error) {
-                    console.error('Error:', error);
-                    // Handle error response
-                }
-            });
-        });
-    });
-</script> *@
 
 

@@ -53,5 +53,10 @@ public class CarShareAdApplicationAutoMapperProfile : Profile
             .Ignore(e => e.WeatherUrls)
             .Ignore(e => e.EntertainmentUrls);
         CreateMap<TabletsHealthCreateDto, TabletHealth>();
+        CreateMap<AddLeadDto, AdvertisementLead>()
+           .ForMember(d => d.EmailAddress,
+           opt => opt.MapFrom(s => s.LeadEmailAddress))
+           .ForMember(d => d.PhoneNumber,
+            opt => opt.MapFrom(s => s.LeadPhoneNumber));
     }
 }
