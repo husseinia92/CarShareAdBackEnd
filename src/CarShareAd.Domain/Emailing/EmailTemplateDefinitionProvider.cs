@@ -30,6 +30,16 @@ namespace CarShareAd.Emailing
                     isInlineLocalized: true
                 )
             );
+
+            context.Add(
+               new TemplateDefinition(
+                   EmailTemplates.NewLead,
+                   layout: EmailTemplates.Layout
+               ).WithVirtualFilePath(
+                   "/Emailing/Templates/NewLead.tpl",
+                   isInlineLocalized: true
+               )
+           );
         }
     }
 }

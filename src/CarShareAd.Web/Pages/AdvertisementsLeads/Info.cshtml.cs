@@ -4,6 +4,7 @@ using CarShareAd.AdvertisementsSettings;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
 using System;
+using System.ComponentModel.DataAnnotations;
 using System.IO;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -34,10 +35,15 @@ namespace CarShareAd.Web.Pages.AdvertisementsLeads
         public Guid AdvertisementId { get; set; }
         public string LogoUrl { get; set; }
         public string Description { get; set; }
-        [BindProperty]
+        public string DescriptionHighlighted { get; set; }
+        [BindProperty(SupportsGet = true)]
+        [StringLength(1000)]
+        [DataType(DataType.MultilineText)]
+        public string Notes { get; set; }
+        [BindProperty(SupportsGet = true)]
         public AddLeadDto AddLeadDto { get; set; }
 
-        public async Task OnGet(Guid Id)
+        public async Task OnGet(Guid Id, string notes)
         {
             var isRefresh = Request.Cookies["isRefresh"];
             var showSuccessMsg = Request.Cookies["showSuccessMsg"];
@@ -45,6 +51,7 @@ namespace CarShareAd.Web.Pages.AdvertisementsLeads
             AdvertisementId = Id;
             LogoUrl = "/images/logo/leptonx/logo-dark.png";
             Description = _stringLocalizer.GetString("LeadPageDescription");
+            DescriptionHighlighted = _stringLocalizer.GetString("LeadPageDescriptionHighlighted");
             var downloadLogo = await _advertisementAppService.DownloadResource(Id, "_logo");
             using (var memoryStream = new MemoryStream())
             {
@@ -70,6 +77,11 @@ namespace CarShareAd.Web.Pages.AdvertisementsLeads
                 TempData["ErrorMessage"] = "ErrorAdvertisementLeadAdditionMessage";
                 Response.Cookies.Delete("showErrorMsg");
             }
+
+            if(!string.IsNullOrWhiteSpace(notes))
+            {
+                Notes = notes;
+            }
         }
 
         public async Task<IActionResult> OnPost()
@@ -85,7 +97,7 @@ namespace CarShareAd.Web.Pages.AdvertisementsLeads
             if (string.IsNullOrEmpty(AddLeadDto.LeadEmailAddress) && string.IsNullOrEmpty(AddLeadDto.LeadPhoneNumber))
             {
                 Response.Cookies.Append("showErrorMsg", "true");
-                return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}");
+                return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}&notes={Notes}");
             }
 
             // Check if AdvertisementId is empty
@@ -108,7 +120,7 @@ namespace CarShareAd.Web.Pages.AdvertisementsLeads
                 return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}");
             }
 
-            await _advertisementLeadAppService.AddLead(AddLeadDto, AdvertisementId);
+            await _advertisementLeadAppService.AddLead(AddLeadDto, AdvertisementId, Notes);
             Response.Cookies.Append("showSuccessMsg", "true");
             return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}");
         }

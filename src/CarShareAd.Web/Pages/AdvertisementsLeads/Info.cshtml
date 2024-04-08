@@ -26,7 +26,8 @@
                     icon: 'success',
                     title: '@L["SuccessAdvertisementLeadAdditionMessage"]',
                     showConfirmButton: false,
-                    timer: 3000
+                    timer: 3000,
+                    timerProgressBar: true
                 });
             });
         </script>
@@ -40,7 +41,8 @@
                     icon: 'error',
                     title: '@L["ErrorAdvertisementLeadAdditionMessage"]',
                     showConfirmButton: false,
-                    timer: 3000 
+                    timer: 3000,
+                    timerProgressBar: true
                 });
             });
         </script>
@@ -55,7 +57,12 @@
             </div>
             <div class="row justify-content-center">
                 <div class="col-md-12 text-center">
-                    <h6>@Model.Description</h6>
+                    <h6>
+                        @Model.Description
+                        <span class="highlight">
+                            @Model.DescriptionHighlighted
+                        </span>
+                    </h6>
                 </div>
             </div>
         </div>
@@ -63,7 +70,12 @@
             <abp-modal-body>
                 <abp-input asp-for="AdvertisementId" />
                 <abp-form-content id="AdvertisementsLeadsForm" />
-                <button id="saveAdvertisementsLeads" type="submit" class="btn btn-primary">@L["Save"]</button>
+                <label>@L["Notes"].Value</label><br>
+                <textarea asp-for="@Model.Notes" rows="4" maxlength="500" class="form-control" oninput="updateCharacterCount(this)">@Model.Notes</textarea>
+                <span id="charCount">500</span> @L["LeadNotesCharactersRemaining"]
+                <br />
+                <br />
+                <button id="saveAdvertisementsLeads" type="submit" class="btn btn-primary col-12">@L["Save"]</button>
             </abp-modal-body>
         </abp-dynamic-form>
     </div>
@@ -78,7 +90,7 @@
         margin-right: 20px;
         width: 100px;
         border-radius: 50%;
-        overflow: hidden; 
+        overflow: hidden;
     }
 
     .card-header {
@@ -88,7 +100,21 @@
     .text-muted {
         font-size: 0.8em;
     }
+
+    .highlight {
+        color: black; 
+        border-bottom: 2px solid black;
+    }
 </style>
+
+<script>
+    function updateCharacterCount(element) {
+        var maxLength = 500;
+        var currentLength = element.value.length;
+        var charactersRemaining = maxLength - currentLength;
+        document.getElementById('charCount').textContent = charactersRemaining;
+    }
+</script>
 
 
 

@@ -13,7 +13,7 @@ namespace CarShareAd.AdvertisementsLeads
             AdvertisementLeadSearchFilterDto, 
             CreateUpdateAdvertisementLeadDto> 
     {
-        Task<bool> AddLead(AddLeadDto input, Guid advertisementId);
+        Task<bool> AddLead(AddLeadDto input, Guid advertisementId, string notes);
     }
 }
 

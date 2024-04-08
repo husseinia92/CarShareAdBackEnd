@@ -13,8 +13,8 @@ namespace CarShareAd.AdvertisementsLeads
         public string LeadEmailAddress { get; set; }
         [DataType(DataType.PhoneNumber)]
         public string LeadPhoneNumber { get; set; }
-        [StringLength(1000)]
-        [DataType(DataType.MultilineText)]
-        public string Notes { get; set; }
+        //[StringLength(1000)]
+        //[DataType(DataType.MultilineText)]
+        //public string Notes { get; set; }
     }
 }
