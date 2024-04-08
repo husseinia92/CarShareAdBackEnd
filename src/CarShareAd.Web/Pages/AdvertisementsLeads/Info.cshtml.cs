@@ -90,7 +90,7 @@ namespace CarShareAd.Web.Pages.AdvertisementsLeads
             if (AddLeadDto == null)
             {
                 Response.Cookies.Append("showErrorMsg", "true");
-                return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}");
+                return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}&notes={Notes}");
             }
 
             // Check if LeadEmailAddress and LeadPhoneNumber are both empty
@@ -110,14 +110,14 @@ namespace CarShareAd.Web.Pages.AdvertisementsLeads
             if (!IsValidPhoneNumber(AddLeadDto.LeadPhoneNumber) && (string.IsNullOrWhiteSpace(AddLeadDto.LeadEmailAddress) || !IsValidEmail(AddLeadDto.LeadEmailAddress)))
             {
                 Response.Cookies.Append("showErrorMsg", "true");
-                return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}");
+                return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}&notes={Notes}");
             }
 
             // Check if LeadEmailAddress is not valid and LeadPhoneNumber is empty or not valid
             if (!IsValidEmail(AddLeadDto.LeadEmailAddress) && (string.IsNullOrWhiteSpace(AddLeadDto.LeadPhoneNumber) || !IsValidPhoneNumber(AddLeadDto.LeadPhoneNumber)))
             {
                 Response.Cookies.Append("showErrorMsg", "true");
-                return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}");
+                return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}&notes={Notes}");
             }
 
             await _advertisementLeadAppService.AddLead(AddLeadDto, AdvertisementId, Notes);

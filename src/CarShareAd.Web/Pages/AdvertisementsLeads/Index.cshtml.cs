@@ -53,10 +53,13 @@ namespace CarShareAd.Web.Pages.AdvertisementsLeads
             }
             else
             {
-                var advertiser = await _advertiserRepository.GetAsync(e => e.Email.ToLower() == _currentUser.UserName.ToLower());
-                AdvertiserId = advertiser.Id;
-                advertisements = await _advertisementRepository
-                    .GetListAsync(e => e.AdvertiserId == advertiser.Id && !e.IsDeleted);
+                if (!string.IsNullOrEmpty(_currentUser.Name)) 
+                {
+                    var advertiser = await _advertiserRepository.GetAsync(e => e.Email.ToLower() == _currentUser.UserName.ToLower());
+                    AdvertiserId = advertiser.Id;
+                    advertisements = await _advertisementRepository
+                        .GetListAsync(e => e.AdvertiserId == advertiser.Id && !e.IsDeleted);
+                }    
             }
 
             var cts = new CancellationTokenSource();

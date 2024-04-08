@@ -164,6 +164,7 @@
     "LeadPageDescriptionHighlighted": "يمكنك إدخال رقم هاتفك أو عنوان بريدك الإلكتروني أو كليهما",
     "LeadEmailSubject": "إهتمام جديد بالإعلان",
     "SuccessAdvertisementLeadAdditionMessage": "شكرا لك على وقتك، سوف نصل إليك في أقرب وقت",
-    "ErrorAdvertisementLeadAdditionMessage": "يرجى التأكد من إدخال رقم هاتفك الصحيح أو عنوان بريدك الإلكتروني الصحيح أو كليهما"
+    "ErrorAdvertisementLeadAdditionMessage": "يرجى التأكد من إدخال رقم هاتفك الصحيح أو عنوان بريدك الإلكتروني الصحيح أو كليهما",
+    "SendLead": "إرسال"
   }
 }

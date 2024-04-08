@@ -164,6 +164,7 @@
     "LeadPageDescriptionHighlighted": " You may enter either your phone number, email address, or both",
     "LeadEmailSubject": "New advertisement interest",
     "SuccessAdvertisementLeadAdditionMessage": "Thank you for your time, we will reach you the soonest",
-    "ErrorAdvertisementLeadAdditionMessage": "Please make sure to enter either your valid phone number, valid email address, or both"
+    "ErrorAdvertisementLeadAdditionMessage": "Please make sure to enter either your valid phone number, valid email address, or both",
+    "SendLead": "Send"
   }
 }

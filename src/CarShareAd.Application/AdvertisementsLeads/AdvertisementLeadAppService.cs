@@ -80,12 +80,12 @@ namespace CarShareAd.AdvertisementsLeads
 
             var model = new
             {
-                advertiserName = advertiser.Name,
-                leadName = input.LeadName,
+                advertiser = advertiser.Name,
+                name = input.LeadName,
                 email = input.LeadEmailAddress,
                 phone = input.LeadPhoneNumber,
                 notes = notes,
-                portalUrl = portalUrl
+                portal = portalUrl
             };
             var text = await _templateRenderer.RenderAsync(EmailTemplates.NewLead, model);
             await _emailSender.SendAsync(advertiser.Email,
