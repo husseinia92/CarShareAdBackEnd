@@ -9,6 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\CarShareAd.Firebase\CarShareAd.Firebase.csproj" />
     <ProjectReference Include="..\CarShareAd.Domain\CarShareAd.Domain.csproj" />
     <ProjectReference Include="..\CarShareAd.Application.Contracts\CarShareAd.Application.Contracts.csproj" />
   </ItemGroup>

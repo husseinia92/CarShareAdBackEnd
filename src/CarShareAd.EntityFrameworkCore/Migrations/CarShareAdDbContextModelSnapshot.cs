@@ -493,6 +493,10 @@ namespace CarShareAd.Migrations
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("ExtraProperties");
 
+                    b.Property<string>("FireBaseRegistrationToken")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("InstallationPlacement")
                         .HasColumnType("int");
 

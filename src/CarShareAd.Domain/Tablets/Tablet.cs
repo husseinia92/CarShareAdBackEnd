@@ -18,5 +18,6 @@ namespace CarShareAd.Tablets
         public DateTime AdvertisementsLastSyncDate { get; set; }
         public TabletStatus Status { get; set; }
         public ICollection<Advertisement> Advertisements { get; set; }
+        public string FireBaseRegistrationToken { get; set; }
     }
 }

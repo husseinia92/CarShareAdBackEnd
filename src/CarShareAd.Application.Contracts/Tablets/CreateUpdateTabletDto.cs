@@ -17,5 +17,6 @@ namespace CarShareAd.Tablets
         public TabletStatus Status { get; set; }
         [Required]
         public int VehicleUniqueNumber { get; set; }
+        public string FireBaseRegistrationToken { get; set; } = string.Empty;
     }
 }

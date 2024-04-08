@@ -4,7 +4,7 @@
 <p style="font-size: 24px; font-family: Arial, sans-serif;  color: #00044a;">
 	<strong>Hi {{model.user_name}},</strong></p>
 <p style="font-size: 18px; font-family: Arial, sans-serif;  color: #666; margin-top: 20px; margin-bottom: 20px;">
-	The "{{model.title}}" event time just rescheduled.
+	
 </p>
 <p style=" margin-top: 30px; margin-bottom: 30px;">
 	<div>

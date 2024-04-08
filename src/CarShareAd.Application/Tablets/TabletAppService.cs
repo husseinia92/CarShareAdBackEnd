@@ -1,5 +1,7 @@
 ﻿using AutoMapper.Internal;
 using CarShareAd.Enums;
+using CarShareAd.Firebase.Contracts;
+using CarShareAd.Firebase.Services;
 using CarShareAd.Permissions;
 using CarShareAd.Utilities;
 using CarShareAd.Vehicles;
@@ -32,9 +34,9 @@ namespace CarShareAd.Tablets
     {
         private readonly IVehicleAppService _vehicleAppService;
         private readonly IRepository<Vehicle> _vehicleRepository;
-
+        private readonly IFirebaseCMService firebaseCMService;
         public TabletAppService(IRepository<Tablet, Guid> repository,
-            IVehicleAppService vehicleAppService, IRepository<Vehicle> vehicleRepository) : base(repository)
+            IVehicleAppService vehicleAppService, IRepository<Vehicle> vehicleRepository, IFirebaseCMService firebaseCMService) : base(repository)
         {
             GetPolicyName = CarShareAdPermissions.Tablets.Default;
             GetListPolicyName = CarShareAdPermissions.Tablets.Default;
@@ -43,6 +45,7 @@ namespace CarShareAd.Tablets
             CreatePolicyName = CarShareAdPermissions.Tablets.Create;
             _vehicleAppService = vehicleAppService;
             _vehicleRepository = vehicleRepository;
+            this.firebaseCMService = firebaseCMService;
         }
 
         [Authorize(CarShareAdPermissions.Tablets.Default)]
@@ -176,8 +179,10 @@ namespace CarShareAd.Tablets
                 BrandName = input.BrandName,
                 InstallationPlacement = input.InstallationPlacement,
                 Status = input.Status,
-                VehicleId = vehicle.Id
+                VehicleId = vehicle.Id,
+                FireBaseRegistrationToken = input.FireBaseRegistrationToken,
             });
+            await firebaseCMService.RegisterToTopic(input.FireBaseRegistrationToken, "CarShareAdd");
             return ObjectMapper.Map<Tablet, TabletDto>(tablet);
         }
         public override async Task<TabletDto> UpdateAsync(Guid id, CreateUpdateTabletDto input)
@@ -285,6 +290,15 @@ namespace CarShareAd.Tablets
             return ObjectMapper.Map<Tablet, TabletDto>(tablet);
         }
 
+        [Authorize(CarShareAdPermissions.Tablets.Delete)]
+        public async Task UpdateRegistrationToken(UpdateRegistrationTokenDto input)
+        {
+            var tablet = await Repository.GetAsync(input.TabletId, false);
+            await firebaseCMService.UnRegisterToTopic(tablet.FireBaseRegistrationToken, "CarShareAdd");
+            tablet.FireBaseRegistrationToken = input.FireBaseRegistrationToken;
+            await firebaseCMService.RegisterToTopic(input.FireBaseRegistrationToken, "CarShareAdd");
+
+        }
         [Authorize(CarShareAdPermissions.Tablets.Default)]
         public async Task<List<TabletDto>> GetTabletsByVehicleIdAsync(Guid id)
         {
