@@ -1,11 +1,11 @@
 <p style="font-size: 24px; font-family: Arial, sans-serif;  color: #00044a;">
-	<strong>Hi {{model.advertiser}},</strong></p>
+	<strong>Dear {{model.advertiser}},</strong></p>
 <p style="font-size: 18px; font-family: Arial, sans-serif;  color: #666; margin-top: 20px; margin-bottom: 20px;">
-	A new lead shown interets with your product / service, kindly check details below or at our portal {{model.portal}}
+	A new person shown interets with your product / service, kindly check details below or at our portal {{model.portal}}
 </p>
 <p style=" margin-top: 30px; margin-bottom: 30px;">
 	<div>
-		<table border="0" cellpadding="0" cellspacing="0" style=" border-collapse: separate; vertical-align: top; mso-table-lspace: 0pt; mso-table-rspace: 0pt; width: 100%;">
+		<table border="100%" cellpadding="0" cellspacing="0" style=" border-collapse: separate; vertical-align: top; mso-table-lspace: 0pt; mso-table-rspace: 0pt; width: 100%;">
 			<tbody>
 				<tr style="text-align: center">
 					<td style="vertical-align: top;">

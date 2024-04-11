@@ -2,6 +2,7 @@
 using CarShareAd.Advertisements;
 using CarShareAd.Advertisers;
 using CarShareAd.Emailing;
+using CarShareAd.EmailSending;
 using CarShareAd.Permissions;
 using CarShareAd.Utilities;
 using Microsoft.AspNetCore.Authorization;
@@ -10,6 +11,7 @@ using Microsoft.Extensions.Localization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Mail;
 using System.Threading.Tasks;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
@@ -76,7 +78,7 @@ namespace CarShareAd.AdvertisementsLeads
                 || string.IsNullOrWhiteSpace(advertiser.Email))
                 return false;
 
-            string portalUrl = _configuration.GetSection("CarShareAdPortal_Leads").Value!;
+            string portalUrl = $"{_configuration.GetSection("CarShareAdPortal").Value!}AdvertisementsLeads";
 
             var model = new
             {
@@ -84,14 +86,27 @@ namespace CarShareAd.AdvertisementsLeads
                 name = input.LeadName,
                 email = input.LeadEmailAddress,
                 phone = input.LeadPhoneNumber,
-                notes = notes,
+                notes,
                 portal = portalUrl
             };
             var text = await _templateRenderer.RenderAsync(EmailTemplates.NewLead, model);
-            await _emailSender.SendAsync(advertiser.Email,
-                _stringLocalizer.GetString("LeadEmailSubject"), text);
+            ElasticEmailSender elasticEmailSender = new();
+            string sender = _configuration["Email:Sender"]!;
+            string senderDsiplayName = _configuration["Email:SenderDisplayName"]!;
+            MailMessage mailMessage = new()
+            {
+                Body = text,
+                IsBodyHtml = true,
+                From = new MailAddress(sender, senderDsiplayName),
+                Sender = new MailAddress(sender, senderDsiplayName),
+                Subject = _stringLocalizer.GetString("LeadEmailSubject")
+            };
+            mailMessage.To.Add(advertiser.Email);
+            bool sendResult = await ElasticEmailSender.SendEmailAsync(mailMessage);
+            //await _emailSender.SendAsync(advertiser.Email,
+            //    _stringLocalizer.GetString("LeadEmailSubject"), text);
             var theLead = await Repository.FirstOrDefaultAsync(e => e.Id == insertedLead.Id);
-            theLead.IsEmailSent = true;
+            if (theLead != null) theLead.IsEmailSent = sendResult;
 
             return true;
         }
