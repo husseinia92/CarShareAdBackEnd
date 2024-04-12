@@ -165,6 +165,10 @@
     "LeadEmailSubject": "New advertisement interest",
     "SuccessAdvertisementLeadAdditionMessage": "Thank you for your time, we will reach you the soonest",
     "ErrorAdvertisementLeadAdditionMessage": "Please make sure to enter either your valid phone number, valid email address, or both",
-    "SendLead": "Send"
+    "SendLead": "Send",
+    "Permission:Advertisements": "View advertisements",
+    "Permission:Advertisements.Create": "Create advertisement",
+    "Permission:Advertisements.Edit": "Edit advertisement",
+    "Permission:Advertisements.Delete": "Delete advertisement"
   }
 }

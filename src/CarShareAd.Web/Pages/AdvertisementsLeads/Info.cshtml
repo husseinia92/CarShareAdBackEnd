@@ -17,7 +17,12 @@
 
 <abp-card>
     <abp-card-header>
-        <h2>@L["AdvertisementsLeads"]</h2>
+        <h2>
+            @L["AdvertisementsLeads"]
+            <span class="advertiser">
+                (@Model.AdvertiserName)
+            </span>  
+        </h2>
     </abp-card-header>
     @if (TempData["SuccessMessage"] != null)
     {
@@ -106,8 +111,12 @@
     }
 
     .highlight {
-        color: black; 
+        color: black;
         border-bottom: 2px solid black;
+    }
+
+    .advertiser{
+        font-weight: bold; 
     }
 </style>
 

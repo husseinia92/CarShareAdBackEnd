@@ -53,7 +53,7 @@ namespace CarShareAd.Web.Pages.AdvertisementsLeads
             }
             else
             {
-                if (!string.IsNullOrEmpty(_currentUser.Name)) 
+                if (!string.IsNullOrEmpty(_currentUser.UserName)) 
                 {
                     var advertiser = await _advertiserRepository.GetAsync(e => e.Email.ToLower() == _currentUser.UserName.ToLower());
                     AdvertiserId = advertiser.Id;

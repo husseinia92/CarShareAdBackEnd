@@ -36,6 +36,7 @@ namespace CarShareAd.Web.Pages.AdvertisementsLeads
         public string LogoUrl { get; set; }
         public string Description { get; set; }
         public string DescriptionHighlighted { get; set; }
+        public string AdvertiserName { get; set; }
         [BindProperty(SupportsGet = true)]
         [StringLength(1000)]
         [DataType(DataType.MultilineText)]
@@ -52,6 +53,7 @@ namespace CarShareAd.Web.Pages.AdvertisementsLeads
             LogoUrl = "/images/logo/leptonx/logo-dark.png";
             Description = _stringLocalizer.GetString("LeadPageDescription");
             DescriptionHighlighted = _stringLocalizer.GetString("LeadPageDescriptionHighlighted");
+            AdvertiserName = await _advertisementLeadAppService.GetAdvertiserName(AdvertisementId);
             var downloadLogo = await _advertisementAppService.DownloadResource(Id, "_logo");
             using (var memoryStream = new MemoryStream())
             {

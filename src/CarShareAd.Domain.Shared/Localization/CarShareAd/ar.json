@@ -165,6 +165,10 @@
     "LeadEmailSubject": "إهتمام جديد بالإعلان",
     "SuccessAdvertisementLeadAdditionMessage": "شكرا لك على وقتك، سوف نصل إليك في أقرب وقت",
     "ErrorAdvertisementLeadAdditionMessage": "يرجى التأكد من إدخال رقم هاتفك الصحيح أو عنوان بريدك الإلكتروني الصحيح أو كليهما",
-    "SendLead": "إرسال"
+    "SendLead": "إرسال",
+    "Permission:Advertisements": "عرض الإعلانات",
+    "Permission:Advertisements.Create": "إضافة إعلان",
+    "Permission:Advertisements.Edit": "تعديل إعلان",
+    "Permission:Advertisements.Delete": "حذف إعلان"
   }
 }

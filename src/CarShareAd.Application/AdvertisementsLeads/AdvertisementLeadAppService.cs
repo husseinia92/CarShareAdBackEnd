@@ -78,7 +78,7 @@ namespace CarShareAd.AdvertisementsLeads
                 || string.IsNullOrWhiteSpace(advertiser.Email))
                 return false;
 
-            string portalUrl = $"{_configuration.GetSection("CarShareAdPortal").Value!}AdvertisementsLeads";
+            string portalUrl = $"{_configuration["App:SelfUrl"]!}/AdvertisementsLeads";
 
             var model = new
             {
@@ -89,26 +89,47 @@ namespace CarShareAd.AdvertisementsLeads
                 notes,
                 portal = portalUrl
             };
-            var text = await _templateRenderer.RenderAsync(EmailTemplates.NewLead, model);
-            ElasticEmailSender elasticEmailSender = new();
-            string sender = _configuration["Email:Sender"]!;
-            string senderDsiplayName = _configuration["Email:SenderDisplayName"]!;
-            MailMessage mailMessage = new()
+            bool isEmailSent = true;
+            string subject = _stringLocalizer.GetString("LeadEmailSubject");
+            var body = await _templateRenderer.RenderAsync(EmailTemplates.NewLead, model);
+
+            //string sender = _configuration["Smtp:From"]!;
+            //string senderDsiplayName = _configuration["Smtp:FromDisplayName"]!;
+            //MailMessage mailMessage = new()
+            //{
+            //    Body = body,
+            //    IsBodyHtml = true,
+            //    From = new MailAddress(sender, senderDsiplayName),
+            //    Sender = new MailAddress(sender, senderDsiplayName),
+            //    Subject = subject
+            //};
+            //mailMessage.To.Add(advertiser.Email);
+            //isEmailSent = await ElasticEmailSender.SendEmailAsync(mailMessage);
+
+            try
             {
-                Body = text,
-                IsBodyHtml = true,
-                From = new MailAddress(sender, senderDsiplayName),
-                Sender = new MailAddress(sender, senderDsiplayName),
-                Subject = _stringLocalizer.GetString("LeadEmailSubject")
-            };
-            mailMessage.To.Add(advertiser.Email);
-            bool sendResult = await ElasticEmailSender.SendEmailAsync(mailMessage);
-            //await _emailSender.SendAsync(advertiser.Email,
-            //    _stringLocalizer.GetString("LeadEmailSubject"), text);
+                await _emailSender.SendAsync(advertiser.Email, subject, body);
+            }
+            catch (Exception)
+            {
+                isEmailSent = false;
+            }
             var theLead = await Repository.FirstOrDefaultAsync(e => e.Id == insertedLead.Id);
-            if (theLead != null) theLead.IsEmailSent = sendResult;
+            if (theLead != null) theLead.IsEmailSent = isEmailSent;
 
             return true;
+        }
+
+        [AllowAnonymous]
+        public async Task<string> GetAdvertiserName(Guid advertisementId)
+        {
+            var advertisement = await _advertisementRepository.FirstOrDefaultAsync(e => e.Id == advertisementId);
+            if (advertisement == null) return "";
+
+            var advertiser = await _advertiserRepository.FirstOrDefaultAsync(e => e.Id == advertisement.AdvertiserId);
+            if (advertiser == null) return "";
+
+            return advertiser.Name;
         }
 
         [Authorize(CarShareAdPermissions.AdvertisementsLeads.Default)]
@@ -159,7 +180,7 @@ namespace CarShareAd.AdvertisementsLeads
                 .PageBy(input);
 
             var count = await AsyncExecuter
-                .CountAsync(input.IsAnyFilterApplied ? queryable : query);
+               .CountAsync(input.IsAnyFilterApplied ? queryable : query);
             var leadsList = await AsyncExecuter.ToListAsync(query);
             leadsDto.Items = ObjectMapper.Map<List<AdvertisementLead>, List<AdvertisementLeadDto>>(leadsList);
             leadsDto.TotalCount = count;

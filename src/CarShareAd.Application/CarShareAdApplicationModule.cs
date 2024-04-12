@@ -1,9 +1,12 @@
-﻿using CarShareAd.Firebase;
+﻿using CarShareAd.EmailSending;
+using CarShareAd.Firebase;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Volo.Abp.Account;
 using Volo.Abp.AutoMapper;
 using Volo.Abp.BlobStoring;
 using Volo.Abp.BlobStoring.FileSystem;
+using Volo.Abp.Emailing;
 using Volo.Abp.FeatureManagement;
 using Volo.Abp.Identity;
 using Volo.Abp.Modularity;
@@ -45,5 +48,9 @@ public class CarShareAdApplicationModule : AbpModule
                 });
             });
         });
+        context.Services.AddScoped<IEmailSender, GmailEmailSender>();
+//#if DEBUG
+//        context.Services.Replace(ServiceDescriptor.Singleton<IEmailSender, NullEmailSender>());
+//#endif
     }
 }
