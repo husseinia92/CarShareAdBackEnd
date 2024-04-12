@@ -169,6 +169,7 @@
     "Permission:Advertisements": "عرض الإعلانات",
     "Permission:Advertisements.Create": "إضافة إعلان",
     "Permission:Advertisements.Edit": "تعديل إعلان",
-    "Permission:Advertisements.Delete": "حذف إعلان"
+    "Permission:Advertisements.Delete": "حذف إعلان",
+    "WelcomeEmailSubject": "أهلا بك في كارشير اّد"
   }
 }

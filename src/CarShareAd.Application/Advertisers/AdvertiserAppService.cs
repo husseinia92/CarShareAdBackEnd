@@ -5,6 +5,7 @@ using CarShareAd.Utilities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using PasswordGenerator;
@@ -44,13 +45,16 @@ namespace CarShareAd.Advertisers
         private readonly ITemplateRenderer _templateRenderer;
         private readonly IConfiguration _configuration;
         private readonly IBlobContainer<AdvertiserContainer> _blobContainer;
+        private readonly IStringLocalizer<Localization.CarShareAdResource> _stringLocalizer;
         public AdvertiserAppService(IRepository<Advertiser, Guid> repository,
                                     IEmailSender emailSender,
                                     IdentityUserManager identityUserManager,
                                     IOptions<IdentityOptions> identityOptions,
                                     ITemplateRenderer templateRenderer,
                                     IConfiguration configuration,
-                                    IBlobContainer<AdvertiserContainer> blobContainer) : base(repository)
+                                    IBlobContainer<AdvertiserContainer> blobContainer,
+                                    IStringLocalizer<Localization.CarShareAdResource> stringLocalizer) 
+            : base(repository)
         {
             GetPolicyName = CarShareAdPermissions.Advertisers.Default;
             GetListPolicyName = CarShareAdPermissions.Advertisers.Default;
@@ -63,6 +67,7 @@ namespace CarShareAd.Advertisers
             _templateRenderer = templateRenderer;
             _configuration = configuration;
             _blobContainer = blobContainer;
+            _stringLocalizer = stringLocalizer;
         }
         public override async Task<AdvertiserDto> CreateAsync(CreateUpdateAdvertiserDto input)
         {
@@ -113,15 +118,15 @@ namespace CarShareAd.Advertisers
             }
             var model = new
             {
-                input.Name,
-                UserName = input.Email,
-                Password = password,
+                name = input.Name,
+                portal = $"{_configuration["App:SelfUrl"]!}",
+                email = input.Email,
+                password = password
             };
             var text = await _templateRenderer.RenderAsync(EmailTemplates.NewAdvertiser, model);
-            await _emailSender.SendAsync(
-            user.Email,
-                "Welcome To CarSharAdd", text
-            );
+            await _emailSender.SendAsync(user.Email, 
+                _stringLocalizer.GetString("WelcomeEmailSubject"), text);
+
             return createDto;
         }
 
