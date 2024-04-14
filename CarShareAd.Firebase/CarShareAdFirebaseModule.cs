@@ -11,9 +11,11 @@ namespace CarShareAd.Firebase
         public override void ConfigureServices(ServiceConfigurationContext context)
         {
             var configuration = context.Services.GetConfiguration();
+
+           
             FirebaseApp.Create(new AppOptions()
             {
-                Credential = GoogleCredential.GetApplicationDefault(),
+                Credential = GoogleCredential.FromFile(configuration["Firebase:KeyPath"]),//GoogleCredential.GetApplicationDefault(),
                 ProjectId = configuration["Firebase:ProjectId"]//"test-65b0e",
             });
 
