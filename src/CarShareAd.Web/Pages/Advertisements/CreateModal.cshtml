@@ -48,13 +48,20 @@
             event.preventDefault();
         }
     });
+
+    function showHideVideoVolume(advertisementType){
+        debugger;
+
+    }
 </script>
 
 <form asp-page ="/Advertisements/CreateModal" enctype="multipart/form-data">
     <abp-modal>
         <abp-modal-header title="@L["NewAdvertisement"].Value"></abp-modal-header>
         <abp-modal-body>
-            <abp-select asp-for="Advertisement.AdvertismentType" label="@L["AdvertisementType"].Value" />
+            <abp-select asp-for="Advertisement.AdvertismentType" label="@L["AdvertisementType"].Value" onclick="showHideVideoVolume(this.value)"/>
+
+            <abp-input type="number" min="0" asp-for="@Model.Advertisement.VideoVolumePerAdvertisement" label="@L["VideoVolumePerAdvertisement"].Value" />
 
             <abp-input asp-for="Advertisement.Name" label="@L["AdvertismentName"].Value" />
             
