@@ -49,7 +49,7 @@ namespace CarShareAd.TabletsHealth
             }
             if (int.Parse(input.Value) < 30)
             {
-               var tablet =await _tabletRepository.GetAsync(input.TabletId);
+                var tablet = await _tabletRepository.GetAsync(input.TabletId);
                 var vehicle = await _vehicleRepository.GetAsync(tablet.VehicleId);
                 var model = new
                 {
@@ -63,8 +63,7 @@ namespace CarShareAd.TabletsHealth
                 "",
                     "Welcome To CarSharAdd", text
                 );
-            }
-            
+            }   
         }
     }
 }

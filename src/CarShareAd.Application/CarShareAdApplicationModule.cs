@@ -48,7 +48,7 @@ public class CarShareAdApplicationModule : AbpModule
                 });
             });
         });
-        context.Services.AddScoped<IEmailSender, GmailEmailSender>();
+        context.Services.AddScoped<IEmailSender, EmailSender>();
 //#if DEBUG
 //        context.Services.Replace(ServiceDescriptor.Singleton<IEmailSender, NullEmailSender>());
 //#endif
