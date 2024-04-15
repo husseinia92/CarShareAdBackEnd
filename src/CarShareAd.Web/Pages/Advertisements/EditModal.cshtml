@@ -1,4 +1,5 @@
 ﻿@page
+@using CarShareAd.Enums
 @using CarShareAd.Localization
 @using CarShareAd.Web.Pages.Advertisements
 @using Microsoft.Extensions.Localization
@@ -66,7 +67,7 @@
             <abp-input type="number" min="0" asp-for="@Model.Advertisement.Duration" label="@L["Duration"].Value" />
 
             <abp-input asp-for="Advertisement.EnableLeadForm" id="enableLeadFormCheckbox" onchange="toggleEnableLeadFormEmailVisibility()" label="@L["EnableLeadForm"].Value" />
-            @if(string.IsNullOrEmpty(Model.Advertisement.EnableLeadFormEmail))
+            @if (string.IsNullOrEmpty(Model.Advertisement.EnableLeadFormEmail))
             {
                 <div id="enableLeadFormEmailWrapper" style="display:none;">
                     <abp-input asp-for="Advertisement.EnableLeadFormEmail" label="@L["LeadFormEmail"].Value" />
@@ -76,6 +77,13 @@
             {
                 <div id="enableLeadFormEmailWrapper" style="display:block;">
                     <abp-input asp-for="Advertisement.EnableLeadFormEmail" label="@L["LeadFormEmail"].Value" />
+                </div>
+            }
+
+            @if (Model.Advertisement.AdvertismentType == AdvertismentType.Video)
+            {
+                <div id="enableVideoVolumeWrapper">
+                    <abp-input type="number" min="0" max="10" asp-for="Advertisement.VideoVolumePerAdvertisement" label="@L["VideoVolumePerAdvertisement"].Value" />
                 </div>
             }
 
