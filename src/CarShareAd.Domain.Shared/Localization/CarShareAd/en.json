@@ -170,6 +170,7 @@
     "Permission:Advertisements.Create": "Create advertisement",
     "Permission:Advertisements.Edit": "Edit advertisement",
     "Permission:Advertisements.Delete": "Delete advertisement",
-    "WelcomeEmailSubject": "Welcome to CarShareAd"
+    "WelcomeEmailSubject": "Welcome to CarShareAd",
+    "VideoVolumePerAdvertisement" : "Video Volume"
   }
 }

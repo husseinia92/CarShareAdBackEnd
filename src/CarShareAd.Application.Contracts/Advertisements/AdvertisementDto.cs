@@ -21,5 +21,6 @@ namespace CarShareAd.Advertisements
         public bool EnableVoucher { get; set; }
         public string Name { get; set; }
         public string FileName { get; set; }
+        public int VideoVolumePerAdvertisement { get; set; }
     }
 }

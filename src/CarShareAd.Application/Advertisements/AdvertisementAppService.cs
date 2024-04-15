@@ -50,7 +50,7 @@ namespace CarShareAd.Advertisements
         {
             var queryable = await _advertisementRepository.WithDetailsAsync(s => s.Advertiser);
             queryable = queryable
-                .OrderBy(input.Sorting ?? "Id")
+                .OrderBy("CreationTime desc")
                 .Skip(input.SkipCount)
                 .Take(input.MaxResultCount);
 

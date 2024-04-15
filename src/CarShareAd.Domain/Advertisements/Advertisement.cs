@@ -31,5 +31,6 @@ namespace CarShareAd.Advertisements
         public ICollection<Tablet> Tablets { get; set; }
         public int VoucherScanCount { get; set; }
         public int LeadScanCount { get; set; }
+        public int VideoVolumePerAdvertisement { get; set; }
     }
 }

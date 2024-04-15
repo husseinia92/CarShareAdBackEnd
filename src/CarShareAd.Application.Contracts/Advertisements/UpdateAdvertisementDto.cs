@@ -42,6 +42,7 @@ namespace CarShareAd.Advertisements
 
         [Required]
         public bool EnableVoucher { get; set; } = false;
+        public int VideoVolumePerAdvertisement { get; set; }
         public string FileName { get; set; }
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {

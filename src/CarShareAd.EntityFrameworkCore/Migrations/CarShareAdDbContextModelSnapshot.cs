@@ -265,6 +265,9 @@ namespace CarShareAd.Migrations
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("VideoVolumePerAdvertisement")
+                        .HasColumnType("int");
+
                     b.Property<string>("VoucherFileName")
                         .HasColumnType("nvarchar(max)");
 
