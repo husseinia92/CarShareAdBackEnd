@@ -176,12 +176,11 @@ namespace CarShareAd.AdvertisementsLeads
                 .WhereIf(input.IsFilteringByAdvertiser || isAdmin, lead => adsIds.Contains(lead.AdvertisementId))
                 .WhereIf(input.IsFilteringByStartDate, lead => lead.CreationTime >=  input.StartDate)
                 .WhereIf(input.IsFilteringByEndDate, lead => lead.CreationTime <= input.EndDate.GetValueOrDefault().AddDays(1).AddSeconds(-1))
-                .OrderBy(tablet => input.Sorting ?? nameof(AdvertisementLead.CreationTime).ToLower())
-                .PageBy(input);
+                .OrderBy(tablet => input.Sorting ?? nameof(AdvertisementLead.CreationTime).ToLower());
 
             var count = await AsyncExecuter
-               .CountAsync(input.IsAnyFilterApplied ? queryable : query);
-            var leadsList = await AsyncExecuter.ToListAsync(query);
+               .CountAsync(input.IsAnyFilterApplied ? query : queryable);
+            var leadsList = await AsyncExecuter.ToListAsync(query.PageBy(input));
             leadsDto.Items = ObjectMapper.Map<List<AdvertisementLead>, List<AdvertisementLeadDto>>(leadsList);
             leadsDto.TotalCount = count;
 
