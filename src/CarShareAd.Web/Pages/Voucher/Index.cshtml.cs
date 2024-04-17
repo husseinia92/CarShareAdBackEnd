@@ -4,6 +4,7 @@ using System.IO;
 using System.IO.Pipelines;
 using System.Threading.Tasks;
 using CarShareAd.Advertisements;
+using CarShareAd.ScanCounts;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -18,10 +19,12 @@ namespace CarShareAd.Web.Pages.Voucher
         public string Image { get; set; }
         private readonly IAdvertisementAppService _advertisementAppService;
         private readonly IRepository<Advertisement, Guid> _repository;
-        public IndexModel(IAdvertisementAppService advertisementAppService, IRepository<Advertisement, Guid> repository)
+        private readonly IRepository<ScanCount, Guid> _scanCountRepository;
+        public IndexModel(IAdvertisementAppService advertisementAppService, IRepository<Advertisement, Guid> repository, IRepository<ScanCount, Guid> scanCountRepository)
         {
             _advertisementAppService = advertisementAppService;
             _repository = repository;
+            _scanCountRepository = scanCountRepository;
         }
 
         public async Task OnGet([FromRoute] Guid Id)
@@ -39,6 +42,12 @@ namespace CarShareAd.Web.Pages.Voucher
                 Response.Cookies.Append("isRefresh", "true");
                 var advertisement = await _repository.GetAsync(Id);
                 advertisement.VoucherScanCount = advertisement.VoucherScanCount + 1;
+                await _scanCountRepository.InsertAsync(new ScanCount() { 
+                Date = DateTime.Now,
+                AdvertisementId = Id,
+                ScanType = Enums.ScanType.Voucher,
+                });
+                    
             }
         }
 
