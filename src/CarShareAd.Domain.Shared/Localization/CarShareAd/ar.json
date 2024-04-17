@@ -171,6 +171,9 @@
     "Permission:Advertisements.Edit": "تعديل إعلان",
     "Permission:Advertisements.Delete": "حذف إعلان",
     "WelcomeEmailSubject": "أهلا بك في كارشير اّد",
-    "VideoVolumePerAdvertisement": "حجم صوت الفيديو"
+    "VideoVolumePerAdvertisement": "حجم صوت الفيديو",
+    "Voucher": "قسيمة الخصم",
+    "DownloadVoucher": "تحميل قسيمة الخصم",
+    "VoucherDescription": "يرجى التقاط صورة لقسيمة الخصم أو تنزيلها"
   }
 }

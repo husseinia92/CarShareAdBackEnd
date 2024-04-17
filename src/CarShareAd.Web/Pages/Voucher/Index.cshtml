@@ -1,7 +1,63 @@
 ﻿@page "{Id}"
+@using CarShareAd.Localization
+@using Microsoft.Extensions.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Layout
 @model CarShareAd.Web.Pages.Voucher.IndexModel
 @{
     Layout = null;
 }
+@inject IStringLocalizer<CarShareAdResource> L
 
-<img src="@Model.Image" />
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+<abp-card>
+    <abp-card-header>
+        <h2>
+            @Model.TitleEN (@Model.TitleAR)
+        </h2>
+        <abp-dynamic-form abp-model="VoucherId" asp-page="/Voucher/Index">
+                <abp-input asp-for="VoucherId" />
+                <button id="downloadVoucher" type="submit" class="btn btn-outline-info">
+                    @Model.DownloadBtnEN (@Model.DownloadBtnAR)
+                </button>
+        </abp-dynamic-form>
+    </abp-card-header>
+    <abp-card-body>
+        <div class="row justify-content-center">
+            <div class="col-md-12 text-center">
+                <h6>
+                    @Model.DescriptionAR
+                </h6>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-md-12 text-center">
+                <h6>
+                    @Model.DescriptionEN
+                </h6>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-md-12">
+                <img src="@Model.Image" />
+            </div>
+        </div>
+    </abp-card-body>
+</abp-card>
+
+<style>
+    img {
+        display: block;
+        margin: auto;
+        max-width: 100%;
+        height: 350px;
+    }
+
+    .card-header {
+        text-align: center;
+    }
+</style>
+
+
+
+

@@ -171,6 +171,9 @@
     "Permission:Advertisements.Edit": "Edit advertisement",
     "Permission:Advertisements.Delete": "Delete advertisement",
     "WelcomeEmailSubject": "Welcome to CarShareAd",
-    "VideoVolumePerAdvertisement" : "Video Volume"
+    "VideoVolumePerAdvertisement": "Video Volume",
+    "Voucher": "Discount Voucher",
+    "DownloadVoucher": "Download Voucher",
+    "VoucherDescription": "Kindly take a screenshot for the discount voucher or download it"
   }
 }
