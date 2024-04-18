@@ -65,12 +65,15 @@
     });
 
     $("#contact-form").on("submit", function () {
+        var $button = $("#btn-submit");
+        $button.attr('disabled', true);
         let $contact = $(".contact-chk:checked");
 
         if ($contact.val() === 'Email') {
             let emailValue = $email.val();
             if (!emailValue) {
                 $emailVald.show();
+                $button.attr('disabled', false);
                 return false;
             }
             else {
@@ -79,6 +82,7 @@
 
             if (!emailFormatRegex.test(emailValue)) {
                 $emailValdFormat.show();
+                $button.attr('disabled', false);
                 return false;
             }
             else {
@@ -90,6 +94,7 @@
             let phoneValue = $phone.val();
             if (!phoneValue) {
                 $phoneVald.show();
+                $button.attr('disabled', false);
                 return false;
             }
             else {
@@ -98,6 +103,7 @@
 
             if (!phoneFormatRegex.test(phoneValue)) {
                 $phoneValdFormat.show();
+                $button.attr('disabled', false);
                 return false;
             }
             else {

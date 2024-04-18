@@ -4,17 +4,17 @@
 @using CarShareAd.Localization
 @using Volo.Abp.AspNetCore.Mvc.UI.Layout
 @using Volo.Abp.AspNetCore.Mvc.UI.Theming
-@model CarShareAd.Web.Pages.AdvertisementsLeads.ContactUsModel
+@model CarShareAd.Web.Pages.Advertisers.ContactUsModel
 @inject IHtmlLocalizer<CarShareAdResource> L
 @inject IThemeManager ThemeManager
 @{
     Layout = ThemeManager.CurrentTheme.GetPublicLayout();
 }
 @section styles {
-    <abp-style src="/Pages/AdvertisementsLeads/ContactUs.css" />
+    <abp-style src="/Pages/Advertisers/ContactUs.css" />
 }
 @section scripts {
-    <abp-script src="/Pages/AdvertisementsLeads/ContactUs.js" />
+    <abp-script src="/Pages/Advertisers/ContactUs.js" />
 }
 <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
@@ -137,7 +137,7 @@
                     </div>
                     <div class="row">
                         <div class="col-12 text-center">
-                            <abp-button button-type="Outline_Secondary" icon="fas fa-paper-plane" text="Send (إرسال)" type="submit"></abp-button>
+                            <abp-button id="btn-submit" button-type="Outline_Secondary" icon="fas fa-paper-plane" text="Send (إرسال)" type="submit"></abp-button>
                         </div>
                     </div>
                 </div>

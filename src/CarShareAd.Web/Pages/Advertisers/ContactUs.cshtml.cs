@@ -1,19 +1,17 @@
 using CarShareAd.Advertisements;
-using CarShareAd.AdvertisementsLeads;
 using CarShareAd.Advertisers;
 using CarShareAd.ScanCounts;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Localization;
 using System;
-using System.ComponentModel.DataAnnotations;
 using System.Globalization;
 using System.IO;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Volo.Abp.Domain.Repositories;
+using CarShareAd.AdvertisementsLeads;
 
-namespace CarShareAd.Web.Pages.AdvertisementsLeads
+namespace CarShareAd.Web.Pages.Advertisers
 {
     public class ContactUsModel : CarShareAdPageModel
     {
