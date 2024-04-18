@@ -5,6 +5,7 @@ using System.IO;
 using System.IO.Pipelines;
 using System.Threading.Tasks;
 using CarShareAd.Advertisements;
+using CarShareAd.Advertisers;
 using CarShareAd.ScanCounts;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -27,28 +28,34 @@ namespace CarShareAd.Web.Pages.Voucher
         public string DownloadBtnEN { get; set; }
         [HiddenInput]
         [BindProperty(SupportsGet = true)]
-        public Guid VoucherId { get; set; }
+        public Guid AdvertisementId { get; set; }
         [BindProperty(SupportsGet = true)]
         public DownloadResourceDto DownloadResource { get; set; }
+        public string AdvertiserName { get; set; }
         private readonly IAdvertisementAppService _advertisementAppService;
         private readonly IRepository<Advertisement, Guid> _repository;
         private readonly IRepository<ScanCount, Guid> _scanCountRepository;
         private readonly IStringLocalizer<Localization.CarShareAdResource> _stringLocalizer;
+        private readonly IAdvertiserAppService _advertiserAppService;
 
         public IndexModel(IAdvertisementAppService advertisementAppService,
             IRepository<Advertisement, Guid> repository,
             IRepository<ScanCount, Guid> scanCountRepository,
-            IStringLocalizer<Localization.CarShareAdResource> stringLocalizer)
+            IStringLocalizer<Localization.CarShareAdResource> stringLocalizer,
+            IAdvertiserAppService advertiserAppService)
         {
             _advertisementAppService = advertisementAppService;
             _repository = repository;
             _scanCountRepository = scanCountRepository;
             _stringLocalizer = stringLocalizer;
+            _advertiserAppService = advertiserAppService;
         }
 
         public async Task OnGet([FromQuery] Guid Id)
         {
-            VoucherId = Id;
+            AdvertisementId = Id;
+            AdvertiserName = await _advertiserAppService
+               .GetAdvertiserNameByIdByAdvertisementId(AdvertisementId);
             var isRefresh = Request.Cookies["isRefresh"];
             DownloadResource = await _advertisementAppService.DownloadResource(Id, "_voucher");
             using (var memoryStream = new MemoryStream())
@@ -88,7 +95,7 @@ namespace CarShareAd.Web.Pages.Voucher
         {
             using (var memoryStream = new MemoryStream())
             {
-                DownloadResource = await _advertisementAppService.DownloadResource(VoucherId, "_voucher");
+                DownloadResource = await _advertisementAppService.DownloadResource(AdvertisementId, "_voucher");
                 DownloadResource.File.CopyTo(memoryStream);
                 byte[] imageData = memoryStream.ToArray();
                 string contentType = Path.GetExtension(DownloadResource.FileName).Substring(1);

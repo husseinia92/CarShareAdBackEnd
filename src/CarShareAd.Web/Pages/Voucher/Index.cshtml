@@ -14,9 +14,12 @@
     <abp-card-header>
         <h2>
             @Model.TitleEN (@Model.TitleAR)
+            <span class="advertiser">
+                (@Model.AdvertiserName)
+            </span>
         </h2>
-        <abp-dynamic-form abp-model="VoucherId" asp-page="/Voucher/Index">
-                <abp-input asp-for="VoucherId" />
+        <abp-dynamic-form abp-model="AdvertisementId" asp-page="/Voucher/Index">
+            <abp-input asp-for="AdvertisementId" />
                 <button id="downloadVoucher" type="submit" class="btn btn-outline-info">
                     @Model.DownloadBtnEN (@Model.DownloadBtnAR)
                 </button>
@@ -55,6 +58,10 @@
 
     .card-header {
         text-align: center;
+    }
+
+    .advertiser {
+        font-weight: bold;
     }
 </style>
 

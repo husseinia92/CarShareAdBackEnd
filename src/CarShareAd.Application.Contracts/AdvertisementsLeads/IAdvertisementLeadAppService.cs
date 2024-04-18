@@ -14,7 +14,6 @@ namespace CarShareAd.AdvertisementsLeads
             CreateUpdateAdvertisementLeadDto> 
     {
         Task<bool> AddLead(AddLeadDto input, Guid advertisementId, string notes);
-        Task<string> GetAdvertiserName(Guid advertisementId);
     }
 }
 

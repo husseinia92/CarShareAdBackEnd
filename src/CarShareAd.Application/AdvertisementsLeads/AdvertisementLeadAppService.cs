@@ -120,18 +120,6 @@ namespace CarShareAd.AdvertisementsLeads
             return true;
         }
 
-        [AllowAnonymous]
-        public async Task<string> GetAdvertiserName(Guid advertisementId)
-        {
-            var advertisement = await _advertisementRepository.FirstOrDefaultAsync(e => e.Id == advertisementId);
-            if (advertisement == null) return "";
-
-            var advertiser = await _advertiserRepository.FirstOrDefaultAsync(e => e.Id == advertisement.AdvertiserId);
-            if (advertiser == null) return "";
-
-            return advertiser.Name;
-        }
-
         [Authorize(CarShareAdPermissions.AdvertisementsLeads.Default)]
         public override async Task<PagedResultDto<AdvertisementLeadDto>> GetListAsync(AdvertisementLeadSearchFilterDto input)
         {

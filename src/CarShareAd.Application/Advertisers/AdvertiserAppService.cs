@@ -46,6 +46,7 @@ namespace CarShareAd.Advertisers
         private readonly IConfiguration _configuration;
         private readonly IBlobContainer<AdvertiserContainer> _blobContainer;
         private readonly IStringLocalizer<Localization.CarShareAdResource> _stringLocalizer;
+        private readonly IRepository<Advertisement> _advertisementRepository;
         public AdvertiserAppService(IRepository<Advertiser, Guid> repository,
                                     IEmailSender emailSender,
                                     IdentityUserManager identityUserManager,
@@ -53,7 +54,8 @@ namespace CarShareAd.Advertisers
                                     ITemplateRenderer templateRenderer,
                                     IConfiguration configuration,
                                     IBlobContainer<AdvertiserContainer> blobContainer,
-                                    IStringLocalizer<Localization.CarShareAdResource> stringLocalizer) 
+                                    IStringLocalizer<Localization.CarShareAdResource> stringLocalizer,
+                                    IRepository<Advertisement> advertisementRepository) 
             : base(repository)
         {
             GetPolicyName = CarShareAdPermissions.Advertisers.Default;
@@ -68,6 +70,7 @@ namespace CarShareAd.Advertisers
             _configuration = configuration;
             _blobContainer = blobContainer;
             _stringLocalizer = stringLocalizer;
+            _advertisementRepository = advertisementRepository;
         }
         public override async Task<AdvertiserDto> CreateAsync(CreateUpdateAdvertiserDto input)
         {
@@ -201,6 +204,19 @@ namespace CarShareAd.Advertisers
             var activeAdvertisers = queryable.Where(s => !s.IsDeleted).ToList();
             var activeAdvertisersDto = ObjectMapper.Map<List<Advertiser>, List<AdvertiserDto>>(activeAdvertisers);
             return activeAdvertisersDto;
+        }
+
+        [AllowAnonymous]
+        public async Task<string> GetAdvertiserNameByIdByAdvertisementId(Guid id)
+        {
+            var advertisement = await _advertisementRepository.FirstOrDefaultAsync(e => e.Id == id);
+            if (advertisement == null) return "";
+
+            var advertiser = await Repository
+                .FirstOrDefaultAsync(e => e.Id == advertisement.AdvertiserId);
+            if (advertiser == null) return "";
+
+            return advertiser.Name;
         }
     }
 }
