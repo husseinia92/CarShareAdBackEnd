@@ -1,0 +1,186 @@
+using CarShareAd.Advertisements;
+using CarShareAd.AdvertisementsLeads;
+using CarShareAd.Advertisers;
+using CarShareAd.ScanCounts;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Localization;
+using System;
+using System.ComponentModel.DataAnnotations;
+using System.Globalization;
+using System.IO;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using Volo.Abp.Domain.Repositories;
+
+namespace CarShareAd.Web.Pages.AdvertisementsLeads
+{
+    public class ContactUsModel : CarShareAdPageModel
+    {
+        private readonly IAdvertisementAppService _advertisementAppService;
+        private readonly IAdvertisementLeadAppService _advertisementLeadAppService;
+        private readonly IAdvertiserAppService _advertiseiserAppService;
+        private readonly IRepository<Advertisement, Guid> _repository;
+        private readonly IStringLocalizer<Localization.CarShareAdResource> _stringLocalizer;
+        private readonly IRepository<ScanCount, Guid> _scanCountRepository;
+
+        public ContactUsModel(IAdvertisementAppService advertisementAppService,
+           IRepository<Advertisement, Guid> repository,
+           IStringLocalizer<Localization.CarShareAdResource> stringLocalizer,
+           IAdvertisementLeadAppService advertisementLeadAppService,
+           IRepository<ScanCount, Guid> scanCountRepository,
+           IAdvertiserAppService advertiserAppService)
+        {
+            _advertisementAppService = advertisementAppService;
+            _repository = repository;
+            _stringLocalizer = stringLocalizer;
+            _advertisementLeadAppService = advertisementLeadAppService;
+            _scanCountRepository = scanCountRepository;
+            _advertiseiserAppService = advertiserAppService;
+        }
+
+        [HiddenInput]
+        [BindProperty(SupportsGet = true)]
+        public Guid AdvertisementId { get; set; }
+        public string LogoUrl { get; set; }
+        public string DescriptionAR { get; set; }
+        public string DescriptionEN { get; set; }
+        public string DescriptionHighlighted { get; set; }
+        public string AdvertiserName { get; set; }
+        //[BindProperty(SupportsGet = true)]
+        //[StringLength(1000)]
+        //[DataType(DataType.MultilineText)]
+        //public string Notes { get; set; }
+        [BindProperty(SupportsGet = true)]
+        public LeadContactUsDto? LeadContactUsDto { get; set; }
+        public string SuccessMsgAR { get; set; }
+        public string SuccessMsgEN { get; set; }
+        public string FailureMsgAR { get; set; }
+        public string FailureMsgEN { get; set; }
+
+        public async Task OnGet(Guid Id, string notes)
+        {
+            var isRefresh = Request.Cookies["isRefresh"];
+            var showSuccessMsg = Request.Cookies["showSuccessMsg"];
+            var showErrorMsg = Request.Cookies["showErrorMsg"];
+            AdvertisementId = Id;
+            AdvertiserName = await _advertiseiserAppService
+                .GetAdvertiserNameByIdByAdvertisementId(AdvertisementId);
+            var downloadLogo = await _advertisementAppService.DownloadResource(Id, "_logo");
+            using (var memoryStream = new MemoryStream())
+            {
+                downloadLogo.File.CopyTo(memoryStream);
+                LogoUrl = "data:image/jpeg;base64," + Convert.ToBase64String(memoryStream.ToArray());
+            }
+            CultureInfo.CurrentCulture = new CultureInfo("ar");
+            CultureInfo.CurrentUICulture = new CultureInfo("ar");
+            DescriptionAR = _stringLocalizer.GetString("ContactUsDescription");
+            SuccessMsgAR = _stringLocalizer.GetString("SuccessAdvertisementLeadAdditionMessage");
+            FailureMsgAR = _stringLocalizer.GetString("ErrorAdvertisementLeadAdditionMessage");
+            CultureInfo.CurrentCulture = new CultureInfo("en");
+            CultureInfo.CurrentUICulture = new CultureInfo("en");
+            DescriptionEN = _stringLocalizer.GetString("ContactUsDescription");
+            SuccessMsgEN = _stringLocalizer.GetString("SuccessAdvertisementLeadAdditionMessage");
+            FailureMsgEN = _stringLocalizer.GetString("ErrorAdvertisementLeadAdditionMessage");
+
+            if (string.IsNullOrEmpty(isRefresh))
+            {
+                Response.Cookies.Append("isRefresh", "true");
+                var advertisement = await _repository.GetAsync(Id);
+                advertisement.LeadScanCount++;
+                await _scanCountRepository.InsertAsync(new ScanCount()
+                {
+                    Date = DateTime.Now,
+                    AdvertisementId = Id,
+                    ScanType = Enums.ScanType.Lead,
+                });
+            }
+
+            if (!string.IsNullOrEmpty(showSuccessMsg))
+            {
+                TempData["SuccessMessage"] = "SuccessAdvertisementLeadAdditionMessage";
+                Response.Cookies.Delete("showSuccessMsg");
+            }
+
+            if (!string.IsNullOrEmpty(showErrorMsg))
+            {
+                TempData["ErrorMessage"] = "ErrorAdvertisementLeadAdditionMessage";
+                Response.Cookies.Delete("showErrorMsg");
+            }
+
+            if (!string.IsNullOrWhiteSpace(notes))
+            {
+                LeadContactUsDto.Notes = notes;
+            }
+        }
+
+        public async Task<IActionResult> OnPost()
+        {
+            if (!ModelState.IsValid)
+            {
+                return Page();
+            }
+
+            // Check if AddLeadDto is null
+            if (LeadContactUsDto == null)
+            {
+                Response.Cookies.Append("showErrorMsg", "true");
+                return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}&notes={LeadContactUsDto.Notes}");
+            }
+
+            // Check if LeadEmailAddress and LeadPhoneNumber are both empty
+            if (string.IsNullOrEmpty(LeadContactUsDto.Email) && string.IsNullOrEmpty(LeadContactUsDto.Phone))
+            {
+                Response.Cookies.Append("showErrorMsg", "true");
+                return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}&notes={LeadContactUsDto.Notes}");
+            }
+
+            // Check if AdvertisementId is empty
+            if (AdvertisementId == Guid.Empty)
+            {
+                return BadRequest();
+            }
+
+            // Check if LeadPhoneNumber is not valid and LeadEmailAddress is empty or not valid
+            if (!IsValidPhoneNumber(LeadContactUsDto.Phone)
+                && (string.IsNullOrWhiteSpace(LeadContactUsDto.Email)
+                || !IsValidEmail(LeadContactUsDto.Email)))
+            {
+                Response.Cookies.Append("showErrorMsg", "true");
+                return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}&notes={LeadContactUsDto.Notes}");
+            }
+
+            // Check if LeadEmailAddress is not valid and LeadPhoneNumber is empty or not valid
+            if (!IsValidEmail(LeadContactUsDto.Email)
+                && (string.IsNullOrWhiteSpace(LeadContactUsDto.Phone)
+                || !IsValidPhoneNumber(LeadContactUsDto.Phone)))
+            {
+                Response.Cookies.Append("showErrorMsg", "true");
+                return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}&notes={LeadContactUsDto.Notes}");
+            }
+
+            await _advertisementLeadAppService.AddLead(new AddLeadDto()
+            {
+                LeadEmailAddress = LeadContactUsDto.Email,
+                LeadName = LeadContactUsDto.Name,
+                LeadPhoneNumber = LeadContactUsDto.Phone
+            }, AdvertisementId, LeadContactUsDto.Notes);
+            Response.Cookies.Append("showSuccessMsg", "true");
+            return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}");
+        }
+
+        private bool IsValidPhoneNumber(string phoneNumber)
+        {
+            if (string.IsNullOrWhiteSpace(phoneNumber)) return false;
+            string pattern = @"^\d{10}$";
+            return Regex.IsMatch(phoneNumber, pattern);
+        }
+
+        private bool IsValidEmail(string email)
+        {
+            if (string.IsNullOrWhiteSpace(email)) return false;
+            string pattern = @"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$";
+            return Regex.IsMatch(email, pattern);
+        }
+    }
+}

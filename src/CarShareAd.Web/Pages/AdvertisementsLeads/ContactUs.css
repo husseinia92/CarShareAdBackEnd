@@ -1,0 +1,29 @@
+﻿body {
+}
+
+.logo {
+    max-width: 100px;
+    height: 100px;
+    margin-right: 20px;
+    width: 100px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.card-header {
+    text-align: center;
+}
+
+.text-muted {
+    font-size: 0.8em;
+}
+
+.highlight {
+   /* color: #6c5dd3;
+    border-bottom: 2px solid #6c5dd3;*/
+    font-size: large
+}
+
+.advertiser {
+    font-weight: bold;
+}
