@@ -45,16 +45,14 @@ namespace CarShareAd.Web.Pages.Advertisers
         public string DescriptionEN { get; set; }
         public string DescriptionHighlighted { get; set; }
         public string AdvertiserName { get; set; }
-        //[BindProperty(SupportsGet = true)]
-        //[StringLength(1000)]
-        //[DataType(DataType.MultilineText)]
-        //public string Notes { get; set; }
         [BindProperty(SupportsGet = true)]
         public LeadContactUsDto? LeadContactUsDto { get; set; }
         public string SuccessMsgAR { get; set; }
         public string SuccessMsgEN { get; set; }
         public string FailureMsgAR { get; set; }
         public string FailureMsgEN { get; set; }
+        public string TitleAR { get; set; }
+        public string TitleEN { get; set; }
 
         public async Task OnGet(Guid Id, string notes)
         {
@@ -75,11 +73,13 @@ namespace CarShareAd.Web.Pages.Advertisers
             DescriptionAR = _stringLocalizer.GetString("ContactUsDescription");
             SuccessMsgAR = _stringLocalizer.GetString("SuccessAdvertisementLeadAdditionMessage");
             FailureMsgAR = _stringLocalizer.GetString("ErrorAdvertisementLeadAdditionMessage");
+            TitleAR = _stringLocalizer.GetString("LeadContactUs");
             CultureInfo.CurrentCulture = new CultureInfo("en");
             CultureInfo.CurrentUICulture = new CultureInfo("en");
             DescriptionEN = _stringLocalizer.GetString("ContactUsDescription");
             SuccessMsgEN = _stringLocalizer.GetString("SuccessAdvertisementLeadAdditionMessage");
             FailureMsgEN = _stringLocalizer.GetString("ErrorAdvertisementLeadAdditionMessage");
+            TitleEN = _stringLocalizer.GetString("LeadContactUs");
 
             if (string.IsNullOrEmpty(isRefresh))
             {

@@ -31,6 +31,7 @@ namespace CarShareAd.Web.Pages.Voucher
         public Guid AdvertisementId { get; set; }
         [BindProperty(SupportsGet = true)]
         public DownloadResourceDto DownloadResource { get; set; }
+        public string LogoUrl { get; set; }
         public string AdvertiserName { get; set; }
         private readonly IAdvertisementAppService _advertisementAppService;
         private readonly IRepository<Advertisement, Guid> _repository;
@@ -63,20 +64,23 @@ namespace CarShareAd.Web.Pages.Voucher
                 DownloadResource.File.CopyTo(memoryStream);
                 Image = "data:image/jpeg;base64," + Convert.ToBase64String(memoryStream.ToArray());
             }
+            var downloadLogo = await _advertisementAppService.DownloadResource(Id, "_logo");
+            using (var memoryStream = new MemoryStream())
+            {
+                downloadLogo.File.CopyTo(memoryStream);
+                LogoUrl = "data:image/jpeg;base64," + Convert.ToBase64String(memoryStream.ToArray());
+            }
 
-            var originalCulture = CultureInfo.CurrentCulture;
-            CultureInfo.CurrentCulture = new CultureInfo("en");
-            CultureInfo.CurrentUICulture = new CultureInfo("en");
-            DescriptionEN = _stringLocalizer.GetString("VoucherDescription");
-            TitleEN = _stringLocalizer.GetString("Voucher");
-            DownloadBtnEN = _stringLocalizer.GetString("DownloadVoucher");
             CultureInfo.CurrentCulture = new CultureInfo("ar");
             CultureInfo.CurrentUICulture = new CultureInfo("ar");
             DescriptionAR = _stringLocalizer.GetString("VoucherDescription");
             TitleAR = _stringLocalizer.GetString("Voucher");
             DownloadBtnAR = _stringLocalizer.GetString("DownloadVoucher");
-            CultureInfo.CurrentCulture = originalCulture;
-            CultureInfo.CurrentUICulture = originalCulture;
+            CultureInfo.CurrentCulture = new CultureInfo("en");
+            CultureInfo.CurrentUICulture = new CultureInfo("en");
+            DescriptionEN = _stringLocalizer.GetString("VoucherDescription");
+            TitleEN = _stringLocalizer.GetString("Voucher");
+            DownloadBtnEN = _stringLocalizer.GetString("DownloadVoucher");
 
             if (string.IsNullOrEmpty(isRefresh))
             {

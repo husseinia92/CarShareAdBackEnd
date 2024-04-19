@@ -175,6 +175,7 @@
     "Voucher": "قسيمة الخصم",
     "DownloadVoucher": "تحميل قسيمة الخصم",
     "VoucherDescription": "يرجى التقاط صورة لقسيمة الخصم أو تنزيلها",
-    "ContactUsDescription": "لطفا قم بتعبئة النموذج أدناه للتواصل مع المعلن "
+    "ContactUsDescription": "لطفا قم بتعبئة النموذج أدناه للتواصل مع المعلن ",
+    "LeadContactUs": "تواصل معنا"
   }
 }
