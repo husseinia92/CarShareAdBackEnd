@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using CarShareAd.Advertisements;
 using CarShareAd.Advertisers;
 using CarShareAd.ScanCounts;
+using CarShareAd.Voucher;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -38,18 +39,21 @@ namespace CarShareAd.Web.Pages.Voucher
         private readonly IRepository<ScanCount, Guid> _scanCountRepository;
         private readonly IStringLocalizer<Localization.CarShareAdResource> _stringLocalizer;
         private readonly IAdvertiserAppService _advertiserAppService;
+        private readonly IRepository<VoucherDownload, Guid> _voucherRepository;
 
         public IndexModel(IAdvertisementAppService advertisementAppService,
             IRepository<Advertisement, Guid> repository,
             IRepository<ScanCount, Guid> scanCountRepository,
             IStringLocalizer<Localization.CarShareAdResource> stringLocalizer,
-            IAdvertiserAppService advertiserAppService)
+            IAdvertiserAppService advertiserAppService,
+            IRepository<VoucherDownload, Guid> voucherRepository)
         {
             _advertisementAppService = advertisementAppService;
             _repository = repository;
             _scanCountRepository = scanCountRepository;
             _stringLocalizer = stringLocalizer;
             _advertiserAppService = advertiserAppService;
+            _voucherRepository = voucherRepository;
         }
 
         public async Task OnGet([FromQuery] Guid Id)
@@ -97,8 +101,9 @@ namespace CarShareAd.Web.Pages.Voucher
 
         public async Task<IActionResult> OnPost()
         {
-            using (var memoryStream = new MemoryStream())
+            try
             {
+                using var memoryStream = new MemoryStream();
                 DownloadResource = await _advertisementAppService.DownloadResource(AdvertisementId, "_voucher");
                 DownloadResource.File.CopyTo(memoryStream);
                 byte[] imageData = memoryStream.ToArray();
@@ -106,7 +111,18 @@ namespace CarShareAd.Web.Pages.Voucher
                 Response.Headers.Add("Content-Disposition", $"attachment; filename=\"{DownloadResource.FileName}\"");
                 return File(imageData, $"image/{contentType}", DownloadResource.FileName);
             }
+            catch (Exception)
+            {
+                throw;
+            }
+            finally
+            {
+                await _voucherRepository.InsertAsync(new VoucherDownload()
+                {
+                    Date = DateTime.Now,
+                    AdvertisementId = AdvertisementId
+                });
+            }
         }
-
     }
 }

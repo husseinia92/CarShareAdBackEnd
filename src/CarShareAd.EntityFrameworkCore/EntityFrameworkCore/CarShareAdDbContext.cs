@@ -8,6 +8,7 @@ using CarShareAd.Tablets;
 using CarShareAd.TabletsHealth;
 using CarShareAd.VehicleGeolocations;
 using CarShareAd.Vehicles;
+using CarShareAd.Voucher;
 using Microsoft.EntityFrameworkCore;
 using Volo.Abp.AuditLogging.EntityFrameworkCore;
 using Volo.Abp.BackgroundJobs.EntityFrameworkCore;
@@ -72,6 +73,7 @@ public class CarShareAdDbContext :
     public DbSet<Advertiser> Advertisers { get; set; }
     public DbSet<TabletHealth> TabletsHealth { get; set; }
     public DbSet<ScanCount> ScanCounts { get; set; }
+    public DbSet<VoucherDownload> VoucherDownloads { get; set; }
     #endregion
 
     public CarShareAdDbContext(DbContextOptions<CarShareAdDbContext> options)
@@ -156,5 +158,11 @@ public class CarShareAdDbContext :
             b.HasOne(s => s.Advertisement);
         });
 
+        builder.Entity<VoucherDownload>(b =>
+        {
+            b.ToTable(CarShareAdConsts.DbTablePrefix + "VoucherDownloads", CarShareAdConsts.DbSchema);
+            b.ConfigureByConvention(); //auto configure for the base class props
+            b.HasOne(s => s.Advertisement);
+        });
     }
 }
