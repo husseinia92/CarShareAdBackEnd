@@ -101,6 +101,8 @@ namespace CarShareAd.Web.Pages.Voucher
 
         public async Task<IActionResult> OnPost()
         {
+            bool success = true;
+
             try
             {
                 using var memoryStream = new MemoryStream();
@@ -113,10 +115,12 @@ namespace CarShareAd.Web.Pages.Voucher
             }
             catch (Exception)
             {
+                success = false;
                 throw;
             }
             finally
             {
+                if (success) 
                 await _voucherRepository.InsertAsync(new VoucherDownload()
                 {
                     Date = DateTime.Now,
