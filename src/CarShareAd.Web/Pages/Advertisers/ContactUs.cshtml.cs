@@ -157,11 +157,12 @@ namespace CarShareAd.Web.Pages.Advertisers
                 return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}&notes={LeadContactUsDto.Notes}");
             }
 
+            bool contactViaPhone = LeadContactUsDto.ContactType.ToLower() == "phone";
             await _advertisementLeadAppService.AddLead(new AddLeadDto()
             {
-                LeadEmailAddress = LeadContactUsDto.Email,
+                LeadEmailAddress = contactViaPhone ? "" : LeadContactUsDto.Email,
                 LeadName = LeadContactUsDto.Name,
-                LeadPhoneNumber = LeadContactUsDto.Phone
+                LeadPhoneNumber = contactViaPhone ? LeadContactUsDto.Phone : ""
             }, AdvertisementId, LeadContactUsDto.Notes);
             Response.Cookies.Append("showSuccessMsg", "true");
             return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}");
