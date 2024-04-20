@@ -1,10 +1,12 @@
 ﻿@page
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
 @using CarShareAd.Localization
 @using Microsoft.Extensions.Localization
 @using Volo.Abp.AspNetCore.Mvc.UI.Layout
 @using Microsoft.AspNetCore.Authorization
 @using CarShareAd.Permissions
 @model CarShareAd.Web.Pages.AdvertisementsLeads.InfoModel
+@inject IStringLocalizer<CarShareAdResource> L
 @{
     Layout = null;
 }
@@ -21,7 +23,7 @@
             @L["AdvertisementsLeads"]
             <span class="advertiser">
                 (@Model.AdvertiserName)
-            </span>  
+            </span>
         </h2>
     </abp-card-header>
     @if (TempData["SuccessMessage"] != null)
@@ -75,6 +77,7 @@
         <abp-dynamic-form abp-model="AddLeadDto" asp-page="/AdvertisementsLeads/Info">
             <abp-modal-body>
                 <abp-input asp-for="AdvertisementId" />
+                <input type="hidden" name="captcha" id="captchaInput" />
                 <abp-form-content id="AdvertisementsLeadsForm" />
                 <label>@L["Notes"].Value</label><br>
                 <textarea asp-for="@Model.Notes" rows="4" maxlength="500" class="form-control" oninput="updateCharacterCount(this)">@Model.Notes</textarea>
@@ -115,8 +118,8 @@
         border-bottom: 2px solid black;
     }
 
-    .advertiser{
-        font-weight: bold; 
+    .advertiser {
+        font-weight: bold;
     }
 </style>
 
@@ -129,5 +132,11 @@
     }
 </script>
 
-
-
+<script src="https://www.google.com/recaptcha/api.js?render=@Configuration["GoogleReCaptcha:SiteKey"]"></script>
+<script>
+    grecaptcha.ready(function () {
+        window.grecaptcha.execute('@Configuration["GoogleReCaptcha:SiteKey"]', { action: 'Info' }).then(function (token) {
+            $("#captchaInput").val(token);
+        });
+    });
+</script>

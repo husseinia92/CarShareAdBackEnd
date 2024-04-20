@@ -1,5 +1,6 @@
 ﻿using CarShareAd.EmailSending;
 using CarShareAd.Firebase;
+using CarShareAd.Utilities;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Volo.Abp.Account;
@@ -48,6 +49,8 @@ public class CarShareAdApplicationModule : AbpModule
                 });
             });
         });
+        Configure<GoogleCaptchaConfig>(context.Services.GetConfiguration().GetSection("GoogleReCaptcha"));
+
         context.Services.AddScoped<IEmailSender, GmailEmailSender>();
 //#if DEBUG
 //        context.Services.Replace(ServiceDescriptor.Singleton<IEmailSender, NullEmailSender>());

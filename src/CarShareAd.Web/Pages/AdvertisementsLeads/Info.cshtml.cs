@@ -44,6 +44,10 @@ namespace CarShareAd.Web.Pages.AdvertisementsLeads
         [BindProperty(SupportsGet = true)]
         public AddLeadDto AddLeadDto { get; set; }
 
+        [HiddenInput]
+        [BindProperty(SupportsGet = true)]
+        public string CaptchaInput { get; set; }
+
         public async Task OnGet(Guid Id, string notes)
         {
             var isRefresh = Request.Cookies["isRefresh"];
