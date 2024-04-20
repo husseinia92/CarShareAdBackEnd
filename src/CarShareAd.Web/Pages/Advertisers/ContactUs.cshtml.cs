@@ -10,6 +10,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Volo.Abp.Domain.Repositories;
 using CarShareAd.AdvertisementsLeads;
+using CarShareAd.Utilities;
 
 namespace CarShareAd.Web.Pages.Advertisers
 {
@@ -21,13 +22,15 @@ namespace CarShareAd.Web.Pages.Advertisers
         private readonly IRepository<Advertisement, Guid> _repository;
         private readonly IStringLocalizer<Localization.CarShareAdResource> _stringLocalizer;
         private readonly IRepository<ScanCount, Guid> _scanCountRepository;
+        private readonly IGoogleCaptchaService _googleCaptchaService;
 
         public ContactUsModel(IAdvertisementAppService advertisementAppService,
            IRepository<Advertisement, Guid> repository,
            IStringLocalizer<Localization.CarShareAdResource> stringLocalizer,
            IAdvertisementLeadAppService advertisementLeadAppService,
            IRepository<ScanCount, Guid> scanCountRepository,
-           IAdvertiserAppService advertiserAppService)
+           IAdvertiserAppService advertiserAppService,
+            IGoogleCaptchaService googleCaptchaService)
         {
             _advertisementAppService = advertisementAppService;
             _repository = repository;
@@ -35,6 +38,7 @@ namespace CarShareAd.Web.Pages.Advertisers
             _advertisementLeadAppService = advertisementLeadAppService;
             _scanCountRepository = scanCountRepository;
             _advertiseiserAppService = advertiserAppService;
+            _googleCaptchaService = googleCaptchaService;
         }
 
         [HiddenInput]
@@ -54,11 +58,17 @@ namespace CarShareAd.Web.Pages.Advertisers
         public string TitleAR { get; set; }
         public string TitleEN { get; set; }
 
+        [HiddenInput]
+        [BindProperty(SupportsGet = true)]
+        public string CaptchaInput { get; set; }
+
         public async Task OnGet(Guid Id, string notes)
         {
             var isRefresh = Request.Cookies["isRefresh"];
             var showSuccessMsg = Request.Cookies["showSuccessMsg"];
             var showErrorMsg = Request.Cookies["showErrorMsg"];
+            var showInvalidCaptchaMsg = Request.Cookies["showInvalidCaptchaMsg"];
+
             AdvertisementId = Id;
             AdvertiserName = await _advertiseiserAppService
                 .GetAdvertiserNameByIdByAdvertisementId(AdvertisementId);
@@ -106,6 +116,12 @@ namespace CarShareAd.Web.Pages.Advertisers
                 Response.Cookies.Delete("showErrorMsg");
             }
 
+            if (!string.IsNullOrEmpty(showInvalidCaptchaMsg))
+            {
+                TempData["InvalidCaptchaMessage"] = "ErrorInvalidCaptchaMessage";
+                Response.Cookies.Delete("showInvalidCaptchaMsg");
+            }
+
             if (!string.IsNullOrWhiteSpace(notes))
             {
                 LeadContactUsDto.Notes = notes;
@@ -119,79 +135,89 @@ namespace CarShareAd.Web.Pages.Advertisers
                 return Page();
             }
 
-            // Check if AddLeadDto is null
-            if (LeadContactUsDto == null)
+            var isCaptchaValid = await _googleCaptchaService.VerifyToken(CaptchaInput);
+            if (isCaptchaValid)
             {
-                Response.Cookies.Append("showErrorMsg", "true");
-                return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}&notes={LeadContactUsDto.Notes}");
-            }
-
-            // Check if LeadEmailAddress and LeadPhoneNumber are both empty
-            if (string.IsNullOrEmpty(LeadContactUsDto.Email) && string.IsNullOrEmpty(LeadContactUsDto.Phone))
-            {
-                Response.Cookies.Append("showErrorMsg", "true");
-                return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}&notes={LeadContactUsDto.Notes}");
-            }
-
-            // Check if AdvertisementId is empty
-            if (AdvertisementId == Guid.Empty)
-            {
-                return BadRequest();
-            }
-
-            // Check if LeadPhoneNumber is not valid and LeadEmailAddress is empty or not valid
-            if (!IsValidPhoneNumber(LeadContactUsDto.Phone)
-                && (string.IsNullOrWhiteSpace(LeadContactUsDto.Email)
-                || !IsValidEmail(LeadContactUsDto.Email)))
-            {
-                Response.Cookies.Append("showErrorMsg", "true");
-                return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}&notes={LeadContactUsDto.Notes}");
-            }
-
-            // Check if LeadEmailAddress is not valid and LeadPhoneNumber is empty or not valid
-            if (!IsValidEmail(LeadContactUsDto.Email)
-                && (string.IsNullOrWhiteSpace(LeadContactUsDto.Phone)
-                || !IsValidPhoneNumber(LeadContactUsDto.Phone)))
-            {
-                Response.Cookies.Append("showErrorMsg", "true");
-                return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}&notes={LeadContactUsDto.Notes}");
-            }
-
-            string email = LeadContactUsDto.Email;
-            string phone = LeadContactUsDto.Phone;
-
-            if (LeadContactUsDto.ContactType.ToLower() == "phone")
-            {
-                if (IsValidEmail(LeadContactUsDto.Email))
+                // Check if AddLeadDto is null
+                if (LeadContactUsDto == null)
                 {
-                    email = LeadContactUsDto.Email;
+                    Response.Cookies.Append("showErrorMsg", "true");
+                    return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}&notes={LeadContactUsDto.Notes}");
+                }
+
+                // Check if LeadEmailAddress and LeadPhoneNumber are both empty
+                if (string.IsNullOrEmpty(LeadContactUsDto.Email) && string.IsNullOrEmpty(LeadContactUsDto.Phone))
+                {
+                    Response.Cookies.Append("showErrorMsg", "true");
+                    return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}&notes={LeadContactUsDto.Notes}");
+                }
+
+                // Check if AdvertisementId is empty
+                if (AdvertisementId == Guid.Empty)
+                {
+                    return BadRequest();
+                }
+
+                // Check if LeadPhoneNumber is not valid and LeadEmailAddress is empty or not valid
+                if (!IsValidPhoneNumber(LeadContactUsDto.Phone)
+                    && (string.IsNullOrWhiteSpace(LeadContactUsDto.Email)
+                    || !IsValidEmail(LeadContactUsDto.Email)))
+                {
+                    Response.Cookies.Append("showErrorMsg", "true");
+                    return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}&notes={LeadContactUsDto.Notes}");
+                }
+
+                // Check if LeadEmailAddress is not valid and LeadPhoneNumber is empty or not valid
+                if (!IsValidEmail(LeadContactUsDto.Email)
+                    && (string.IsNullOrWhiteSpace(LeadContactUsDto.Phone)
+                    || !IsValidPhoneNumber(LeadContactUsDto.Phone)))
+                {
+                    Response.Cookies.Append("showErrorMsg", "true");
+                    return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}&notes={LeadContactUsDto.Notes}");
+                }
+
+                string email = LeadContactUsDto.Email;
+                string phone = LeadContactUsDto.Phone;
+
+                if (LeadContactUsDto.ContactType.ToLower() == "phone")
+                {
+                    if (IsValidEmail(LeadContactUsDto.Email))
+                    {
+                        email = LeadContactUsDto.Email;
+                    }
+                    else
+                    {
+                        email = "";
+                    }
                 }
                 else
                 {
-                    email = "";
+                    if (IsValidPhoneNumber(LeadContactUsDto.Phone))
+                    {
+                        phone = LeadContactUsDto.Phone;
+                    }
+                    else
+                    {
+                        phone = "";
+                    }
                 }
+
+                await _advertisementLeadAppService.AddLead(new AddLeadDto()
+                {
+                    LeadEmailAddress = email,
+                    LeadName = LeadContactUsDto.Name,
+                    LeadPhoneNumber = phone,
+                }, AdvertisementId, LeadContactUsDto.Notes);
+
+                Response.Cookies.Append("showSuccessMsg", "true");
+                return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}");
             }
             else
             {
-                if (IsValidPhoneNumber(LeadContactUsDto.Phone))
-                {
-                    phone = LeadContactUsDto.Phone;
-                }
-                else
-                {
-                    phone = "";
-                }
+                Response.Cookies.Append("showInvalidCaptchaMsg", "true");
+                return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}&notes={LeadContactUsDto?.Notes}");
             }
 
-            await _advertisementLeadAppService.AddLead(new AddLeadDto()
-            {
-                LeadEmailAddress = email,
-                LeadName = LeadContactUsDto.Name,
-                LeadPhoneNumber = phone,
-            }, AdvertisementId, LeadContactUsDto.Notes);
-
-            Response.Cookies.Append("showSuccessMsg", "true");
-            return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}");
         }
 
         private bool IsValidPhoneNumber(string phoneNumber)

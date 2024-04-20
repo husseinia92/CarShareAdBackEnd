@@ -176,6 +176,7 @@
     "DownloadVoucher": "Download Voucher",
     "VoucherDescription": "Kindly take a screenshot for the voucher or download it",
     "ContactUsDescription": "Kindly fill out the form below to contact the advertiser ",
-    "LeadContactUs": "Contact Us"
+    "LeadContactUs": "Contact Us",
+    "ErrorInvalidCaptchaMessage": "Something went wrong, please refresh the page and try again!"
   }
 }

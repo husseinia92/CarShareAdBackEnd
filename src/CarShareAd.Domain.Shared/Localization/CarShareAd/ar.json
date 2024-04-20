@@ -176,6 +176,7 @@
     "DownloadVoucher": "تحميل قسيمة الخصم",
     "VoucherDescription": "يرجى التقاط صورة لقسيمة الخصم أو تنزيلها",
     "ContactUsDescription": "لطفا قم بتعبئة النموذج أدناه للتواصل مع المعلن ",
-    "LeadContactUs": "تواصل معنا"
+    "LeadContactUs": "تواصل معنا",
+    "ErrorInvalidCaptchaMessage": "حدث خطأ ما، يرجى إعادة تحميل الصفحة و المحاولة مرة أخرى"
   }
 }

@@ -51,6 +51,7 @@ public class CarShareAdApplicationModule : AbpModule
         });
         Configure<GoogleCaptchaConfig>(context.Services.GetConfiguration().GetSection("GoogleReCaptcha"));
         context.Services.AddScoped<IEmailSender, EmailSender>();
+        context.Services.AddScoped<IGoogleCaptchaService, GoogleCaptchaService>();
 //#if DEBUG
 //        context.Services.Replace(ServiceDescriptor.Singleton<IEmailSender, NullEmailSender>());
 //#endif

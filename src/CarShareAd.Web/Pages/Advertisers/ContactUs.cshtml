@@ -4,6 +4,7 @@
 @using CarShareAd.Localization
 @using Volo.Abp.AspNetCore.Mvc.UI.Layout
 @using Volo.Abp.AspNetCore.Mvc.UI.Theming
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
 @model CarShareAd.Web.Pages.Advertisers.ContactUsModel
 @inject IHtmlLocalizer<CarShareAdResource> L
 @inject IThemeManager ThemeManager
@@ -46,6 +47,8 @@
         </div>
         <form method="post" id="contact-form">
             <abp-input asp-for="AdvertisementId" />
+            <input type="hidden" name="CaptchaInput" id="CaptchaInput" />
+
             <div class="card">
                 <div class="card-body">
                     <div class="row">
@@ -176,3 +179,28 @@
         });
     </script>
 }
+
+@if (TempData["InvalidCaptchaMessage"] != null)
+{
+    <script>
+        $(document).ready(function () {
+            Swal.fire({
+                icon: 'error',
+                title: '@L["ErrorInvalidCaptchaMessage"]',
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true
+            });
+        });
+    </script>
+}
+
+
+<script src="https://www.google.com/recaptcha/api.js?render=@Configuration["GoogleReCaptcha:SiteKey"]"></script>
+<script>
+    grecaptcha.ready(function () {
+        window.grecaptcha.execute('@Configuration["GoogleReCaptcha:SiteKey"]', { action: 'AdvertisersContactUs' }).then(function (token) {
+            $("#CaptchaInput").val(token);
+        });
+    });
+</script>
