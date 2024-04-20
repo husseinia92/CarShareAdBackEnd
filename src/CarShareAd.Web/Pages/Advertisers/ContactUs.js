@@ -6,7 +6,7 @@
     let $phoneVald = $("#phone-validation").hide().removeClass("d-none");
     let $phoneValdFormat = $("#phone-validation-Format").hide().removeClass("d-none");
 
-    const emailFormatRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const emailFormatRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     const phoneFormatRegex = /^(079|078|077)\d{7}$/;
 
     $phone.on("input", function () {
