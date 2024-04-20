@@ -1,6 +1,8 @@
 using CarShareAd.Advertisements;
 using CarShareAd.AdvertisementsLeads;
 using CarShareAd.AdvertisementsSettings;
+using CarShareAd.Advertisers;
+using CarShareAd.ScanCounts;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
 using System;
@@ -16,18 +18,23 @@ namespace CarShareAd.Web.Pages.AdvertisementsLeads
     {
         private readonly IAdvertisementAppService _advertisementAppService;
         private readonly IAdvertisementLeadAppService _advertisementLeadAppService;
+        private readonly IAdvertiserAppService _advertiseiserAppService;
         private readonly IRepository<Advertisement, Guid> _repository;
         private readonly IStringLocalizer<Localization.CarShareAdResource> _stringLocalizer;
-
+        private readonly IRepository<ScanCount, Guid> _scanCountRepository;
         public InfoModel(IAdvertisementAppService advertisementAppService,
             IRepository<Advertisement, Guid> repository,
             IStringLocalizer<Localization.CarShareAdResource> stringLocalizer,
-            IAdvertisementLeadAppService advertisementLeadAppService)
+            IAdvertisementLeadAppService advertisementLeadAppService,
+            IRepository<ScanCount, Guid> scanCountRepository,
+            IAdvertiserAppService advertiserAppService)
         {
             _advertisementAppService = advertisementAppService;
             _repository = repository;
             _stringLocalizer = stringLocalizer;
             _advertisementLeadAppService = advertisementLeadAppService;
+            _scanCountRepository = scanCountRepository;
+            _advertiseiserAppService = advertiserAppService;
         }
 
         [HiddenInput]
@@ -57,7 +64,8 @@ namespace CarShareAd.Web.Pages.AdvertisementsLeads
             LogoUrl = "/images/logo/leptonx/logo-dark.png";
             Description = _stringLocalizer.GetString("LeadPageDescription");
             DescriptionHighlighted = _stringLocalizer.GetString("LeadPageDescriptionHighlighted");
-            AdvertiserName = await _advertisementLeadAppService.GetAdvertiserName(AdvertisementId);
+            AdvertiserName = await _advertiseiserAppService
+                .GetAdvertiserNameByIdByAdvertisementId(AdvertisementId);
             var downloadLogo = await _advertisementAppService.DownloadResource(Id, "_logo");
             using (var memoryStream = new MemoryStream())
             {
@@ -70,6 +78,12 @@ namespace CarShareAd.Web.Pages.AdvertisementsLeads
                 Response.Cookies.Append("isRefresh", "true");
                 var advertisement = await _repository.GetAsync(Id);
                 advertisement.LeadScanCount++;
+                await _scanCountRepository.InsertAsync(new ScanCount()
+                {
+                    Date = DateTime.Now,
+                    AdvertisementId = Id,
+                    ScanType = Enums.ScanType.Lead,
+                });
             }
 
             if (!string.IsNullOrEmpty(showSuccessMsg))

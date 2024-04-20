@@ -3,10 +3,12 @@ using CarShareAd.AdvertisementLeads;
 using CarShareAd.Advertisements;
 using CarShareAd.AdvertisementsSettings;
 using CarShareAd.Advertisers;
+using CarShareAd.ScanCounts;
 using CarShareAd.Tablets;
 using CarShareAd.TabletsHealth;
 using CarShareAd.VehicleGeolocations;
 using CarShareAd.Vehicles;
+using CarShareAd.Voucher;
 using Microsoft.EntityFrameworkCore;
 using Volo.Abp.AuditLogging.EntityFrameworkCore;
 using Volo.Abp.BackgroundJobs.EntityFrameworkCore;
@@ -70,6 +72,8 @@ public class CarShareAdDbContext :
     public DbSet<AdvertisementSetting> AdvertisementsSettings { get; set; }
     public DbSet<Advertiser> Advertisers { get; set; }
     public DbSet<TabletHealth> TabletsHealth { get; set; }
+    public DbSet<ScanCount> ScanCounts { get; set; }
+    public DbSet<VoucherDownload> VoucherDownloads { get; set; }
     #endregion
 
     public CarShareAdDbContext(DbContextOptions<CarShareAdDbContext> options)
@@ -145,6 +149,20 @@ public class CarShareAdDbContext :
         {
             b.ToTable(CarShareAdConsts.DbTablePrefix + "TabletsHealth", CarShareAdConsts.DbSchema);
             b.ConfigureByConvention(); //auto configure for the base class props
+        });
+
+        builder.Entity<ScanCount>(b =>
+        {
+            b.ToTable(CarShareAdConsts.DbTablePrefix + "ScanCount", CarShareAdConsts.DbSchema);
+            b.ConfigureByConvention(); //auto configure for the base class props
+            b.HasOne(s => s.Advertisement);
+        });
+
+        builder.Entity<VoucherDownload>(b =>
+        {
+            b.ToTable(CarShareAdConsts.DbTablePrefix + "VoucherDownloads", CarShareAdConsts.DbSchema);
+            b.ConfigureByConvention(); //auto configure for the base class props
+            b.HasOne(s => s.Advertisement);
         });
     }
 }

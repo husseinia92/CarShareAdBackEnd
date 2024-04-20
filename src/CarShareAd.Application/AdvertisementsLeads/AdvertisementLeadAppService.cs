@@ -120,18 +120,6 @@ namespace CarShareAd.AdvertisementsLeads
             return true;
         }
 
-        [AllowAnonymous]
-        public async Task<string> GetAdvertiserName(Guid advertisementId)
-        {
-            var advertisement = await _advertisementRepository.FirstOrDefaultAsync(e => e.Id == advertisementId);
-            if (advertisement == null) return "";
-
-            var advertiser = await _advertiserRepository.FirstOrDefaultAsync(e => e.Id == advertisement.AdvertiserId);
-            if (advertiser == null) return "";
-
-            return advertiser.Name;
-        }
-
         [Authorize(CarShareAdPermissions.AdvertisementsLeads.Default)]
         public override async Task<PagedResultDto<AdvertisementLeadDto>> GetListAsync(AdvertisementLeadSearchFilterDto input)
         {
@@ -176,12 +164,11 @@ namespace CarShareAd.AdvertisementsLeads
                 .WhereIf(input.IsFilteringByAdvertiser || isAdmin, lead => adsIds.Contains(lead.AdvertisementId))
                 .WhereIf(input.IsFilteringByStartDate, lead => lead.CreationTime >=  input.StartDate)
                 .WhereIf(input.IsFilteringByEndDate, lead => lead.CreationTime <= input.EndDate.GetValueOrDefault().AddDays(1).AddSeconds(-1))
-                .OrderBy(tablet => input.Sorting ?? nameof(AdvertisementLead.CreationTime).ToLower())
-                .PageBy(input);
+                .OrderBy(tablet => input.Sorting ?? nameof(AdvertisementLead.CreationTime).ToLower());
 
             var count = await AsyncExecuter
-               .CountAsync(input.IsAnyFilterApplied ? queryable : query);
-            var leadsList = await AsyncExecuter.ToListAsync(query);
+               .CountAsync(input.IsAnyFilterApplied ? query : queryable);
+            var leadsList = await AsyncExecuter.ToListAsync(query.PageBy(input));
             leadsDto.Items = ObjectMapper.Map<List<AdvertisementLead>, List<AdvertisementLeadDto>>(leadsList);
             leadsDto.TotalCount = count;
 

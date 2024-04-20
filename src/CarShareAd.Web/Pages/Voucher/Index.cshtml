@@ -1,7 +1,79 @@
 ﻿@page "{Id}"
+@using CarShareAd.Localization
+@using Microsoft.Extensions.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Layout
+@using Volo.Abp.AspNetCore.Mvc.UI.Theming
 @model CarShareAd.Web.Pages.Voucher.IndexModel
+@inject IThemeManager ThemeManager
 @{
-    Layout = null;
+    Layout = ThemeManager.CurrentTheme.GetEmptyLayout();
 }
+@inject IStringLocalizer<CarShareAdResource> L
 
-<img src="@Model.Image" />
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-5 mx-auto">
+            <div class="mt-3 text-center">
+                <img src="@Model.LogoUrl" class="img-fluid lpx-brand-logo mx-auto logo" />
+            </div>
+            <div class="mt-3 text-center" style="color:gold">
+                <h2>
+                    @Model.TitleEN (@Model.TitleAR)
+                </h2>
+                <div class="advertiser">
+                    <h3>@Model.AdvertiserName</h3>
+                </div>
+            </div>
+
+            <div class="p-1 text-center" style="color:powderblue">
+                <h5>@Model.DescriptionAR</h5>
+                <h5>@Model.DescriptionEN</h5>
+            </div>
+            <form method="post" id="contact-form">
+                <input type="hidden" asp-for="AdvertisementId" />
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-12 mb-2">
+                                <img src="@Model.Image" class="img-fluid" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 text-center">
+                                <button id="downloadVoucher" class="btn btn-outline-secondary" type="submit">
+                                    @Model.DownloadBtnEN (@Model.DownloadBtnAR)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    img {
+        display: block;
+        margin: auto;
+        max-width: 100%;
+        height: auto;
+    }
+
+    .logo {
+        max-width: 100px;
+        height: 100px;
+        margin-right: 20px;
+        width: 100px;
+        border-radius: 50%;
+        overflow: hidden;
+    }
+
+    .card-header {
+        text-align: center;
+    }
+
+    .advertiser {
+        font-weight: bold;
+    }
+</style>

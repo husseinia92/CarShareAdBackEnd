@@ -11,7 +11,7 @@ using Volo.Abp.Settings;
 
 namespace CarShareAd.EmailSending
 {
-    public class GmailEmailSender(IEmailSenderConfiguration configuration,
+    public class EmailSender(IEmailSenderConfiguration configuration,
         IBackgroundJobManager backgroundJobManager, ISettingProvider settingProvider) : EmailSenderBase(configuration, backgroundJobManager), IEmailSender
     {
         private readonly ISettingProvider _settingProvider = settingProvider;
