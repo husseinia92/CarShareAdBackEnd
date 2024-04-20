@@ -71,41 +71,22 @@
                                 </div>
                                 <div>
                                     <div class="form-check">
-                                        <input class="form-check-input contact-chk" type="radio" id="contactType1" value="Email" name="LeadContactUsDto.ContactType" @(Model.LeadContactUsDto?.ContactType == "Email" || string.IsNullOrEmpty(Model.LeadContactUsDto?.ContactType) ? "checked" : "")>
+                                        <input class="form-check-input contact-chk" type="radio" id="contactType1" value="Phone" name="LeadContactUsDto.ContactType" @(Model.LeadContactUsDto?.ContactType == "Phone" || string.IsNullOrEmpty(Model.LeadContactUsDto?.ContactType) ? "checked" : "")>
                                         <label class="form-check-label" for="contactType1">
-                                            <span class="float-start">Email (البريد الإلكتروني)</span>
-                                        </label>
-                                    </div>
-                                    <div class="form-check">
-                                        <input class="form-check-input contact-chk" type="radio" id="contactType2" value="Phone" name="LeadContactUsDto.ContactType" @(Model.LeadContactUsDto?.ContactType == "Phone" ? "checked" : "")>
-                                        <label class="form-check-label" for="contactType2">
                                             <span class="float-start">Phone (الهاتف)</span>
                                         </label>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row" id="email-section">
-                        <div class="col-12">
-                            <div class="form-group mb-3">
-                                <div>
-                                    <label class="control-label float-start">Email</label>
-                                    <label class="control-label float-end">البريد الإلكتروني</label>
-                                </div>
-                                <input asp-for="LeadContactUsDto.Email" class="form-control" />
-                                <div class="d-none text-danger mb-3" id="email-validation">
-                                    <span class="float-start">Email is required</span>
-                                    <span class="float-end">يجب إدخال البريد الإلكتروني</span>
-                                </div>
-                                <div class="d-none text-danger mb-3" id="email-validation-Format">
-                                    <span class="float-start">Invalid email</span>
-                                    <span class="float-end">بريد إلكتروني خاطئ</span>
+                                <div class="form-check">
+                                    <input class="form-check-input contact-chk" type="radio" id="contactType2" value="Email" name="LeadContactUsDto.ContactType" @(Model.LeadContactUsDto?.ContactType == "Email" ? "checked" : "")>
+                                    <label class="form-check-label" for="contactType2">
+                                        <span class="float-start">Email (البريد الإلكتروني)</span>
+                                    </label>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="row d-none" id="phone-section">
+                    <div class="row" id="phone-section">
                         <div class="col-12">
                             <div class="form-group mb-3">
                                 <div>
@@ -120,6 +101,25 @@
                                 <div class="d-none text-danger mb-3" id="phone-validation-Format">
                                     <span class="float-start">Invalid phone number</span>
                                     <span class="float-end">رقم الهاتف غير صحيح</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row d-none" id="email-section">
+                        <div class="col-12">
+                            <div class="form-group mb-3">
+                                <div>
+                                    <label class="control-label float-start">Email</label>
+                                    <label class="control-label float-end">البريد الإلكتروني</label>
+                                </div>
+                                <input asp-for="LeadContactUsDto.Email" class="form-control" />
+                                <div class="d-none text-danger mb-3" id="email-validation">
+                                    <span class="float-start">Email is required</span>
+                                    <span class="float-end">يجب إدخال البريد الإلكتروني</span>
+                                </div>
+                                <div class="d-none text-danger mb-3" id="email-validation-Format">
+                                    <span class="float-start">Invalid email</span>
+                                    <span class="float-end">بريد إلكتروني خاطئ</span>
                                 </div>
                             </div>
                         </div>

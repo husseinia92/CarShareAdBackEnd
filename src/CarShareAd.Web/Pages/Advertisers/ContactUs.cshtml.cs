@@ -157,13 +157,39 @@ namespace CarShareAd.Web.Pages.Advertisers
                 return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}&notes={LeadContactUsDto.Notes}");
             }
 
-            bool contactViaPhone = LeadContactUsDto.ContactType.ToLower() == "phone";
+            string email = LeadContactUsDto.Email;
+            string phone = LeadContactUsDto.Phone;
+
+            if (LeadContactUsDto.ContactType.ToLower() == "phone")
+            {
+                if (IsValidEmail(LeadContactUsDto.Email))
+                {
+                    email = LeadContactUsDto.Email;
+                }
+                else
+                {
+                    email = "";
+                }
+            }
+            else
+            {
+                if (IsValidPhoneNumber(LeadContactUsDto.Phone))
+                {
+                    phone = LeadContactUsDto.Phone;
+                }
+                else
+                {
+                    phone = "";
+                }
+            }
+
             await _advertisementLeadAppService.AddLead(new AddLeadDto()
             {
-                LeadEmailAddress = contactViaPhone ? "" : LeadContactUsDto.Email,
+                LeadEmailAddress = email,
                 LeadName = LeadContactUsDto.Name,
-                LeadPhoneNumber = contactViaPhone ? LeadContactUsDto.Phone : ""
+                LeadPhoneNumber = phone,
             }, AdvertisementId, LeadContactUsDto.Notes);
+
             Response.Cookies.Append("showSuccessMsg", "true");
             return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}");
         }
@@ -171,7 +197,7 @@ namespace CarShareAd.Web.Pages.Advertisers
         private bool IsValidPhoneNumber(string phoneNumber)
         {
             if (string.IsNullOrWhiteSpace(phoneNumber)) return false;
-            string pattern = @"^\d{10}$";
+            string pattern = @"^(079|078|077)\d{7}$";
             return Regex.IsMatch(phoneNumber, pattern);
         }
 
