@@ -1,15 +1,13 @@
 using CarShareAd.AdvertisementsSettings;
-using CarShareAd.Vehicles;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
 using System;
 using System.Threading.Tasks;
-using Volo.Abp;
 using Volo.Abp.Domain.Repositories;
-using Volo.Abp.ObjectMapping;
 
 namespace CarShareAd.Web.Pages.AdvertisementsSettings
 {
+    [Authorize]
     public class IndexModel : CarShareAdPageModel
     {
         [HiddenInput]
