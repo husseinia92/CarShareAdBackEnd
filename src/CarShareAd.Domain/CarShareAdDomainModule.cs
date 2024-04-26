@@ -37,7 +37,7 @@ public class CarShareAdDomainModule : AbpModule
     {
         Configure<AbpVirtualFileSystemOptions>(options =>
         {
-            options.FileSets.AddEmbedded<CarShareAdDomainModule>();
+            options.FileSets.AddEmbedded<CarShareAdDomainModule>("CarShareAd");
         });
         Configure<AbpLocalizationOptions>(options =>
         {

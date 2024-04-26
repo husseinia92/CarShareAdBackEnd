@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.StaticFiles;
 
 namespace CarShareAd.Controllers.Advertisements
 {
+    [Route("api/app/advertisement-mobile")]
     public class AdvertisementMobileController : CarShareAdController
     {
         protected readonly IAdvertisementMobileAppService _advertisementMobileAppService;
@@ -19,13 +20,15 @@ namespace CarShareAd.Controllers.Advertisements
             _advertisementMobileAppService = advertisementMobileAppService;
             _contentTypeProvider = new FileExtensionContentTypeProvider();
         }
-
+        [HttpGet]
+        [Route("list")]
         public Task<List<AdvertisementDto>> List(GetAdvertisementListMobileDto input)
         {
             return _advertisementMobileAppService.List(input);
         }
-
-        public async Task<IActionResult> Download(Guid id)
+        [HttpGet]
+        [Route(":id/download")]
+        public async Task<FileStreamResult> Download(Guid id)
         {
             var advertisementFile = await _advertisementMobileAppService.Download(id);
             var stream = new MemoryStream();
@@ -37,7 +40,10 @@ namespace CarShareAd.Controllers.Advertisements
             }
             var fileName = id.ToString();
 
-            return File(stream.ToArray(), contentType, fileName);
+            return new FileStreamResult(stream, contentType)
+            { 
+            FileDownloadName = fileName,
+            };
         }
     }
 }
