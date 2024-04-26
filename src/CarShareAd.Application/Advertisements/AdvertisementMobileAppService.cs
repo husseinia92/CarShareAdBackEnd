@@ -6,12 +6,14 @@ using System.Text;
 using System.Threading.Tasks;
 using CarShareAd.Tablets;
 using Microsoft.AspNetCore.Authorization;
+using Volo.Abp;
 using Volo.Abp.BlobStoring;
 using Volo.Abp.Domain.Repositories;
 
 namespace CarShareAd.Advertisements
 {
     [Authorize]
+    [RemoteService(IsEnabled = false)]
     public class AdvertisementMobileAppService : CarShareAdAppService, IAdvertisementMobileAppService
     {
         protected readonly IRepository<Advertisement, Guid> _repository;
@@ -49,6 +51,6 @@ namespace CarShareAd.Advertisements
                 FileName = advertisement.FileName
             };
         }
-        
+
     }
 }
