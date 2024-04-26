@@ -9,9 +9,7 @@ namespace CarShareAd.AdvertisementLeads
 {
     public class NotAuthorizedException : BusinessException
     {
-        public NotAuthorizedException() : base(CarShareAdDomainErrorCodes.NotAuthorizedToViewLeads)
-        {
-            
-        }
+        public NotAuthorizedException()
+            : base(CarShareAdDomainErrorCodes.NotAuthorizedToViewLeads) { }
     }
 }

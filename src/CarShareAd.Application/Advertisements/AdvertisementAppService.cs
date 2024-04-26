@@ -105,12 +105,15 @@ namespace CarShareAd.Advertisements
                 return new DownloadResourceDto
                 {
                     File = stream,
-                    FileName = fileName
+                    FileName = fileName,
+                    Success = true
                 };
             }
             catch (Exception ex)
             {
-                throw new Exception("Error occurred while downloading the resource.", ex);
+                return new DownloadResourceDto() {
+                    Success = false
+                };
             }
         }
     }

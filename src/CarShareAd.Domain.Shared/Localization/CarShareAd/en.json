@@ -140,8 +140,8 @@
     "CarShareAd:00005": "You are not authorized",
     "NoAdvertisementsSelectItem": "No advertisements yet",
     "CarShareAd:00006": "End date must be greater than start date",
-    "LeadStartDate": "Lead start date",
-    "LeadEndDate": "Lead end date",
+    "LeadStartDate": "Search start date",
+    "LeadEndDate": "Search end date",
     "EnableLeadForm": "Enable Lead Form",
     "LeadFormEmail": "Lead Form Email",
     "AdvertisementFile": "Advertisement file",
@@ -177,6 +177,9 @@
     "VoucherDescription": "Kindly take a screenshot for the voucher or download it",
     "ContactUsDescription": "Kindly fill out the form below to contact the advertiser ",
     "LeadContactUs": "Contact Us",
-    "ErrorInvalidCaptchaMessage": "Something went wrong, please refresh the page and try again!"
+    "ErrorInvalidCaptchaMessage": "Something went wrong, please refresh the page and try again!",
+    "CarShareAd:00007": "You are not authorized to access the requested data",
+    "ShowAllLeadsBtn": "Show all interests",
+    "ErrorVoucherNotFound": "Something went wrong, please refresh the page and try again"
   }
 }

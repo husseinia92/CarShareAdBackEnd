@@ -40,12 +40,13 @@ namespace CarShareAd.AdvertisementsLeads
         private readonly IEmailSender _emailSender;
         private readonly IStringLocalizer<Localization.CarShareAdResource> _stringLocalizer;
         private readonly IConfiguration _configuration;
+        private readonly IRepository<AdvertisementLead> _advertisementLeadRepository;
 
         public AdvertisementLeadAppService(IRepository<AdvertisementLead, Guid> repository,
             IRepository<Advertisement> advertisementRepository, ICurrentUser currentUser,
             IRepository<Advertiser> advertiserRepository, ITemplateRenderer templateRenderer,
             IEmailSender emailSender, IStringLocalizer<Localization.CarShareAdResource> stringLocalizer,
-            IConfiguration configuration) 
+            IConfiguration configuration, IRepository<AdvertisementLead> advertisementLeadRepository) 
             : base(repository)
         {
             GetPolicyName = CarShareAdPermissions.AdvertisementsLeads.Default;
@@ -60,6 +61,7 @@ namespace CarShareAd.AdvertisementsLeads
             _emailSender = emailSender;
             _stringLocalizer = stringLocalizer;
             _configuration = configuration;
+            _advertisementLeadRepository = advertisementLeadRepository;
         }
 
         [AllowAnonymous]
@@ -77,8 +79,9 @@ namespace CarShareAd.AdvertisementsLeads
                 || advertiser == null 
                 || string.IsNullOrWhiteSpace(advertiser.Email))
                 return false;
-
-            string portalUrl = $"{_configuration["App:SelfUrl"]!}/AdvertisementsLeads";
+  
+            string portalUrl = $"{_configuration["App:SelfUrl"]!}" +
+                $"/AdvertisementsLeads/Lead?ReturnUrl=/AdvertisementsLeads?id={insertedLead.Id}";
 
             var model = new
             {
@@ -108,7 +111,7 @@ namespace CarShareAd.AdvertisementsLeads
 
             try
             {
-                await _emailSender.SendAsync(advertiser.Email, subject, body);
+                await _emailSender.SendAsync(advertisement.EnableLeadFormEmail!, subject, body);
             }
             catch (Exception)
             {
@@ -121,7 +124,8 @@ namespace CarShareAd.AdvertisementsLeads
         }
 
         [Authorize(CarShareAdPermissions.AdvertisementsLeads.Default)]
-        public override async Task<PagedResultDto<AdvertisementLeadDto>> GetListAsync(AdvertisementLeadSearchFilterDto input)
+        public override async Task<PagedResultDto<AdvertisementLeadDto>> 
+            GetListAsync(AdvertisementLeadSearchFilterDto input)
         {
             PagedResultDto<AdvertisementLeadDto> leadsDto = new();
             List<Guid> adsIds = [];
@@ -138,7 +142,7 @@ namespace CarShareAd.AdvertisementsLeads
             if (!_currentUser.IsInRole("admin"))
             {
                 var advertiser = await _advertiserRepository
-                    .GetAsync(e => e.Email.ToLower() == _currentUser.UserName.ToLower());
+                    .GetAsync(e => e.Email.ToLower() == _currentUser.UserName!.ToLower());
                 if (advertiser == null || advertiser.Id != input.AdvertiserId)
                 {
                     throw new NotAuthorizedException();
@@ -154,16 +158,47 @@ namespace CarShareAd.AdvertisementsLeads
                 .Select(ad => ad.Id)
                 .ToList();
 
+            bool isLeadBelongsToAdvertiser = false;
+            if (input.IsFilteringByLeadId)
+            {
+                if (!isAdmin)
+                {
+                    foreach (var adId in adsIds)
+                    {
+                        List<Guid> adLeadIds = _advertisementLeadRepository
+                            .GetListAsync(e => e.AdvertisementId == adId)
+                            .Result
+                            .Select(e => e.Id)
+                            .ToList();
+                        if (adLeadIds.Contains(input.Id))
+                        {
+                            isLeadBelongsToAdvertiser = true;
+                            break;
+                        }
+                    }
+                }
+                else
+                {
+                    isLeadBelongsToAdvertiser = true;
+                }
+
+                if (!isLeadBelongsToAdvertiser)
+                {
+                    throw new LeadDoesNotBelongsToAdvertiserException();
+                }
+            }
+
             var queryable = await Repository.GetQueryableAsync();
             var query = queryable
                 .WhereIf(!string.IsNullOrWhiteSpace(input.Filter),
-                    lead => lead.LeadName.ToLower().Contains(input.Filter.ToLower())
+                    lead => lead.LeadName.ToLower().Contains(input.Filter!.ToLower())
                          || lead.PhoneNumber.ToLower().Contains(input.Filter.ToLower())
                          || lead.EmailAddress.ToLower().Contains(input.Filter.ToLower()))
                 .WhereIf(input.IsFilteringByAdvertisement, lead => lead.AdvertisementId == input.AdvertisementId)
                 .WhereIf(input.IsFilteringByAdvertiser || isAdmin, lead => adsIds.Contains(lead.AdvertisementId))
                 .WhereIf(input.IsFilteringByStartDate, lead => lead.CreationTime >=  input.StartDate)
                 .WhereIf(input.IsFilteringByEndDate, lead => lead.CreationTime <= input.EndDate.GetValueOrDefault().AddDays(1).AddSeconds(-1))
+                .WhereIf(input.IsFilteringByLeadId, lead => lead.Id == input.Id)
                 .OrderBy(tablet => input.Sorting ?? nameof(AdvertisementLead.CreationTime).ToLower());
 
             var count = await AsyncExecuter
@@ -174,7 +209,7 @@ namespace CarShareAd.AdvertisementsLeads
 
             List<AdvertisementLeadDto> orderedLeads = [];
             GeneralUtility utility = new();
-            orderedLeads = await utility.OrderListAsync(leadsDto, input.Sorting);
+            orderedLeads = await utility.OrderListAsync(leadsDto, input.Sorting!);
             leadsDto.Items = orderedLeads;
 
             return leadsDto;

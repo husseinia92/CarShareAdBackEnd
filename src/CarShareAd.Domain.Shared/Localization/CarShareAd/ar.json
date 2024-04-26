@@ -174,9 +174,12 @@
     "VideoVolumePerAdvertisement": "حجم صوت الفيديو",
     "Voucher": "قسيمة الخصم",
     "DownloadVoucher": "تحميل قسيمة الخصم",
-    "VoucherDescription": "يرجى التقاط صورة لقسيمة الخصم أو تنزيلها",
+    "VoucherDescription": "يرجى التقاط صورة لقسيمة الخصم أو تحميلها",
     "ContactUsDescription": "لطفا قم بتعبئة النموذج أدناه للتواصل مع المعلن ",
     "LeadContactUs": "تواصل معنا",
-    "ErrorInvalidCaptchaMessage": "حدث خطأ ما، يرجى إعادة تحميل الصفحة و المحاولة مرة أخرى"
+    "ErrorInvalidCaptchaMessage": "حدث خطأ ما، يرجى إعادة تحميل الصفحة و المحاولة مرة أخرى",
+    "CarShareAd:00007": "غير مصرح لك بالوصول إلى البيانات المطلوبة",
+    "ShowAllLeadsBtn": "إظهار كافة الاهتمامات",
+    "ErrorVoucherNotFound": "حدث خطأ ما، يرجى إعادة تحميل الصفحة و المحاولة مرة أخرى"
   }
 }

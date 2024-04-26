@@ -11,6 +11,8 @@ using System.Threading.Tasks;
 using Volo.Abp.Domain.Repositories;
 using CarShareAd.AdvertisementsLeads;
 using CarShareAd.Utilities;
+using Castle.Components.DictionaryAdapter.Xml;
+using Microsoft.Extensions.Configuration;
 
 namespace CarShareAd.Web.Pages.Advertisers
 {
@@ -23,6 +25,7 @@ namespace CarShareAd.Web.Pages.Advertisers
         private readonly IStringLocalizer<Localization.CarShareAdResource> _stringLocalizer;
         private readonly IRepository<ScanCount, Guid> _scanCountRepository;
         private readonly IGoogleCaptchaService _googleCaptchaService;
+        private readonly IConfiguration _configuration;
 
         public ContactUsModel(IAdvertisementAppService advertisementAppService,
            IRepository<Advertisement, Guid> repository,
@@ -30,7 +33,8 @@ namespace CarShareAd.Web.Pages.Advertisers
            IAdvertisementLeadAppService advertisementLeadAppService,
            IRepository<ScanCount, Guid> scanCountRepository,
            IAdvertiserAppService advertiserAppService,
-            IGoogleCaptchaService googleCaptchaService)
+           IGoogleCaptchaService googleCaptchaService,
+           IConfiguration configuration)
         {
             _advertisementAppService = advertisementAppService;
             _repository = repository;
@@ -39,6 +43,7 @@ namespace CarShareAd.Web.Pages.Advertisers
             _scanCountRepository = scanCountRepository;
             _advertiseiserAppService = advertiserAppService;
             _googleCaptchaService = googleCaptchaService;
+            _configuration = configuration;
         }
 
         [HiddenInput]
@@ -73,11 +78,17 @@ namespace CarShareAd.Web.Pages.Advertisers
             AdvertiserName = await _advertiseiserAppService
                 .GetAdvertiserNameByIdByAdvertisementId(AdvertisementId);
             var downloadLogo = await _advertisementAppService.DownloadResource(Id, "_logo");
-            using (var memoryStream = new MemoryStream())
+            if (downloadLogo != null && downloadLogo.Success) 
             {
+                using var memoryStream = new MemoryStream();
                 downloadLogo.File.CopyTo(memoryStream);
                 LogoUrl = "data:image/jpeg;base64," + Convert.ToBase64String(memoryStream.ToArray());
             }
+            else
+            {
+                LogoUrl = _configuration.GetSection("DefaultLogoPath").Value!;
+            }
+           
             CultureInfo.CurrentCulture = new CultureInfo("ar");
             CultureInfo.CurrentUICulture = new CultureInfo("ar");
             DescriptionAR = _stringLocalizer.GetString("ContactUsDescription");

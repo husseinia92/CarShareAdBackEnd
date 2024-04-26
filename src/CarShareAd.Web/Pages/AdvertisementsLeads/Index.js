@@ -1,14 +1,32 @@
 ﻿$(function () {
     var l = abp.localization.getResource('CarShareAd');
+
     var getFilter = function () {
+        var idVal = "00000000-0000-0000-0000-000000000000"
+        var hasQueryString = window.location.search !== '';
+        if (hasQueryString) {
+            var urlParams = new URLSearchParams(window.location.search);
+            $('#Advertiser_DDL').hide();
+            $('#Search_Start_Date').hide();
+            $('#Search_End_Date').hide();
+            $('#AdvertisementsLeadsTable_filter').hide();
+            $('.dataTable_footer').hide();
+            idVal = urlParams.get('id');
+        }
+        else {
+            $('#btn-showAll').hide();
+        }
+
         return {
             filter: $("input[name='Search']").val(),
             advertisementId: $("#AdvertisementId").val(),
             advertiserId: $("#AdvertiserId").val(),
             startDate: $("#StartDate").val(),
-            endDate: $("#EndDate").val()
+            endDate: $("#EndDate").val(),
+            id: idVal
         };
     };
+
     function updateEmptyTableMessage(customMessage) {
         var emptyTableElement = document.querySelector('.dataTables_empty');
 
@@ -77,6 +95,10 @@
 
     $("input[name='Search'").change(function () {
         dataTable.ajax.reload();
+    });
+
+    document.getElementById("btn-showAll").addEventListener("click", function () {
+        window.location.href = "/AdvertisementsLeads";
     });
 });
 

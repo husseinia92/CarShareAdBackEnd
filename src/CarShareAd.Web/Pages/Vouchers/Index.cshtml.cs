@@ -12,6 +12,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.StaticFiles;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Localization;
 using Volo.Abp.Domain.Repositories;
 
@@ -34,19 +35,23 @@ namespace CarShareAd.Web.Pages.Voucher
         public DownloadResourceDto DownloadResource { get; set; }
         public string LogoUrl { get; set; }
         public string AdvertiserName { get; set; }
+        public string ErrorMsgAR { get; set; }
+        public string ErrorMsgEN { get; set; }
         private readonly IAdvertisementAppService _advertisementAppService;
         private readonly IRepository<Advertisement, Guid> _repository;
         private readonly IRepository<ScanCount, Guid> _scanCountRepository;
         private readonly IStringLocalizer<Localization.CarShareAdResource> _stringLocalizer;
         private readonly IAdvertiserAppService _advertiserAppService;
         private readonly IRepository<VoucherDownload, Guid> _voucherRepository;
+        private readonly IConfiguration _configuration;
 
         public IndexModel(IAdvertisementAppService advertisementAppService,
             IRepository<Advertisement, Guid> repository,
             IRepository<ScanCount, Guid> scanCountRepository,
             IStringLocalizer<Localization.CarShareAdResource> stringLocalizer,
             IAdvertiserAppService advertiserAppService,
-            IRepository<VoucherDownload, Guid> voucherRepository)
+            IRepository<VoucherDownload, Guid> voucherRepository,
+            IConfiguration configuration)
         {
             _advertisementAppService = advertisementAppService;
             _repository = repository;
@@ -54,6 +59,7 @@ namespace CarShareAd.Web.Pages.Voucher
             _stringLocalizer = stringLocalizer;
             _advertiserAppService = advertiserAppService;
             _voucherRepository = voucherRepository;
+            _configuration = configuration;
         }
 
         public async Task OnGet([FromQuery] Guid Id)
@@ -63,16 +69,33 @@ namespace CarShareAd.Web.Pages.Voucher
                .GetAdvertiserNameByIdByAdvertisementId(AdvertisementId);
             var isRefresh = Request.Cookies["isRefresh"];
             DownloadResource = await _advertisementAppService.DownloadResource(Id, "_voucher");
-            using (var memoryStream = new MemoryStream())
+            if (DownloadResource != null && DownloadResource.Success)
             {
+                using var memoryStream = new MemoryStream();
                 DownloadResource.File.CopyTo(memoryStream);
                 Image = "data:image/jpeg;base64," + Convert.ToBase64String(memoryStream.ToArray());
             }
-            var downloadLogo = await _advertisementAppService.DownloadResource(Id, "_logo");
-            using (var memoryStream = new MemoryStream())
+            else
             {
+                CultureInfo.CurrentCulture = new CultureInfo("ar");
+                CultureInfo.CurrentUICulture = new CultureInfo("ar");
+                ErrorMsgAR = _stringLocalizer.GetString("ErrorVoucherNotFound");
+                CultureInfo.CurrentCulture = new CultureInfo("en");
+                CultureInfo.CurrentUICulture = new CultureInfo("en");
+                ErrorMsgEN = _stringLocalizer.GetString("ErrorVoucherNotFound");
+                TempData["ErrorMessage"] = "ErrorVoucherNotFoundMessage";
+            }
+
+            var downloadLogo = await _advertisementAppService.DownloadResource(Id, "_logo");
+            if (downloadLogo != null && downloadLogo.Success)
+            {
+                using var memoryStream = new MemoryStream();
                 downloadLogo.File.CopyTo(memoryStream);
                 LogoUrl = "data:image/jpeg;base64," + Convert.ToBase64String(memoryStream.ToArray());
+            }
+            else
+            {
+                LogoUrl = _configuration.GetSection("DefaultLogoPath").Value!;
             }
 
             CultureInfo.CurrentCulture = new CultureInfo("ar");
@@ -91,11 +114,12 @@ namespace CarShareAd.Web.Pages.Voucher
                 Response.Cookies.Append("isRefresh", "true");
                 var advertisement = await _repository.GetAsync(Id);
                 advertisement.VoucherScanCount++;
-                await _scanCountRepository.InsertAsync(new ScanCount() { 
-                Date = DateTime.Now,
-                AdvertisementId = Id,
-                ScanType = Enums.ScanType.Voucher
-                });      
+                await _scanCountRepository.InsertAsync(new ScanCount()
+                {
+                    Date = DateTime.Now,
+                    AdvertisementId = Id,
+                    ScanType = Enums.ScanType.Voucher
+                });
             }
         }
 
@@ -120,12 +144,12 @@ namespace CarShareAd.Web.Pages.Voucher
             }
             finally
             {
-                if (success) 
-                await _voucherRepository.InsertAsync(new VoucherDownload()
-                {
-                    Date = DateTime.Now,
-                    AdvertisementId = AdvertisementId
-                });
+                if (success)
+                    await _voucherRepository.InsertAsync(new VoucherDownload()
+                    {
+                        Date = DateTime.Now,
+                        AdvertisementId = AdvertisementId
+                    });
             }
         }
     }

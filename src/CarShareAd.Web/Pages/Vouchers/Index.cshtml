@@ -9,6 +9,9 @@
     Layout = ThemeManager.CurrentTheme.GetEmptyLayout();
 }
 @inject IStringLocalizer<CarShareAdResource> L
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
 
 <div class="container">
     <div class="row justify-content-center">
@@ -24,12 +27,15 @@
                     <h3>@Model.AdvertiserName</h3>
                 </div>
             </div>
-
-            <div class="p-1 text-center" style="color:powderblue">
+            <div id="instructions_txt" class="p-1 text-center" style="color:powderblue">
                 <h5>@Model.DescriptionAR</h5>
                 <h5>@Model.DescriptionEN</h5>
             </div>
-            <form method="post" id="contact-form">
+            <div id="errors_txt" class="mt-5 text-center" style="color:red; display:none">
+                <h4>@Model.ErrorMsgAR</h4>
+                <h4>@Model.ErrorMsgEN</h4>
+            </div>
+            <form method="post" id="downloadVoucher_form">
                 <input type="hidden" asp-for="AdvertisementId" />
                 <div class="card">
                     <div class="card-body">
@@ -77,3 +83,21 @@
         font-weight: bold;
     }
 </style>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <script>
+        $('#instructions_txt').hide();
+        $('#downloadVoucher_form').hide();
+        $('#errors_txt').show();
+        $(document).ready(function () {
+            Swal.fire({
+                icon: 'error',
+                title: '@Model.ErrorMsgAR<br>@Model.ErrorMsgEN',
+                showConfirmButton: false,
+                timer: 5000,
+                timerProgressBar: true
+            });
+        });
+    </script>
+}
