@@ -47,16 +47,7 @@ namespace CarShareAd.Web.Pages.Advertisements
 
             return selectList;
         }
-        private async Task<List<SelectListItem>> GetAdvertisementTypes()
-        {
-            var selectList = new List<SelectListItem>
-            {
-                new SelectListItem(AdvertismentType.Image.ToString(), ((int)AdvertismentType.Image).ToString()),
-                new SelectListItem(AdvertismentType.Video.ToString(), ((int)AdvertismentType.Video).ToString())
-            };
-
-            return selectList;
-        }
+       
         private async Task SaveFileAsync(Guid id, byte[] bytes, string voucherOrAdvertisimenet, string fileName)
         {
             var blobName = string.Concat(id, voucherOrAdvertisimenet, Path.GetExtension(fileName)).ToString();
@@ -80,7 +71,6 @@ namespace CarShareAd.Web.Pages.Advertisements
             }
 
             return NoContent();
-
         }
     }
 }

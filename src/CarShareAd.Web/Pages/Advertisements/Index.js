@@ -6,7 +6,7 @@
         abp.libs.datatables.normalizeConfiguration({
             serverSide: true,
             paging: true,
-            order: [[1, "asc"]],
+            order: [[0, "desc"]],
             searching: false,
             scrollX: true,
             ajax: abp.libs.datatables.createAjax(carShareAd.advertisements.advertisement.getList),
@@ -19,7 +19,7 @@
                     title: l('AdvertisementType'),
                     data: "advertismentType",
                     render: function (data) {
-                        return l('Enum:AdvertisementTypes.' + data);
+                        return l('Enum:AdvertisementType.' + data);
                     }
                 },
                 {
@@ -76,7 +76,7 @@
                                         carShareAd.advertisements.advertisement
                                             .delete(data.record.id)
                                             .then(function () {
-                                                abp.notify.info(l('SuccessfullyDeleted'));
+                                                abp.notify.success(l('AdvertisementSuccessfullyDeleted'));
                                                 dataTable.ajax.reload();
                                             });
                                     }
@@ -94,4 +94,13 @@
         createModal.open();
     });
 
+    createModal.onResult(function () {
+        abp.notify.success(l('AdvertisementSuccessfullyAdded'));
+        dataTable.ajax.reload();
+    });
+
+    editModal.onResult(function () {
+        abp.notify.success(l('AdvertisementSuccessfullyEdited'));
+        dataTable.ajax.reload();
+    });
 });

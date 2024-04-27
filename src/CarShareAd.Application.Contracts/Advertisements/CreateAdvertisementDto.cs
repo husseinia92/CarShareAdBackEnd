@@ -20,19 +20,16 @@ namespace CarShareAd.Advertisements
 
         [Required]
         [DataType(DataType.DateTime)]
-        [DisplayName("{StartDate}")]
         public DateTime StartDate { get; set; }
 
         [Required]
         [DataType(DataType.DateTime)]
-        [DisplayName("{EndDate}")]
         public DateTime EndDate { get; set; }
 
         [Required]
         public decimal Price { get; set; }
 
         [Required]
-        [DisplayName("{AdvertiserName}")]
         public Guid AdvertiserId { get; set; }
 
         [Required]
@@ -41,10 +38,8 @@ namespace CarShareAd.Advertisements
         public string? EnableLeadFormEmail { get; set; }
 
         [Required]
-        [Display(Name = "{AdvertisementFile}")]
         public IFormFile AdvertisementFile { get; set; }
 
-        [Display(Name = "{VoucherFile}")]
         public IFormFile? VoucherFile { get; set; }
 
         [Required]

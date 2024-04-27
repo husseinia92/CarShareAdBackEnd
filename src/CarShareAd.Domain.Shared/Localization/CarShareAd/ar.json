@@ -46,7 +46,7 @@
     "AdvertiserName": "المعلن",
     "Url": "رابط الإعلان",
     "NewAdvertisement": "إعلان جديد",
-    "Duration": "مدة الإعلان",
+    "Duration": "مدة الإعلان (بالثواني)",
     "Price": "سعر الإعلان",
     "EndDateStartDateValidation": "تاريخ النهاية يجب أن يكون أكبر من تاريخ البداية",
     "CommercialNumber": "رقم تسجيل الشركة",
@@ -147,8 +147,8 @@
     "AdvertisementFile": "ملف الإعلان",
     "EnableVoucher": "تفعيل كوبونات الخصم",
     "VoucherFile": "كوبون الخصم",
-    "Enum:AdvertisementTypes.1": "صورة",
-    "Enum:AdvertisementTypes.2": "فيديو",
+    "Enum:AdvertisementType.1": "صورة",
+    "Enum:AdvertisementType.2": "فيديو",
     "AdvertisementDeletionConfirmationMessage": "هل أنت متأكد من حذف الإعلان '{0}'؟",
     "StartDateValidation": "تاريخ البداية لا يمكن أن يكون تاريخ مستقبلي",
     "DurationBetweenAdvertisementSettingSyncInSeconds": "المدة بين مزامنة إعدادات الإعلانات بالثواني",
@@ -181,6 +181,9 @@
     "CarShareAd:00007": "غير مصرح لك بالوصول إلى البيانات المطلوبة",
     "ShowAllLeadsBtn": "إظهار جميع الاهتمامات",
     "ErrorVoucherNotFound": "حدث خطأ ما، قسيمة الخصم غير متوفرة حاليا",
-    "ShowAllTabletsBtn": "إظهار جميع الأجهزة اللّوحية"
+    "ShowAllTabletsBtn": "إظهار جميع الأجهزة اللّوحية",
+    "AdvertisementSuccessfullyAdded": "تمت إضافة الإعلان بنجاح",
+    "AdvertisementSuccessfullyEdited": "تم تحديث الإعلان بنجاح",
+    "AdvertisementSuccessfullyDeleted": "تم حذف الإعلان بنجاح"
   }
 }

@@ -10,9 +10,7 @@
 }
 
 <script>
-
     function toggleEnableVideoVolumeVisibility(advertisementType) {
-        debugger;
         if (advertisementType == "2") {
             enableVideoVolumeWrapper.style.display = 'block';
             document.getElementById("Advertisement_VideoVolumePerAdvertisement").value = ""
@@ -54,7 +52,6 @@
         }
 
         document.getElementById("Advertisement_VoucherFile").required = enableLeadFormCheckbox.checked;
-
     }
 
     document.querySelector('form').addEventListener('submit', function (event) {
@@ -62,7 +59,6 @@
             event.preventDefault();
         }
     });
-
 </script>
 
 <form asp-page="/Advertisements/CreateModal" enctype="multipart/form-data">
@@ -85,6 +81,10 @@
 
             <abp-input asp-for="Advertisement.Price" label="@L["Price"].Value" />
 
+            <div id="enableVideoVolumeWrapper" style="display:none;">
+                <abp-input type="number" min="0" max="10" asp-for="Advertisement.VideoVolumePerAdvertisement" label="@L["VideoVolumePerAdvertisement"].Value" />
+            </div>
+
             <abp-input asp-for="Advertisement.EnableLeadForm" id="enableLeadFormCheckbox" onchange="toggleEnableLeadFormEmailVisibility()" label="@L["EnableLeadForm"].Value" />
 
             <div id="enableLeadFormEmailWrapper" style="display: none;">
@@ -94,13 +94,8 @@
             <abp-input asp-for="Advertisement.EnableVoucher" id="enableVoucherCheckbox" onchange="toggleEnableVoucherVisibility()" label="@L["EnableVoucher"].Value" />
 
             <div id="enableVoucherFileWrapper" style="display:none;">
-                <abp-input asp-for="Advertisement.VoucherFile" label="@L["VoucherFile"].Value" required-symbol=false />
+                <abp-input asp-for="Advertisement.VoucherFile" label="@L["VoucherFile"].Value" />
             </div>
-
-            <div id="enableVideoVolumeWrapper" style="display:none;">
-                <abp-input type="number" min="0" max="10" asp-for="Advertisement.VideoVolumePerAdvertisement" label="@L["VideoVolumePerAdvertisement"].Value" />
-            </div>
-
         </abp-modal-body>
         <abp-modal-footer buttons="@(AbpModalButtons.Cancel|AbpModalButtons.Save)"></abp-modal-footer>
     </abp-modal>

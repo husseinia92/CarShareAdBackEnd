@@ -87,7 +87,7 @@
     "AdvertiserName": "Advertiser",
     "Url": "Link",
     "NewAdvertisement": "New Advertisement",
-    "Duration": "Duration",
+    "Duration": "Duration (seconds)",
     "Price": "Price",
     "EndDateStartDateValidation": "End Date must be greater or equal to Start Date",
     "Permission:AdvertisementsSettings": "View advertisements settings",
@@ -147,8 +147,8 @@
     "AdvertisementFile": "Advertisement file",
     "EnableVoucher": "Enable Voucher",
     "VoucherFile": "Voucher File",
-    "Enum:AdvertisementTypes.1": "Image",
-    "Enum:AdvertisementTypes.2": "Video",
+    "Enum:AdvertisementType.1": "Image",
+    "Enum:AdvertisementType.2": "Video",
     "AdvertisementDeletionConfirmationMessage": "Are you sure to delete the advertisement '{0}'?",
     "StartDateValidation": "Start Date cannot be set to a future date",
     "DurationBetweenAdvertisementSettingSyncInSeconds": "Duration between advertisements settings sync in seconds",
@@ -181,6 +181,9 @@
     "CarShareAd:00007": "You are not authorized to access the requested data",
     "ShowAllLeadsBtn": "Show all interests",
     "ErrorVoucherNotFound": "Something went wrong, the discount coupon is currently unavailable",
-    "ShowAllTabletsBtn": "Show all tablets"
+    "ShowAllTabletsBtn": "Show all tablets",
+    "AdvertisementSuccessfullyAdded": "Advertisement successfully added",
+    "AdvertisementSuccessfullyEdited": "Advertisement successfully updated",
+    "AdvertisementSuccessfullyDeleted": "Advertisement successfully deleted"
   }
 }
