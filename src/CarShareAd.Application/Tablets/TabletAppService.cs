@@ -51,22 +51,24 @@ namespace CarShareAd.Tablets
         [Authorize(CarShareAdPermissions.Tablets.Default)]
         public override async Task<PagedResultDto<TabletDto>> GetListAsync(TabletSearchFilterDto input)
         {
-            PagedResultDto<VehicleDto> vehiclesDto = new PagedResultDto<VehicleDto>();
-            PagedResultDto<TabletDto> tabletsDto = new PagedResultDto<TabletDto>();
-            List<TabletDto> allTabletsDto = new List<TabletDto>();
+            PagedResultDto<VehicleDto> vehiclesDto = new();
+            PagedResultDto<TabletDto> tabletsDto = new();
+            List<TabletDto> allTabletsDto = [];
             int.TryParse(input.Filter, out int filter);
 
             var allTablets = await Repository.GetListAsync();
             allTabletsDto = ObjectMapper.Map<List<Tablet>, List<TabletDto>>(allTablets);
-            var queryable = await base.Repository.GetQueryableAsync();
+            var queryable = await Repository.GetQueryableAsync();
             var query = queryable
             .WhereIf(!string.IsNullOrWhiteSpace(input.Filter),
-            tablet => tablet.UniqueNumber == filter)
+            tablet => tablet.UniqueNumber == filter 
+            || tablet.BrandName.ToLower().Contains(input.Filter!.Trim().ToLower()))
+            .WhereIf(input.IsFilteringByVehicleId, tablet => tablet.VehicleId == input.VehicleId)
             .OrderBy(tablet => input.Sorting ?? nameof(Tablet.UniqueNumber).ToLower())
             .PageBy(input);
 
             var count = await AsyncExecuter
-                .CountAsync(string.IsNullOrWhiteSpace(input.Filter) ? queryable : query);
+                .CountAsync(input.IsAnyFilterApplied ? query : queryable);
             var tablets = await AsyncExecuter.ToListAsync(query);
 
             var result = ObjectMapper.Map<List<Tablet>, List<TabletDto>>(tablets);
@@ -109,6 +111,7 @@ namespace CarShareAd.Tablets
             {
                 var vehicleSearchFilterDto = ObjectMapper
                 .Map<TabletSearchFilterDto, VehicleSearchFilterDto>(input);
+                vehicleSearchFilterDto.Sorting = "uniqueNumber desc";
                 vehiclesDto = await _vehicleAppService.GetListAsync(vehicleSearchFilterDto);
                 foreach (var vehicleDto in vehiclesDto.Items)
                 {

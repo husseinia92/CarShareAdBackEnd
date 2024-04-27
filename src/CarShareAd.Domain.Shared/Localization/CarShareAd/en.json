@@ -180,6 +180,7 @@
     "ErrorInvalidCaptchaMessage": "Something went wrong, please refresh the page and try again!",
     "CarShareAd:00007": "You are not authorized to access the requested data",
     "ShowAllLeadsBtn": "Show all interests",
-    "ErrorVoucherNotFound": "Something went wrong, please refresh the page and try again"
+    "ErrorVoucherNotFound": "Something went wrong, the discount coupon is currently unavailable",
+    "ShowAllTabletsBtn": "Show all tablets"
   }
 }

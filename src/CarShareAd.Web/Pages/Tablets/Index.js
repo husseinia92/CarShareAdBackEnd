@@ -2,32 +2,22 @@
     var l = abp.localization.getResource('CarShareAd');
     var editModal = new abp.ModalManager(abp.appPath + 'Tablets/EditModal');
 
-    $(document).ready(function () {
+    var getFilter = function () {
+        var vehicleIdVal = "00000000-0000-0000-0000-000000000000"
         var hasQueryString = window.location.search !== '';
         if (hasQueryString) {
             var urlParams = new URLSearchParams(window.location.search);
-            var driverPhoneNumber = urlParams.get('driverPhoneNumber');
-            $("input.form-control.form-control-sm").val(driverPhoneNumber);
-            $("input.form-control.form-control-sm").focus();
-            var event = jQuery.Event("keyup");
-            event.which = 13;
-            $("input.form-control.form-control-sm").trigger(event);
+            $('#TabletsTable_filter').hide();
+            $('.dataTable_footer').hide();
+            vehicleIdVal = urlParams.get('vehicleId');
         }
-        
-        var removeQueryString = function () {
-            window.location.href = "Tablets";
-        };
+        else {
+            $('#btn-showAll').hide();
+        }
 
-        $("input.form-control.form-control-sm").on('input', function () {
-            if (hasQueryString) {
-                removeQueryString();
-            }
-        });
-    });
-
-    var getFilter = function () {
         return {
-            filter: $("input[name='Search']").val()
+            filter: $("input[name='Search']").val(),
+            vehicleId: vehicleIdVal
         };
     };
 
@@ -119,7 +109,7 @@
                                         carShareAd.tablets.tablet
                                             .delete(data.record.id)
                                             .then(function () {
-                                                abp.notify.info(l('TabletsSuccessfullyDeleted'));
+                                                abp.notify.success(l('TabletsSuccessfullyDeleted'));
                                                 dataTable.ajax.reload();
                                             });
                                     }
@@ -136,7 +126,11 @@
     });
 
     editModal.onResult(function () {
-        abp.notify.info(l('TabletsSuccessfullyEdited'));
+        abp.notify.success(l('TabletsSuccessfullyEdited'));
         dataTable.ajax.reload();
+    });
+
+    document.getElementById("btn-showAll").addEventListener("click", function () {
+        window.location.href = "/Tablets";
     });
 });

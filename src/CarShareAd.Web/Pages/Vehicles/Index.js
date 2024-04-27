@@ -76,7 +76,7 @@
                                         carShareAd.vehicles.vehicle
                                             .delete(data.record.id)
                                             .then(function () {
-                                                abp.notify.info(l('SuccessfullyDeleted'));
+                                                abp.notify.success(l('SuccessfullyDeleted'));
                                                 dataTable.ajax.reload();
                                             });
                                     }
@@ -85,8 +85,8 @@
                                     text: l('ViewVehicleTablets'),
                                     visible: abp.auth.isGranted('CarShareAd.Vehicles.Edit'),
                                     action: function (data) {
-                                        window.location.href = "Tablets?driverPhoneNumber="
-                                            + data.record.driverPhoneNumber;
+                                        window.location.href = "Tablets?vehicleId="
+                                            + data.record.id;
                                     }
                                 }
                             ]

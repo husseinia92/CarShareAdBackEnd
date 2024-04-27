@@ -179,7 +179,8 @@
     "LeadContactUs": "تواصل معنا",
     "ErrorInvalidCaptchaMessage": "حدث خطأ ما، يرجى إعادة تحميل الصفحة و المحاولة مرة أخرى",
     "CarShareAd:00007": "غير مصرح لك بالوصول إلى البيانات المطلوبة",
-    "ShowAllLeadsBtn": "إظهار كافة الاهتمامات",
-    "ErrorVoucherNotFound": "حدث خطأ ما، يرجى إعادة تحميل الصفحة و المحاولة مرة أخرى"
+    "ShowAllLeadsBtn": "إظهار جميع الاهتمامات",
+    "ErrorVoucherNotFound": "حدث خطأ ما، قسيمة الخصم غير متوفرة حاليا",
+    "ShowAllTabletsBtn": "إظهار جميع الأجهزة اللّوحية"
   }
 }

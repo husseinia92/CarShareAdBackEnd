@@ -34,18 +34,6 @@ namespace CarShareAd.AdvertisementsLeads
                 return Id != Guid.Empty;
             }
         }
-        public bool IsAnyFilterApplied
-        {
-            get
-            {
-                return IsFilteringByAdvertisement 
-                    || IsFilteringByAdvertiser 
-                    || IsFilteringByStartDate 
-                    || IsFilteringByEndDate 
-                    || !string.IsNullOrWhiteSpace(Filter)
-                    || IsFilteringByLeadId; 
-            }
-        }
         public bool IsFilteringByStartDate
         {
             get
@@ -58,6 +46,18 @@ namespace CarShareAd.AdvertisementsLeads
             get
             {
                 return EndDate != null && EndDate != DateTime.MinValue && EndDate != DateTime.MaxValue;
+            }
+        }
+        public bool IsAnyFilterApplied
+        {
+            get
+            {
+                return IsFilteringByAdvertisement 
+                    || IsFilteringByAdvertiser 
+                    || IsFilteringByStartDate 
+                    || IsFilteringByEndDate 
+                    || !string.IsNullOrWhiteSpace(Filter)
+                    || IsFilteringByLeadId; 
             }
         }
     }

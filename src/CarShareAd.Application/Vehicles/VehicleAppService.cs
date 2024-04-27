@@ -49,7 +49,7 @@ namespace CarShareAd.Vehicles
             var queryable = await base.Repository.GetQueryableAsync();
             var query = queryable
            .WhereIf(!string.IsNullOrWhiteSpace(input.Filter),
-           vehicle => vehicle.DriverName.ToLower().Contains(input.Filter.Trim().ToLower())
+           vehicle => vehicle.DriverName.ToLower().Contains(input.Filter!.Trim().ToLower())
            || vehicle.DriverPhoneNumber.ToLower().Contains(input.Filter.Trim().ToLower())
            || vehicle.UniqueNumber == filter)
            .OrderBy(vehicle => input.Sorting ?? nameof(Vehicle.UniqueNumber).ToLower())
