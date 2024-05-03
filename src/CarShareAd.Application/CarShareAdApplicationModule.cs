@@ -1,5 +1,6 @@
 ﻿using CarShareAd.EmailSending;
 using CarShareAd.Firebase;
+using CarShareAd.Repositories;
 using CarShareAd.Utilities;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -27,7 +28,8 @@ namespace CarShareAd;
     typeof(AbpFeatureManagementApplicationModule),
     typeof(AbpSettingManagementApplicationModule),
     typeof(AbpBlobStoringFileSystemModule),
-    typeof(CarShareAdFirebaseModule)
+    typeof(CarShareAdFirebaseModule),
+    typeof(CarShareAdRepositoriesModule)
     )]
 public class CarShareAdApplicationModule : AbpModule
 {

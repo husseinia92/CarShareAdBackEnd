@@ -1,0 +1,14 @@
+﻿namespace CarShareAd.Dashboard
+{
+    public class DashboardStatisticsDto
+    {
+        public int TotalNumberOfVehicles { get; set; }
+        public int TotalAdDisplay { get; set; }
+        public int TotalAdTimeInSeconds { get; set; }
+        public int LeadScanCountOverall { get; set; }
+        public int VoucherScanCountOverall { get; set; }
+        public int LeadScanCountFiltered { get; set; }
+        public int VoucherScanCountFiltered { get; set; }
+        public int TotalVoucherDownloads { get; set; }
+    }
+}
