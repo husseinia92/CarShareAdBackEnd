@@ -116,5 +116,28 @@ namespace CarShareAd.Advertisements
                 };
             }
         }
+
+        [AllowAnonymous]
+        public async Task<AdvertisementVisibilityFeaturesDto> CheckAdvertisementVisibilityFeatures(Guid id)
+        {
+            try
+            {
+                var advertisement = await _advertisementRepository.GetAsync(e => e.Id == id);
+                if (advertisement == null)
+                {
+                    return new AdvertisementVisibilityFeaturesDto();
+                }
+
+                return new AdvertisementVisibilityFeaturesDto()
+                {
+                    IsLeadFormEnabled = advertisement.EnableLeadForm,
+                    IsVoucherEnabled = advertisement.EnableVoucher
+                };
+            }
+            catch (Exception)
+            {
+                return new AdvertisementVisibilityFeaturesDto();
+            }
+        }
     }
 }

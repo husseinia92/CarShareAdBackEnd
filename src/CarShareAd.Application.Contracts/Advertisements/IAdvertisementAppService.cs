@@ -12,5 +12,6 @@ namespace CarShareAd.Advertisements
         CreateAdvertisementDto, UpdateAdvertisementDto>
     {
         Task<DownloadResourceDto> DownloadResource(Guid id, string resourceType);
+        Task<AdvertisementVisibilityFeaturesDto> CheckAdvertisementVisibilityFeatures(Guid id);
     }
 }

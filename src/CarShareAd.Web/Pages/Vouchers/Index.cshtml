@@ -101,3 +101,8 @@
         });
     </script>
 }
+
+@if (TempData["VoucherDisabled"] != null)
+{
+    Response.Redirect("/AdvertisementFeatures/Index?feature=voucher");
+}

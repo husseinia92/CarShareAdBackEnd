@@ -184,6 +184,9 @@
     "ShowAllTabletsBtn": "إظهار جميع الأجهزة اللّوحية",
     "AdvertisementSuccessfullyAdded": "تمت إضافة الإعلان بنجاح",
     "AdvertisementSuccessfullyEdited": "تم تحديث الإعلان بنجاح",
-    "AdvertisementSuccessfullyDeleted": "تم حذف الإعلان بنجاح"
+    "AdvertisementSuccessfullyDeleted": "تم حذف الإعلان بنجاح",
+    "ContactAdvertiserFeatureDisabledMsg": "نأسف، بناءً على طلب المعلن، تم تعطيل ميزة التواصل",
+    "VoucherFeatureDisabledMsg": "نأسف، بناءً على طلب المعلن، تم تعطيل ميزة القسيمة",
+    "GeneralFeatureDisabledMsg": "عذرًا، بناءً على طلب المعلن، تم تعطيل الميزة"
   }
 }

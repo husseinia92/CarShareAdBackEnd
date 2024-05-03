@@ -1,0 +1,25 @@
+﻿@page
+@using Volo.Abp.AspNetCore.Mvc.UI.Theming
+@model CarShareAd.Web.Pages.NotFound.IndexModel
+@{
+}
+
+@inject IThemeManager ThemeManager
+@{
+    Layout = ThemeManager.CurrentTheme.GetEmptyLayout();
+}
+
+<div class="container">
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-8 col-lg-5">
+            <div class="mt-5 text-center" style="color: gold;">
+                <h2>
+                    @Model.TitleAR
+                    <br />
+                    @Model.TitleEN
+                </h2>
+            </div>
+        </div>
+    </div>
+</div>
+

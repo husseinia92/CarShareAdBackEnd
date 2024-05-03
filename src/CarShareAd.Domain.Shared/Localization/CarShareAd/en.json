@@ -184,6 +184,9 @@
     "ShowAllTabletsBtn": "Show all tablets",
     "AdvertisementSuccessfullyAdded": "Advertisement successfully added",
     "AdvertisementSuccessfullyEdited": "Advertisement successfully updated",
-    "AdvertisementSuccessfullyDeleted": "Advertisement successfully deleted"
+    "AdvertisementSuccessfullyDeleted": "Advertisement successfully deleted",
+    "ContactAdvertiserFeatureDisabledMsg": "We are sorry, based on advertiser request, contact advertiser feature has been disabled",
+    "VoucherFeatureDisabledMsg": "We are sorry, based on advertiser request, voucher feature has been disabled",
+    "GeneralFeatureDisabledMsg": "We are sorry, based on advertiser request, feature has been disabled"
   }
 }

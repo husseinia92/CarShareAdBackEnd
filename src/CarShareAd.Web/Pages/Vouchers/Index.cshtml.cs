@@ -64,63 +64,71 @@ namespace CarShareAd.Web.Pages.Voucher
 
         public async Task OnGet([FromQuery] Guid Id)
         {
-            AdvertisementId = Id;
-            AdvertiserName = await _advertiserAppService
-               .GetAdvertiserNameByIdByAdvertisementId(AdvertisementId);
-            var isRefresh = Request.Cookies["isRefresh"];
-            DownloadResource = await _advertisementAppService.DownloadResource(Id, "_voucher");
-            if (DownloadResource != null && DownloadResource.Success)
+            var visibility = await _advertisementAppService.CheckAdvertisementVisibilityFeatures(Id);
+            if (!visibility.IsVoucherEnabled)
             {
-                using var memoryStream = new MemoryStream();
-                DownloadResource.File.CopyTo(memoryStream);
-                Image = "data:image/jpeg;base64," + Convert.ToBase64String(memoryStream.ToArray());
+                TempData["VoucherDisabled"] = "VoucherDisabled";
             }
             else
             {
+                AdvertisementId = Id;
+                AdvertiserName = await _advertiserAppService
+                   .GetAdvertiserNameByIdByAdvertisementId(AdvertisementId);
+                var isRefresh = Request.Cookies["isRefresh"];
+                DownloadResource = await _advertisementAppService.DownloadResource(Id, "_voucher");
+                if (DownloadResource != null && DownloadResource.Success)
+                {
+                    using var memoryStream = new MemoryStream();
+                    DownloadResource.File.CopyTo(memoryStream);
+                    Image = "data:image/jpeg;base64," + Convert.ToBase64String(memoryStream.ToArray());
+                }
+                else
+                {
+                    CultureInfo.CurrentCulture = new CultureInfo("ar");
+                    CultureInfo.CurrentUICulture = new CultureInfo("ar");
+                    ErrorMsgAR = _stringLocalizer.GetString("ErrorVoucherNotFound");
+                    CultureInfo.CurrentCulture = new CultureInfo("en");
+                    CultureInfo.CurrentUICulture = new CultureInfo("en");
+                    ErrorMsgEN = _stringLocalizer.GetString("ErrorVoucherNotFound");
+                    TempData["ErrorMessage"] = "ErrorVoucherNotFoundMessage";
+                }
+
+                var downloadLogo = await _advertisementAppService.DownloadResource(Id, "_logo");
+                if (downloadLogo != null && downloadLogo.Success)
+                {
+                    using var memoryStream = new MemoryStream();
+                    downloadLogo.File.CopyTo(memoryStream);
+                    LogoUrl = "data:image/jpeg;base64," + Convert.ToBase64String(memoryStream.ToArray());
+                }
+                else
+                {
+                    LogoUrl = _configuration.GetSection("DefaultLogoPath").Value!;
+                }
+
                 CultureInfo.CurrentCulture = new CultureInfo("ar");
                 CultureInfo.CurrentUICulture = new CultureInfo("ar");
-                ErrorMsgAR = _stringLocalizer.GetString("ErrorVoucherNotFound");
+                DescriptionAR = _stringLocalizer.GetString("VoucherDescription");
+                TitleAR = _stringLocalizer.GetString("Voucher");
+                DownloadBtnAR = _stringLocalizer.GetString("DownloadVoucher");
                 CultureInfo.CurrentCulture = new CultureInfo("en");
                 CultureInfo.CurrentUICulture = new CultureInfo("en");
-                ErrorMsgEN = _stringLocalizer.GetString("ErrorVoucherNotFound");
-                TempData["ErrorMessage"] = "ErrorVoucherNotFoundMessage";
-            }
+                DescriptionEN = _stringLocalizer.GetString("VoucherDescription");
+                TitleEN = _stringLocalizer.GetString("Voucher");
+                DownloadBtnEN = _stringLocalizer.GetString("DownloadVoucher");
 
-            var downloadLogo = await _advertisementAppService.DownloadResource(Id, "_logo");
-            if (downloadLogo != null && downloadLogo.Success)
-            {
-                using var memoryStream = new MemoryStream();
-                downloadLogo.File.CopyTo(memoryStream);
-                LogoUrl = "data:image/jpeg;base64," + Convert.ToBase64String(memoryStream.ToArray());
-            }
-            else
-            {
-                LogoUrl = _configuration.GetSection("DefaultLogoPath").Value!;
-            }
-
-            CultureInfo.CurrentCulture = new CultureInfo("ar");
-            CultureInfo.CurrentUICulture = new CultureInfo("ar");
-            DescriptionAR = _stringLocalizer.GetString("VoucherDescription");
-            TitleAR = _stringLocalizer.GetString("Voucher");
-            DownloadBtnAR = _stringLocalizer.GetString("DownloadVoucher");
-            CultureInfo.CurrentCulture = new CultureInfo("en");
-            CultureInfo.CurrentUICulture = new CultureInfo("en");
-            DescriptionEN = _stringLocalizer.GetString("VoucherDescription");
-            TitleEN = _stringLocalizer.GetString("Voucher");
-            DownloadBtnEN = _stringLocalizer.GetString("DownloadVoucher");
-
-            if (string.IsNullOrEmpty(isRefresh))
-            {
-                Response.Cookies.Append("isRefresh", "true");
-                var advertisement = await _repository.GetAsync(Id);
-                advertisement.VoucherScanCount++;
-                await _scanCountRepository.InsertAsync(new ScanCount()
+                if (string.IsNullOrEmpty(isRefresh))
                 {
-                    Date = DateTime.Now,
-                    AdvertisementId = Id,
-                    ScanType = Enums.ScanType.Voucher
-                });
-            }
+                    Response.Cookies.Append("isRefresh", "true");
+                    var advertisement = await _repository.GetAsync(Id);
+                    advertisement.VoucherScanCount++;
+                    await _scanCountRepository.InsertAsync(new ScanCount()
+                    {
+                        Date = DateTime.Now,
+                        AdvertisementId = Id,
+                        ScanType = Enums.ScanType.Voucher
+                    });
+                }
+            } 
         }
 
         public async Task<IActionResult> OnPost()

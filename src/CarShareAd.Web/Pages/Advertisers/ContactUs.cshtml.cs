@@ -69,73 +69,81 @@ namespace CarShareAd.Web.Pages.Advertisers
 
         public async Task OnGet(Guid Id, string notes)
         {
-            var isRefresh = Request.Cookies["isRefresh"];
-            var showSuccessMsg = Request.Cookies["showSuccessMsg"];
-            var showErrorMsg = Request.Cookies["showErrorMsg"];
-            var showInvalidCaptchaMsg = Request.Cookies["showInvalidCaptchaMsg"];
-
-            AdvertisementId = Id;
-            AdvertiserName = await _advertiseiserAppService
-                .GetAdvertiserNameByIdByAdvertisementId(AdvertisementId);
-            var downloadLogo = await _advertisementAppService.DownloadResource(Id, "_logo");
-            if (downloadLogo != null && downloadLogo.Success) 
+            var visibility = await _advertisementAppService.CheckAdvertisementVisibilityFeatures(Id);
+            if (!visibility.IsLeadFormEnabled) 
             {
-                using var memoryStream = new MemoryStream();
-                downloadLogo.File.CopyTo(memoryStream);
-                LogoUrl = "data:image/jpeg;base64," + Convert.ToBase64String(memoryStream.ToArray());
+                TempData["LeadFormDisabled"] = "LeadFormDisabled";
             }
             else
             {
-                LogoUrl = _configuration.GetSection("DefaultLogoPath").Value!;
-            }
-           
-            CultureInfo.CurrentCulture = new CultureInfo("ar");
-            CultureInfo.CurrentUICulture = new CultureInfo("ar");
-            DescriptionAR = _stringLocalizer.GetString("ContactUsDescription");
-            SuccessMsgAR = _stringLocalizer.GetString("SuccessAdvertisementLeadAdditionMessage");
-            FailureMsgAR = _stringLocalizer.GetString("ErrorAdvertisementLeadAdditionMessage");
-            TitleAR = _stringLocalizer.GetString("LeadContactUs");
-            CultureInfo.CurrentCulture = new CultureInfo("en");
-            CultureInfo.CurrentUICulture = new CultureInfo("en");
-            DescriptionEN = _stringLocalizer.GetString("ContactUsDescription");
-            SuccessMsgEN = _stringLocalizer.GetString("SuccessAdvertisementLeadAdditionMessage");
-            FailureMsgEN = _stringLocalizer.GetString("ErrorAdvertisementLeadAdditionMessage");
-            TitleEN = _stringLocalizer.GetString("LeadContactUs");
+                var isRefresh = Request.Cookies["isRefresh"];
+                var showSuccessMsg = Request.Cookies["showSuccessMsg"];
+                var showErrorMsg = Request.Cookies["showErrorMsg"];
+                var showInvalidCaptchaMsg = Request.Cookies["showInvalidCaptchaMsg"];
 
-            if (string.IsNullOrEmpty(isRefresh))
-            {
-                Response.Cookies.Append("isRefresh", "true");
-                var advertisement = await _repository.GetAsync(Id);
-                advertisement.LeadScanCount++;
-                await _scanCountRepository.InsertAsync(new ScanCount()
+                AdvertisementId = Id;
+                AdvertiserName = await _advertiseiserAppService
+                    .GetAdvertiserNameByIdByAdvertisementId(AdvertisementId);
+                var downloadLogo = await _advertisementAppService.DownloadResource(Id, "_logo");
+                if (downloadLogo != null && downloadLogo.Success)
                 {
-                    Date = DateTime.Now,
-                    AdvertisementId = Id,
-                    ScanType = Enums.ScanType.Lead,
-                });
-            }
+                    using var memoryStream = new MemoryStream();
+                    downloadLogo.File.CopyTo(memoryStream);
+                    LogoUrl = "data:image/jpeg;base64," + Convert.ToBase64String(memoryStream.ToArray());
+                }
+                else
+                {
+                    LogoUrl = _configuration.GetSection("DefaultLogoPath").Value!;
+                }
 
-            if (!string.IsNullOrEmpty(showSuccessMsg))
-            {
-                TempData["SuccessMessage"] = "SuccessAdvertisementLeadAdditionMessage";
-                Response.Cookies.Delete("showSuccessMsg");
-            }
+                CultureInfo.CurrentCulture = new CultureInfo("ar");
+                CultureInfo.CurrentUICulture = new CultureInfo("ar");
+                DescriptionAR = _stringLocalizer.GetString("ContactUsDescription");
+                SuccessMsgAR = _stringLocalizer.GetString("SuccessAdvertisementLeadAdditionMessage");
+                FailureMsgAR = _stringLocalizer.GetString("ErrorAdvertisementLeadAdditionMessage");
+                TitleAR = _stringLocalizer.GetString("LeadContactUs");
+                CultureInfo.CurrentCulture = new CultureInfo("en");
+                CultureInfo.CurrentUICulture = new CultureInfo("en");
+                DescriptionEN = _stringLocalizer.GetString("ContactUsDescription");
+                SuccessMsgEN = _stringLocalizer.GetString("SuccessAdvertisementLeadAdditionMessage");
+                FailureMsgEN = _stringLocalizer.GetString("ErrorAdvertisementLeadAdditionMessage");
+                TitleEN = _stringLocalizer.GetString("LeadContactUs");
 
-            if (!string.IsNullOrEmpty(showErrorMsg))
-            {
-                TempData["ErrorMessage"] = "ErrorAdvertisementLeadAdditionMessage";
-                Response.Cookies.Delete("showErrorMsg");
-            }
+                if (string.IsNullOrEmpty(isRefresh))
+                {
+                    Response.Cookies.Append("isRefresh", "true");
+                    var advertisement = await _repository.GetAsync(Id);
+                    advertisement.LeadScanCount++;
+                    await _scanCountRepository.InsertAsync(new ScanCount()
+                    {
+                        Date = DateTime.Now,
+                        AdvertisementId = Id,
+                        ScanType = Enums.ScanType.Lead,
+                    });
+                }
 
-            if (!string.IsNullOrEmpty(showInvalidCaptchaMsg))
-            {
-                TempData["InvalidCaptchaMessage"] = "ErrorInvalidCaptchaMessage";
-                Response.Cookies.Delete("showInvalidCaptchaMsg");
-            }
+                if (!string.IsNullOrEmpty(showSuccessMsg))
+                {
+                    TempData["SuccessMessage"] = "SuccessAdvertisementLeadAdditionMessage";
+                    Response.Cookies.Delete("showSuccessMsg");
+                }
 
-            if (!string.IsNullOrWhiteSpace(notes))
-            {
-                LeadContactUsDto.Notes = notes;
+                if (!string.IsNullOrEmpty(showErrorMsg))
+                {
+                    TempData["ErrorMessage"] = "ErrorAdvertisementLeadAdditionMessage";
+                    Response.Cookies.Delete("showErrorMsg");
+                }
+
+                if (!string.IsNullOrEmpty(showInvalidCaptchaMsg))
+                {
+                    TempData["InvalidCaptchaMessage"] = "ErrorInvalidCaptchaMessage";
+                    Response.Cookies.Delete("showInvalidCaptchaMsg");
+                }
+
+                if (!string.IsNullOrWhiteSpace(notes))
+                {
+                    LeadContactUsDto.Notes = notes;
+                }
             }
         }
 
