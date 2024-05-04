@@ -98,29 +98,6 @@ namespace CarShareAd.Advertisements
             advertisementsDto.Items = await utility.OrderListAsync(advertisementsDto, input.Sorting);
 
             return advertisementsDto;
-
-
-            //var queryable = await _advertisementRepository.WithDetailsAsync(s => s.Advertiser);
-            //queryable = queryable
-            //    .OrderBy("CreationTime desc")
-            //    .Skip(input.SkipCount)
-            //    .Take(input.MaxResultCount);
-
-            //var ads = await AsyncExecuter.ToListAsync(queryable);
-
-            //var totalCount = await _advertisementRepository.GetCountAsync();
-
-            //var result = new PagedResultDto<AdvertisementDto>
-            //{
-            //    TotalCount = totalCount,
-            //    Items = ObjectMapper.Map<List<Advertisement>, List<AdvertisementDto>>(ads)
-            //};
-            //List<AdvertisementDto> orderedAdvertisements = [];
-            //GeneralUtility utility = new();
-            //orderedAdvertisements = await utility.OrderListAsync(result, input.Sorting);
-            //result.Items = orderedAdvertisements;
-
-            //return result;
         }
 
         [AllowAnonymous]
