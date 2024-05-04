@@ -10,17 +10,20 @@ namespace CarShareAd.Advertisements
     public class AdvertisementDto : AuditedEntityDto<Guid>
     {
         public AdvertismentType AdvertismentType { get; set; }
+        public string AdvertiserName { get; set; }
+        public string AdvertiserEmail { get; set; }
+        public string AdvertiserPhoneNumber { get; set; }
         public AdvertiserDto Advertiser { get; set; }
         public int Duration { get; set; }
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
         public decimal Price { get; set; }
-        public Guid AdvertiserId { get; set; }
         public bool EnableLeadForm { get; set; }
         public string? EnableLeadFormEmail { get; set; }
         public bool EnableVoucher { get; set; }
         public string Name { get; set; }
         public string FileName { get; set; }
         public int VideoVolumePerAdvertisement { get; set; }
+        public DateTime CreationTime { get; set; }
     }
 }

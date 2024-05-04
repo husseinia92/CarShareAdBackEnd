@@ -1,0 +1,29 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using Volo.Abp.Application.Dtos;
+
+namespace CarShareAd.Advertisements
+{
+    public class AdvertisementSearchFilterDto : PagedAndSortedResultRequestDto
+    {
+        public string? Filter { get; set; }
+        public Guid AdvertiserId { get; set; }
+
+        public bool IsAnyFilterApplied
+        {
+            get
+            {
+                return IsFilteringByAdvertiser || !string.IsNullOrWhiteSpace(Filter);
+            }
+        }
+
+        public bool IsFilteringByAdvertiser
+        {
+            get
+            {
+                return AdvertiserId != Guid.Empty;
+            }
+        }
+    }
+}

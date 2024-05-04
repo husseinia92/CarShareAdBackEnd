@@ -44,7 +44,7 @@
 
 <form asp-page="/Advertisements/EditModal" enctype="multipart/form-data">
     <abp-modal>
-        <abp-modal-header title="@L["NewAdvertisement"].Value"></abp-modal-header>
+        <abp-modal-header title="@L["UpdateAdvertisement"].Value"></abp-modal-header>
         <abp-modal-body>
             <abp-input asp-for="Advertisement.AdvertiserId" type="hidden" value="@Model.Advertisement.AdvertiserId" />
             <abp-input asp-for="Id" type="hidden" value="@Model.Id" />

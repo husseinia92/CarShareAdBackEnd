@@ -63,6 +63,14 @@
                                                 dataTable.ajax.reload();
                                             });
                                     }
+                                },
+                                {
+                                    text: l('ViewAdvertisements'),
+                                    visible: abp.auth.isGranted('CarShareAd.Advertisers.Edit'),
+                                    action: function (data) {
+                                        window.location.href = "Advertisements?advertiserId="
+                                            + data.record.id;
+                                    }
                                 }
                             ]
                     }

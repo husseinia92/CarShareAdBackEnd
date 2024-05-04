@@ -12,17 +12,19 @@ using Volo.Abp.BlobStoring;
 using Volo.Abp.Domain.Repositories;
 using Volo.Abp.Uow;
 using CarShareAd.Advertisers;
+using CarShareAd.Utilities;
+using System.Threading;
 
 namespace CarShareAd.Advertisements
 {
     [Authorize(CarShareAdPermissions.Advertisements.Default)]
-    public class AdvertisementAppService  :
+    public class AdvertisementAppService :
         CrudAppService<
             Advertisement,
             AdvertisementDto,
             Guid,
-            PagedAndSortedResultRequestDto,
-            CreateAdvertisementDto, UpdateAdvertisementDto>, 
+            AdvertisementSearchFilterDto,
+            CreateAdvertisementDto, UpdateAdvertisementDto>,
         IAdvertisementAppService
     {
         private readonly IBlobContainer<AdvertisementContainer> _blobAdvertisementContainer;
@@ -30,12 +32,14 @@ namespace CarShareAd.Advertisements
         private readonly IUnitOfWorkManager _unitOfWorkManager;
         private readonly IRepository<Advertisement, Guid> _advertisementRepository;
         private readonly IRepository<Advertiser, Guid> _advertiserRepository;
+        private readonly IAdvertiserAppService _advertiserAppService;
 
         public AdvertisementAppService(IRepository<Advertisement, Guid> advertisementRepository,
             IBlobContainer<AdvertisementContainer> blobAdvertisementContainer,
             IUnitOfWorkManager unitOfWorkManager,
             IBlobContainer<AdvertiserContainer> blobAdvertiserContainer,
-            IRepository<Advertiser, Guid> advertiserRepository)  
+            IRepository<Advertiser, Guid> advertiserRepository,
+            IAdvertiserAppService advertiserAppService)
             : base(advertisementRepository)
         {
             _blobAdvertisementContainer = blobAdvertisementContainer;
@@ -43,26 +47,80 @@ namespace CarShareAd.Advertisements
             _advertisementRepository = advertisementRepository;
             _blobAdvertiserContainer = blobAdvertiserContainer;
             _advertiserRepository = advertiserRepository;
+            _advertiserAppService = advertiserAppService;
         }
 
         [Authorize(CarShareAdPermissions.Advertisements.Default)]
-        public override async Task<PagedResultDto<AdvertisementDto>> GetListAsync(PagedAndSortedResultRequestDto input)
+        public override async Task<PagedResultDto<AdvertisementDto>> GetListAsync(AdvertisementSearchFilterDto input)
         {
             var queryable = await _advertisementRepository.WithDetailsAsync(s => s.Advertiser);
-            queryable = queryable
-                .OrderBy("CreationTime desc")
-                .Skip(input.SkipCount)
-                .Take(input.MaxResultCount);
+            var query = queryable
+            .WhereIf(!string.IsNullOrWhiteSpace(input.Filter),
+            adv => adv.Name.ToLower().Contains(input.Filter!.Trim().ToLower()))
+            .WhereIf(input.IsFilteringByAdvertiser, adv => adv.AdvertiserId == input.AdvertiserId)
+            .OrderBy(adv => input.Sorting ?? nameof(Advertisement.CreationTime).ToLower())
+            .PageBy(input);
 
-            var ads = await AsyncExecuter.ToListAsync(queryable);
-
-            var totalCount = await _advertisementRepository.GetCountAsync();
-
-            return new PagedResultDto<AdvertisementDto>
+            var advertisements = await AsyncExecuter.ToListAsync(query);
+            var advertisementsDto = new PagedResultDto<AdvertisementDto>
             {
-                TotalCount = totalCount,
-                Items = ObjectMapper.Map<List<Advertisement>, List<AdvertisementDto>>(ads)
+                Items = ObjectMapper.Map<List<Advertisement>, List<AdvertisementDto>>(advertisements),
+                TotalCount = await AsyncExecuter.CountAsync(input.IsAnyFilterApplied ? query : queryable)
             };
+            if (input != null && !string.IsNullOrWhiteSpace(input.Filter))
+            {
+                var advertisementsByAdvertiserFilter = new List<AdvertisementDto>();
+                var advertiserSearchFilterDto = ObjectMapper
+                .Map<AdvertisementSearchFilterDto, AdvertiserSearchFilterDto>(input);
+                advertiserSearchFilterDto.Sorting = "name desc";
+                var advertisersDto = await _advertiserAppService.GetListAsync(advertiserSearchFilterDto);
+                foreach (var advertiserDto in advertisersDto.Items)
+                {
+                    var advertiserAds = await _advertisementRepository
+                        .GetListAsync(e => e.AdvertiserId == advertiserDto.Id);
+                    foreach (var advertiserAd in advertiserAds)
+                    {
+                        var isAdded = advertisementsDto.Items
+                            .Any(e => e.Id == advertiserAd.Id);
+                        if (!isAdded)
+                        {
+                            var advertisementByAdvertiserFilter = ObjectMapper
+                                .Map<Advertisement,AdvertisementDto>(advertiserAd);
+                            advertisementsByAdvertiserFilter.Add(advertisementByAdvertiserFilter);
+                        }
+                    }
+                }
+
+                advertisementsDto.Items = advertisementsDto.Items.Concat(advertisementsByAdvertiserFilter.AsEnumerable()).ToList();
+                advertisementsDto.TotalCount += advertisementsByAdvertiserFilter.Count;
+            }
+            GeneralUtility utility = new();
+            advertisementsDto.Items = await utility.OrderListAsync(advertisementsDto, input.Sorting);
+
+            return advertisementsDto;
+
+
+            //var queryable = await _advertisementRepository.WithDetailsAsync(s => s.Advertiser);
+            //queryable = queryable
+            //    .OrderBy("CreationTime desc")
+            //    .Skip(input.SkipCount)
+            //    .Take(input.MaxResultCount);
+
+            //var ads = await AsyncExecuter.ToListAsync(queryable);
+
+            //var totalCount = await _advertisementRepository.GetCountAsync();
+
+            //var result = new PagedResultDto<AdvertisementDto>
+            //{
+            //    TotalCount = totalCount,
+            //    Items = ObjectMapper.Map<List<Advertisement>, List<AdvertisementDto>>(ads)
+            //};
+            //List<AdvertisementDto> orderedAdvertisements = [];
+            //GeneralUtility utility = new();
+            //orderedAdvertisements = await utility.OrderListAsync(result, input.Sorting);
+            //result.Items = orderedAdvertisements;
+
+            //return result;
         }
 
         [AllowAnonymous]
@@ -111,7 +169,8 @@ namespace CarShareAd.Advertisements
             }
             catch (Exception ex)
             {
-                return new DownloadResourceDto() {
+                return new DownloadResourceDto()
+                {
                     Success = false
                 };
             }

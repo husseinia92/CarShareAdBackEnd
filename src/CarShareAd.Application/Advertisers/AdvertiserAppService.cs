@@ -151,7 +151,6 @@ namespace CarShareAd.Advertisers
 
         public override async Task<PagedResultDto<AdvertiserDto>> GetListAsync(AdvertiserSearchFilterDto input)
         {
-            int.TryParse(input.Filter, out int filter);
             var queryable = await base.Repository.GetQueryableAsync();
             var query = queryable
            .WhereIf(!string.IsNullOrWhiteSpace(input.Filter),

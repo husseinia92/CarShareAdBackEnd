@@ -43,7 +43,7 @@
     "AdvertisementType": "نوع الإعلان",
     "StartDate": "تاريخ البداية",
     "EndDate": "تاريخ النهاية",
-    "AdvertiserName": "المعلن",
+    "AdvertiserName": "اسم المعلن",
     "Url": "رابط الإعلان",
     "NewAdvertisement": "إعلان جديد",
     "Duration": "مدة الإعلان (بالثواني)",
@@ -187,6 +187,12 @@
     "AdvertisementSuccessfullyDeleted": "تم حذف الإعلان بنجاح",
     "ContactAdvertiserFeatureDisabledMsg": "نأسف، بناءً على طلب المعلن، تم تعطيل ميزة التواصل",
     "VoucherFeatureDisabledMsg": "نأسف، بناءً على طلب المعلن، تم تعطيل ميزة القسيمة",
-    "GeneralFeatureDisabledMsg": "عذرًا، بناءً على طلب المعلن، تم تعطيل الميزة"
+    "GeneralFeatureDisabledMsg": "عذرًا، بناءً على طلب المعلن، تم تعطيل الميزة",
+    "AdvertiserPhoneNumber": "رقم هاتف المعلن",
+    "AdvertiserEmail": "البريد الإلكتروني للمعلن",
+    "ShowAllAdvertisementsBtn": "إظهار جميع الإعلانات",
+    "UpdateAdvertisement": "تعديل الإعلان",
+    "UpdateAdvertiser": "تعديل بيانات المعلن",
+    "ViewAdvertisements": "عرض الإعلانات"
   }
 }

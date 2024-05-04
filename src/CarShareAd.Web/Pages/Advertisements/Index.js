@@ -2,14 +2,34 @@
     var l = abp.localization.getResource('CarShareAd');
     var createModal = new abp.ModalManager(abp.appPath + 'Advertisements/CreateModal');
     var editModal = new abp.ModalManager(abp.appPath + 'Advertisements/EditModal');
+    var getFilter = function () {
+        var advertiserIdVal = "00000000-0000-0000-0000-000000000000"
+        var hasQueryString = window.location.search !== '';
+        if (hasQueryString) {
+            var urlParams = new URLSearchParams(window.location.search);
+            $('#AdvertisementsTable_filter').hide();
+            $('#NewAdvertisementButton').hide();
+            $('.dataTable_footer').hide();
+            advertiserIdVal = urlParams.get('advertiserId');
+        }
+        else {
+            $('#btn-showAll').hide();
+        }
+
+        return {
+            filter: $("input[name='Search']").val(),
+            advertiserId: advertiserIdVal
+        };
+    };
+
     var dataTable = $('#AdvertisementsTable').DataTable(
         abp.libs.datatables.normalizeConfiguration({
             serverSide: true,
             paging: true,
-            order: [[0, "desc"]],
-            searching: false,
+            order: [[9, "desc"]],
+            searching: true,
             scrollX: true,
-            ajax: abp.libs.datatables.createAjax(carShareAd.advertisements.advertisement.getList),
+            ajax: abp.libs.datatables.createAjax(carShareAd.advertisements.advertisement.getList, getFilter),
             columnDefs: [
                 {
                     title: l('AdvertismentName'),
@@ -21,10 +41,6 @@
                     render: function (data) {
                         return l('Enum:AdvertisementType.' + data);
                     }
-                },
-                {
-                    title: l('AdvertiserName'),
-                    data: "advertiser.name"
                 },
                 {
                     title: l('Duration'),
@@ -53,6 +69,28 @@
                 {
                     title: l('Price'),
                     data: "price"
+                },
+                {
+                    title: l('CreationTime'), data: "creationTime",
+                    render: function (data) {
+                        return luxon
+                            .DateTime
+                            .fromISO(data, {
+                                locale: abp.localization.currentCulture.name
+                            }).toLocaleString(luxon.DateTime.DATETIME_SHORT);
+                    }
+                },
+                {
+                    title: l('AdvertiserName'),
+                    data: "advertiserName"
+                },
+                {
+                    title: l('AdvertiserPhoneNumber'),
+                    data: "advertiserPhoneNumber"
+                },
+                {
+                    title: l('AdvertiserEmail'),
+                    data: "advertiserEmail"
                 },
                 {
                     title: l('Actions'),
@@ -102,5 +140,9 @@
     editModal.onResult(function () {
         abp.notify.success(l('AdvertisementSuccessfullyEdited'));
         dataTable.ajax.reload();
+    });
+
+    document.getElementById("btn-showAll").addEventListener("click", function () {
+        window.location.href = "/Advertisements";
     });
 });

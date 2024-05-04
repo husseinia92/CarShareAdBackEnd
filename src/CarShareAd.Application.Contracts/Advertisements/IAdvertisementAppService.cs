@@ -8,7 +8,7 @@ namespace CarShareAd.Advertisements
     public interface IAdvertisementAppService : ICrudAppService<
         AdvertisementDto,
         Guid,
-        PagedAndSortedResultRequestDto,
+        AdvertisementSearchFilterDto,
         CreateAdvertisementDto, UpdateAdvertisementDto>
     {
         Task<DownloadResourceDto> DownloadResource(Guid id, string resourceType);

@@ -58,5 +58,6 @@ public class CarShareAdApplicationAutoMapperProfile : Profile
            opt => opt.MapFrom(s => s.LeadEmailAddress))
            .ForMember(d => d.PhoneNumber,
             opt => opt.MapFrom(s => s.LeadPhoneNumber));
+        CreateMap<AdvertisementSearchFilterDto, AdvertiserSearchFilterDto>();
     }
 }

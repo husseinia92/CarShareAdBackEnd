@@ -84,7 +84,7 @@
     "AdvertisementType": "Type",
     "StartDate": "Start Date",
     "EndDate": "End Date",
-    "AdvertiserName": "Advertiser",
+    "AdvertiserName": "Advertiser name",
     "Url": "Link",
     "NewAdvertisement": "New Advertisement",
     "Duration": "Duration (seconds)",
@@ -187,6 +187,12 @@
     "AdvertisementSuccessfullyDeleted": "Advertisement successfully deleted",
     "ContactAdvertiserFeatureDisabledMsg": "We are sorry, based on advertiser request, contact advertiser feature has been disabled",
     "VoucherFeatureDisabledMsg": "We are sorry, based on advertiser request, voucher feature has been disabled",
-    "GeneralFeatureDisabledMsg": "We are sorry, based on advertiser request, feature has been disabled"
+    "GeneralFeatureDisabledMsg": "We are sorry, based on advertiser request, feature has been disabled",
+    "AdvertiserPhoneNumber": "Advertiser phone number",
+    "AdvertiserEmail": "Advertiser email",
+    "ShowAllAdvertisementsBtn": "Show all advertisements",
+    "UpdateAdvertisement": "Update advertisement",
+    "UpdateAdvertiser": "Update advertiser",
+    "ViewAdvertisements": "View advertisements"
   }
 }
