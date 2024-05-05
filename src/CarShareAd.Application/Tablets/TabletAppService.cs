@@ -293,7 +293,7 @@ namespace CarShareAd.Tablets
             return ObjectMapper.Map<Tablet, TabletDto>(tablet);
         }
 
-        [Authorize(CarShareAdPermissions.Tablets.Delete)]
+        [Authorize(CarShareAdPermissions.Tablets.Create)]
         public async Task UpdateRegistrationToken(UpdateRegistrationTokenDto input)
         {
             var tablet = await Repository.GetAsync(input.TabletId, false);

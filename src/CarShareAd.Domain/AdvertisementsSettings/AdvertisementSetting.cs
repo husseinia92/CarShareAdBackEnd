@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -23,5 +24,7 @@ namespace CarShareAd.AdvertisementsSettings
         public string? NewsFeedUrls { get; set; }
         public string? WeatherUrls { get; set; }
         public string? EntertainmentUrls { get; set; }
+        public string? VoucherUrl { get; set; }
+        public string? LeadUrl { get; set; }
     }
 }

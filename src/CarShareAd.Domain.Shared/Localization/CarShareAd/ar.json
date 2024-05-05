@@ -184,6 +184,8 @@
     "ShowAllTabletsBtn": "إظهار جميع الأجهزة اللّوحية",
     "AdvertisementSuccessfullyAdded": "تمت إضافة الإعلان بنجاح",
     "AdvertisementSuccessfullyEdited": "تم تحديث الإعلان بنجاح",
+    "VoucherUrl": "رابط الكبون",
+    "LeadUrl": "رابط المهتمين بالاعلان"
     "AdvertisementSuccessfullyDeleted": "تم حذف الإعلان بنجاح",
     "ContactAdvertiserFeatureDisabledMsg": "نأسف، بناءً على طلب المعلن، تم تعطيل ميزة التواصل",
     "VoucherFeatureDisabledMsg": "نأسف، بناءً على طلب المعلن، تم تعطيل ميزة القسيمة",

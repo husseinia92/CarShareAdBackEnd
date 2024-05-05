@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Text;
 
 namespace CarShareAd.AdvertisementsSettings
@@ -20,5 +21,7 @@ namespace CarShareAd.AdvertisementsSettings
         public List<string> NewsFeedUrls { get; set; }
         public List<string> WeatherUrls { get; set; }
         public List<string> EntertainmentUrls { get; set; }
+        public string? VoucherUrl { get; set; }
+        public string? LeadUrl { get; set; }
     }
 }

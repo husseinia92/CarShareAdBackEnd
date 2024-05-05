@@ -27,7 +27,7 @@ namespace CarShareAd.Controllers.Advertisements
             return _advertisementMobileAppService.List(input);
         }
         [HttpGet]
-        [Route(":id/download")]
+        [Route("download/{id}")]
         public async Task<FileStreamResult> Download(Guid id)
         {
             var advertisementFile = await _advertisementMobileAppService.Download(id);

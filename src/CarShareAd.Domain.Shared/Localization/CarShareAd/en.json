@@ -185,6 +185,8 @@
     "AdvertisementSuccessfullyAdded": "Advertisement successfully added",
     "AdvertisementSuccessfullyEdited": "Advertisement successfully updated",
     "AdvertisementSuccessfullyDeleted": "Advertisement successfully deleted",
+    "VoucherUrl": "Voucher Url",
+    "LeadUrl": "Lead Form Url",
     "ContactAdvertiserFeatureDisabledMsg": "We are sorry, based on advertiser request, contact advertiser feature has been disabled",
     "VoucherFeatureDisabledMsg": "We are sorry, based on advertiser request, voucher feature has been disabled",
     "GeneralFeatureDisabledMsg": "We are sorry, based on advertiser request, feature has been disabled",

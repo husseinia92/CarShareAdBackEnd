@@ -32,7 +32,7 @@ namespace CarShareAd.Vehicles
             }
             else
             {
-                await _vehicleGeolocationRepository.InsertAsync(new VehicleGeolocation(tablet.VehicleId, input.Latitude, input.Longitude));
+                await _vehicleGeolocationRepository.InsertAsync(new VehicleGeolocation(tablet.VehicleId, input.Latitude, input.Longitude, input.Accuracy));
             }
         }
     }

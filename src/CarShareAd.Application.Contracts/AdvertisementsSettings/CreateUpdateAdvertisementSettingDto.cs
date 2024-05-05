@@ -40,6 +40,12 @@ namespace CarShareAd.AdvertisementsSettings
         [Required]
         [Range(5, 14)]
         public int ThirdThresholdBatteryChargePercentageValue { get; set; }
+
+        [DataType(DataType.Url)]
+        public string? VoucherUrl { get; set; }
+        [DataType(DataType.Url)]
+        public string? LeadUrl { get; set; }
+
         [DataType(DataType.Url)]
         public string? NewsFeedUrl1 { get; set; }
         [DataType(DataType.Url)]

@@ -360,6 +360,9 @@ namespace CarShareAd.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("LastModifierId");
 
+                    b.Property<string>("LeadUrl")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("NewsFeedUrls")
                         .HasColumnType("nvarchar(max)");
 
@@ -368,6 +371,9 @@ namespace CarShareAd.Migrations
 
                     b.Property<int>("ThirdThresholdBatteryChargePercentageValue")
                         .HasColumnType("int");
+
+                    b.Property<string>("VoucherUrl")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("WeatherUrls")
                         .HasColumnType("nvarchar(max)");
@@ -665,6 +671,9 @@ namespace CarShareAd.Migrations
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<double>("Accuracy")
+                        .HasColumnType("float");
 
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()

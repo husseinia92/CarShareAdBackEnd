@@ -13,5 +13,6 @@ namespace CarShareAd.Vehicles
         public string Latitude { get; set; }
         [Required]
         public string Longitude { get; set; }
+        public double Accuracy { get; set; }
     }
 }

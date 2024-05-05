@@ -15,15 +15,18 @@ namespace CarShareAd.VehicleGeolocations
         {
             
         }
-        public VehicleGeolocation(Guid vehicleId, string latitude, string longitude)
+        public VehicleGeolocation(Guid vehicleId, string latitude, string longitude, double accuracy)
         {
-            Id=Guid.NewGuid();
-            VehicleId=vehicleId;
-            Latitude=latitude;
-            Longitude=longitude;
+            Id = Guid.NewGuid();
+            VehicleId = vehicleId;
+            Latitude = latitude;
+            Longitude = longitude;
+            Accuracy = accuracy;
         }
         public Guid VehicleId { get; set; }
         public string Latitude { get; set; }
         public string Longitude { get; set; }
+        public double Accuracy { get; set; }
     }
+
 }
