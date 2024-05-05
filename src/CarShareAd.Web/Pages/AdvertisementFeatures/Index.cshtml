@@ -6,20 +6,23 @@
 
 @inject IThemeManager ThemeManager
 @{
-    Layout = ThemeManager.CurrentTheme.GetEmptyLayout();
+    Layout = ThemeManager.CurrentTheme.GetAccountLayout();
 }
 
 <div class="container">
     <div class="row justify-content-center mt-5">
-        <div class="col-md-8 col-lg-5">
-            <div class="mt-5 text-center" style="color: gold;">
+            <div class="mt-5 text-center" style="color:black;font-size:xx-large">
                 <h2>
                     @Model.TitleAR
                     <br />
                     @Model.TitleEN
                 </h2>
             </div>
-        </div>
     </div>
 </div>
 
+<style>
+    a[href="/Account/Login"] {
+        display: none;
+    }
+</style>

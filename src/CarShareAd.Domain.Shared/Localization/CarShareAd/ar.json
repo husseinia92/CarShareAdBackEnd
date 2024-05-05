@@ -193,6 +193,7 @@
     "ShowAllAdvertisementsBtn": "إظهار جميع الإعلانات",
     "UpdateAdvertisement": "تعديل الإعلان",
     "UpdateAdvertiser": "تعديل بيانات المعلن",
-    "ViewAdvertisements": "عرض الإعلانات"
+    "ViewAdvertisements": "عرض الإعلانات",
+    "CarShareAd:00008": "المعلن لديه إعلانات فعّالة '{advertisements}'"
   }
 }

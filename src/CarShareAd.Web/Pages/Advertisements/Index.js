@@ -26,7 +26,7 @@
         abp.libs.datatables.normalizeConfiguration({
             serverSide: true,
             paging: true,
-            order: [[9, "desc"]],
+            order: [[6, "desc"]],
             searching: true,
             scrollX: true,
             ajax: abp.libs.datatables.createAjax(carShareAd.advertisements.advertisement.getList, getFilter),

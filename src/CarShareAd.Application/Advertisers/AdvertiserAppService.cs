@@ -1,6 +1,7 @@
 ﻿using CarShareAd.Advertisements;
 using CarShareAd.Emailing;
 using CarShareAd.Permissions;
+using CarShareAd.Tablets;
 using CarShareAd.Utilities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -55,7 +56,7 @@ namespace CarShareAd.Advertisers
                                     IConfiguration configuration,
                                     IBlobContainer<AdvertiserContainer> blobContainer,
                                     IStringLocalizer<Localization.CarShareAdResource> stringLocalizer,
-                                    IRepository<Advertisement> advertisementRepository) 
+                                    IRepository<Advertisement> advertisementRepository)
             : base(repository)
         {
             GetPolicyName = CarShareAdPermissions.Advertisers.Default;
@@ -127,7 +128,7 @@ namespace CarShareAd.Advertisers
                 password = password
             };
             var text = await _templateRenderer.RenderAsync(EmailTemplates.NewAdvertiser, model);
-            await _emailSender.SendAsync(user.Email, 
+            await _emailSender.SendAsync(user.Email,
                 _stringLocalizer.GetString("WelcomeEmailSubject"), text);
 
             return createDto;
@@ -216,6 +217,18 @@ namespace CarShareAd.Advertisers
             if (advertiser == null) return "";
 
             return advertiser.Name;
+        }
+
+        public override async Task DeleteAsync(Guid id)
+        {
+            var advertisements = await _advertisementRepository
+                .GetListAsync(e => e.AdvertiserId == id);
+            if (advertisements.Count > 0)
+            {
+                string advertisementNames = string.Join(",", advertisements.Select(ad => ad.Name));
+                throw new AdvertiserHasActiveAdvertisementException(advertisementNames);
+            }
+            await base.DeleteAsync(id);
         }
     }
 }

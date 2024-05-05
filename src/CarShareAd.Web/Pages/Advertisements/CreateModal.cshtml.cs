@@ -56,16 +56,22 @@ namespace CarShareAd.Web.Pages.Advertisements
         public async Task<IActionResult> OnPostAsync()
         {
             Advertisement.FileName = Advertisement.AdvertisementFile.FileName;
+            bool isVoucherEnabled = false;
+            if (Advertisement.EnableVoucher && Advertisement.VoucherFile != null 
+                && Advertisement.VoucherFile.Length > 0)
+            {
+                Advertisement.VoucherFileName = Advertisement.VoucherFile.FileName;
+                isVoucherEnabled = true;
+            }
             var advertisement = await _advertisementAppService.CreateAsync(Advertisement);
             using var stream = new MemoryStream();
             Advertisement.AdvertisementFile.CopyTo(stream);
             var bytes = stream.ToArray();
             await SaveFileAsync(advertisement.Id, bytes, "_advertisement", Advertisement.AdvertisementFile.FileName);
-            if (Advertisement.EnableVoucher && Advertisement.VoucherFile.Length > 0)
+            if (isVoucherEnabled)
             {
-                Advertisement.VoucherFileName = Advertisement.VoucherFile.FileName;
                 using var voucherStream = new MemoryStream();
-                Advertisement.VoucherFile.CopyTo(voucherStream);
+                Advertisement.VoucherFile!.CopyTo(voucherStream);
                 var voucherBytes = voucherStream.ToArray();
                 await SaveFileAsync(advertisement.Id, voucherBytes, "_voucher", Advertisement.VoucherFile.FileName);
             }
