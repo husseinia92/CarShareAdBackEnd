@@ -194,6 +194,8 @@
     "UpdateAdvertisement": "Update advertisement",
     "UpdateAdvertiser": "Update advertiser",
     "ViewAdvertisements": "View advertisements",
-    "CarShareAd:00008": "Advertiser has active advertisements '{advertisements}'"
+    "CarShareAd:00008": "Advertiser has active advertisements '{advertisements}'",
+    "ShowAdvertisement": "View advertisement",
+    "FailedToDownloadAdvertisement": "Failed to view advertisement"
   }
 }

@@ -107,6 +107,7 @@ namespace CarShareAd.Advertisements
             var advertisement = await Repository.GetAsync(id);
             string fileName = string.Empty;
             string identifier = string.Empty;
+            bool isVideo = false;
             Stream stream = new MemoryStream();
 
             switch (resourceType)
@@ -120,6 +121,11 @@ namespace CarShareAd.Advertisements
                     fileName = advertiser.LogoFileName;
                     identifier = advertiser.Id.ToString();
                     break;
+                case "_advertisement":
+                    fileName = advertisement.FileName;
+                    identifier = advertisement.Id.ToString();
+                    isVideo = advertisement.AdvertismentType == Enums.AdvertismentType.Video;
+                    break;
                 default:
                     break;
             }
@@ -128,7 +134,7 @@ namespace CarShareAd.Advertisements
 
             try
             {
-                if (resourceType == "_voucher")
+                if (resourceType == "_voucher" || resourceType == "_advertisement")
                 {
                     stream = await _blobAdvertisementContainer.GetAsync(blobName);
                 }
@@ -141,7 +147,8 @@ namespace CarShareAd.Advertisements
                 {
                     File = stream,
                     FileName = fileName,
-                    Success = true
+                    Success = true,
+                    IsVideo = isVideo
                 };
             }
             catch (Exception ex)

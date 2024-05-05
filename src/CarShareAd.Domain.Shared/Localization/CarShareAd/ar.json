@@ -194,6 +194,8 @@
     "UpdateAdvertisement": "تعديل الإعلان",
     "UpdateAdvertiser": "تعديل بيانات المعلن",
     "ViewAdvertisements": "عرض الإعلانات",
-    "CarShareAd:00008": "المعلن لديه إعلانات فعّالة '{advertisements}'"
+    "CarShareAd:00008": "المعلن لديه إعلانات فعّالة '{advertisements}'",
+    "ShowAdvertisement": "مشاهدة الإعلان",
+    "FailedToDownloadAdvertisement": "فشل في عرض الإعلان"
   }
 }
