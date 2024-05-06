@@ -20,5 +20,8 @@ namespace CarShareAd.Vehicles
         public string DriverPhoneNumber { get; set; }
         public int TabletsCount { get; set; }
         public DriverStatus Status { get; set; }
+        public string Make { get; set; }
+        public string Model { get; set; }
+        public int Year { get; set; }
     }
 }

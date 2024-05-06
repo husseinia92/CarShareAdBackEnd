@@ -15,7 +15,7 @@
     "Status": "Status",
     "Enum:DriverStatus.1": "Active",
     "Enum:DriverStatus.2": "InActive",
-    "NewVehicle": "New vehicle",
+    "NewVehicle": "Add new vehicle",
     "DriverAddress": "Driver address",
     "DriverAppName": "Driver app name",
     "DriverAppRating": "Driver app rating",
@@ -199,6 +199,9 @@
     "FailedToDownloadAdvertisement": "Failed to view advertisement",
     "ShowVoucher": "View voucher",
     "FailedToDownloadVoucher": "Failed to view voucher",
-    "VoucherFeatureIsDisabled": "Voucher feature is disabled"
+    "VoucherFeatureIsDisabled": "Voucher feature is disabled",
+    "Make": "Car make",
+    "Model": "Car model",
+    "Year": "Car year"
   }
 }

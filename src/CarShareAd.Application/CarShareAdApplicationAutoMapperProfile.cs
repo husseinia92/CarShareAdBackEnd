@@ -26,7 +26,7 @@ public class CarShareAdApplicationAutoMapperProfile : Profile
             .Ignore(x => x.Users);
         
         CreateMap<Vehicle, VehicleDto>();
-        CreateMap<CreateUpdateVehicleDto, Vehicle>()
+        CreateMap<CreateVehicleDto, Vehicle>()
             .Ignore(x => x.Tablets)
             .Ignore(x => x.VehicleGeolocation);
 

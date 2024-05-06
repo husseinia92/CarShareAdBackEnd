@@ -12,7 +12,7 @@ namespace CarShareAd.Web.Pages.Vehicles
         public Guid Id { get; set; }
 
         [BindProperty]
-        public CreateUpdateVehicleDto Vehicle { get; set; }
+        public UpdateVehicleDto Vehicle { get; set; }
 
         private readonly IVehicleAppService _vehicleAppService;
 
@@ -24,7 +24,7 @@ namespace CarShareAd.Web.Pages.Vehicles
         public async Task OnGetAsync()
         {
             var vehicleDto = await _vehicleAppService.GetAsync(Id);
-            Vehicle = ObjectMapper.Map<VehicleDto, CreateUpdateVehicleDto>(vehicleDto);
+            Vehicle = ObjectMapper.Map<VehicleDto, UpdateVehicleDto>(vehicleDto);
         }
 
         public async Task<IActionResult> OnPostAsync()

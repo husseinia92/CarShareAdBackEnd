@@ -15,7 +15,7 @@
     "Status": "الحالة",
     "Enum:DriverStatus.1": "فعّال",
     "Enum:DriverStatus.2": "غير فعّال",
-    "NewVehicle": "مركبة جديدة",
+    "NewVehicle": "إضافة مركبة جديدة",
     "DriverAddress": "عنوان السائق",
     "DriverAppName": "اسم تطبيق السائق",
     "DriverAppRating": "تقييم السائق",
@@ -199,6 +199,9 @@
     "FailedToDownloadAdvertisement": "فشل في عرض الإعلان",
     "ShowVoucher": "عرض قسيمة الخصم",
     "FailedToDownloadVoucher": "فشل في عرض قسيمة الخصم",
-    "VoucherFeatureIsDisabled": "ميزة قسيمة الخصم غير مفعّلة"
+    "VoucherFeatureIsDisabled": "ميزة قسيمة الخصم غير مفعّلة",
+    "Make": "ماركة السيارة",
+    "Model": "موديل السيارة",
+    "Year": "سنة صنع السيارة"
   }
 }

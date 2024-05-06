@@ -8,7 +8,7 @@ namespace CarShareAd.Web.Pages.Vehicles
     public class CreateModalModel : CarShareAdPageModel
     {
         [BindProperty]
-        public CreateUpdateVehicleDto Vehicle { get; set; }
+        public CreateVehicleDto Vehicle { get; set; }
 
         private readonly IVehicleAppService _vehicleAppService;
 
@@ -19,7 +19,7 @@ namespace CarShareAd.Web.Pages.Vehicles
 
         public void OnGet()
         {
-            Vehicle = new CreateUpdateVehicleDto();
+            Vehicle = new CreateVehicleDto();
         }
 
         public async Task<IActionResult> OnPostAsync()

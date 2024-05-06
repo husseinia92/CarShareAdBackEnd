@@ -26,7 +26,7 @@ namespace CarShareAd.Vehicles
         VehicleDto,
         Guid,
         VehicleSearchFilterDto,
-        CreateUpdateVehicleDto>,
+        CreateVehicleDto, UpdateVehicleDto>,
     IVehicleAppService
     {
         private readonly IRepository<Tablet, Guid> _tabletRepository;
@@ -69,25 +69,17 @@ namespace CarShareAd.Vehicles
         }
 
         [Authorize(CarShareAdPermissions.Vehicles.Create)]
-        public override async Task<VehicleDto> CreateAsync(CreateUpdateVehicleDto input)
+        public override async Task<VehicleDto> CreateAsync(CreateVehicleDto input)
         {
-            //int nextUniqueNumber = 1;
-            //var queryable = await base.Repository.GetQueryableAsync();
-            //var query = queryable.OrderByDescending(vehicle => vehicle.UniqueNumber);
-            //var recentVehicle = await AsyncExecuter.FirstAsync(query);
-            //if (recentVehicle != null)
-            //    nextUniqueNumber = recentVehicle.UniqueNumber + 1;
-
-            var vehicle = ObjectMapper.Map<CreateUpdateVehicleDto, Vehicle>(input);
+            var vehicle = ObjectMapper.Map<CreateVehicleDto, Vehicle>(input);
             vehicle.CreationTime = DateTime.Now;
             vehicle.Status = DriverStatus.Active;
-            //vehicle.UniqueNumber = nextUniqueNumber;
             await Repository.InsertAsync(vehicle);
             return ObjectMapper.Map<Vehicle, VehicleDto>(vehicle);
         }
 
         [Authorize(CarShareAdPermissions.Vehicles.Edit)]
-        public override async Task<VehicleDto> UpdateAsync(Guid id, CreateUpdateVehicleDto input)
+        public override async Task<VehicleDto> UpdateAsync(Guid id, UpdateVehicleDto input)
         {
             var vehicle = await Repository.GetAsync(id);
             vehicle.DriverName = input.DriverName;
@@ -99,9 +91,14 @@ namespace CarShareAd.Vehicles
             vehicle.DriverAppRating = input.DriverAppRating;
             vehicle.PlateNumber = input.PlateNumber;
             vehicle.DriverAppUserName = input.DriverAppUserName;
+            vehicle.Make = input.Make;
+            vehicle.Model = input.Model;
+            vehicle.Year = input.Year;
             vehicle.Status = input.Status;
             if (input.Status == DriverStatus.InActive)
+            {
                 vehicle.WorkingEndDate = DateTime.Now;
+            }
 
             await Repository.UpdateAsync(vehicle, true);
             return ObjectMapper.Map<Vehicle, VehicleDto>(vehicle);
