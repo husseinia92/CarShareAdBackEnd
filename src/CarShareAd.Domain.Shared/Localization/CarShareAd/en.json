@@ -194,8 +194,11 @@
     "UpdateAdvertisement": "Update advertisement",
     "UpdateAdvertiser": "Update advertiser",
     "ViewAdvertisements": "View advertisements",
-    "CarShareAd:00008": "Advertiser has active advertisements '{advertisements}'",
+    "CarShareAd:00008": "Advertiser has associated advertisements '{advertisements}'",
     "ShowAdvertisement": "View advertisement",
-    "FailedToDownloadAdvertisement": "Failed to view advertisement"
+    "FailedToDownloadAdvertisement": "Failed to view advertisement",
+    "ShowVoucher": "View voucher",
+    "FailedToDownloadVoucher": "Failed to view voucher",
+    "VoucherFeatureIsDisabled": "Voucher feature is disabled"
   }
 }

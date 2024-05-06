@@ -3,6 +3,7 @@
     var createModal = new abp.ModalManager(abp.appPath + 'Advertisements/CreateModal');
     var editModal = new abp.ModalManager(abp.appPath + 'Advertisements/EditModal');
     var showAdvertisementModal = new abp.ModalManager(abp.appPath + 'Advertisements/ShowAdvertisementModal');
+    var showVoucherModal = new abp.ModalManager(abp.appPath + 'Advertisements/ShowVoucherModal');
     var getFilter = function () {
         var advertiserIdVal = "00000000-0000-0000-0000-000000000000"
         var hasQueryString = window.location.search !== '';
@@ -125,6 +126,13 @@
                                     visible: true,
                                     action: function (data) {
                                         showAdvertisementModal.open({ id: data.record.id });
+                                    }
+                                },
+                                {
+                                    text: l('ShowVoucher'),
+                                    visible: true,
+                                    action: function (data) {
+                                        showVoucherModal.open({ id: data.record.id });
                                     }
                                 }
                             ]

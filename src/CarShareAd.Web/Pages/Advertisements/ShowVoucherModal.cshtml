@@ -1,0 +1,47 @@
+﻿@page
+@model CarShareAd.Web.Pages.Advertisements.ShowVoucherModalModel
+@{
+}
+
+@using CarShareAd.Localization
+@using CarShareAd.Web.Pages.Advertisements
+@using Microsoft.Extensions.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Modal
+@inject IStringLocalizer<CarShareAdResource> L
+@{
+    Layout = null;
+}
+
+<abp-modal>
+    <abp-modal-header title="@L["ShowVoucher"].Value"></abp-modal-header>
+    <abp-modal-body>
+        <div class="container">
+            <div class="row justify-content-center">
+                @if (string.IsNullOrWhiteSpace(Model.ErrorMsg))
+                {
+                    <div class="col-12 d-flex justify-content-center align-items-center">
+                        <img src="@Model.VoucherFileUrl" class="img-fluid" />
+                    </div>
+                }
+                else
+                {
+                    <div>@L[Model.ErrorMsg].Value</div>
+                }
+            </div>
+        </div>
+    </abp-modal-body>
+    <abp-modal-footer buttons="@(AbpModalButtons.Cancel)"></abp-modal-footer>
+</abp-modal>
+
+<style>
+    img {
+        display: block;
+        margin: auto;
+        max-width: 100%;
+        height: auto;
+    }
+
+    .card-header {
+        text-align: center;
+    }
+</style>
