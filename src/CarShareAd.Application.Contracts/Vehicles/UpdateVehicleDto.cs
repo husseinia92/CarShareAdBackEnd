@@ -38,6 +38,7 @@ namespace CarShareAd.Vehicles
         [StringLength(100)]
         public string Model { get; set; }
         [Required]
+        [Range(2010, int.MaxValue)]
         public int Year { get; set; }
         public DriverStatus Status { get; set; }
     }

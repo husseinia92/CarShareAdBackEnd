@@ -202,6 +202,8 @@
     "VoucherFeatureIsDisabled": "ميزة قسيمة الخصم غير مفعّلة",
     "Make": "ماركة السيارة",
     "Model": "موديل السيارة",
-    "Year": "سنة صنع السيارة"
+    "Year": "سنة صنع السيارة",
+    "VehicleInformationIsNotAvailable": "معلومات السيارة غير متوفرة",
+    "ShowVehicleInformation": "عرض معلومات السيارة"
   }
 }

@@ -1,0 +1,64 @@
+﻿@page
+@model CarShareAd.Web.Pages.Vehicles.ShowVehicleInfoModalModel
+@{
+}
+
+@using CarShareAd.Localization
+@using CarShareAd.Web.Pages.Advertisements
+@using Microsoft.Extensions.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Modal
+@inject IStringLocalizer<CarShareAdResource> L
+@{
+    Layout = null;
+}
+
+<abp-modal>
+    <abp-modal-header title="@L["ShowVehicleInformation"].Value"></abp-modal-header>
+    <abp-modal-body>
+        <div class="container">
+            <div class="row justify-content-center">
+                @if (string.IsNullOrWhiteSpace(Model.ErrorMsg))
+                {
+                    <div class="item">
+                        <span class="label">@L["Make"].Value:</span>
+                        <span class="value">@Model.Make</span>
+                    </div>
+                    <div class="item">
+                        <span class="label">@L["Model"].Value:</span>
+                        <span class="value">@Model.Model</span>
+                    </div>
+                    <div class="item">
+                        <span class="label">@L["Year"].Value:</span>
+                        <span class="value">@Model.Year</span>
+                    </div>
+                }
+                else
+                {
+                    <div>@L[Model.ErrorMsg].Value</div>
+                }
+            </div>
+        </div>
+    </abp-modal-body>
+    <abp-modal-footer buttons="@(AbpModalButtons.Cancel)"></abp-modal-footer>
+</abp-modal>
+
+<style>
+    .card-header {
+        text-align: center;
+    }
+
+    .item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+    }
+
+    .label {
+        font-weight: bold;
+        flex-basis: 30%;
+    }
+
+    .value {
+        flex-grow: 1;
+    }
+</style>

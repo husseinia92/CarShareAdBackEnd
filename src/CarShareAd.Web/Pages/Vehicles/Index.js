@@ -2,6 +2,7 @@
     var l = abp.localization.getResource('CarShareAd');
     var createModal = new abp.ModalManager(abp.appPath + 'Vehicles/CreateModal');
     var editModal = new abp.ModalManager(abp.appPath + 'Vehicles/EditModal');
+    var showVehicleInfoModal = new abp.ModalManager(abp.appPath + 'Vehicles/ShowVehicleInfoModal');
     var getFilter = function () {
         return {
             filter: $("input[name='Search']").val()
@@ -87,6 +88,13 @@
                                     action: function (data) {
                                         window.location.href = "Tablets?vehicleId="
                                             + data.record.id;
+                                    }
+                                },
+                                {
+                                    text: l('ShowVehicleInformation'),
+                                    visible: true,
+                                    action: function (data) {
+                                        showVehicleInfoModal.open({ id: data.record.id });
                                     }
                                 }
                             ]
