@@ -216,6 +216,7 @@
     "Enum:AdvertisementStatus.3": "Expired",
     "VoucherUrl": "Voucher Url",
     "LeadUrl": "Lead Form Url",
-    "CarShareAd:00012": "Advertisement end date '{endDate}' must be greater than the current date '{currentDate}'"
+    "CarShareAd:00012": "Advertisement end date '{endDate}' must be greater than the current date '{currentDate}'",
+    "CarShareAd:00013": "The uploaded voucher file should be an image"
   }
 }

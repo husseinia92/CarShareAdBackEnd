@@ -15,6 +15,7 @@ using CarShareAd.Advertisers;
 using CarShareAd.Utilities;
 using System.Threading;
 using CarShareAd.Enums;
+using Microsoft.AspNetCore.Http;
 
 namespace CarShareAd.Advertisements
 {
@@ -54,31 +55,12 @@ namespace CarShareAd.Advertisements
         [Authorize(CarShareAdPermissions.Advertisements.Create)]
         public override Task<AdvertisementDto> CreateAsync(CreateAdvertisementDto input)
         {
-            if (input.AdvertismentType == AdvertisementType.Video)
+            ValidateAdvertisementFileType(input.AdvertismentType, input.AdvertisementFile);
+            ValidateAdvertisementDates(input.StartDate, input.EndDate);
+            if (input.EnableVoucher)
             {
-                if (input.AdvertisementFile.ContentType.ToLower().Contains("image"))
-                {
-                    throw new InvalidAdvertisementVideoMimeTypeException();
-                }
+                ValidateVoucherFile(input.VoucherFile);
             }
-            else
-            {
-                if (input.AdvertisementFile.ContentType.ToLower().Contains("video"))
-                {
-                    throw new InvalidAdvertisementImageMimeTypeException();
-                }
-            }
-
-            if (input.StartDate >= input.EndDate)
-            {
-                throw new AdvertisementEndDateMustBeGreaterThanStartDateException(input.EndDate,
-                    input.StartDate);
-            }
-
-            DateTime currentDate = DateTime.Now;
-            if (currentDate >= input.StartDate)
-                if (currentDate >= input.EndDate)
-                    throw new InvalidAdvertisementDatesException(input.EndDate, currentDate);
 
             return base.CreateAsync(input);
         }
@@ -86,16 +68,11 @@ namespace CarShareAd.Advertisements
         [Authorize(CarShareAdPermissions.Advertisements.Edit)]
         public override Task<AdvertisementDto> UpdateAsync(Guid id, UpdateAdvertisementDto input)
         {
-            if (input.StartDate >= input.EndDate)
+            ValidateAdvertisementDates(input.StartDate, input.EndDate);
+            if (input.EnableVoucher)
             {
-                throw new AdvertisementEndDateMustBeGreaterThanStartDateException(input.EndDate,
-                    input.StartDate);
+                ValidateVoucherFile(input.VoucherFile);
             }
-
-            DateTime currentDate = DateTime.Now;
-            if (currentDate >= input.StartDate)
-                if (currentDate >= input.EndDate)
-                    throw new InvalidAdvertisementDatesException(input.EndDate, currentDate);
 
             return base.UpdateAsync(id, input);
         }
@@ -232,6 +209,45 @@ namespace CarShareAd.Advertisements
             catch (Exception)
             {
                 return new AdvertisementVisibilityFeaturesDto();
+            }
+        }
+
+        private void ValidateAdvertisementFileType(AdvertisementType advertisementType, IFormFile advertisementFile)
+        {
+            string contentType = advertisementFile.ContentType.ToLower();
+
+            if (advertisementType == AdvertisementType.Video && contentType.Contains("image"))
+            {
+                throw new InvalidAdvertisementVideoMimeTypeException();
+            }
+            else if (advertisementType != AdvertisementType.Video && contentType.Contains("video"))
+            {
+                throw new InvalidAdvertisementImageMimeTypeException();
+            }
+        }
+
+        private void ValidateAdvertisementDates(DateTime startDate, DateTime endDate)
+        {
+            if (startDate >= endDate)
+            {
+                throw new AdvertisementEndDateMustBeGreaterThanStartDateException(endDate, startDate);
+            }
+
+            DateTime currentDate = DateTime.Now;
+            if (currentDate >= startDate && currentDate >= endDate)
+            {
+                throw new InvalidAdvertisementDatesException(endDate, currentDate);
+            }
+        }
+
+        private void ValidateVoucherFile(IFormFile voucherFile)
+        {
+            if (voucherFile != null && voucherFile.Length > 0)
+            {
+                if (voucherFile.ContentType.ToLower().Contains("video"))
+                {
+                    throw new InvalidAdvertisementVoucherImageMimeTypeException();
+                }
             }
         }
     }
