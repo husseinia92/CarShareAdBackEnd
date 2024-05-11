@@ -6,8 +6,9 @@ namespace CarShareAd.Enums
 {
     public enum InstallationPlacement
     {
-        FrontSeat = 1, 
+        FrontSeat = 1,
         BackRightSeat = 2,
-        BackLeftSeat = 3
+        BackLeftSeat = 3,
+        BackInBetweenSeat = 4
     }
 }

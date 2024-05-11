@@ -15,7 +15,7 @@
     "Status": "الحالة",
     "Enum:DriverStatus.1": "فعّال",
     "Enum:DriverStatus.2": "غير فعّال",
-    "NewVehicle": "إضافة مركبة جديدة",
+    "NewVehicle": "مركبة جديدة",
     "DriverAddress": "عنوان السائق",
     "DriverAppName": "اسم تطبيق السائق",
     "DriverAppRating": "تقييم السائق",
@@ -67,6 +67,7 @@
     "Enum:InstallationPlacement.1": "المقعد الامامي",
     "Enum:InstallationPlacement.2": "المقعد الخلفي الأيمن",
     "Enum:InstallationPlacement.3": "المقعد الخلفي الأيسر",
+    "Enum:InstallationPlacement.4": "المقعد الخلفي في الوسط",
     "Enum:TabletStatus.1": "فعّال",
     "Enum:TabletStatus.2": "غير فعّال",
     "Enum:TabletStatus.3": "مسروق",
@@ -96,7 +97,7 @@
     "Permission:AdvertisementsSettings.Delete": "حذف إعدادات الإعلان",
     "Menu:AdvertisementsSettings": "إعدادات الإعلانات",
     "AdvertisementsSettings": "إعدادات الإعلانات",
-    "NewAdvertisementSetting": "إعدادات إعلان جديد",
+    "NewAdvertisementSetting": "إعدادات الإعلانات",
     "DurationBetweenAdvertisementsInSeconds": "المدة بين الإعلانات بالثواني",
     "NewsFeedUrls": "عناوين الأخبار",
     "WeatherUrls": "عناوين الطقس",
@@ -184,8 +185,6 @@
     "ShowAllTabletsBtn": "إظهار جميع الأجهزة اللّوحية",
     "AdvertisementSuccessfullyAdded": "تمت إضافة الإعلان بنجاح",
     "AdvertisementSuccessfullyEdited": "تم تحديث الإعلان بنجاح",
-    "VoucherUrl": "رابط الكبون",
-    "LeadUrl": "رابط المهتمين بالاعلان"
     "AdvertisementSuccessfullyDeleted": "تم حذف الإعلان بنجاح",
     "ContactAdvertiserFeatureDisabledMsg": "نأسف، بناءً على طلب المعلن، تم تعطيل ميزة التواصل",
     "VoucherFeatureDisabledMsg": "نأسف، بناءً على طلب المعلن، تم تعطيل ميزة القسيمة",
@@ -206,6 +205,16 @@
     "Model": "موديل السيارة",
     "Year": "سنة صنع السيارة",
     "VehicleInformationIsNotAvailable": "معلومات السيارة غير متوفرة",
-    "ShowVehicleInformation": "عرض معلومات السيارة"
+    "ShowVehicleInformation": "عرض معلومات السيارة",
+    "CarShareAd:00009": "يجب أن يكون ملف الإعلان الذي تم تحميله فيديو",
+    "CarShareAd:00010": "يجب أن يكون ملف الإعلان الذي تم تحميله صورة",
+    "CarShareAd:00011": "يجب أن يكون تاريخ انتهاء الإعلان أكبر من تاريخ البدء",
+    "AdvertisementStatus": "حالة الإعلان",
+    "Enum:AdvertisementStatus.0": "مجهول",
+    "Enum:AdvertisementStatus.1": "لم يبدأ",
+    "Enum:AdvertisementStatus.2": "فعّال",
+    "Enum:AdvertisementStatus.3": "منتهي",
+    "VoucherUrl": "رابط الكبون",
+    "LeadUrl": "رابط المهتمين بالاعلان"
   }
 }

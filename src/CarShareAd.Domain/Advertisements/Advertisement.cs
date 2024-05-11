@@ -11,7 +11,7 @@ namespace CarShareAd.Advertisements
 {
     public class Advertisement : FullAuditedAggregateRoot<Guid>
     {
-        public AdvertismentType AdvertismentType { get; set; }  
+        public AdvertisementType AdvertismentType { get; set; }
         public int Duration { get; set; }
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }

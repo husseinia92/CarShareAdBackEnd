@@ -10,12 +10,13 @@ namespace CarShareAd.Advertisements
     public class CreateAdvertisementDto : IValidatableObject
     {
         [Required]
-        public AdvertismentType AdvertismentType { get; set; }
+        public AdvertisementType AdvertismentType { get; set; }
 
         [Required]
         public string Name { get; set; }
 
         [Required]
+        [Range(1, int.MaxValue)]
         public int Duration { get; set; }
 
         [Required]
@@ -27,6 +28,7 @@ namespace CarShareAd.Advertisements
         public DateTime EndDate { get; set; }
 
         [Required]
+        [Range(1, double.MaxValue)]
         public decimal Price { get; set; }
 
         [Required]
@@ -46,7 +48,7 @@ namespace CarShareAd.Advertisements
         public bool EnableVoucher { get; set; } = false;
         public string FileName { get; set; }
         public string? VoucherFileName { get; set; }
-        public int VideoVolumePerAdvertisement { get; set; }
+        public int? VideoVolumePerAdvertisement { get; set; }
 
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
@@ -56,5 +58,4 @@ namespace CarShareAd.Advertisements
             }
         }
     }
-
 }

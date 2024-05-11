@@ -17,15 +17,105 @@
     <abp-script src="/Pages/AdvertisementsSettings/Index.js" />
 }
 
-<abp-dynamic-form abp-model="AdvertisementSetting" asp-page="/AdvertisementsSettings/Index">
+<form asp-page="/AdvertisementsSettings/Index" enctype="multipart/form-data">
     <h2>@L["AdvertisementsSettings"]</h2>
-    <br />
-    <abp-modal-body>
-        <abp-input asp-for="Id" />
-        <abp-form-content id="AdvertisementsSettingsForm" />
-        <button id="saveAdvertisementsSettings" type="submit" class="btn btn-primary col-12">@L["SaveAdvertisementsSettings"]</button>
-    </abp-modal-body>
-</abp-dynamic-form>
+    <abp-input asp-for="Id" />
+    <div class="container">
+        <div class="row">
+            <div class="col-6">
+                <abp-input asp-for="AdvertisementSetting.DurationBetweenAdvertisementsInSeconds" label="@L["DurationBetweenAdvertisementsInSeconds"].Value" />
+            </div>
+            <div class="col-6">
+                <abp-input asp-for="AdvertisementSetting.DurationBetweenAdvertisementsSyncInSeconds" label="@L["DurationBetweenAdvertisementsSyncInSeconds"].Value" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6">
+                <abp-input asp-for="AdvertisementSetting.DurationBetweenGeolocationUpdateInSeconds" label="@L["DurationBetweenGeolocationUpdateInSeconds"].Value" />
+            </div>
+            <div class="col-6">
+                <abp-input asp-for="AdvertisementSetting.DurationBetweenAdvertisementsDisplayStatisticsUpdateInSeconds" label="@L["DurationBetweenAdvertisementsDisplayStatisticsUpdateInSeconds"].Value" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6">
+                <abp-input asp-for="AdvertisementSetting.DurationBetweenBatteryChargePercentageUpdateInSeconds" label="@L["DurationBetweenBatteryChargePercentageUpdateInSeconds"].Value" />
+            </div>
+            <div class="col-6">
+                <abp-input asp-for="AdvertisementSetting.DurationBetweenScreenBrightnessPercentageUpdateInSeconds" label="@L["DurationBetweenScreenBrightnessPercentageUpdateInSeconds"].Value" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6">
+                <abp-input asp-for="AdvertisementSetting.DurationBetweenAdvertisementSettingSyncInSeconds" label="@L["DurationBetweenAdvertisementSettingSyncInSeconds"].Value" />
+            </div>
+            <div class="col-6">
+                <abp-input asp-for="AdvertisementSetting.DefaultDurationUpdateSyncInSeconds" label="@L["DefaultDurationUpdateSyncInSeconds"].Value" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6">
+                <abp-input asp-for="AdvertisementSetting.FirstThresholdBatteryChargePercentageValue" label="@L["FirstThresholdBatteryChargePercentageValue"].Value" />
+            </div>
+            <div class="col-6">
+                <abp-input asp-for="AdvertisementSetting.SecondThresholdBatteryChargePercentageValue" label="@L["SecondThresholdBatteryChargePercentageValue"].Value" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6">
+                <abp-input asp-for="AdvertisementSetting.ThirdThresholdBatteryChargePercentageValue" label="@L["ThirdThresholdBatteryChargePercentageValue"].Value" />
+            </div>
+            <div class="col-6">
+                <abp-input asp-for="AdvertisementSetting.NewsFeedUrl1" label="@L["NewsFeedUrl1"].Value" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6">
+                <abp-input asp-for="AdvertisementSetting.NewsFeedUrl2" label="@L["NewsFeedUrl2"].Value" />
+            </div>
+            <div class="col-6">
+                <abp-input asp-for="AdvertisementSetting.NewsFeedUrl3" label="@L["NewsFeedUrl3"].Value" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6">
+                <abp-input asp-for="AdvertisementSetting.WeatherUrl1" label="@L["WeatherUrl1"].Value" />
+            </div>
+            <div class="col-6">
+                <abp-input asp-for="AdvertisementSetting.WeatherUrl2" label="@L["WeatherUrl2"].Value" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6">
+                <abp-input asp-for="AdvertisementSetting.WeatherUrl3" label="@L["WeatherUrl3"].Value" />
+            </div>
+            <div class="col-6">
+                <abp-input asp-for="AdvertisementSetting.EntertainmentUrl1" label="@L["EntertainmentUrl1"].Value" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6">
+                <abp-input asp-for="AdvertisementSetting.EntertainmentUrl2" label="@L["EntertainmentUrl2"].Value" />
+            </div>
+            <div class="col-6">
+                <abp-input asp-for="AdvertisementSetting.EntertainmentUrl3" label="@L["EntertainmentUrl3"].Value" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6">
+                <abp-input asp-for="AdvertisementSetting.LeadUrl" label="@L["LeadUrl"].Value" />
+            </div>
+            <div class="col-6">
+                <abp-input asp-for="AdvertisementSetting.VoucherUrl" label="@L["VoucherUrl"].Value" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <button id="saveAdvertisementsSettings" type="submit" class="btn btn-primary col-12">@L["SaveAdvertisementsSettings"]</button>
+            </div>
+        </div>
+    </div>
+</form>
 
 <style>
     .rtl input {

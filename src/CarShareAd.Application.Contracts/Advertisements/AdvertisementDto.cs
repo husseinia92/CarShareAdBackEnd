@@ -9,7 +9,7 @@ namespace CarShareAd.Advertisements
 {
     public class AdvertisementDto : AuditedEntityDto<Guid>
     {
-        public AdvertismentType AdvertismentType { get; set; }
+        public AdvertisementType AdvertismentType { get; set; }
         public string AdvertiserName { get; set; }
         public string AdvertiserEmail { get; set; }
         public string AdvertiserPhoneNumber { get; set; }
@@ -25,5 +25,6 @@ namespace CarShareAd.Advertisements
         public string FileName { get; set; }
         public int VideoVolumePerAdvertisement { get; set; }
         public DateTime CreationTime { get; set; }
+        public AdvertisementStatus AdvertisementStatus { get; set; }
     }
 }

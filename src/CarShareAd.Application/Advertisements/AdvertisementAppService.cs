@@ -14,6 +14,7 @@ using Volo.Abp.Uow;
 using CarShareAd.Advertisers;
 using CarShareAd.Utilities;
 using System.Threading;
+using CarShareAd.Enums;
 
 namespace CarShareAd.Advertisements
 {
@@ -48,6 +49,32 @@ namespace CarShareAd.Advertisements
             _blobAdvertiserContainer = blobAdvertiserContainer;
             _advertiserRepository = advertiserRepository;
             _advertiserAppService = advertiserAppService;
+        }
+
+        [Authorize(CarShareAdPermissions.Advertisements.Create)]
+        public override Task<AdvertisementDto> CreateAsync(CreateAdvertisementDto input)
+        {
+            if (input.AdvertismentType == AdvertisementType.Video)
+            {
+                if (input.AdvertisementFile.ContentType.ToLower().Contains("image"))
+                {
+                    throw new InvalidAdvertisementVideoMimeTypeException();
+                }
+            }
+            else
+            {
+                if (input.AdvertisementFile.ContentType.ToLower().Contains("video"))
+                {
+                    throw new InvalidAdvertisementImageMimeTypeException();
+                }
+            }
+
+            if (input.StartDate >= input.EndDate)
+            {
+                throw new AdvertisementEndDateMustBeGreaterThanStartDateException();
+            }
+
+            return base.CreateAsync(input);
         }
 
         [Authorize(CarShareAdPermissions.Advertisements.Default)]
@@ -85,7 +112,7 @@ namespace CarShareAd.Advertisements
                         if (!isAdded)
                         {
                             var advertisementByAdvertiserFilter = ObjectMapper
-                                .Map<Advertisement,AdvertisementDto>(advertiserAd);
+                                .Map<Advertisement, AdvertisementDto>(advertiserAd);
                             advertisementsByAdvertiserFilter.Add(advertisementByAdvertiserFilter);
                         }
                     }
@@ -124,7 +151,7 @@ namespace CarShareAd.Advertisements
                 case "_advertisement":
                     fileName = advertisement.FileName;
                     identifier = advertisement.Id.ToString();
-                    isVideo = advertisement.AdvertismentType == Enums.AdvertismentType.Video;
+                    isVideo = advertisement.AdvertismentType == Enums.AdvertisementType.Video;
                     break;
                 default:
                     break;

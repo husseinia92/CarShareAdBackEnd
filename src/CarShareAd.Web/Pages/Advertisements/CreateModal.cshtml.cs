@@ -16,24 +16,25 @@ namespace CarShareAd.Web.Pages.Advertisements
     {
         [BindProperty]
         public CreateAdvertisementDto Advertisement { get; set; }
-
         private readonly IAdvertisementAppService _advertisementAppService;
         private readonly IAdvertiserAppService _advertiserAppService;
         private readonly IBlobContainer<AdvertisementContainer> _blobContainer;
-
         public List<SelectListItem> advertisersList { get; set; }
+
         public CreateModalModel(IAdvertisementAppService advertisementAppService, IAdvertiserAppService advertiserAppService, IBlobContainerFactory blobContainerFactory, IBlobContainer<AdvertisementContainer> blobContainer)
         {
             _advertisementAppService = advertisementAppService;
             _advertiserAppService = advertiserAppService;
             _blobContainer = blobContainer;
         }
+
         public async Task<IActionResult> OnGetAsync()
         {
             Advertisement = new CreateAdvertisementDto();
             advertisersList = await GetAdvertisers();
             return Page();
         }
+
         private async Task<List<SelectListItem>> GetAdvertisers()
         {
             var advertisers = await _advertiserAppService.GetAllActiveAsync();
@@ -47,17 +48,18 @@ namespace CarShareAd.Web.Pages.Advertisements
 
             return selectList;
         }
-       
+
         private async Task SaveFileAsync(Guid id, byte[] bytes, string voucherOrAdvertisimenet, string fileName)
         {
             var blobName = string.Concat(id, voucherOrAdvertisimenet, Path.GetExtension(fileName)).ToString();
             await _blobContainer.SaveAsync(blobName, bytes);
         }
+
         public async Task<IActionResult> OnPostAsync()
         {
             Advertisement.FileName = Advertisement.AdvertisementFile.FileName;
             bool isVoucherEnabled = false;
-            if (Advertisement.EnableVoucher && Advertisement.VoucherFile != null 
+            if (Advertisement.EnableVoucher && Advertisement.VoucherFile != null
                 && Advertisement.VoucherFile.Length > 0)
             {
                 Advertisement.VoucherFileName = Advertisement.VoucherFile.FileName;

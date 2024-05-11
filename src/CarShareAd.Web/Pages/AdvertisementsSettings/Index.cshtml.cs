@@ -13,10 +13,8 @@ namespace CarShareAd.Web.Pages.AdvertisementsSettings
         [HiddenInput]
         [BindProperty(SupportsGet = true)]
         public Guid Id { get; set; }
-
-        [BindProperty]
+        [BindProperty(SupportsGet = true)]
         public CreateUpdateAdvertisementSettingDto AdvertisementSetting { get; set; }
-
         private readonly IRepository<AdvertisementSetting> _advertisementSettingRepository;
         private readonly IAdvertisementSettingAppService _advertisementSettingAppService;
 
@@ -26,6 +24,7 @@ namespace CarShareAd.Web.Pages.AdvertisementsSettings
             _advertisementSettingRepository = advertisementSettingRepository;
             _advertisementSettingAppService = advertisementSettingAppService;
         }
+
         public async Task OnGetAsync()
         {
             var advertisementSetting = await _advertisementSettingRepository.FirstOrDefaultAsync();

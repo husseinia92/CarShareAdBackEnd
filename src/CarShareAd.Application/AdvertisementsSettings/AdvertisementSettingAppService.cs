@@ -50,6 +50,8 @@ namespace CarShareAd.AdvertisementsSettings
                 advertisementSetting.FirstThresholdBatteryChargePercentageValue = input.FirstThresholdBatteryChargePercentageValue;
                 advertisementSetting.SecondThresholdBatteryChargePercentageValue = input.SecondThresholdBatteryChargePercentageValue;
                 advertisementSetting.ThirdThresholdBatteryChargePercentageValue = input.ThirdThresholdBatteryChargePercentageValue;
+                advertisementSetting.LeadUrl = input.LeadUrl;
+                advertisementSetting.VoucherUrl = input.VoucherUrl;
 
                 await Repository.UpdateAsync(advertisementSetting, autoSave: true);
             }
@@ -74,7 +76,9 @@ namespace CarShareAd.AdvertisementsSettings
                 DefaultDurationUpdateSyncInSeconds = input.DefaultDurationUpdateSyncInSeconds,
                 FirstThresholdBatteryChargePercentageValue = input.FirstThresholdBatteryChargePercentageValue,
                 SecondThresholdBatteryChargePercentageValue = input.SecondThresholdBatteryChargePercentageValue,
-                ThirdThresholdBatteryChargePercentageValue = input.ThirdThresholdBatteryChargePercentageValue
+                ThirdThresholdBatteryChargePercentageValue = input.ThirdThresholdBatteryChargePercentageValue,
+                LeadUrl = input.LeadUrl,
+                VoucherUrl = input.VoucherUrl
             };
 
             await Repository.InsertAsync(advertisementSetting, autoSave: true);

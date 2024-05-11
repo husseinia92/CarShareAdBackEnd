@@ -15,7 +15,6 @@
             enableVideoVolumeWrapper.style.display = 'block';
             document.getElementById("Advertisement_VideoVolumePerAdvertisement").value = ""
             document.getElementById("Advertisement_VideoVolumePerAdvertisement").required = true;
-
         } else {
             enableVideoVolumeWrapper.style.display = 'none';
             document.getElementById("Advertisement_VideoVolumePerAdvertisement").value = 0;
@@ -32,18 +31,6 @@
         document.getElementById("Advertisement_EnableLeadFormEmail").required = enableLeadFormCheckbox.checked;
     }
 
-    function validateDates() {
-        var startDate = new Date(document.getElementById("Advertisement_StartDate").value);
-        var endDate = new Date(document.getElementById("Advertisement_EndDate").value);
-
-        if (endDate <= startDate) {
-            alert("@L["EndDateStartDateValidation"].Value")
-            return false;
-        } else {
-            return true;
-        }
-    }
-
     function toggleEnableVoucherVisibility() {
         if (enableVoucherCheckbox.checked) {
             enableVoucherFileWrapper.style.display = 'block';
@@ -53,12 +40,6 @@
 
         document.getElementById("Advertisement_VoucherFile").required = enableLeadFormCheckbox.checked;
     }
-
-    document.querySelector('form').addEventListener('submit', function (event) {
-        if (!validateDates()) {
-            event.preventDefault();
-        }
-    });
 </script>
 
 <form asp-page="/Advertisements/CreateModal" enctype="multipart/form-data">

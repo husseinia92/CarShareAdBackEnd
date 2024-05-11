@@ -10,4 +10,7 @@ public static class CarShareAdDomainErrorCodes
     public const string EndDateMustBeGreaterThanStartDate = "CarShareAd:00006";
     public const string LeadDoesNotBelongsToAdvertiser = "CarShareAd:00007";
     public const string AdvertiserHasActiveAdvertisement = "CarShareAd:00008";
+    public const string InvalidAdvertisementVideoMimeType = "CarShareAd:00009";
+    public const string InvalidAdvertisementImageMimeType = "CarShareAd:00010";
+    public const string AdvertisementEndDateMustBeGreaterThanStartDate = "CarShareAd:00011";
 }

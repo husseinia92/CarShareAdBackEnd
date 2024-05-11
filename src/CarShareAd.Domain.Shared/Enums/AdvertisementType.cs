@@ -4,7 +4,7 @@ using System.Text;
 
 namespace CarShareAd.Enums
 {
-    public enum AdvertismentType
+    public enum AdvertisementType
     {
         Image = 1,
         Video = 2
