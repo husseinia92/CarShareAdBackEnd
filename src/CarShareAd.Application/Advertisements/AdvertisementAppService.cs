@@ -71,10 +71,33 @@ namespace CarShareAd.Advertisements
 
             if (input.StartDate >= input.EndDate)
             {
-                throw new AdvertisementEndDateMustBeGreaterThanStartDateException();
+                throw new AdvertisementEndDateMustBeGreaterThanStartDateException(input.EndDate,
+                    input.StartDate);
             }
 
+            DateTime currentDate = DateTime.Now;
+            if (currentDate >= input.StartDate)
+                if (currentDate >= input.EndDate)
+                    throw new InvalidAdvertisementDatesException(input.EndDate, currentDate);
+
             return base.CreateAsync(input);
+        }
+
+        [Authorize(CarShareAdPermissions.Advertisements.Edit)]
+        public override Task<AdvertisementDto> UpdateAsync(Guid id, UpdateAdvertisementDto input)
+        {
+            if (input.StartDate >= input.EndDate)
+            {
+                throw new AdvertisementEndDateMustBeGreaterThanStartDateException(input.EndDate,
+                    input.StartDate);
+            }
+
+            DateTime currentDate = DateTime.Now;
+            if (currentDate >= input.StartDate)
+                if (currentDate >= input.EndDate)
+                    throw new InvalidAdvertisementDatesException(input.EndDate, currentDate);
+
+            return base.UpdateAsync(id, input);
         }
 
         [Authorize(CarShareAdPermissions.Advertisements.Default)]
@@ -201,7 +224,9 @@ namespace CarShareAd.Advertisements
                 return new AdvertisementVisibilityFeaturesDto()
                 {
                     IsLeadFormEnabled = advertisement.EnableLeadForm,
-                    IsVoucherEnabled = advertisement.EnableVoucher
+                    IsVoucherEnabled = advertisement.EnableVoucher,
+                    AdvertisementFileName = advertisement.FileName,
+                    VoucherFileName = advertisement.VoucherFileName
                 };
             }
             catch (Exception)

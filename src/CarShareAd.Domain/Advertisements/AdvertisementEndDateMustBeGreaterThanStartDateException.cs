@@ -9,8 +9,12 @@ namespace CarShareAd.Advertisements
 {
     public class AdvertisementEndDateMustBeGreaterThanStartDateException : BusinessException
     {
-        public AdvertisementEndDateMustBeGreaterThanStartDateException()
+        public AdvertisementEndDateMustBeGreaterThanStartDateException(DateTime endDate,
+            DateTime startDate)
         : base(CarShareAdDomainErrorCodes.AdvertisementEndDateMustBeGreaterThanStartDate)
-        { }
+        {
+            WithData("endDate", endDate);
+            WithData("startDate", startDate);
+        }
     }
 }

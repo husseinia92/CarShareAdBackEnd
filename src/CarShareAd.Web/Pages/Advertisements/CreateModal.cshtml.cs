@@ -19,13 +19,18 @@ namespace CarShareAd.Web.Pages.Advertisements
         private readonly IAdvertisementAppService _advertisementAppService;
         private readonly IAdvertiserAppService _advertiserAppService;
         private readonly IBlobContainer<AdvertisementContainer> _blobContainer;
+        private readonly IBlobContainer<ArchiveAdvertisementContainer> _archiveBlobContainer;
         public List<SelectListItem> advertisersList { get; set; }
 
-        public CreateModalModel(IAdvertisementAppService advertisementAppService, IAdvertiserAppService advertiserAppService, IBlobContainerFactory blobContainerFactory, IBlobContainer<AdvertisementContainer> blobContainer)
+        public CreateModalModel(IAdvertisementAppService advertisementAppService,
+            IAdvertiserAppService advertiserAppService,
+            IBlobContainer<AdvertisementContainer> blobContainer,
+            IBlobContainer<ArchiveAdvertisementContainer> archiveBlobContainer)
         {
             _advertisementAppService = advertisementAppService;
             _advertiserAppService = advertiserAppService;
             _blobContainer = blobContainer;
+            _archiveBlobContainer = archiveBlobContainer;
         }
 
         public async Task<IActionResult> OnGetAsync()
@@ -49,14 +54,9 @@ namespace CarShareAd.Web.Pages.Advertisements
             return selectList;
         }
 
-        private async Task SaveFileAsync(Guid id, byte[] bytes, string voucherOrAdvertisimenet, string fileName)
-        {
-            var blobName = string.Concat(id, voucherOrAdvertisimenet, Path.GetExtension(fileName)).ToString();
-            await _blobContainer.SaveAsync(blobName, bytes);
-        }
-
         public async Task<IActionResult> OnPostAsync()
         {
+            AdvertisementFileUtility advertisementFileUtility = new(_blobContainer, _archiveBlobContainer);
             Advertisement.FileName = Advertisement.AdvertisementFile.FileName;
             bool isVoucherEnabled = false;
             if (Advertisement.EnableVoucher && Advertisement.VoucherFile != null
@@ -69,13 +69,15 @@ namespace CarShareAd.Web.Pages.Advertisements
             using var stream = new MemoryStream();
             Advertisement.AdvertisementFile.CopyTo(stream);
             var bytes = stream.ToArray();
-            await SaveFileAsync(advertisement.Id, bytes, "_advertisement", Advertisement.AdvertisementFile.FileName);
+            await advertisementFileUtility.SaveFileAsync(advertisement.Id, bytes,
+                "_advertisement", Advertisement.AdvertisementFile.FileName);
             if (isVoucherEnabled)
             {
                 using var voucherStream = new MemoryStream();
                 Advertisement.VoucherFile!.CopyTo(voucherStream);
                 var voucherBytes = voucherStream.ToArray();
-                await SaveFileAsync(advertisement.Id, voucherBytes, "_voucher", Advertisement.VoucherFile.FileName);
+                await advertisementFileUtility.SaveFileAsync(advertisement.Id,
+                    voucherBytes, "_voucher", Advertisement.VoucherFile.FileName);
             }
 
             return NoContent();

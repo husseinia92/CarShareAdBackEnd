@@ -10,6 +10,13 @@ namespace CarShareAd.Advertisements
     public class UpdateAdvertisementDto
     {
         [Required]
+        public AdvertisementType AdvertismentType { get; set; }
+        [Required]
+        public string Name { get; set; }
+        [Required]
+        [DataType(DataType.DateTime)]
+        public DateTime StartDate { get; set; }
+        [Required]
         [DataType(DataType.DateTime)]
         public DateTime EndDate { get; set; }
 
@@ -21,6 +28,7 @@ namespace CarShareAd.Advertisements
         [Required]
         public bool EnableVoucher { get; set; } = false;
         public string? VoucherFileName { get; set; }
-        public int VideoVolumePerAdvertisement { get; set; }
+        public IFormFile? VoucherFile { get; set; }
+        public int? VideoVolumePerAdvertisement { get; set; }
     }
 }

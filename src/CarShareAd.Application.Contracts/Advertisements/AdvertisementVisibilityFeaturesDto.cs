@@ -8,5 +8,7 @@ namespace CarShareAd.Advertisements
     {
         public bool IsLeadFormEnabled { get; set; }
         public bool IsVoucherEnabled { get; set; }
+        public string AdvertisementFileName { get; set; }
+        public string VoucherFileName { get; set; }
     }
 }

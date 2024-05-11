@@ -208,13 +208,14 @@
     "ShowVehicleInformation": "View vehicle information",
     "CarShareAd:00009": "The uploaded advertisement file should be a video",
     "CarShareAd:00010": "The uploaded advertisement file should be an image",
-    "CarShareAd:00011": "Advertisement end date must be greater than the start date",
+    "CarShareAd:00011": "Advertisement end date '{endDate}' must be greater than the start date '{startDate}'",
     "AdvertisementStatus": "Advertisement status",
     "Enum:AdvertisementStatus.0": "Unknown",
     "Enum:AdvertisementStatus.1": "Not started",
     "Enum:AdvertisementStatus.2": "Active",
     "Enum:AdvertisementStatus.3": "Expired",
     "VoucherUrl": "Voucher Url",
-    "LeadUrl": "Lead Form Url"
+    "LeadUrl": "Lead Form Url",
+    "CarShareAd:00012": "Advertisement end date '{endDate}' must be greater than the current date '{currentDate}'"
   }
 }

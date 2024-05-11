@@ -11,84 +11,56 @@
 }
 
 <script>
-
     function toggleEnableLeadFormEmailVisibility() {
+        const enableLeadFormCheckbox = document.getElementById("enableLeadFormCheckbox");
+        const enableLeadFormEmailWrapper = document.getElementById("enableLeadFormEmailWrapper");
+
         if (enableLeadFormCheckbox.checked) {
             enableLeadFormEmailWrapper.style.display = 'block';
+            document.getElementById("Advertisement_EnableLeadFormEmail").required = true; 
         } else {
             enableLeadFormEmailWrapper.style.display = 'none';
-            document.getElementById("Advertisement_EnableLeadFormEmail").value = "";
+            document.getElementById("Advertisement_EnableLeadFormEmail").required = false; 
         }
-        document.getElementById("Advertisement_EnableLeadFormEmail").required = enableLeadFormCheckbox.checked;
     }
 
-    function validateDates() {
-        var startDate = new Date(document.getElementById("Advertisement_StartDate").value);
-        var endDate = new Date(document.getElementById("Advertisement_EndDate").value);
+    function toggleEnableVoucherVisibility() {
+        const enableVoucherCheckbox = document.getElementById("enableVoucherCheckbox");
+        const enableVoucherFileWrapper = document.getElementById("enableVoucherFileWrapper");
 
-        if (endDate <= startDate) {
-            alert("@L["EndDateStartDateValidation"].Value")
-            return false;
+        if (enableVoucherCheckbox.checked) {
+            enableVoucherFileWrapper.style.display = 'block';
+            document.getElementById("Advertisement_VoucherFile").required = true; 
         } else {
-            return true;
+            enableVoucherFileWrapper.style.display = 'none';
+            document.getElementById("Advertisement_VoucherFile").required = false; 
         }
     }
-
-    document.querySelector('form').addEventListener('submit', function (event) {
-        toggleEnableLeadFormEmailVisibility();
-        if (!validateDates()) {
-            event.preventDefault();
-        }
-    });
 </script>
 
 <form asp-page="/Advertisements/EditModal" enctype="multipart/form-data">
     <abp-modal>
         <abp-modal-header title="@L["UpdateAdvertisement"].Value"></abp-modal-header>
         <abp-modal-body>
-            @* <abp-input asp-for="Advertisement.AdvertiserId" type="hidden" value="@Model.Advertisement.AdvertiserId" /> *@
             <abp-input asp-for="Id" type="hidden" value="@Model.Id" />
-            <abp-input asp-for="Advertisement.EnableVoucher" type="hidden" value="@Model.Advertisement.EnableVoucher" />
-            @* <abp-input asp-for="Advertisement.FileName" type="hidden" value="@Model.Advertisement.FileName" />
-            <abp-input asp-for="Advertisement.AdvertismentType" label="@L["AdvertisementType"].Value" readonly="true" />
-            *@
-            @* <abp-input asp-for="Advertisement.Name" label="@L["AdvertismentName"].Value" readonly="true" /> *@
-            @*  @if (Model.Advertisement.StartDate > DateTime.Today)
-            {
-            <abp-input asp-for="@Model.Advertisement.StartDate" label="@L["StartDate"].Value" readonly="true" />
-            }
-            else
-            {
+            <abp-input asp-for="Advertisement.AdvertismentType" type="hidden" value="@Model.Advertisement.AdvertismentType" label="@L["AdvertisementType"].Value" />
+            <abp-input asp-for="Advertisement.Name" label="@L["AdvertismentName"].Value" />
             <abp-date-picker time-picker=true asp-for="@Model.Advertisement.StartDate" label="@L["StartDate"].Value" />
-            } *@
-
             <abp-date-picker time-picker=true asp-for="@Model.Advertisement.EndDate" label="@L["EndDate"].Value" />
-
-            @*             <abp-input type="number" min="0" asp-for="@Model.Advertisement.Duration" label="@L["Duration"].Value" />
-            *@
+            @if (Model.Advertisement.AdvertismentType == AdvertisementType.Video)
+            {
+                <div id="enableVideoVolumeWrapper">
+                    <abp-input type="number" min="0" max="10" asp-for="Advertisement.VideoVolumePerAdvertisement" label="@L["VideoVolumePerAdvertisement"].Value" required />
+                </div>
+            }
             <abp-input asp-for="Advertisement.EnableLeadForm" id="enableLeadFormCheckbox" onchange="toggleEnableLeadFormEmailVisibility()" label="@L["EnableLeadForm"].Value" />
-            @if (string.IsNullOrEmpty(Model.Advertisement.EnableLeadFormEmail))
-            {
-                <div id="enableLeadFormEmailWrapper" style="display:none;">
-                    <abp-input asp-for="Advertisement.EnableLeadFormEmail" label="@L["LeadFormEmail"].Value" />
-                </div>
-            }
-            else
-            {
-                <div id="enableLeadFormEmailWrapper" style="display:block;">
-                    <abp-input asp-for="Advertisement.EnableLeadFormEmail" label="@L["LeadFormEmail"].Value" />
-                </div>
-            }
-
-            @* @if (Model.Advertisement.AdveadrtismentType == AdvertisementType.Video)
-            {
-            <div id="enableVideoVolumeWrapper">
-            <abp-input type="number" min="0" max="10" asp-for="Advertisement.VideoVolumePerAdvertisement" label="@L["VideoVolumePerAdvertisement"].Value" />
+            <div id="enableLeadFormEmailWrapper" style="display: none;">
+                <abp-input asp-for="Advertisement.EnableLeadFormEmail" label="@L["LeadFormEmail"].Value" required />
             </div>
-            } *@
-
-            @*             <abp-input asp-for="Advertisement.Price" label="@L["Price"].Value" readonly="true" />
-            *@
+            <abp-input asp-for="Advertisement.EnableVoucher" id="enableVoucherCheckbox" onchange="toggleEnableVoucherVisibility()" label="@L["EnableVoucher"].Value" />
+            <div id="enableVoucherFileWrapper" style="display: none;">
+                <abp-input asp-for="Advertisement.VoucherFile" label="@L["VoucherFile"].Value" required />
+            </div>
         </abp-modal-body>
         <abp-modal-footer buttons="@(AbpModalButtons.Cancel|AbpModalButtons.Save)"></abp-modal-footer>
     </abp-modal>

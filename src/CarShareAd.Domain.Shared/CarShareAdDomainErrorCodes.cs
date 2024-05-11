@@ -13,4 +13,5 @@ public static class CarShareAdDomainErrorCodes
     public const string InvalidAdvertisementVideoMimeType = "CarShareAd:00009";
     public const string InvalidAdvertisementImageMimeType = "CarShareAd:00010";
     public const string AdvertisementEndDateMustBeGreaterThanStartDate = "CarShareAd:00011";
+    public const string InvalidAdvertisementDates = "CarShareAd:00012";
 }

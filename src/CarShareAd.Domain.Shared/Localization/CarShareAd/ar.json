@@ -208,13 +208,14 @@
     "ShowVehicleInformation": "عرض معلومات السيارة",
     "CarShareAd:00009": "يجب أن يكون ملف الإعلان الذي تم تحميله فيديو",
     "CarShareAd:00010": "يجب أن يكون ملف الإعلان الذي تم تحميله صورة",
-    "CarShareAd:00011": "يجب أن يكون تاريخ انتهاء الإعلان أكبر من تاريخ البدء",
+    "CarShareAd:00011": "يجب أن يكون تاريخ انتهاء الإعلان '{endDate}' أكبر من تاريخ البدء '{startDate}'",
     "AdvertisementStatus": "حالة الإعلان",
     "Enum:AdvertisementStatus.0": "مجهول",
     "Enum:AdvertisementStatus.1": "لم يبدأ",
     "Enum:AdvertisementStatus.2": "فعّال",
     "Enum:AdvertisementStatus.3": "منتهي",
     "VoucherUrl": "رابط الكبون",
-    "LeadUrl": "رابط المهتمين بالاعلان"
+    "LeadUrl": "رابط المهتمين بالاعلان",
+    "CarShareAd:00012": "يجب أن يكون تاريخ انتهاء الإعلان '{endDate}' أكبر من التاريخ الحالي '{currentDate}'"
   }
 }

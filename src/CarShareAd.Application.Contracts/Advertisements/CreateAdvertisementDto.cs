@@ -16,7 +16,7 @@ namespace CarShareAd.Advertisements
         public string Name { get; set; }
 
         [Required]
-        [Range(1, int.MaxValue)]
+        [Range(1, 60)]
         public int Duration { get; set; }
 
         [Required]
@@ -28,7 +28,7 @@ namespace CarShareAd.Advertisements
         public DateTime EndDate { get; set; }
 
         [Required]
-        [Range(1, double.MaxValue)]
+        [Range(1, 5000)]
         public decimal Price { get; set; }
 
         [Required]
