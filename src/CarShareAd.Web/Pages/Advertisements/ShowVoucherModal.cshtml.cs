@@ -17,24 +17,25 @@ namespace CarShareAd.Web.Pages.Advertisements
         public string ErrorMsg { get; set; }
         public async Task OnGetAsync()
         {
-            var voucherFile = await _advertisementAppService.DownloadResource(Id, "_voucher");
-            if (voucherFile != null && voucherFile.Success)
+            var visibility = await _advertisementAppService.CheckAdvertisementVisibilityFeatures(Id);
+            if (visibility.IsVoucherEnabled)
             {
-                using var memoryStream = new MemoryStream();
-                voucherFile.File.CopyTo(memoryStream);
-                VoucherFileUrl = "data:image/jpeg;base64," + Convert.ToBase64String(memoryStream.ToArray());
-            }
-            else
-            {
-                var visibility = await _advertisementAppService.CheckAdvertisementVisibilityFeatures(Id);
-                if (visibility != null && visibility.IsVoucherEnabled)
+                var voucherFile = await _advertisementAppService.DownloadResource(Id, "_voucher");
+                if (voucherFile != null && voucherFile.Success)
                 {
-                    ErrorMsg = "FailedToDownloadVoucher";
+                    using var memoryStream = new MemoryStream();
+                    voucherFile.File.CopyTo(memoryStream);
+                    VoucherFileUrl = "data:image/jpeg;base64," + Convert.ToBase64String(memoryStream.ToArray());
                 }
                 else
                 {
-                    ErrorMsg = "VoucherFeatureIsDisabled";
+                    ErrorMsg = "FailedToDownloadVoucher";
                 }
+            }
+            else
+            {
+
+                ErrorMsg = "VoucherFeatureIsDisabled";
             }
         }
     }

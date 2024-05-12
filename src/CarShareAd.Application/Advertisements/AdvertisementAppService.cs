@@ -66,15 +66,23 @@ namespace CarShareAd.Advertisements
         }
 
         [Authorize(CarShareAdPermissions.Advertisements.Edit)]
-        public override Task<AdvertisementDto> UpdateAsync(Guid id, UpdateAdvertisementDto input)
+        public override async Task<AdvertisementDto> UpdateAsync(Guid id, UpdateAdvertisementDto input)
         {
             ValidateAdvertisementDates(input.StartDate, input.EndDate);
             if (input.EnableVoucher)
             {
                 ValidateVoucherFile(input.VoucherFile);
             }
-
-            return base.UpdateAsync(id, input);
+            // Maintain last VoucherFileName
+            if (input.EnableVoucher == false)
+            {
+                if (string.IsNullOrWhiteSpace(input.VoucherFileName))
+                {
+                    var currentAdvertisement = await Repository.GetAsync(id);
+                    input.VoucherFileName = currentAdvertisement.VoucherFileName;
+                }
+            }
+            return await base.UpdateAsync(id, input);
         }
 
         [Authorize(CarShareAdPermissions.Advertisements.Default)]

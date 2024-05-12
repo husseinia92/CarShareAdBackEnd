@@ -43,9 +43,12 @@ namespace CarShareAd.Web.Pages.Advertisements
                 Advertisement.VoucherFileName = Advertisement.VoucherFile.FileName;
                 isVoucherEnabled = true;
             }
-            var updatedAdvertisement = await _advertisementAppService.UpdateAsync(Id, Advertisement);
+
             if (isVoucherEnabled)
             {
+                bool archived = false;
+                bool deleted = false;
+                string restoreIdentifier = "";
                 using var voucherStream = new MemoryStream();
                 Advertisement.VoucherFile!.CopyTo(voucherStream);
                 var voucherBytes = voucherStream.ToArray();
@@ -53,21 +56,37 @@ namespace CarShareAd.Web.Pages.Advertisements
                 var visibility = await _advertisementAppService.CheckAdvertisementVisibilityFeatures(Id);
                 if (visibility.IsVoucherEnabled)
                 {
-                    try
-                    {
-                        await advertisementFileUtility.ArchiveFileAsync(updatedAdvertisement.Id,
-                            voucherBytes, "_voucher", visibility.VoucherFileName);
-                    }
-                    catch (Exception ex)
-                    {
-
-                        throw;
-                    }
+                    restoreIdentifier = await advertisementFileUtility.ArchiveFileAsync(Id,
+                        "_voucher", visibility.VoucherFileName);
+                    archived = true;
                 }
 
-                await advertisementFileUtility.SaveFileAsync(updatedAdvertisement.Id,
-                    voucherBytes, "_voucher", Advertisement.VoucherFile.FileName);
+                if (archived) 
+                {
+                    await advertisementFileUtility.DeleteFileAsync(Id, "_voucher",
+                        visibility.VoucherFileName);
+                    deleted = true;
+                }
+
+                try
+                {
+                    await advertisementFileUtility.SaveFileAsync(Id, voucherBytes,
+                        "_voucher", Advertisement.VoucherFile.FileName);
+                }
+                catch (Exception)
+                {
+                    if (deleted) 
+                    {
+                        await advertisementFileUtility
+                            .RestoreFileAsync(Id, "_voucher", visibility.VoucherFileName,
+                            restoreIdentifier);
+                    }
+                    throw;
+                }    
             }
+
+            await _advertisementAppService.UpdateAsync(Id, Advertisement);
+
             return NoContent();
         }
     }

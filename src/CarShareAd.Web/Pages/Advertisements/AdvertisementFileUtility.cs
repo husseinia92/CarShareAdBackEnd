@@ -24,16 +24,38 @@ namespace CarShareAd.Web.Pages.Advertisements
             await _blobContainer.SaveAsync(blobName, bytes);
         }
 
-        public async Task ArchiveFileAsync(Guid id, byte[] bytes,
-            string voucherOrAdvertisement, string fileName)
+        public async Task<string> ArchiveFileAsync(Guid id, string voucherOrAdvertisement, string fileName)
         {
             var blobName = string.Concat(id, voucherOrAdvertisement, Path.GetExtension(fileName)).ToString();
             var exists = await _blobContainer.ExistsAsync(blobName);
             if (exists)
             {
-                string newBlobName = $"{DateTime.Now:yyyy-MM-dd-HH-mm-ss}_{blobName}";
+                var bytes = await _blobContainer.GetAllBytesAsync(blobName);
+                string restoreIdentifier = $"{DateTime.Now:yyyy-MM-dd-HH-mm-ss}";
+                string newBlobName = $"{restoreIdentifier}_{blobName}";
                 await _archiveBlobContainer.SaveAsync(newBlobName, bytes);
-                await _blobContainer.DeleteAsync(blobName);
+                return restoreIdentifier;
+            }
+
+            return "";
+        }
+
+        public async Task DeleteFileAsync(Guid id, string voucherOrAdvertisement, string fileName)
+        {
+            var blobName = string.Concat(id, voucherOrAdvertisement, Path.GetExtension(fileName)).ToString();
+            await _blobContainer.DeleteAsync(blobName);
+        }
+
+        public async Task RestoreFileAsync(Guid id, string voucherOrAdvertisement,
+            string fileName, string restoreIdentifier)
+        {
+            var originalBlobName = string.Concat(id, voucherOrAdvertisement, Path.GetExtension(fileName)).ToString();
+            var restoreBlobName = $"{restoreIdentifier}_{originalBlobName}";
+            var exists = await _archiveBlobContainer.ExistsAsync(restoreBlobName);
+            if (exists)
+            {
+                var bytes = await _archiveBlobContainer.GetAllBytesAsync(restoreBlobName);
+                await _blobContainer.SaveAsync(originalBlobName, bytes);
             }
         }
     }
