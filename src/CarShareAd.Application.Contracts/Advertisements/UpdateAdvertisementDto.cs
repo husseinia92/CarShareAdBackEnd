@@ -19,16 +19,15 @@ namespace CarShareAd.Advertisements
         [Required]
         [DataType(DataType.DateTime)]
         public DateTime EndDate { get; set; }
-
         [Required]
         public bool EnableLeadForm { get; set; } = false;
-
+        [DataType(DataType.EmailAddress)]
         public string? EnableLeadFormEmail { get; set; }
-
         [Required]
         public bool EnableVoucher { get; set; } = false;
         public string? VoucherFileName { get; set; }
         public IFormFile? VoucherFile { get; set; }
+        [Range(0, 10)]
         public int? VideoVolumePerAdvertisement { get; set; }
     }
 }

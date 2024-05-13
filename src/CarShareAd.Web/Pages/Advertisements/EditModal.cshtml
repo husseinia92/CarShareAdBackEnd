@@ -14,13 +14,14 @@
     function toggleEnableLeadFormEmailVisibility() {
         const enableLeadFormCheckbox = document.getElementById("enableLeadFormCheckbox");
         const enableLeadFormEmailWrapper = document.getElementById("enableLeadFormEmailWrapper");
+        const enableLeadFormEmailInput = document.getElementById("Advertisement_EnableLeadFormEmail");
 
         if (enableLeadFormCheckbox.checked) {
             enableLeadFormEmailWrapper.style.display = 'block';
-            document.getElementById("Advertisement_EnableLeadFormEmail").required = true; 
+            enableLeadFormEmailInput.required = true;
         } else {
             enableLeadFormEmailWrapper.style.display = 'none';
-            document.getElementById("Advertisement_EnableLeadFormEmail").required = false; 
+            enableLeadFormEmailInput.required = false;
         }
     }
 
@@ -50,16 +51,16 @@
             @if (Model.Advertisement.AdvertismentType == AdvertisementType.Video)
             {
                 <div id="enableVideoVolumeWrapper">
-                    <abp-input type="number" min="0" max="10" asp-for="Advertisement.VideoVolumePerAdvertisement" label="@L["VideoVolumePerAdvertisement"].Value" required />
+                    <abp-input asp-for="Advertisement.VideoVolumePerAdvertisement" label="@L["VideoVolumePerAdvertisement"].Value" required />
                 </div>
             }
             <abp-input asp-for="Advertisement.EnableLeadForm" id="enableLeadFormCheckbox" onchange="toggleEnableLeadFormEmailVisibility()" label="@L["EnableLeadForm"].Value" />
             <div id="enableLeadFormEmailWrapper" style="display: none;">
-                <abp-input asp-for="Advertisement.EnableLeadFormEmail" label="@L["LeadFormEmail"].Value" required />
+                <abp-input asp-for="Advertisement.EnableLeadFormEmail" label="@L["LeadFormEmail"].Value" />
             </div>
             <abp-input asp-for="Advertisement.EnableVoucher" id="enableVoucherCheckbox" onchange="toggleEnableVoucherVisibility()" label="@L["EnableVoucher"].Value" />
             <div id="enableVoucherFileWrapper" style="display: none;">
-                <abp-input asp-for="Advertisement.VoucherFile" label="@L["VoucherFile"].Value" required accept="image/*" />
+                <abp-input asp-for="Advertisement.VoucherFile" label="@L["VoucherFile"].Value" accept="image/*" />
             </div>
         </abp-modal-body>
         <abp-modal-footer buttons="@(AbpModalButtons.Cancel|AbpModalButtons.Save)"></abp-modal-footer>

@@ -69,6 +69,10 @@ namespace CarShareAd.Advertisements
             {
                 ValidateVoucherFile(input.VoucherFile);
             }
+            if (input.EnableLeadForm == false)
+            {
+                input.EnableLeadFormEmail = "";
+            }
 
             return base.CreateAsync(input);
         }
@@ -89,6 +93,10 @@ namespace CarShareAd.Advertisements
                     var currentAdvertisement = await Repository.GetAsync(id);
                     input.VoucherFileName = currentAdvertisement.VoucherFileName;
                 }
+            }
+            if (input.EnableLeadForm == false)
+            {
+                input.EnableLeadFormEmail = "";
             }
 
             var updatedAdvertisement = await base.UpdateAsync(id, input);

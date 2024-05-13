@@ -52,7 +52,7 @@ namespace CarShareAd.Web.Pages.Advertisements
                 ArchiveFileDto archiveFileDto = await _advertisementFileService.ArchiveFileAsync(Id,
                          fileType, visibility.VoucherFileName);
 
-                if (archiveFileDto.Success) 
+                if (archiveFileDto.Success || !visibility.IsVoucherEnabled) 
                 {
                     FileBaseResponseDto deleteFileBaseResponseDto =
                         await _advertisementFileService.DeleteFileAsync(Id, fileType,
