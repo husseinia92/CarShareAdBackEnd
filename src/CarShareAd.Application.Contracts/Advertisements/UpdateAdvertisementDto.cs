@@ -27,7 +27,8 @@ namespace CarShareAd.Advertisements
         public bool EnableVoucher { get; set; } = false;
         public string? VoucherFileName { get; set; }
         public IFormFile? VoucherFile { get; set; }
+        [Required]
         [Range(0, 10)]
-        public int? VideoVolumePerAdvertisement { get; set; }
+        public decimal VideoVolumePerAdvertisement { get; set; }
     }
 }

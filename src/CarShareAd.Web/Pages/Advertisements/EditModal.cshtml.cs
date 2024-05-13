@@ -67,8 +67,12 @@ namespace CarShareAd.Web.Pages.Advertisements
                         }
                         catch (Exception)
                         {
-                            await _advertisementFileService.RestoreFileAsync(Id, fileType,
+                            if (archiveFileDto.Success)
+                            {
+                                await _advertisementFileService.RestoreFileAsync(Id, fileType,
                                     visibility.VoucherFileName, archiveFileDto.RestoreIdentifier);
+                            }
+                            
                             throw;
                         }
                     }
