@@ -1,4 +1,5 @@
-﻿using CarShareAd.EmailSending;
+﻿using CarShareAd.Advertisements;
+using CarShareAd.EmailSending;
 using CarShareAd.Firebase;
 using CarShareAd.Utilities;
 using Microsoft.Extensions.DependencyInjection;
@@ -52,8 +53,9 @@ public class CarShareAdApplicationModule : AbpModule
         Configure<GoogleCaptchaConfig>(context.Services.GetConfiguration().GetSection("GoogleReCaptcha"));
         context.Services.AddScoped<IEmailSender, EmailSender>();
         context.Services.AddScoped<IGoogleCaptchaService, GoogleCaptchaService>();
-//#if DEBUG
-//        context.Services.Replace(ServiceDescriptor.Singleton<IEmailSender, NullEmailSender>());
-//#endif
+        context.Services.AddScoped<IAdvertisementFileService, AdvertisementFileService>();
+        //#if DEBUG
+        //        context.Services.Replace(ServiceDescriptor.Singleton<IEmailSender, NullEmailSender>());
+        //#endif
     }
 }

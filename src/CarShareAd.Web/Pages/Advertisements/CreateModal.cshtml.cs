@@ -18,19 +18,16 @@ namespace CarShareAd.Web.Pages.Advertisements
         public CreateAdvertisementDto Advertisement { get; set; }
         private readonly IAdvertisementAppService _advertisementAppService;
         private readonly IAdvertiserAppService _advertiserAppService;
-        private readonly IBlobContainer<AdvertisementContainer> _blobContainer;
-        private readonly IBlobContainer<ArchiveAdvertisementContainer> _archiveBlobContainer;
+        private readonly IAdvertisementFileService _advertisementFileService;
         public List<SelectListItem> advertisersList { get; set; }
 
         public CreateModalModel(IAdvertisementAppService advertisementAppService,
             IAdvertiserAppService advertiserAppService,
-            IBlobContainer<AdvertisementContainer> blobContainer,
-            IBlobContainer<ArchiveAdvertisementContainer> archiveBlobContainer)
+            IAdvertisementFileService advertisementFileService)
         {
             _advertisementAppService = advertisementAppService;
             _advertiserAppService = advertiserAppService;
-            _blobContainer = blobContainer;
-            _archiveBlobContainer = archiveBlobContainer;
+            _advertisementFileService = advertisementFileService;
         }
 
         public async Task<IActionResult> OnGetAsync()
@@ -56,7 +53,6 @@ namespace CarShareAd.Web.Pages.Advertisements
 
         public async Task<IActionResult> OnPostAsync()
         {
-            AdvertisementFileUtility advertisementFileUtility = new(_blobContainer, _archiveBlobContainer);
             Advertisement.FileName = Advertisement.AdvertisementFile.FileName;
             bool isVoucherEnabled = false;
             if (Advertisement.EnableVoucher && Advertisement.VoucherFile != null
@@ -69,14 +65,14 @@ namespace CarShareAd.Web.Pages.Advertisements
             using var stream = new MemoryStream();
             Advertisement.AdvertisementFile.CopyTo(stream);
             var bytes = stream.ToArray();
-            await advertisementFileUtility.SaveFileAsync(advertisement.Id, bytes,
+            await _advertisementFileService.SaveFileAsync(advertisement.Id, bytes,
                 "_advertisement", Advertisement.AdvertisementFile.FileName);
             if (isVoucherEnabled)
             {
                 using var voucherStream = new MemoryStream();
                 Advertisement.VoucherFile!.CopyTo(voucherStream);
                 var voucherBytes = voucherStream.ToArray();
-                await advertisementFileUtility.SaveFileAsync(advertisement.Id,
+                await _advertisementFileService.SaveFileAsync(advertisement.Id,
                     voucherBytes, "_voucher", Advertisement.VoucherFile.FileName);
             }
 

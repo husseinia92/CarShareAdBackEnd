@@ -10,8 +10,7 @@ namespace CarShareAd.Web.Pages.Advertisements
     public class EditModalModel : CarShareAdPageModel
     {
         private readonly IAdvertisementAppService _advertisementAppService;
-        private readonly IBlobContainer<AdvertisementContainer> _blobContainer;
-        private readonly IBlobContainer<ArchiveAdvertisementContainer> _archiveBlobContainer;
+        private readonly IAdvertisementFileService _advertisementFileService;
 
         [HiddenInput]
         [BindProperty(SupportsGet = true)]
@@ -19,12 +18,10 @@ namespace CarShareAd.Web.Pages.Advertisements
         [BindProperty(SupportsGet = true)]
         public UpdateAdvertisementDto Advertisement { get; set; }
         public EditModalModel(IAdvertisementAppService advertisementAppService,
-            IBlobContainer<AdvertisementContainer> blobContainer,
-            IBlobContainer<ArchiveAdvertisementContainer> archiveBlobContainer)
+            IAdvertisementFileService advertisementFileService)
         {
             _advertisementAppService = advertisementAppService;
-            _blobContainer = blobContainer;
-            _archiveBlobContainer = archiveBlobContainer;
+            _advertisementFileService = advertisementFileService;
         }
 
         public async Task OnGetAsync()
@@ -35,7 +32,6 @@ namespace CarShareAd.Web.Pages.Advertisements
 
         public async Task<IActionResult> OnPostAsync()
         {
-            AdvertisementFileUtility advertisementFileUtility = new(_blobContainer, _archiveBlobContainer);
             bool isVoucherEnabled = false;
             if (Advertisement.EnableVoucher && Advertisement.VoucherFile != null
                 && Advertisement.VoucherFile.Length > 0)
@@ -56,30 +52,29 @@ namespace CarShareAd.Web.Pages.Advertisements
                 var visibility = await _advertisementAppService.CheckAdvertisementVisibilityFeatures(Id);
                 if (visibility.IsVoucherEnabled)
                 {
-                    restoreIdentifier = await advertisementFileUtility.ArchiveFileAsync(Id,
+                    restoreIdentifier = await _advertisementFileService.ArchiveFileAsync(Id,
                         "_voucher", visibility.VoucherFileName);
                     archived = true;
                 }
 
                 if (archived) 
                 {
-                    await advertisementFileUtility.DeleteFileAsync(Id, "_voucher",
+                    await _advertisementFileService.DeleteFileAsync(Id, "_voucher",
                         visibility.VoucherFileName);
                     deleted = true;
                 }
 
                 try
                 {
-                    await advertisementFileUtility.SaveFileAsync(Id, voucherBytes,
+                    await _advertisementFileService.SaveFileAsync(Id, voucherBytes,
                         "_voucher", Advertisement.VoucherFile.FileName);
                 }
                 catch (Exception)
                 {
                     if (deleted) 
                     {
-                        await advertisementFileUtility
-                            .RestoreFileAsync(Id, "_voucher", visibility.VoucherFileName,
-                            restoreIdentifier);
+                        await _advertisementFileService.RestoreFileAsync(Id, "_voucher",
+                            visibility.VoucherFileName, restoreIdentifier);
                     }
                     throw;
                 }    

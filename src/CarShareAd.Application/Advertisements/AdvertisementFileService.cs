@@ -1,28 +1,18 @@
-﻿using System.IO;
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
 using System.Threading.Tasks;
-using System;
-using CarShareAd.Advertisements;
 using Volo.Abp.BlobStoring;
 
-namespace CarShareAd.Web.Pages.Advertisements
+namespace CarShareAd.Advertisements
 {
-    public class AdvertisementFileUtility
+    public class AdvertisementFileService(IBlobContainer<AdvertisementContainer> blobContainer,
+        IBlobContainer<ArchiveAdvertisementContainer> archiveBlobContainer) : IAdvertisementFileService
     {
-        private readonly IBlobContainer<AdvertisementContainer> _blobContainer;
-        private readonly IBlobContainer<ArchiveAdvertisementContainer> _archiveBlobContainer;
-        public AdvertisementFileUtility(IBlobContainer<AdvertisementContainer> blobContainer,
-            IBlobContainer<ArchiveAdvertisementContainer> archiveBlobContainer)
-        {
-            _blobContainer = blobContainer;
-            _archiveBlobContainer = archiveBlobContainer;
-        }
-
-        public async Task SaveFileAsync(Guid id, byte[] bytes,
-            string voucherOrAdvertisement, string fileName)
-        {
-            var blobName = string.Concat(id, voucherOrAdvertisement, Path.GetExtension(fileName)).ToString();
-            await _blobContainer.SaveAsync(blobName, bytes);
-        }
+        private readonly IBlobContainer<AdvertisementContainer> _blobContainer = blobContainer;
+        private readonly IBlobContainer<ArchiveAdvertisementContainer> _archiveBlobContainer = archiveBlobContainer;
 
         public async Task<string> ArchiveFileAsync(Guid id, string voucherOrAdvertisement, string fileName)
         {
@@ -57,6 +47,13 @@ namespace CarShareAd.Web.Pages.Advertisements
                 var bytes = await _archiveBlobContainer.GetAllBytesAsync(restoreBlobName);
                 await _blobContainer.SaveAsync(originalBlobName, bytes);
             }
+        }
+
+        public async Task SaveFileAsync(Guid id, byte[] bytes,
+           string voucherOrAdvertisement, string fileName)
+        {
+            var blobName = string.Concat(id, voucherOrAdvertisement, Path.GetExtension(fileName)).ToString();
+            await _blobContainer.SaveAsync(blobName, bytes);
         }
     }
 }
