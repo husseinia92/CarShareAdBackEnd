@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CarShareAd.AdvertisementsFiles;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -14,8 +15,10 @@ namespace CarShareAd.Advertisements
         private readonly IBlobContainer<AdvertisementContainer> _blobContainer = blobContainer;
         private readonly IBlobContainer<ArchiveAdvertisementContainer> _archiveBlobContainer = archiveBlobContainer;
 
-        public async Task<string> ArchiveFileAsync(Guid id, string voucherOrAdvertisement, string fileName)
+        public async Task<ArchiveFileDto> ArchiveFileAsync(Guid id, string voucherOrAdvertisement,
+            string fileName)
         {
+            ArchiveFileDto result = new();
             var blobName = string.Concat(id, voucherOrAdvertisement, Path.GetExtension(fileName)).ToString();
             var exists = await _blobContainer.ExistsAsync(blobName);
             if (exists)
@@ -24,16 +27,20 @@ namespace CarShareAd.Advertisements
                 string restoreIdentifier = $"{DateTime.Now:yyyy-MM-dd-HH-mm-ss}";
                 string newBlobName = $"{restoreIdentifier}_{blobName}";
                 await _archiveBlobContainer.SaveAsync(newBlobName, bytes);
-                return restoreIdentifier;
+                result.Success = true;
+                result.RestoreIdentifier = restoreIdentifier;
             }
 
-            return "";
+            return result;
         }
 
-        public async Task DeleteFileAsync(Guid id, string voucherOrAdvertisement, string fileName)
+        public async Task<FileBaseResponseDto> DeleteFileAsync(Guid id, string voucherOrAdvertisement, string fileName)
         {
+            FileBaseResponseDto result = new();
             var blobName = string.Concat(id, voucherOrAdvertisement, Path.GetExtension(fileName)).ToString();
             await _blobContainer.DeleteAsync(blobName);
+            result.Success = true;
+            return result;
         }
 
         public async Task RestoreFileAsync(Guid id, string voucherOrAdvertisement,

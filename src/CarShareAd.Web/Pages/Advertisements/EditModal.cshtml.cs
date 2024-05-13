@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using CarShareAd.Advertisements;
 using System.IO;
 using Volo.Abp.BlobStoring;
+using CarShareAd.AdvertisementsFiles;
 
 namespace CarShareAd.Web.Pages.Advertisements
 {
@@ -42,41 +43,35 @@ namespace CarShareAd.Web.Pages.Advertisements
 
             if (isVoucherEnabled)
             {
-                bool archived = false;
-                bool deleted = false;
-                string restoreIdentifier = "";
+                string fileType = "_voucher";
                 using var voucherStream = new MemoryStream();
                 Advertisement.VoucherFile!.CopyTo(voucherStream);
                 var voucherBytes = voucherStream.ToArray();
-
                 var visibility = await _advertisementAppService.CheckAdvertisementVisibilityFeatures(Id);
-                if (visibility.IsVoucherEnabled)
-                {
-                    restoreIdentifier = await _advertisementFileService.ArchiveFileAsync(Id,
-                        "_voucher", visibility.VoucherFileName);
-                    archived = true;
-                }
 
-                if (archived) 
+                ArchiveFileDto archiveFileDto = await _advertisementFileService.ArchiveFileAsync(Id,
+                         fileType, visibility.VoucherFileName);
+
+                if (archiveFileDto.Success) 
                 {
-                    await _advertisementFileService.DeleteFileAsync(Id, "_voucher",
+                    FileBaseResponseDto deleteFileBaseResponseDto =
+                        await _advertisementFileService.DeleteFileAsync(Id, fileType,
                         visibility.VoucherFileName);
-                    deleted = true;
-                }
 
-                try
-                {
-                    await _advertisementFileService.SaveFileAsync(Id, voucherBytes,
-                        "_voucher", Advertisement.VoucherFile.FileName);
-                }
-                catch (Exception)
-                {
-                    if (deleted) 
+                    if (deleteFileBaseResponseDto.Success)
                     {
-                        await _advertisementFileService.RestoreFileAsync(Id, "_voucher",
-                            visibility.VoucherFileName, restoreIdentifier);
+                        try
+                        {
+                            await _advertisementFileService.SaveFileAsync(Id, voucherBytes,
+                                fileType, Advertisement.VoucherFile.FileName);
+                        }
+                        catch (Exception)
+                        {
+                            await _advertisementFileService.RestoreFileAsync(Id, fileType,
+                                    visibility.VoucherFileName, archiveFileDto.RestoreIdentifier);
+                            throw;
+                        }
                     }
-                    throw;
                 }    
             }
 

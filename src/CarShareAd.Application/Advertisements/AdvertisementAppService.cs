@@ -16,6 +16,8 @@ using CarShareAd.Utilities;
 using System.Threading;
 using CarShareAd.Enums;
 using Microsoft.AspNetCore.Http;
+using CarShareAd.Firebase.Contracts;
+using Microsoft.Extensions.Configuration;
 
 namespace CarShareAd.Advertisements
 {
@@ -35,13 +37,17 @@ namespace CarShareAd.Advertisements
         private readonly IRepository<Advertisement, Guid> _advertisementRepository;
         private readonly IRepository<Advertiser, Guid> _advertiserRepository;
         private readonly IAdvertiserAppService _advertiserAppService;
+        private readonly IFirebaseCMService _firebaseCMService;
+        private readonly IConfiguration _configuration;
 
         public AdvertisementAppService(IRepository<Advertisement, Guid> advertisementRepository,
             IBlobContainer<AdvertisementContainer> blobAdvertisementContainer,
             IUnitOfWorkManager unitOfWorkManager,
             IBlobContainer<AdvertiserContainer> blobAdvertiserContainer,
             IRepository<Advertiser, Guid> advertiserRepository,
-            IAdvertiserAppService advertiserAppService)
+            IAdvertiserAppService advertiserAppService,
+            IFirebaseCMService firebaseCMService,
+            IConfiguration configuration)
             : base(advertisementRepository)
         {
             _blobAdvertisementContainer = blobAdvertisementContainer;
@@ -50,6 +56,8 @@ namespace CarShareAd.Advertisements
             _blobAdvertiserContainer = blobAdvertiserContainer;
             _advertiserRepository = advertiserRepository;
             _advertiserAppService = advertiserAppService;
+            _firebaseCMService = firebaseCMService;
+            _configuration = configuration;
         }
 
         [Authorize(CarShareAdPermissions.Advertisements.Create)]
@@ -82,7 +90,11 @@ namespace CarShareAd.Advertisements
                     input.VoucherFileName = currentAdvertisement.VoucherFileName;
                 }
             }
-            return await base.UpdateAsync(id, input);
+
+            var updatedAdvertisement = await base.UpdateAsync(id, input);
+            string topic = _configuration.GetSection("Firebase:Topic").Value!;
+            await _firebaseCMService.SendNotificationByTopic(topic, updatedAdvertisement);
+            return updatedAdvertisement;
         }
 
         [Authorize(CarShareAdPermissions.Advertisements.Default)]
@@ -133,6 +145,18 @@ namespace CarShareAd.Advertisements
             advertisementsDto.Items = await utility.OrderListAsync(advertisementsDto, input.Sorting);
 
             return advertisementsDto;
+        }
+
+        public override async Task DeleteAsync(Guid id)
+        {  
+            await base.DeleteAsync(id);
+            string topic = _configuration.GetSection("Firebase:Topic").Value!;
+            var deletedData = new
+            {
+                IsDeleted = true,
+                Id = id
+            };
+            await _firebaseCMService.SendNotificationByTopic(topic, deletedData);
         }
 
         [AllowAnonymous]
