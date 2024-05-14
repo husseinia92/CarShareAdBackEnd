@@ -45,7 +45,8 @@ namespace CarShareAd.Web.Pages.Advertisements
 
             foreach (var advertiser in advertisers)
             {
-                selectList.Add(new SelectListItem(advertiser.Name, advertiser.Id.ToString()));
+                selectList.Add(new SelectListItem(advertiser.Name,
+                    advertiser.Id.ToString()));
             }
 
             return selectList;
@@ -54,28 +55,7 @@ namespace CarShareAd.Web.Pages.Advertisements
         public async Task<IActionResult> OnPostAsync()
         {
             Advertisement.FileName = Advertisement.AdvertisementFile.FileName;
-            bool isVoucherEnabled = false;
-            if (Advertisement.EnableVoucher && Advertisement.VoucherFile != null
-                && Advertisement.VoucherFile.Length > 0)
-            {
-                Advertisement.VoucherFileName = Advertisement.VoucherFile.FileName;
-                isVoucherEnabled = true;
-            }
-            var advertisement = await _advertisementAppService.CreateAsync(Advertisement);
-            using var stream = new MemoryStream();
-            Advertisement.AdvertisementFile.CopyTo(stream);
-            var bytes = stream.ToArray();
-            await _advertisementFileService.SaveFileAsync(advertisement.Id, bytes,
-                "_advertisement", Advertisement.AdvertisementFile.FileName);
-            if (isVoucherEnabled)
-            {
-                using var voucherStream = new MemoryStream();
-                Advertisement.VoucherFile!.CopyTo(voucherStream);
-                var voucherBytes = voucherStream.ToArray();
-                await _advertisementFileService.SaveFileAsync(advertisement.Id,
-                    voucherBytes, "_voucher", Advertisement.VoucherFile.FileName);
-            }
-
+            await _advertisementAppService.CreateAsync(Advertisement);
             return NoContent();
         }
     }

@@ -18,6 +18,7 @@ using CarShareAd.Enums;
 using Microsoft.AspNetCore.Http;
 using CarShareAd.Firebase.Contracts;
 using Microsoft.Extensions.Configuration;
+using CarShareAd.AdvertisementsFiles;
 
 namespace CarShareAd.Advertisements
 {
@@ -39,6 +40,7 @@ namespace CarShareAd.Advertisements
         private readonly IAdvertiserAppService _advertiserAppService;
         private readonly IFirebaseCMService _firebaseCMService;
         private readonly IConfiguration _configuration;
+        private readonly IAdvertisementFileService _advertisementFileService;
 
         public AdvertisementAppService(IRepository<Advertisement, Guid> advertisementRepository,
             IBlobContainer<AdvertisementContainer> blobAdvertisementContainer,
@@ -47,7 +49,8 @@ namespace CarShareAd.Advertisements
             IRepository<Advertiser, Guid> advertiserRepository,
             IAdvertiserAppService advertiserAppService,
             IFirebaseCMService firebaseCMService,
-            IConfiguration configuration)
+            IConfiguration configuration,
+            IAdvertisementFileService advertisementFileService)
             : base(advertisementRepository)
         {
             _blobAdvertisementContainer = blobAdvertisementContainer;
@@ -58,10 +61,11 @@ namespace CarShareAd.Advertisements
             _advertiserAppService = advertiserAppService;
             _firebaseCMService = firebaseCMService;
             _configuration = configuration;
+            _advertisementFileService = advertisementFileService;
         }
 
         [Authorize(CarShareAdPermissions.Advertisements.Create)]
-        public override Task<AdvertisementDto> CreateAsync(CreateAdvertisementDto input)
+        public override async Task<AdvertisementDto> CreateAsync(CreateAdvertisementDto input)
         {
             ValidateAdvertisementFileType(input.AdvertismentType, input.AdvertisementFile);
             ValidateAdvertisementDates(input.StartDate, input.EndDate);
@@ -74,11 +78,35 @@ namespace CarShareAd.Advertisements
                 input.EnableLeadFormEmail = "";
             }
 
-            return base.CreateAsync(input);
+            bool isVoucherEnabled = false;
+            if (input.EnableVoucher && input.VoucherFile != null
+                && input.VoucherFile.Length > 0)
+            {
+                input.VoucherFileName = input.VoucherFile.FileName;
+                isVoucherEnabled = true;
+            }
+
+            var advertisement = await base.CreateAsync(input);
+            using var stream = new MemoryStream();
+            input.AdvertisementFile.CopyTo(stream);
+            var bytes = stream.ToArray();
+            await _advertisementFileService.SaveFileAsync(advertisement.Id, bytes,
+                "_advertisement", input.AdvertisementFile.FileName);
+            if (isVoucherEnabled)
+            {
+                using var voucherStream = new MemoryStream();
+                input.VoucherFile!.CopyTo(voucherStream);
+                var voucherBytes = voucherStream.ToArray();
+                await _advertisementFileService.SaveFileAsync(advertisement.Id,
+                    voucherBytes, "_voucher", input.VoucherFile.FileName);
+            }
+
+            return advertisement;
         }
 
         [Authorize(CarShareAdPermissions.Advertisements.Edit)]
-        public override async Task<AdvertisementDto> UpdateAsync(Guid id, UpdateAdvertisementDto input)
+        public override async Task<AdvertisementDto> UpdateAsync(Guid id,
+            UpdateAdvertisementDto input)
         {
             ValidateAdvertisementDates(input.StartDate, input.EndDate);
             if (input.EnableVoucher)
@@ -94,9 +122,58 @@ namespace CarShareAd.Advertisements
                     input.VoucherFileName = currentAdvertisement.VoucherFileName;
                 }
             }
+            // Erase lead form email if the feature is disabled
             if (input.EnableLeadForm == false)
             {
                 input.EnableLeadFormEmail = "";
+            }
+
+            bool isVoucherEnabled = false;
+            if (input.EnableVoucher && input.VoucherFile != null
+                && input.VoucherFile.Length > 0)
+            {
+                input.VoucherFileName = input.VoucherFile.FileName;
+                isVoucherEnabled = true;
+            }
+
+            if (isVoucherEnabled)
+            {
+                string fileType = "_voucher";
+                using var voucherStream = new MemoryStream();
+                input.VoucherFile!.CopyTo(voucherStream);
+                var voucherBytes = voucherStream.ToArray();
+                var visibility = await CheckAdvertisementVisibilityFeatures(id);
+
+                ArchiveFileDto archiveFileDto = 
+                    await _advertisementFileService.ArchiveFileAsync(id,
+                         fileType, visibility.VoucherFileName);
+
+                if (archiveFileDto.Success || !visibility.IsVoucherEnabled)
+                {
+                    FileBaseResponseDto deleteFileBaseResponseDto =
+                        await _advertisementFileService.DeleteFileAsync(id, fileType,
+                        visibility.VoucherFileName);
+
+                    if (deleteFileBaseResponseDto.Success)
+                    {
+                        try
+                        {
+                            await _advertisementFileService.SaveFileAsync(id,
+                                voucherBytes, fileType, input.VoucherFile.FileName);
+                        }
+                        catch (Exception)
+                        {
+                            if (archiveFileDto.Success)
+                            {
+                                await _advertisementFileService.RestoreFileAsync(id,
+                                    fileType, visibility.VoucherFileName,
+                                    archiveFileDto.RestoreIdentifier);
+                            }
+
+                            throw new UpdateAdvertisementVoucherRollbackException();
+                        }
+                    }
+                }
             }
 
             var updatedAdvertisement = await base.UpdateAsync(id, input);

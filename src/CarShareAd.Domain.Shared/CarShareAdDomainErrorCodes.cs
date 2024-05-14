@@ -15,4 +15,5 @@ public static class CarShareAdDomainErrorCodes
     public const string AdvertisementEndDateMustBeGreaterThanStartDate = "CarShareAd:00011";
     public const string InvalidAdvertisementDates = "CarShareAd:00012";
     public const string InvalidAdvertisementVoucherImageMimeType = "CarShareAd:00013";
+    public const string UpdateAdvertisementVoucherRollback = "CarShareAd:00014";
 }
