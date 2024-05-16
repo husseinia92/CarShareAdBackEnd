@@ -37,7 +37,10 @@ namespace CarShareAd.TabletsHealth
 
         public async Task Create(TabletsHealthCreateDto input)
         {
-            var tabletHealth = await _repository.FirstOrDefaultAsync(x => x.TabletId == input.TabletId && x.Type == input.Type);
+            var tabletHealth = await _repository
+                .FirstOrDefaultAsync(x => x.TabletId == input.TabletId 
+                && x.Type == input.Type);
+
             if (tabletHealth == null)
             {
                await _repository.InsertAsync(ObjectMapper.Map<TabletsHealthCreateDto, TabletHealth>(input));
@@ -47,6 +50,7 @@ namespace CarShareAd.TabletsHealth
                 tabletHealth.Value = input.Value;
                 await _repository.UpdateAsync(tabletHealth);
             }
+
             if (int.Parse(input.Value) < 30)
             {
                 var tablet = await _tabletRepository.GetAsync(input.TabletId);
@@ -54,15 +58,13 @@ namespace CarShareAd.TabletsHealth
                 var model = new
                 {
                     TabletNumber = tablet.UniqueNumber,
-                    BrandName = tablet.BrandName,
-                    DriverName = vehicle.DriverName,
-                    DriverPhoneNumber = vehicle.DriverPhoneNumber,
+                    tablet.BrandName,
+                    vehicle.DriverName,
+                    vehicle.DriverPhoneNumber,
                 };
                 var text = await _templateRenderer.RenderAsync(EmailTemplates.TabletHealthIssue, model);
-                await _emailSender.SendAsync(
-                "",
-                    "Welcome To CarSharAdd", text
-                );
+                await _emailSender.SendAsync("shatnawia68@gmail.com",
+                    "Warning-Tablet Health", text);
             }   
         }
     }

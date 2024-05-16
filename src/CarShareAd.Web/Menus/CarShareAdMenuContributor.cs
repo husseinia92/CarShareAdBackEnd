@@ -121,6 +121,20 @@ public class CarShareAdMenuContributor : IMenuContributor
   )
 );
 
+        context.Menu.AddItem(
+          new ApplicationMenuItem(
+      "Monitoring",
+      l["Menu:Monitoring"],
+      icon: "fas fa-tv"
+      ).AddItem(
+          new ApplicationMenuItem(
+          "Monitoring.TabletsHealth",
+          l["Menu:TabletsHealth"],
+          url: "/Monitoring"
+      ).RequirePermissions(CarShareAdPermissions.Monitoring.Default)
+  )
+);
+
         if (MultiTenancyConsts.IsEnabled)
         {
             administration.SetSubItemOrder(TenantManagementMenuNames.GroupName, 1);

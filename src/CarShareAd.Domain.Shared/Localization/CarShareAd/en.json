@@ -218,6 +218,10 @@
     "LeadUrl": "Lead Form Url",
     "CarShareAd:00012": "Advertisement end date '{endDate}' must be greater than the current date '{currentDate}'",
     "CarShareAd:00013": "The uploaded voucher file should be an image",
-    "CarShareAd:00014": "The update advertisement process has been rolled back due to a failure in updating the voucher feature"
+    "CarShareAd:00014": "The update advertisement process has been rolled back due to a failure in updating the voucher feature",
+    "Monitoring": "Monitoring",
+    "Menu:Monitoring": "Monitoring",
+    "Menu:TabletsHealth": "Tablets health",
+    "Permission:Monitoring": "View monitoring"
   }
 }

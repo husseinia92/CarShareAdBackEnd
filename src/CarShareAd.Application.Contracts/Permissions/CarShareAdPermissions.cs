@@ -57,4 +57,9 @@ public static class CarShareAdPermissions
         public const string Edit = Default + ".Edit";
         public const string Delete = Default + ".Delete";
     }
+
+    public static class Monitoring
+    {
+        public const string Default = GroupName + ".Monitoring";
+    }
 }
