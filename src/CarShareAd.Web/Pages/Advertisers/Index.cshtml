@@ -3,8 +3,14 @@
 @using CarShareAd.Permissions
 @using Microsoft.AspNetCore.Authorization
 @using Microsoft.Extensions.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Layout
 @model CarShareAd.Web.Pages.Advertisers.IndexModel
 @inject IStringLocalizer<CarShareAdResource> L
+@inject IPageLayout PageLayout
+@{
+    PageLayout.Content.MenuItemName = "Advertisers";
+    PageLayout.Content.Title = L["Advertisers"].Value;
+}
 @inject IAuthorizationService AuthorizationService
 @section scripts
 {

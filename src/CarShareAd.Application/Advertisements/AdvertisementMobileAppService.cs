@@ -28,7 +28,7 @@ namespace CarShareAd.Advertisements
             _blobContainer = blobContainer;
         }
 
-        public async Task<List<AdvertisementDto>> List(GetAdvertisementListMobileDto input)
+        public async Task<List<AdvertisementMobileDto>> List(GetAdvertisementListMobileDto input)
         {
             var date = DateTime.Now;
             var List = await _repository.GetListAsync(x => x.StartDate <= date && x.EndDate >= date);
@@ -37,7 +37,7 @@ namespace CarShareAd.Advertisements
             tablet.AdvertisementsLastSyncDate = DateTime.Now;
             await _tabletRepository.UpdateAsync(tablet);
 
-            return ObjectMapper.Map<List<Advertisement>, List<AdvertisementDto>>(List);
+            return ObjectMapper.Map<List<Advertisement>, List<AdvertisementMobileDto>>(List);
         }
 
         public async Task<DownloadResourceDto> Download(Guid id)

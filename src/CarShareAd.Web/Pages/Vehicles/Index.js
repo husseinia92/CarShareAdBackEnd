@@ -52,7 +52,21 @@
                     title: l('Status'),
                     data: "status",
                     render: function (data) {
-                        return l('Enum:DriverStatus.' + data);
+                        var statusText = l('Enum:DriverStatus.' + data);
+                        var statusStyle = '';
+                        var backgroundColor = '';
+                        switch (data) {
+                            case 1: // Active
+                                backgroundColor = 'green';
+                                break;
+                            case 2: // InActive
+                                backgroundColor = 'red';
+                                break;
+                            default:
+                                break;
+                        }
+                        statusStyle = 'background-color: ' + backgroundColor + '; color: #fff; padding: 4px 8px; border-radius: 10px; display: inline-block; font-weight: bold;';
+                        return '<span style="' + statusStyle + '">' + statusText + '</span>';
                     }
                 },
                 {

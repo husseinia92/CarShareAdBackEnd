@@ -6,6 +6,11 @@
 @using Microsoft.AspNetCore.Authorization
 @using CarShareAd.Web.Pages
 @inject IStringLocalizer<CarShareAdResource> L
+@inject IPageLayout PageLayout
+@{
+    PageLayout.Content.MenuItemName = "Advertisements";
+    PageLayout.Content.Title = L["Advertisements"].Value;
+}
 @inject IAuthorizationService AuthorizationService
 
 @model IndexModel

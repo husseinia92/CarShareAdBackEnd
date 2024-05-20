@@ -1,17 +1,12 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
-using CarShareAd.Advertisements;
 using CarShareAd.Emailing;
 using CarShareAd.Tablets;
 using CarShareAd.Vehicles;
-using PasswordGenerator;
+using Microsoft.Extensions.Configuration;
 using Volo.Abp.Domain.Repositories;
 using Volo.Abp.Emailing;
 using Volo.Abp.TextTemplating;
-using static Volo.Abp.Identity.Settings.IdentitySettingNames;
 
 namespace CarShareAd.TabletsHealth
 {
@@ -22,17 +17,20 @@ namespace CarShareAd.TabletsHealth
         private readonly ITemplateRenderer _templateRenderer;
         private readonly IRepository<Vehicle, Guid> _vehicleRepository;
         private readonly IRepository<Tablet, Guid> _tabletRepository;
+        private readonly IConfiguration _configuration;
         public TabletHealthAppService(IRepository<TabletHealth, Guid> repository,
                                       IEmailSender emailSender,
                                       ITemplateRenderer templateRenderer,
                                       IRepository<Vehicle, Guid> vehicleRepository,
-                                      IRepository<Tablet, Guid> tabletRepository)
+                                      IRepository<Tablet, Guid> tabletRepository, 
+                                      IConfiguration configuration)
         {
             _repository = repository;
             _emailSender = emailSender;
             _templateRenderer = templateRenderer;
             _vehicleRepository = vehicleRepository;
             _tabletRepository = tabletRepository;
+            _configuration = configuration;
         }
 
         public async Task Create(TabletsHealthCreateDto input)
@@ -51,20 +49,26 @@ namespace CarShareAd.TabletsHealth
                 await _repository.UpdateAsync(tabletHealth);
             }
 
-            if (int.Parse(input.Value) < 30)
+            int threshold = input.Type == Enums.HealthType.Charge 
+                ? int.Parse(_configuration["TabletsHealth:ChargeThreshold"]!) 
+                : int.Parse(_configuration["TabletsHealth:BrightnessThreshold"]!);
+
+            if (int.Parse(input.Value) < threshold)
             {
                 var tablet = await _tabletRepository.GetAsync(input.TabletId);
                 var vehicle = await _vehicleRepository.GetAsync(tablet.VehicleId);
                 var model = new
                 {
-                    TabletNumber = tablet.UniqueNumber,
-                    tablet.BrandName,
-                    vehicle.DriverName,
-                    vehicle.DriverPhoneNumber,
+                    uniquenumber = tablet.UniqueNumber,
+                    brand =  tablet.BrandName,
+                    drivername = vehicle.DriverName,
+                    driverphonenumber = vehicle.DriverPhoneNumber,
+                    type = input.Type,
+                    value = input.Value
                 };
                 var text = await _templateRenderer.RenderAsync(EmailTemplates.TabletHealthIssue, model);
-                await _emailSender.SendAsync("shatnawia68@gmail.com",
-                    "Warning-Tablet Health", text);
+                await _emailSender.SendAsync(_configuration["TabletsHealth:NotifiedEmail"]!,
+                    "Warning - Tablet Health Issue", text);
             }   
         }
     }

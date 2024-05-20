@@ -8,7 +8,7 @@ namespace CarShareAd.Advertisements
 {
     public interface IAdvertisementMobileAppService
     {
-        Task<List<AdvertisementDto>> List(GetAdvertisementListMobileDto input);
+        Task<List<AdvertisementMobileDto>> List(GetAdvertisementListMobileDto input);
         Task<DownloadResourceDto> Download(Guid id);
     }
 }

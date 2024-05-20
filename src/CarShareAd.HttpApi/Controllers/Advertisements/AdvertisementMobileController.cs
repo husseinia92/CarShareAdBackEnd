@@ -22,7 +22,7 @@ namespace CarShareAd.Controllers.Advertisements
         }
         [HttpGet]
         [Route("list")]
-        public Task<List<AdvertisementDto>> List(GetAdvertisementListMobileDto input)
+        public Task<List<AdvertisementMobileDto>> List(GetAdvertisementListMobileDto input)
         {
             return _advertisementMobileAppService.List(input);
         }
