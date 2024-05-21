@@ -4,13 +4,14 @@ using System.ComponentModel.DataAnnotations;
 
 namespace CarShareAd.Vehicles
 {
-    public class UpdateVehicleDto 
+    public class UpdateVehicleDto
     {
         [Required]
         [StringLength(100)]
         public string DriverName { get; set; }
         [Required]
         [StringLength(50)]
+        [DataType(DataType.PhoneNumber)]
         public string DriverPhoneNumber { get; set; }
         [Required]
         public double AvgDailyWorkingHours { get; set; }
@@ -22,9 +23,9 @@ namespace CarShareAd.Vehicles
         public DateTime WorkingStartDate { get; set; }
         [Required]
         [StringLength(100)]
-        public string DriverAppName { get; set; } 
+        public string DriverAppName { get; set; }
         [Required]
-        public double DriverAppRating { get; set; } 
+        public double DriverAppRating { get; set; }
         [Required]
         [StringLength(50)]
         public string PlateNumber { get; set; }

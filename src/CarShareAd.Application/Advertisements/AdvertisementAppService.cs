@@ -334,6 +334,7 @@ namespace CarShareAd.Advertisements
             }
         }
 
+        [AllowAnonymous]
         public async Task<List<AdvertisementDto>> GetAllAdvertisementsIncludingDeletedAsync(Guid? advertiserId)
         {
             using (_dataFilter.Disable<ISoftDelete>())

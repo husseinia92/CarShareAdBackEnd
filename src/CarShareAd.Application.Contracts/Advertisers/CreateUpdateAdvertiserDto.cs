@@ -13,8 +13,10 @@ namespace CarShareAd.Advertisers
         [Required]
         public string CommercialNumber { get; set; }
         [Required]
+        [DataType(DataType.PhoneNumber)]
         public string PhoneNumber { get; set; }
         [Required]
+        [DataType(DataType.EmailAddress)]
         public string Email { get; set; }
         [Required]
         public string? LineOfBusiness { get; set; }

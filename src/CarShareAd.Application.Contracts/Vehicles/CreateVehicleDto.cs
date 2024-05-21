@@ -10,6 +10,7 @@ namespace CarShareAd.Vehicles
         public string DriverName { get; set; }
         [Required]
         [StringLength(50)]
+        [DataType(DataType.PhoneNumber)]
         public string DriverPhoneNumber { get; set; }
         [Required]
         public double AvgDailyWorkingHours { get; set; }
