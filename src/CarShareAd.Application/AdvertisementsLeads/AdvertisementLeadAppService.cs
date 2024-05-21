@@ -2,7 +2,6 @@
 using CarShareAd.Advertisements;
 using CarShareAd.Advertisers;
 using CarShareAd.Emailing;
-using CarShareAd.EmailSending;
 using CarShareAd.Permissions;
 using CarShareAd.Utilities;
 using Microsoft.AspNetCore.Authorization;
@@ -11,10 +10,10 @@ using Microsoft.Extensions.Localization;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Net.Mail;
 using System.Threading.Tasks;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
+using Volo.Abp.Data;
 using Volo.Abp.Domain.Repositories;
 using Volo.Abp.Emailing;
 using Volo.Abp.TextTemplating;
@@ -41,12 +40,14 @@ namespace CarShareAd.AdvertisementsLeads
         private readonly IStringLocalizer<Localization.CarShareAdResource> _stringLocalizer;
         private readonly IConfiguration _configuration;
         private readonly IRepository<AdvertisementLead> _advertisementLeadRepository;
+        private readonly IAdvertisementAppService _advertisementAppService;
 
         public AdvertisementLeadAppService(IRepository<AdvertisementLead, Guid> repository,
             IRepository<Advertisement> advertisementRepository, ICurrentUser currentUser,
             IRepository<Advertiser> advertiserRepository, ITemplateRenderer templateRenderer,
             IEmailSender emailSender, IStringLocalizer<Localization.CarShareAdResource> stringLocalizer,
-            IConfiguration configuration, IRepository<AdvertisementLead> advertisementLeadRepository) 
+            IConfiguration configuration, IRepository<AdvertisementLead> advertisementLeadRepository,
+            IAdvertisementAppService advertisementAppService) 
             : base(repository)
         {
             GetPolicyName = CarShareAdPermissions.AdvertisementsLeads.Default;
@@ -62,6 +63,7 @@ namespace CarShareAd.AdvertisementsLeads
             _stringLocalizer = stringLocalizer;
             _configuration = configuration;
             _advertisementLeadRepository = advertisementLeadRepository;
+            _advertisementAppService = advertisementAppService;
         }
 
         [AllowAnonymous]
@@ -153,10 +155,9 @@ namespace CarShareAd.AdvertisementsLeads
                 isAdmin = true;
             }
 
-            adsIds = (await _advertisementRepository
-                .GetListAsync(e => isAdmin || e.AdvertiserId == input.AdvertiserId))
-                .Select(ad => ad.Id)
-                .ToList();
+            var allAds = await _advertisementAppService
+                    .GetAllAdvertisementsIncludingDeletedAsync(isAdmin ? null : input.AdvertiserId);
+            adsIds = allAds.Select(e => e.Id).ToList();
 
             bool isLeadBelongsToAdvertiser = false;
             if (input.IsFilteringByLeadId)

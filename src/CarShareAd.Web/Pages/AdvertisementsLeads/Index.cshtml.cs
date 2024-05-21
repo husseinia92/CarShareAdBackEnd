@@ -30,26 +30,26 @@ namespace CarShareAd.Web.Pages.AdvertisementsLeads
         public DateTime LeadEndDate { get; set; }
         private readonly ICurrentUser _currentUser;
         private readonly IRepository<Advertiser> _advertiserRepository;
-        private readonly IRepository<Advertisement> _advertisementRepository;
+        private readonly IAdvertisementAppService _advertisementAppService;
         private readonly IStringLocalizer<Localization.CarShareAdResource> _stringLocalizer;
         public List<SelectListItem> Advertisements { get; set; } = [];
 
         public IndexModel(ICurrentUser currentUser, IRepository<Advertiser> advertiserRepository,
-            IRepository<Advertisement> advertisementRepository,
+            IAdvertisementAppService advertisementAppService,
             IStringLocalizer<Localization.CarShareAdResource> stringLocalizer)
         {
             _currentUser = currentUser;
             _advertiserRepository = advertiserRepository;
-            _advertisementRepository = advertisementRepository;
+            _advertisementAppService = advertisementAppService;
             _stringLocalizer = stringLocalizer;
         }
 
         public async Task OnGetAsync()
         {
-            List<Advertisement> advertisements = [];
+            List<AdvertisementDto> advertisements = [];
             if (_currentUser.IsInRole("admin"))
             {
-                advertisements = await _advertisementRepository.GetListAsync();
+                advertisements = await _advertisementAppService.GetAllAdvertisementsIncludingDeletedAsync(null);
             }
             else
             {
@@ -57,8 +57,7 @@ namespace CarShareAd.Web.Pages.AdvertisementsLeads
                 {
                     var advertiser = await _advertiserRepository.GetAsync(e => e.Email.ToLower() == _currentUser.UserName.ToLower());
                     AdvertiserId = advertiser.Id;
-                    advertisements = await _advertisementRepository
-                        .GetListAsync(e => e.AdvertiserId == advertiser.Id && !e.IsDeleted);
+                    advertisements = await _advertisementAppService.GetAllAdvertisementsIncludingDeletedAsync(advertiser.Id);
                 }    
             }
 

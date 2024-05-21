@@ -13,12 +13,14 @@ using Volo.Abp.Domain.Repositories;
 using Volo.Abp.Uow;
 using CarShareAd.Advertisers;
 using CarShareAd.Utilities;
-using System.Threading;
 using CarShareAd.Enums;
 using Microsoft.AspNetCore.Http;
 using CarShareAd.Firebase.Contracts;
 using Microsoft.Extensions.Configuration;
 using CarShareAd.AdvertisementsFiles;
+using Volo.Abp;
+using Volo.Abp.Data;
+using System.Linq.Expressions;
 
 namespace CarShareAd.Advertisements
 {
@@ -41,6 +43,7 @@ namespace CarShareAd.Advertisements
         private readonly IFirebaseCMService _firebaseCMService;
         private readonly IConfiguration _configuration;
         private readonly IAdvertisementFileService _advertisementFileService;
+        private readonly IDataFilter _dataFilter;
 
         public AdvertisementAppService(IRepository<Advertisement, Guid> advertisementRepository,
             IBlobContainer<AdvertisementContainer> blobAdvertisementContainer,
@@ -50,7 +53,8 @@ namespace CarShareAd.Advertisements
             IAdvertiserAppService advertiserAppService,
             IFirebaseCMService firebaseCMService,
             IConfiguration configuration,
-            IAdvertisementFileService advertisementFileService)
+            IAdvertisementFileService advertisementFileService,
+            IDataFilter dataFilter)
             : base(advertisementRepository)
         {
             _blobAdvertisementContainer = blobAdvertisementContainer;
@@ -62,6 +66,7 @@ namespace CarShareAd.Advertisements
             _firebaseCMService = firebaseCMService;
             _configuration = configuration;
             _advertisementFileService = advertisementFileService;
+            _dataFilter = dataFilter;
         }
 
         [Authorize(CarShareAdPermissions.Advertisements.Create)]
@@ -326,6 +331,15 @@ namespace CarShareAd.Advertisements
             catch (Exception)
             {
                 return new AdvertisementVisibilityFeaturesDto();
+            }
+        }
+
+        public async Task<List<AdvertisementDto>> GetAllAdvertisementsIncludingDeletedAsync(Guid? advertiserId)
+        {
+            using (_dataFilter.Disable<ISoftDelete>())
+            {
+                var ads = await Repository.GetListAsync(e => !advertiserId.HasValue || e.AdvertiserId == advertiserId);
+                return await MapToGetListOutputDtosAsync([.. ads.OrderByDescending(e => e.CreationTime)]);
             }
         }
 

@@ -1,24 +1,19 @@
 ﻿using AutoMapper.Internal;
 using CarShareAd.Enums;
 using CarShareAd.Firebase.Contracts;
-using CarShareAd.Firebase.Services;
 using CarShareAd.Permissions;
 using CarShareAd.Utilities;
 using CarShareAd.Vehicles;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.Extensions.Localization;
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 using System.Linq.Dynamic.Core;
-using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
 using Volo.Abp.Domain.Repositories;
-using Volo.Abp.ObjectMapping;
 
 namespace CarShareAd.Tablets
 {
@@ -174,7 +169,9 @@ namespace CarShareAd.Tablets
             .FirstOrDefaultAsync(e => e.UniqueNumber == input.VehicleUniqueNumber && !e.IsDeleted)
                    ?? throw new WrongVehicleUniqueNumberException(input.VehicleUniqueNumber);
 
-            vehicle.TabletsCount = vehicle.TabletsCount + 1;
+            if (input.Status != TabletStatus.Active) throw new WrongTabletStatusException();
+
+            vehicle.TabletsCount++;
 
             var tablet = await Repository.InsertAsync(new Tablet()
             {
