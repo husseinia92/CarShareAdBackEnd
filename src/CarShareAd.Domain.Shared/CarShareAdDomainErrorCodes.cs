@@ -16,4 +16,6 @@ public static class CarShareAdDomainErrorCodes
     public const string InvalidAdvertisementDates = "CarShareAd:00012";
     public const string InvalidAdvertisementVoucherImageMimeType = "CarShareAd:00013";
     public const string UpdateAdvertisementVoucherRollback = "CarShareAd:00014";
+    public const string WrongTabletInstallationPlacement = "CarShareAd:00015";
+    public const string WrongInstallationPlacementValue = "CarShareAd:00016";
 }

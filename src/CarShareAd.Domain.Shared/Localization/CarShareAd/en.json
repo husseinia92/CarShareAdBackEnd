@@ -222,6 +222,8 @@
     "Monitoring": "Monitoring",
     "Menu:Monitoring": "Monitoring",
     "Menu:TabletsHealth": "Tablets health",
-    "Permission:Monitoring": "View monitoring"
+    "Permission:Monitoring": "View monitoring",
+    "CarShareAd:00015": "Active tablet with the same installation placement is already exists",
+    "CarShareAd:00016": "Invalid installation placement value"
   }
 }

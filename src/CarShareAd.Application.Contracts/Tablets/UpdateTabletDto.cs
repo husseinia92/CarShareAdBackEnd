@@ -1,12 +1,9 @@
 ﻿using CarShareAd.Enums;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Text;
 
 namespace CarShareAd.Tablets
 {
-    public class CreateUpdateTabletDto
+    public class UpdateTabletDto
     {
         [Required]
         [StringLength(100)]

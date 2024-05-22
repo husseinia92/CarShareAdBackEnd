@@ -60,7 +60,7 @@ namespace CarShareAd.Web.Pages.Tablets
 
         public async Task<IActionResult> OnPostAsync()
         {
-            var tablet = ObjectMapper.Map<UpdateTabletDtoViewModel, CreateUpdateTabletDto>(Tablet);
+            var tablet = ObjectMapper.Map<UpdateTabletDtoViewModel, UpdateTabletDto>(Tablet);
             await _tabletAppService.UpdateAsync(Id, tablet);
             return NoContent();
         }

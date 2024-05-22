@@ -222,6 +222,8 @@
     "Monitoring": "المراقبة",
     "Menu:Monitoring": "المراقبة",
     "Menu:TabletsHealth": "صحة الأجهزة اللّوحية",
-    "Permission:Monitoring": "عرض المراقبة"
+    "Permission:Monitoring": "عرض المراقبة",
+    "CarShareAd:00015": "جهاز لّوحي فعّال في نفس موضع التثبيت موجود بالفعل",
+    "CarShareAd:00016": "قيمة موضع التثبيت غير صالحة"
   }
 }

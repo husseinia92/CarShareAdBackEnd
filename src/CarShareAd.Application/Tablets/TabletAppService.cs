@@ -5,6 +5,8 @@ using CarShareAd.Permissions;
 using CarShareAd.Utilities;
 using CarShareAd.Vehicles;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.Extensions.Localization;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -24,14 +26,17 @@ namespace CarShareAd.Tablets
         TabletDto,
         Guid,
         TabletSearchFilterDto,
-        CreateUpdateTabletDto>,
+        CreateTabletDto, UpdateTabletDto>,
     ITabletAppService
     {
         private readonly IVehicleAppService _vehicleAppService;
         private readonly IRepository<Vehicle> _vehicleRepository;
         private readonly IFirebaseCMService firebaseCMService;
+        private readonly IStringLocalizer<Localization.CarShareAdResource> _stringLocalizer;
+
         public TabletAppService(IRepository<Tablet, Guid> repository,
-            IVehicleAppService vehicleAppService, IRepository<Vehicle> vehicleRepository, IFirebaseCMService firebaseCMService) : base(repository)
+            IVehicleAppService vehicleAppService, IRepository<Vehicle> vehicleRepository, IFirebaseCMService firebaseCMService,
+            IStringLocalizer<Localization.CarShareAdResource> stringLocalizer) : base(repository)
         {
             GetPolicyName = CarShareAdPermissions.Tablets.Default;
             GetListPolicyName = CarShareAdPermissions.Tablets.Default;
@@ -41,6 +46,7 @@ namespace CarShareAd.Tablets
             _vehicleAppService = vehicleAppService;
             _vehicleRepository = vehicleRepository;
             this.firebaseCMService = firebaseCMService;
+            _stringLocalizer = stringLocalizer;
         }
 
         [Authorize(CarShareAdPermissions.Tablets.Default)]
@@ -163,13 +169,23 @@ namespace CarShareAd.Tablets
         }
 
         [Authorize(CarShareAdPermissions.Tablets.Create)]
-        public override async Task<TabletDto> CreateAsync(CreateUpdateTabletDto input)
+        public override async Task<TabletDto> CreateAsync(CreateTabletDto input)
         {
             var vehicle = await _vehicleRepository
-            .FirstOrDefaultAsync(e => e.UniqueNumber == input.VehicleUniqueNumber && !e.IsDeleted)
-                   ?? throw new WrongVehicleUniqueNumberException(input.VehicleUniqueNumber);
+                    .FirstOrDefaultAsync(e => e.UniqueNumber == input.VehicleUniqueNumber && !e.IsDeleted
+                    && e.Status == DriverStatus.Active)
+                           ?? throw new WrongVehicleUniqueNumberException(input.VehicleUniqueNumber);
 
-            if (input.Status != TabletStatus.Active) throw new WrongTabletStatusException();
+            var tablets = await GetTabletsByVehicleIdAsync(vehicle.Id);
+            if (tablets.Any(e => e.Status == TabletStatus.Active && e.InstallationPlacement == input.InstallationPlacement))
+            {
+                throw new WrongTabletInstallationPlacementException();
+            }
+
+            if (!Enum.IsDefined(typeof(InstallationPlacement), input.InstallationPlacement))
+            {
+                throw new WrongInstallationPlacementException();
+            }
 
             vehicle.TabletsCount++;
 
@@ -178,14 +194,15 @@ namespace CarShareAd.Tablets
                 AdvertisementsLastSyncDate = DateTime.Now,
                 BrandName = input.BrandName,
                 InstallationPlacement = input.InstallationPlacement,
-                Status = input.Status,
+                Status = TabletStatus.Active,
                 VehicleId = vehicle.Id,
-                FireBaseRegistrationToken = input.FireBaseRegistrationToken,
-            });
+                FireBaseRegistrationToken = input.FireBaseRegistrationToken
+            }, true);
             await firebaseCMService.RegisterToTopic(input.FireBaseRegistrationToken, "CarShareAdd");
             return ObjectMapper.Map<Tablet, TabletDto>(tablet);
         }
-        public override async Task<TabletDto> UpdateAsync(Guid id, CreateUpdateTabletDto input)
+
+        public override async Task<TabletDto> UpdateAsync(Guid id, UpdateTabletDto input)
         {
             var tablet = await Repository.GetAsync(id, true);
             var currentVehicle = await _vehicleAppService.GetAsync(tablet.VehicleId);
@@ -297,8 +314,8 @@ namespace CarShareAd.Tablets
             await firebaseCMService.UnRegisterToTopic(tablet.FireBaseRegistrationToken, "CarShareAdd");
             tablet.FireBaseRegistrationToken = input.FireBaseRegistrationToken;
             await firebaseCMService.RegisterToTopic(input.FireBaseRegistrationToken, "CarShareAdd");
-
         }
+
         [Authorize(CarShareAdPermissions.Tablets.Default)]
         public async Task<List<TabletDto>> GetTabletsByVehicleIdAsync(Guid id)
         {
@@ -327,6 +344,18 @@ namespace CarShareAd.Tablets
             }
 
             await base.DeleteAsync(id);
+        }
+
+        [Authorize(CarShareAdPermissions.Tablets.Create)]
+        public async Task<IEnumerable<InstallationPlacementDto>> GetInstallationPlacementValues()
+        {
+            var values = Enum.GetValues(typeof(InstallationPlacement)).Cast<InstallationPlacement>();
+            var placementDtos = values.Select(v => new InstallationPlacementDto
+            {
+                Id = (int)v,
+                Name = _stringLocalizer.GetString($"Enum:InstallationPlacement.{(int)v}")
+            });
+            return await Task.FromResult(placementDtos.ToList());
         }
     }
 }

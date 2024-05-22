@@ -17,10 +17,10 @@ public class CarShareAdWebAutoMapperProfile : Profile
         CreateMap<AdvertisementDto, CreateAdvertisementDto>();
         CreateMap<AdvertisementDto, UpdateAdvertisementDto>();
         CreateMap<VehicleDto, UpdateVehicleDto>();
-        CreateMap<TabletDto, CreateUpdateTabletDto>();
+        CreateMap<TabletDto, UpdateTabletDto>();
         CreateMap<TabletDto, UpdateTabletDtoViewModel>().ForMember(dest => dest.Vehicle,
             opt => opt.MapFrom(src => src.VehicleUniqueNumber));
-        CreateMap<UpdateTabletDtoViewModel, CreateUpdateTabletDto>().ForMember(dest => dest.VehicleUniqueNumber,
+        CreateMap<UpdateTabletDtoViewModel, UpdateTabletDto>().ForMember(dest => dest.VehicleUniqueNumber,
             opt => opt.MapFrom(src => src.Vehicle));
         CreateMap<AdvertisementSetting, CreateUpdateAdvertisementSettingDto>()
             .ForMember(
