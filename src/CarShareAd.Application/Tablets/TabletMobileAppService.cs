@@ -31,7 +31,7 @@ namespace CarShareAd.Tablets
             _stringLocalizer = stringLocalizer;
         }
 
-        public async Task<TabletDto> CreateAsync(CreateTabletDto input)
+        public async Task<TabletMobileDto> CreateAsync(CreateTabletDto input)
         {
             var vehicle = await _vehicleRepository
                    .FirstOrDefaultAsync(e => e.UniqueNumber == input.VehicleUniqueNumber && !e.IsDeleted
@@ -61,7 +61,7 @@ namespace CarShareAd.Tablets
                 FireBaseRegistrationToken = input.FireBaseRegistrationToken
             }, true);
             await _firebaseCMService.RegisterToTopic(input.FireBaseRegistrationToken, "CarShareAdd");
-            return ObjectMapper.Map<Tablet, TabletDto>(tablet);
+            return ObjectMapper.Map<Tablet, TabletMobileDto>(tablet);
         }
 
         public async Task<IEnumerable<InstallationPlacementDto>> GetInstallationPlacementValues()
