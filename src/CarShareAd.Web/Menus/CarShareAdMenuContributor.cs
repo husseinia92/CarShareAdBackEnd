@@ -130,8 +130,8 @@ public class CarShareAdMenuContributor : IMenuContributor
           new ApplicationMenuItem(
           "Monitoring.TabletsHealth",
           l["Menu:TabletsHealth"],
-          url: "/Monitoring"
-      ).RequirePermissions(CarShareAdPermissions.Monitoring.Default)
+          url: "/TabletsHealth"
+      ).RequirePermissions(CarShareAdPermissions.TabletsHealth.Default)
   )
 );
 

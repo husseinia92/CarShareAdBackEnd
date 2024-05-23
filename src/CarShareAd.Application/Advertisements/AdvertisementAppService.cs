@@ -20,7 +20,6 @@ using Microsoft.Extensions.Configuration;
 using CarShareAd.AdvertisementsFiles;
 using Volo.Abp;
 using Volo.Abp.Data;
-using System.Linq.Expressions;
 
 namespace CarShareAd.Advertisements
 {

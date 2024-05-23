@@ -1,0 +1,90 @@
+﻿using CarShareAd.Emailing;
+using CarShareAd.Enums;
+using CarShareAd.Tablets;
+using CarShareAd.Vehicles;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.Extensions.Configuration;
+using System;
+using System.Threading.Tasks;
+using Volo.Abp.Domain.Repositories;
+using Volo.Abp.Emailing;
+using Volo.Abp.TextTemplating;
+
+namespace CarShareAd.TabletsHealth
+{
+    [Authorize]
+    public class TabletHealthMobileAppService : CarShareAdAppService, ITabletHealthMobileAppService
+    {
+        protected readonly IRepository<TabletHealth, Guid> _repository;
+        private readonly IEmailSender _emailSender;
+        private readonly ITemplateRenderer _templateRenderer;
+        private readonly IRepository<Vehicle, Guid> _vehicleRepository;
+        private readonly IRepository<Tablet, Guid> _tabletRepository;
+        private readonly IConfiguration _configuration;
+        public TabletHealthMobileAppService(IRepository<TabletHealth, Guid> repository,
+                                      IEmailSender emailSender,
+                                      ITemplateRenderer templateRenderer,
+                                      IRepository<Vehicle, Guid> vehicleRepository,
+                                      IRepository<Tablet, Guid> tabletRepository,
+                                      IConfiguration configuration)
+        {
+            _repository = repository;
+            _emailSender = emailSender;
+            _templateRenderer = templateRenderer;
+            _vehicleRepository = vehicleRepository;
+            _tabletRepository = tabletRepository;
+            _configuration = configuration;
+        }
+
+        public async Task CreateAsync(TabletsHealthCreateDto input)
+        {
+            var tablet = await _tabletRepository
+                .FirstOrDefaultAsync(e => e.Id == input.TabletId && !e.IsDeleted && e.Status == TabletStatus.Active)
+                ?? throw new InvalidTabletIdException();
+
+            if (!Enum.IsDefined(typeof(HealthType), input.Type))
+            {
+                throw new WrongTabletHealthValueException();
+            }
+
+            var tabletHealth = await _repository
+                .FirstOrDefaultAsync(x => x.TabletId == input.TabletId
+                && x.Type == input.Type);
+
+            if (tabletHealth == null)
+            {
+                await _repository.InsertAsync(ObjectMapper.Map<TabletsHealthCreateDto, TabletHealth>(input));
+            }
+            else
+            {
+                tabletHealth.Value = input.Value;
+                await _repository.UpdateAsync(tabletHealth);
+            }
+
+            int threshold = input.Type == HealthType.Charge
+                ? int.Parse(_configuration["TabletsHealth:ChargeThreshold"]!)
+                : int.Parse(_configuration["TabletsHealth:BrightnessThreshold"]!);
+
+            int healthValue = -1;
+            if (int.TryParse(input.Value, out healthValue))
+            {
+                if (healthValue < threshold)
+                {
+                    var vehicle = await _vehicleRepository.GetAsync(tablet.VehicleId);
+                    var model = new
+                    {
+                        uniquenumber = tablet.UniqueNumber,
+                        brand = tablet.BrandName,
+                        drivername = vehicle.DriverName,
+                        driverphonenumber = vehicle.DriverPhoneNumber,
+                        type = input.Type,
+                        value = input.Value
+                    };
+                    var text = await _templateRenderer.RenderAsync(EmailTemplates.TabletHealthIssue, model);
+                    await _emailSender.SendAsync(_configuration["TabletsHealth:NotifiedEmail"]!,
+                        "Warning - Tablet Health Issue", text);
+                }
+            }
+        }
+    }
+}

@@ -7,9 +7,9 @@ using Volo.Abp;
 
 namespace CarShareAd.Tablets
 {
-    public class WrongInstallationPlacementException : BusinessException
+    public class WrongTabletHealthValueException : BusinessException
     {
-        public WrongInstallationPlacementException() : base(CarShareAdDomainErrorCodes.WrongInstallationPlacementValue)
+        public WrongTabletHealthValueException() : base(CarShareAdDomainErrorCodes.WrongTabletHealthValue)
         { }
     }
 }

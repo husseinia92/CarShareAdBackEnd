@@ -12,7 +12,5 @@ namespace CarShareAd.Tablets
         CreateTabletDto, UpdateTabletDto>
     {
         Task<List<TabletDto>> GetTabletsByVehicleIdAsync(Guid id);
-        Task UpdateRegistrationToken(UpdateRegistrationTokenDto input);
-        Task<IEnumerable<InstallationPlacementDto>> GetInstallationPlacementValues();
     }
 }

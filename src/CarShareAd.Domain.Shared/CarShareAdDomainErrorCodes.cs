@@ -18,4 +18,6 @@ public static class CarShareAdDomainErrorCodes
     public const string UpdateAdvertisementVoucherRollback = "CarShareAd:00014";
     public const string WrongTabletInstallationPlacement = "CarShareAd:00015";
     public const string WrongInstallationPlacementValue = "CarShareAd:00016";
+    public const string InvalidTabletId = "CarShareAd:00017";
+    public const string WrongTabletHealthValue = "CarShareAd:00018";
 }

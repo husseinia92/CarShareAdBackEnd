@@ -1,12 +1,13 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Threading.Tasks;
+using Volo.Abp.Application.Dtos;
+using Volo.Abp.Application.Services;
 
 namespace CarShareAd.TabletsHealth
 {
-    public interface ITabletHealthAppService
-    {
-        Task Create(TabletsHealthCreateDto input);
-    }
+    public interface ITabletHealthAppService : ICrudAppService<
+        TabletHealthDto,
+        Guid,
+        TabletHealthSearchFilterDto,
+        object>
+    { }
 }

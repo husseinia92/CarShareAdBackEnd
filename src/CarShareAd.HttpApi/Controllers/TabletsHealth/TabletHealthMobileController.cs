@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using CarShareAd.TabletsHealth;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,14 +6,15 @@ namespace CarShareAd.Controllers.TabletsHealth
 {
     public class TabletHealthMobileController : CarShareAdController
     {
-        private readonly ITabletHealthAppService _tabletHealthAppService;
-        public TabletHealthMobileController(ITabletHealthAppService tabletHealthAppService)
+        private readonly ITabletHealthMobileAppService _tabletHealthMobileAppService;
+        public TabletHealthMobileController(ITabletHealthMobileAppService tabletHealthMobileAppService)
         {
-            _tabletHealthAppService = tabletHealthAppService;
+            _tabletHealthMobileAppService = tabletHealthMobileAppService;
         }
+
         public async Task<IActionResult> Create(TabletsHealthCreateDto input)
         {
-           await _tabletHealthAppService.Create(input);
+            await _tabletHealthMobileAppService.CreateAsync(input);
             return Ok();
         }
     }

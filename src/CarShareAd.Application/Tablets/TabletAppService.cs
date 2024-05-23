@@ -30,13 +30,9 @@ namespace CarShareAd.Tablets
     ITabletAppService
     {
         private readonly IVehicleAppService _vehicleAppService;
-        private readonly IRepository<Vehicle> _vehicleRepository;
-        private readonly IFirebaseCMService firebaseCMService;
-        private readonly IStringLocalizer<Localization.CarShareAdResource> _stringLocalizer;
 
         public TabletAppService(IRepository<Tablet, Guid> repository,
-            IVehicleAppService vehicleAppService, IRepository<Vehicle> vehicleRepository, IFirebaseCMService firebaseCMService,
-            IStringLocalizer<Localization.CarShareAdResource> stringLocalizer) : base(repository)
+            IVehicleAppService vehicleAppService) : base(repository)
         {
             GetPolicyName = CarShareAdPermissions.Tablets.Default;
             GetListPolicyName = CarShareAdPermissions.Tablets.Default;
@@ -44,9 +40,6 @@ namespace CarShareAd.Tablets
             DeletePolicyName = CarShareAdPermissions.Tablets.Delete;
             CreatePolicyName = CarShareAdPermissions.Tablets.Create;
             _vehicleAppService = vehicleAppService;
-            _vehicleRepository = vehicleRepository;
-            this.firebaseCMService = firebaseCMService;
-            _stringLocalizer = stringLocalizer;
         }
 
         [Authorize(CarShareAdPermissions.Tablets.Default)]
@@ -168,40 +161,6 @@ namespace CarShareAd.Tablets
             return tabletDto;
         }
 
-        [Authorize(CarShareAdPermissions.Tablets.Create)]
-        public override async Task<TabletDto> CreateAsync(CreateTabletDto input)
-        {
-            var vehicle = await _vehicleRepository
-                    .FirstOrDefaultAsync(e => e.UniqueNumber == input.VehicleUniqueNumber && !e.IsDeleted
-                    && e.Status == DriverStatus.Active)
-                           ?? throw new WrongVehicleUniqueNumberException(input.VehicleUniqueNumber);
-
-            var tablets = await GetTabletsByVehicleIdAsync(vehicle.Id);
-            if (tablets.Any(e => e.Status == TabletStatus.Active && e.InstallationPlacement == input.InstallationPlacement))
-            {
-                throw new WrongTabletInstallationPlacementException();
-            }
-
-            if (!Enum.IsDefined(typeof(InstallationPlacement), input.InstallationPlacement))
-            {
-                throw new WrongInstallationPlacementException();
-            }
-
-            vehicle.TabletsCount++;
-
-            var tablet = await Repository.InsertAsync(new Tablet()
-            {
-                AdvertisementsLastSyncDate = DateTime.Now,
-                BrandName = input.BrandName,
-                InstallationPlacement = input.InstallationPlacement,
-                Status = TabletStatus.Active,
-                VehicleId = vehicle.Id,
-                FireBaseRegistrationToken = input.FireBaseRegistrationToken
-            }, true);
-            await firebaseCMService.RegisterToTopic(input.FireBaseRegistrationToken, "CarShareAdd");
-            return ObjectMapper.Map<Tablet, TabletDto>(tablet);
-        }
-
         public override async Task<TabletDto> UpdateAsync(Guid id, UpdateTabletDto input)
         {
             var tablet = await Repository.GetAsync(id, true);
@@ -307,15 +266,6 @@ namespace CarShareAd.Tablets
             return ObjectMapper.Map<Tablet, TabletDto>(tablet);
         }
 
-        [Authorize(CarShareAdPermissions.Tablets.Create)]
-        public async Task UpdateRegistrationToken(UpdateRegistrationTokenDto input)
-        {
-            var tablet = await Repository.GetAsync(input.TabletId, false);
-            await firebaseCMService.UnRegisterToTopic(tablet.FireBaseRegistrationToken, "CarShareAdd");
-            tablet.FireBaseRegistrationToken = input.FireBaseRegistrationToken;
-            await firebaseCMService.RegisterToTopic(input.FireBaseRegistrationToken, "CarShareAdd");
-        }
-
         [Authorize(CarShareAdPermissions.Tablets.Default)]
         public async Task<List<TabletDto>> GetTabletsByVehicleIdAsync(Guid id)
         {
@@ -344,18 +294,6 @@ namespace CarShareAd.Tablets
             }
 
             await base.DeleteAsync(id);
-        }
-
-        [Authorize(CarShareAdPermissions.Tablets.Create)]
-        public async Task<IEnumerable<InstallationPlacementDto>> GetInstallationPlacementValues()
-        {
-            var values = Enum.GetValues(typeof(InstallationPlacement)).Cast<InstallationPlacement>();
-            var placementDtos = values.Select(v => new InstallationPlacementDto
-            {
-                Id = (int)v,
-                Name = _stringLocalizer.GetString($"Enum:InstallationPlacement.{(int)v}")
-            });
-            return await Task.FromResult(placementDtos.ToList());
         }
     }
 }

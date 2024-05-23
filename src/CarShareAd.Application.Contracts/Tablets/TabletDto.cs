@@ -1,8 +1,5 @@
 ﻿using CarShareAd.Enums;
 using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Text;
 using Volo.Abp.Application.Dtos;
 
 namespace CarShareAd.Tablets

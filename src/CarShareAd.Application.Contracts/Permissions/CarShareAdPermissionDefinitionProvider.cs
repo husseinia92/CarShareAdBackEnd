@@ -43,7 +43,7 @@ public class CarShareAdPermissionDefinitionProvider : PermissionDefinitionProvid
         advertisementLeadPermission.AddChild(CarShareAdPermissions.AdvertisementsLeads.Edit, L("Permission:AdvertisementsLeads.Edit"));
         advertisementLeadPermission.AddChild(CarShareAdPermissions.AdvertisementsLeads.Delete, L("Permission:AdvertisementsLeads.Delete"));
 
-        myGroup.AddPermission(CarShareAdPermissions.Monitoring.Default, L("Permission:Monitoring"));    
+        myGroup.AddPermission(CarShareAdPermissions.TabletsHealth.Default, L("Permission:TabletsHealth"));    
     }
 
     private static LocalizableString L(string name)
