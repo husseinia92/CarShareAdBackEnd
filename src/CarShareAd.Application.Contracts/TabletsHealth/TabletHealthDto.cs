@@ -12,9 +12,9 @@ namespace CarShareAd.TabletsHealth
         public string DriverPhoneNumber { get; set; }
         public DateTime RecentUpdateDate { get; set; }
         public int SecondsSinceLastUpdate { get; set; }
-        public HealthType Type { get; set; }
-        public string Value { get; set; }
-        public HealthUpdateStatus UpdateStatus { get; set; }
-        public HealthValueStatus ValueStatus { get; set; }
+        public HealthType HealthType { get; set; }
+        public string HealthValue { get; set; }
+        public HealthUpdateStatus HealthUpdateStatus { get; set; }
+        public HealthValueStatus HealthValueStatus { get; set; }
     }
 }

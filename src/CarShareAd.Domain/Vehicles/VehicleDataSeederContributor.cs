@@ -18,6 +18,8 @@ namespace CarShareAd.Vehicles
         }
         public async Task SeedAsync(DataSeedContext context)
         {
+            return;
+
             if (await _vehicleRepository.GetCountAsync() > 0)
                 return;
 

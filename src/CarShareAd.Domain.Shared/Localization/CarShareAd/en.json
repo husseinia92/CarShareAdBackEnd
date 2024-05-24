@@ -226,6 +226,11 @@
     "CarShareAd:00015": "Active tablet with the same installation placement is already exists",
     "CarShareAd:00016": "Invalid installation placement value",
     "CarShareAd:00017": "Tablet does not exists or inactive",
-    "CarShareAd:00018": "Wrong tablet health type value"
+    "CarShareAd:00018": "Wrong tablet health type value",
+    "TabletsHealth": "Tablets health",
+    "ShowAllTabletsHealthBtn": "Show all tablets health",
+    "HealthStartDate": "Search start date",
+    "HealthEndDate": "Search end date",
+    "HealthTypeSelectAll": "All"
   }
 }

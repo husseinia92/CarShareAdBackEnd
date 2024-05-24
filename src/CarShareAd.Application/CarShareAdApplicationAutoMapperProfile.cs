@@ -5,6 +5,7 @@ using CarShareAd.AdvertisementsLeads;
 using CarShareAd.AdvertisementsSettings;
 using CarShareAd.Advertisers;
 using CarShareAd.Enums;
+using CarShareAd.Resolvers;
 using CarShareAd.Tablets;
 using CarShareAd.TabletsHealth;
 using CarShareAd.Vehicles;
@@ -65,32 +66,18 @@ public class CarShareAdApplicationAutoMapperProfile : Profile
         CreateMap<AdvertisementSearchFilterDto, AdvertiserSearchFilterDto>();
         CreateMap<Advertisement, AdvertisementMobileDto>();
         CreateMap<Tablet, TabletMobileDto>();
-    }
-
-    public class AdvertisementStatusResolver
-        : IValueResolver<Advertisement, object, AdvertisementStatus>
-    {
-        public AdvertisementStatus Resolve(Advertisement source, object destination,
-            AdvertisementStatus destMember, ResolutionContext context)
-        {
-            DateTime currentDate = DateTime.Now;
-
-            if (currentDate >= source.StartDate && currentDate <= source.EndDate)
-            {
-                return AdvertisementStatus.Active;
-            }
-            else if (currentDate < source.StartDate)
-            {
-                return AdvertisementStatus.NotStarted;
-            }
-            else if (currentDate > source.EndDate)
-            {
-                return AdvertisementStatus.Expired;
-            }
-            else
-            {
-                return AdvertisementStatus.None;
-            }
-        }
+        CreateMap<TabletHealth, TabletHealthDto>()
+     .ForMember(d => d.RecentUpdateDate,
+                opt => opt.MapFrom(s =>
+                    s.LastModificationTime > s.CreationTime ?
+                    s.LastModificationTime : s.CreationTime))
+     .ForMember(d => d.SecondsSinceLastUpdate,
+                opt => opt.MapFrom(s =>
+                    (DateTime.Now - (s.LastModificationTime > s.CreationTime ?
+                                          s.LastModificationTime :
+                                          s.CreationTime)).Value.TotalSeconds));
+        CreateMap<TabletHealthSearchFilterDto, TabletSearchFilterDto>();
+        CreateMap<TabletDto, TabletHealthDto>()
+            .ForMember(d => d.TabletUniqueNumber, opt => opt.MapFrom(s => s.UniqueNumber));
     }
 }

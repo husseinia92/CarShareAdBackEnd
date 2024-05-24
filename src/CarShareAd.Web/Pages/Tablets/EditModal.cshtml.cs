@@ -9,7 +9,6 @@ using System.Threading;
 using System.ComponentModel.DataAnnotations;
 using CarShareAd.Enums;
 using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Form;
-using Microsoft.Extensions.Localization;
 
 namespace CarShareAd.Web.Pages.Tablets
 {
