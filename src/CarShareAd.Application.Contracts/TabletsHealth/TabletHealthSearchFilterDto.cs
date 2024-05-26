@@ -10,7 +10,6 @@ namespace CarShareAd.TabletsHealth
         public DateTime? StartDate { get; set; }
         public DateTime? EndDate { get; set; }
         public int HealthType { get; set; }
-        public string? HealthValue { get; set; }
         public Guid? TabletId { get; set; }
 
         public bool IsFilteringByStartDate
@@ -59,7 +58,7 @@ namespace CarShareAd.TabletsHealth
             get
             {
                 return IsFilteringByStartDate || IsFilteringByEndDate || IsFilteringByHealthType || IsFilteringByTabletId ||
-                    !string.IsNullOrWhiteSpace(Filter) || !string.IsNullOrWhiteSpace(HealthValue);
+                    !string.IsNullOrWhiteSpace(Filter);
             }
         }
     }

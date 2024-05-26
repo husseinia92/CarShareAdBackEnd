@@ -231,6 +231,23 @@
     "ShowAllTabletsHealthBtn": "Show all tablets health",
     "HealthStartDate": "Search start date",
     "HealthEndDate": "Search end date",
-    "HealthTypeSelectAll": "All"
+    "HealthTypeSelectAll": "All",
+    "TabletUniqueNumber": "Tablet unique number",
+    "RecentUpdateDate": "Recent update date",
+    "SecondsSinceLastUpdate": "Seconds since last update",
+    "HealthType": "Health type",
+    "Enum:HealthType.1": "Charging",
+    "Enum:HealthType.2": "Brightness",
+    "HealthValue": "Health value",
+    "HealthUpdateStatus": "Health update status",
+    "Enum:HealthUpdateStatus.0": "Unknown",
+    "Enum:HealthUpdateStatus.1": "Normally",
+    "Enum:HealthUpdateStatus.2": "Overdue",
+    "Enum:HealthUpdateStatus.3": "Abnormally",
+    "HealthValueStatus": "Health value status",
+    "Enum:HealthValueStatus.0": "Unknown",
+    "Enum:HealthValueStatus.1": "Good",
+    "Enum:HealthValueStatus.2": "Neutral",
+    "Enum:HealthValueStatus.3": "Bad"
   }
 }

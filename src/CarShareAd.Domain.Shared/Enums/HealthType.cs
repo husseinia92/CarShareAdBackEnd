@@ -6,7 +6,7 @@ namespace CarShareAd.Enums
 {
     public enum HealthType
     {
-        Charge = 1,
+        Charging = 1,
         Brightness = 2
     }
 }

@@ -75,7 +75,7 @@
     "Menu:Tablets": "الأجهزة اللّوحية",
     "Tablets": "الأجهزة اللّوحية",
     "AdvertisementsLastSyncDate": "تاريخ آخر مزامنة للإعلانات",
-    "VehicleUniqueNumber": "رقم التعريف للمركبة",
+    "VehicleUniqueNumber": "رقم تعريف المركبة",
     "CarShareAd:00001": "المركبة برقم التعريف '{uniqueNumber}' غير موجودة أو غير فعّالة",
     "CarShareAd:00002": "خطأ في تعيين حالة الجهاز اللّوحي للمركبة الجديدة, يجب أن يكون فعّال",
     "CarShareAd:00003": "لا يمكن حذف مركبة السائق '{driverName}' برقم التعريف '{uniqueNumber}', لأنها تحتوي على جهاز لوحي أو أكثر مرتبط بها",
@@ -231,6 +231,23 @@
     "ShowAllTabletsHealthBtn": "إظهار جميع صحة الأجهزة اللّوحية",
     "HealthStartDate": "تاريخ بدء البحث",
     "HealthEndDate": "تاريخ نهاية البحث",
-    "HealthTypeSelectAll": "الكل"
+    "HealthTypeSelectAll": "الكل",
+    "TabletUniqueNumber": "رقم تعريف الجهاز اللّوحي",
+    "RecentUpdateDate": "تاريخ التحديث الأخير",
+    "SecondsSinceLastUpdate": "عدد الثواني منذ التحديث الأخير",
+    "HealthType": "نوع الصحة",
+    "Enum:HealthType.1": "الشحن",
+    "Enum:HealthType.2": "السطوع",
+    "HealthValue": "قيمة الصحة",
+    "HealthUpdateStatus": "حالة التحديث الصحي",
+    "Enum:HealthUpdateStatus.0": "غير معروفة",
+    "Enum:HealthUpdateStatus.1": "طبيعي",
+    "Enum:HealthUpdateStatus.2": "متأخر",
+    "Enum:HealthUpdateStatus.3": "غير طبيعي",
+    "HealthValueStatus": "حالة القيمة الصحيّة",
+    "Enum:HealthValueStatus.0": "غير معروفة",
+    "Enum:HealthValueStatus.1": "جيدة",
+    "Enum:HealthValueStatus.2": "حيادية",
+    "Enum:HealthValueStatus.3": "سيئة"
   }
 }

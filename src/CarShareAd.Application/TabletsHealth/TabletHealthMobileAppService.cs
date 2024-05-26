@@ -61,8 +61,8 @@ namespace CarShareAd.TabletsHealth
                 await _repository.UpdateAsync(tabletHealth);
             }
 
-            int threshold = input.Type == HealthType.Charge
-                ? int.Parse(_configuration["TabletsHealth:ChargeThreshold"]!)
+            int threshold = input.Type == HealthType.Charging
+                ? int.Parse(_configuration["TabletsHealth:ChargingThreshold"]!)
                 : int.Parse(_configuration["TabletsHealth:BrightnessThreshold"]!);
 
             int healthValue = -1;

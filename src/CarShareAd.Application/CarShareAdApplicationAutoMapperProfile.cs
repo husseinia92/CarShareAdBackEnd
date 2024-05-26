@@ -45,8 +45,7 @@ public class CarShareAdApplicationAutoMapperProfile : Profile
             .Ignore(x => x.AdvertisementLeads);
 
 
-        CreateMap<Tablet, TabletDto>()
-                        .ForMember(dest => dest.DriverName, opt => opt.MapFrom(src => src.VehicleId));
+        CreateMap<Tablet, TabletDto>();
         CreateMap<UpdateTabletDto, Tablet>().Ignore(x => x.Advertisements);
         CreateMap<TabletSearchFilterDto, VehicleSearchFilterDto>();
         CreateMap<AdvertisementSetting, AdvertisementSettingDto>();
@@ -75,7 +74,9 @@ public class CarShareAdApplicationAutoMapperProfile : Profile
                 opt => opt.MapFrom(s =>
                     (DateTime.Now - (s.LastModificationTime > s.CreationTime ?
                                           s.LastModificationTime :
-                                          s.CreationTime)).Value.TotalSeconds));
+                                          s.CreationTime)).Value.TotalSeconds))
+     .ForMember(d => d.HealthValue, opt => opt.MapFrom(s => s.Value))
+     .ForMember(d => d.HealthType, opt => opt.MapFrom(s => s.Type));
         CreateMap<TabletHealthSearchFilterDto, TabletSearchFilterDto>();
         CreateMap<TabletDto, TabletHealthDto>()
             .ForMember(d => d.TabletUniqueNumber, opt => opt.MapFrom(s => s.UniqueNumber));

@@ -6,6 +6,7 @@ namespace CarShareAd.TabletsHealth
 {
     public class TabletHealthDto : AuditedEntityDto<Guid>
     {
+        public Guid TabletId { get; set; }
         public int TabletUniqueNumber { get; set; }
         public int VehicleUniqueNumber { get; set; }
         public string DriverName { get; set; }

@@ -28,14 +28,14 @@ namespace CarShareAd.Web.Pages.TabletsHealth
         {
             HealthTypes.Add(new SelectListItem() { 
                 Text = _stringLocalizer.GetString("HealthTypeSelectAll"),
-                Value = "-1",
+                Value = "0",
                 Selected = true
             });
             var values = Enum.GetValues(typeof(HealthType)).Cast<HealthType>();
             foreach (var value in values)
             {
                 HealthTypes.Add(new SelectListItem() { 
-                    Text = value.ToString(),
+                    Text = _stringLocalizer.GetString($"Enum:HealthType.{(int)value}"),
                     Value = Convert.ToString((int)value)
                 });
             }

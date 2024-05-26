@@ -15,5 +15,6 @@ namespace CarShareAd.Tablets
         public InstallationPlacement InstallationPlacement { get; set; }
         public DateTime AdvertisementsLastSyncDate { get; set; }
         public TabletStatus Status { get; set; }
+        public Guid VehicleId { get; set; }
     }
 }

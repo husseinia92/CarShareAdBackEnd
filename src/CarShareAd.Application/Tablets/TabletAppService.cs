@@ -75,7 +75,7 @@ namespace CarShareAd.Tablets
 
             await Parallel.ForEachAsync(allTabletsDto, parallelOptions, async (tablet, ct) =>
             {
-                var vehicle = await _vehicleAppService.GetAsync(Guid.Parse(tablet.DriverName));
+                var vehicle = await _vehicleAppService.GetAsync(tablet.VehicleId);
                 var tabletDto = allTabletsDto
                     .FirstOrDefault(e => e.UniqueNumber == tablet.UniqueNumber);
                 if (tabletDto != null)
@@ -88,7 +88,7 @@ namespace CarShareAd.Tablets
 
             await Parallel.ForEachAsync(result, parallelOptions, async (tablet, ct) =>
             {
-                var vehicle = await _vehicleAppService.GetAsync(Guid.Parse(tablet.DriverName));
+                var vehicle = await _vehicleAppService.GetAsync(tablet.VehicleId);
                 if (vehicle != null)
                 {
                     tablet.DriverName = vehicle.DriverName;
@@ -158,6 +158,8 @@ namespace CarShareAd.Tablets
             var vehicle = await _vehicleAppService.GetAsync(tablet.VehicleId);
             var tabletDto = ObjectMapper.Map<Tablet, TabletDto>(tablet);
             tabletDto.VehicleUniqueNumber = vehicle.UniqueNumber;
+            tabletDto.DriverPhoneNumber = vehicle.DriverPhoneNumber;
+            tabletDto.DriverName = vehicle.DriverName;
             return tabletDto;
         }
 
