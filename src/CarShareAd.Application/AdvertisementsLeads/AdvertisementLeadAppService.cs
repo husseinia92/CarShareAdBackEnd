@@ -13,7 +13,6 @@ using System.Linq;
 using System.Threading.Tasks;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
-using Volo.Abp.Data;
 using Volo.Abp.Domain.Repositories;
 using Volo.Abp.Emailing;
 using Volo.Abp.TextTemplating;
@@ -198,7 +197,7 @@ namespace CarShareAd.AdvertisementsLeads
                 .WhereIf(input.IsFilteringByAdvertisement, lead => lead.AdvertisementId == input.AdvertisementId)
                 .WhereIf(input.IsFilteringByAdvertiser || isAdmin, lead => adsIds.Contains(lead.AdvertisementId))
                 .WhereIf(input.IsFilteringByStartDate, lead => lead.CreationTime >=  input.StartDate)
-                .WhereIf(input.IsFilteringByEndDate, lead => lead.CreationTime <= input.EndDate.GetValueOrDefault().AddDays(1).AddSeconds(-1))
+                .WhereIf(input.IsFilteringByEndDate, lead => lead.CreationTime <= input.EndDate.GetValueOrDefault())
                 .WhereIf(input.IsFilteringByLeadId, lead => lead.Id == input.Id)
                 .OrderBy(tablet => input.Sorting ?? nameof(AdvertisementLead.CreationTime).ToLower());
 

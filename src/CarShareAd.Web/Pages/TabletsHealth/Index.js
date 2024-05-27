@@ -81,14 +81,48 @@
                         title: l('HealthUpdateStatus'),
                         data: "healthUpdateStatus",
                         render: function (data) {
-                            return l('Enum:HealthUpdateStatus.' + data);
+                            var statusText = l('Enum:HealthUpdateStatus.' + data);
+                            var statusStyle = '';
+                            var backgroundColor = '';
+                            switch (data) {
+                                case 1: // Normally
+                                    backgroundColor = 'green';
+                                    break;
+                                case 2: // Overdue
+                                    backgroundColor = 'orange';
+                                    break;
+                                case 3: // Abnormally
+                                    backgroundColor = 'red';
+                                    break;
+                                default:
+                                    break;
+                            }
+                            statusStyle = 'background-color: ' + backgroundColor + '; color: #fff; padding: 4px 8px; border-radius: 10px; display: inline-block; font-weight: bold;';
+                            return '<span style="' + statusStyle + '">' + statusText + '</span>';
                         }
                     },
                     {
                         title: l('HealthValueStatus'),
                         data: "healthValueStatus",
                         render: function (data) {
-                            return l('Enum:HealthValueStatus.' + data);
+                            var statusText = l('Enum:HealthValueStatus.' + data);
+                            var statusStyle = '';
+                            var backgroundColor = '';
+                            switch (data) {
+                                case 1: // Good
+                                    backgroundColor = 'green';
+                                    break;
+                                case 2: // Neutral
+                                    backgroundColor = 'orange';
+                                    break;
+                                case 3: // Bad
+                                    backgroundColor = 'red';
+                                    break;
+                                default:
+                                    break;
+                            }
+                            statusStyle = 'background-color: ' + backgroundColor + '; color: #fff; padding: 4px 8px; border-radius: 10px; display: inline-block; font-weight: bold;';
+                            return '<span style="' + statusStyle + '">' + statusText + '</span>';
                         }
                     }
                 ]

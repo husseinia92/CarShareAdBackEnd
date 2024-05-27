@@ -57,7 +57,16 @@ namespace CarShareAd.TabletsHealth
             }
             else
             {
-                tabletHealth.Value = input.Value;
+                if (tabletHealth.Value == input.Value)
+                {
+                    // IF they have the same values, LastModificationTime will not be modified by default
+                    tabletHealth.LastModificationTime = DateTime.Now;
+                }
+                else
+                {
+                    tabletHealth.Value = input.Value;
+                }
+
                 await _repository.UpdateAsync(tabletHealth);
             }
 

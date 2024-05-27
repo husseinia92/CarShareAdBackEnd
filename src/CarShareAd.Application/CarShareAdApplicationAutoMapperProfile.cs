@@ -79,6 +79,7 @@ public class CarShareAdApplicationAutoMapperProfile : Profile
      .ForMember(d => d.HealthType, opt => opt.MapFrom(s => s.Type));
         CreateMap<TabletHealthSearchFilterDto, TabletSearchFilterDto>();
         CreateMap<TabletDto, TabletHealthDto>()
-            .ForMember(d => d.TabletUniqueNumber, opt => opt.MapFrom(s => s.UniqueNumber));
+            .ForMember(d => d.TabletUniqueNumber, opt => opt.MapFrom(s => s.UniqueNumber))
+            .ForMember(d => d.TabletId, opt => opt.MapFrom(s => s.Id));
     }
 }

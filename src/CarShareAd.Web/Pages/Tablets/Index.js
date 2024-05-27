@@ -127,6 +127,14 @@
                                                 dataTable.ajax.reload();
                                             });
                                     }
+                                },
+                                {
+                                    text: l('ViewTabletHealthData'),
+                                    visible: abp.auth.isGranted('CarShareAd.TabletsHealth'),
+                                    action: function (data) {
+                                        window.location.href = "TabletsHealth?tabletId="
+                                            + data.record.id;
+                                    }
                                 }
                             ]
                     }

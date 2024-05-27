@@ -60,6 +60,6 @@ public static class CarShareAdPermissions
 
     public static class TabletsHealth
     {
-        public const string Default = GroupName + ".Monitoring";
+        public const string Default = GroupName + ".TabletsHealth";
     }
 }

@@ -248,6 +248,7 @@
     "Enum:HealthValueStatus.0": "Unknown",
     "Enum:HealthValueStatus.1": "Good",
     "Enum:HealthValueStatus.2": "Neutral",
-    "Enum:HealthValueStatus.3": "Bad"
+    "Enum:HealthValueStatus.3": "Bad",
+    "ViewTabletHealthData": "View tablet health"
   }
 }

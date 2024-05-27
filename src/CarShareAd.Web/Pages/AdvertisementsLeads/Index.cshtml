@@ -33,10 +33,10 @@
             <abp-select asp-for="@Model.AdvertisementId" abp-id-name="AdvertisementId" asp-items="@Model.Advertisements" />
         </div>
         <div class="col-md-4" id="Search_Start_Date">
-            <abp-date-picker id="StartDate" date-format="MM/DD/YYYY" asp-for="@Model.LeadStartDate" label="@L["LeadStartDate"].Value" />
+            <abp-date-picker id="StartDate" date-format="YYYY/MM/DD hh:mm" time-picker=true asp-for="@Model.LeadStartDate" label="@L["LeadStartDate"].Value" />
         </div>
         <div class="col-md-4" id="Search_End_Date">
-            <abp-date-picker id="EndDate" date-format="MM/DD/YYYY" asp-for="@Model.LeadEndDate" label="@L["LeadEndDate"].Value" />
+            <abp-date-picker id="EndDate" date-format="YYYY/MM/DD hh:mm" time-picker=true asp-for="@Model.LeadEndDate" label="@L["LeadEndDate"].Value" />
         </div>
     </div>
     <abp-card-body>

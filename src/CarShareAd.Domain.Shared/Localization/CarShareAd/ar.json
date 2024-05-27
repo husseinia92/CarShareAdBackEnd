@@ -248,6 +248,7 @@
     "Enum:HealthValueStatus.0": "غير معروفة",
     "Enum:HealthValueStatus.1": "جيدة",
     "Enum:HealthValueStatus.2": "حيادية",
-    "Enum:HealthValueStatus.3": "سيئة"
+    "Enum:HealthValueStatus.3": "سيئة",
+    "ViewTabletHealthData": "عرض صحة الجهاز اللّوحي"
   }
 }
