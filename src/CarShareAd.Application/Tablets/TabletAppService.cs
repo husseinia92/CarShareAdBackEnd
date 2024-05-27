@@ -1,10 +1,12 @@
 ﻿using AutoMapper.Internal;
+using CarShareAd.AdvertisementsSettings;
 using CarShareAd.Enums;
 using CarShareAd.Firebase.Contracts;
 using CarShareAd.Permissions;
 using CarShareAd.Utilities;
 using CarShareAd.Vehicles;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Localization;
 using Newtonsoft.Json.Linq;
 using System;
@@ -30,9 +32,15 @@ namespace CarShareAd.Tablets
     ITabletAppService
     {
         private readonly IVehicleAppService _vehicleAppService;
+        private AdvertisementSetting _cachedSettings;
+        private readonly IRepository<AdvertisementSetting> _advertisementSettingRepository;
+        private readonly IConfiguration _configuration;
+        private int _advertisementsStatusAbnormallyMinimumInSeconds;
 
         public TabletAppService(IRepository<Tablet, Guid> repository,
-            IVehicleAppService vehicleAppService) : base(repository)
+            IVehicleAppService vehicleAppService, IRepository<AdvertisementSetting> advertisementSettingRepository,
+            IConfiguration configuration)
+            : base(repository)
         {
             GetPolicyName = CarShareAdPermissions.Tablets.Default;
             GetListPolicyName = CarShareAdPermissions.Tablets.Default;
@@ -40,6 +48,9 @@ namespace CarShareAd.Tablets
             DeletePolicyName = CarShareAdPermissions.Tablets.Delete;
             CreatePolicyName = CarShareAdPermissions.Tablets.Create;
             _vehicleAppService = vehicleAppService;
+            _advertisementSettingRepository = advertisementSettingRepository;
+            _configuration = configuration;
+            LoadConfigurationValues().Wait();
         }
 
         [Authorize(CarShareAdPermissions.Tablets.Default)]
@@ -55,7 +66,7 @@ namespace CarShareAd.Tablets
             var queryable = await Repository.GetQueryableAsync();
             var query = queryable
             .WhereIf(!string.IsNullOrWhiteSpace(input.Filter),
-            tablet => tablet.UniqueNumber == filter 
+            tablet => tablet.UniqueNumber == filter
             || tablet.BrandName.ToLower().Contains(input.Filter!.Trim().ToLower()))
             .WhereIf(input.IsFilteringByVehicleId, tablet => tablet.VehicleId == input.VehicleId)
             .OrderBy(tablet => input.Sorting ?? nameof(Tablet.UniqueNumber).ToLower())
@@ -143,10 +154,14 @@ namespace CarShareAd.Tablets
                 tabletsDto.TotalCount += tabletDtos.Count;
             }
 
+            await Parallel.ForEachAsync(tabletsDto.Items, parallelOptions, async (tabletDto, ct) =>
+            {
+                tabletDto.AdvertisementsSyncStatus = await GetAdvertisementsSyncStatusAsync(tabletDto);
+            });
+
             List<TabletDto> orderedTablets = [];
             GeneralUtility utility = new();
-            orderedTablets = await utility.OrderListAsync(tabletsDto, input.Sorting);
-            tabletsDto.Items = orderedTablets;
+            tabletsDto.Items = await utility.OrderListAsync(tabletsDto, input!.Sorting!);
 
             return tabletsDto;
         }
@@ -296,6 +311,57 @@ namespace CarShareAd.Tablets
             }
 
             await base.DeleteAsync(id);
+        }
+
+        private async Task<AdvertisementsSyncStatus> GetAdvertisementsSyncStatusAsync(TabletDto tabletDto)
+        {
+            int secondsSyncRound = _cachedSettings.DurationBetweenAdvertisementsSyncInSeconds;
+
+            if (secondsSyncRound == 0)
+            {
+                secondsSyncRound = _cachedSettings.DefaultDurationUpdateSyncInSeconds;
+            }
+
+            DateTime nextSync = tabletDto.AdvertisementsLastSyncDate.AddSeconds(secondsSyncRound);
+            TimeSpan timeUntilNextSync = nextSync - DateTime.Now;
+
+            if (timeUntilNextSync >= TimeSpan.Zero)
+            {
+                return AdvertisementsSyncStatus.Normally;
+            }
+            else if (Math.Abs(timeUntilNextSync.TotalSeconds) >= _advertisementsStatusAbnormallyMinimumInSeconds)
+            {
+                return AdvertisementsSyncStatus.Abnormally;
+            }
+            else
+            {
+                return AdvertisementsSyncStatus.Overdue;
+            }
+        }
+
+        private async Task LoadConfigurationValues()
+        {
+            if (!int.TryParse(_configuration["Advertisements:SyncStatusAbnormallyRangeIsGreaterThan_Seconds"],
+                out _advertisementsStatusAbnormallyMinimumInSeconds))
+            {
+                throw new Exception("Failed to load advertisements sync status configuration value");
+            }
+
+            _cachedSettings = await _advertisementSettingRepository.FirstOrDefaultAsync();
+            if (_cachedSettings == null)
+            {
+                throw new Exception("Failed to load advertisements settings");
+            }
+            else
+            {
+                if (_cachedSettings.DefaultDurationUpdateSyncInSeconds <= 0)
+                {
+                    if (_cachedSettings.DurationBetweenAdvertisementsSyncInSeconds <= 0)
+                    {
+                        throw new Exception("Invalid advertisements settings values");
+                    }
+                }
+            }
         }
     }
 }

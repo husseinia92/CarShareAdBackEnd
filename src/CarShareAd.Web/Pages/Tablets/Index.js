@@ -66,7 +66,31 @@
                     }
                 },
                 {
-                    title: l('Status'),
+                    title: l('AdvertisementsSyncStatus'),
+                    data: "advertisementsSyncStatus",
+                    render: function (data) {
+                        var statusText = l('Enum:AdvertisementsSyncStatus.' + data);
+                        var statusStyle = '';
+                        var backgroundColor = '';
+                        switch (data) {
+                            case 1: // Normally
+                                backgroundColor = 'green';
+                                break;
+                            case 2: // Overdue
+                                backgroundColor = 'orange';
+                                break;
+                            case 3: // Abnormally
+                                backgroundColor = 'red';
+                                break;
+                            default:
+                                break;
+                        }
+                        statusStyle = 'background-color: ' + backgroundColor + '; color: #fff; padding: 4px 8px; border-radius: 10px; display: inline-block; font-weight: bold;';
+                        return '<span style="' + statusStyle + '">' + statusText + '</span>';
+                    }
+                },
+                {
+                    title: l('TabletStatus'),
                     data: "status",
                     render: function (data) {
                         var statusText = l('Enum:TabletStatus.' + data);

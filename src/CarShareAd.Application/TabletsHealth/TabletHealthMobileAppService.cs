@@ -74,8 +74,7 @@ namespace CarShareAd.TabletsHealth
                 ? int.Parse(_configuration["TabletsHealth:ChargingThreshold"]!)
                 : int.Parse(_configuration["TabletsHealth:BrightnessThreshold"]!);
 
-            int healthValue = -1;
-            if (int.TryParse(input.Value, out healthValue))
+            if (decimal.TryParse(input.Value, out decimal healthValue))
             {
                 if (healthValue < threshold)
                 {

@@ -3,6 +3,7 @@
 
     var getFilter = function () {
         var tabletIdVal = "00000000-0000-0000-0000-000000000000"
+        var vehicleIdVal = "00000000-0000-0000-0000-000000000000"
         var hasQueryString = window.location.search !== '';
         if (hasQueryString) {
             var urlParams = new URLSearchParams(window.location.search);
@@ -12,6 +13,7 @@
             $('#TabletsHealthTable_filter').hide();
             $('.dataTable_footer').hide();
             tabletIdVal = urlParams.get('tabletId');
+            vehicleIdVal = urlParams.get('vehicleId');
         }
         else {
             $('#btn-showAll').hide();
@@ -22,7 +24,8 @@
             startDate: $("#StartDate").val(),
             endDate: $("#EndDate").val(),
             healthType: $("#HealthType").val(),
-            tabletId: tabletIdVal
+            tabletId: tabletIdVal,
+            vehicleId: vehicleIdVal
         };
     };
 

@@ -11,6 +11,7 @@ namespace CarShareAd.TabletsHealth
         public DateTime? EndDate { get; set; }
         public int HealthType { get; set; }
         public Guid? TabletId { get; set; }
+        public Guid? VehicleId { get; set; }
 
         public bool IsFilteringByStartDate
         {
@@ -53,12 +54,20 @@ namespace CarShareAd.TabletsHealth
             }
         }
 
+        public bool IsFilteringByVehicleId
+        {
+            get
+            {
+                return VehicleId.HasValue && VehicleId != Guid.Empty;
+            }
+        }
+
         public bool IsAnyFilterApplied
         {
             get
             {
                 return IsFilteringByStartDate || IsFilteringByEndDate || IsFilteringByHealthType || IsFilteringByTabletId ||
-                    !string.IsNullOrWhiteSpace(Filter);
+                    IsFilteringByVehicleId || !string.IsNullOrWhiteSpace(Filter);
             }
         }
     }

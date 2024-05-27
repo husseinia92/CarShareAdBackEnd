@@ -30,15 +30,15 @@ namespace CarShareAd.TabletsHealth
         private readonly IRepository<AdvertisementSetting> _advertisementSettingRepository;
         private readonly IConfiguration _configuration;
         private AdvertisementSetting _cachedSettings;
-        private int _healthUpdateStatusAbnormallyMin;
-        private int _healthChargingValueStatusGoodMin;
-        private int _healthChargingValueStatusNeutralMin;
-        private int _healthChargingValueStatusNeutralMax;
-        private int _healthChargingValueStatusBadMin;
-        private int _healthBrightnessValueStatusGoodMin;
-        private int _healthBrightnessValueStatusNeutralMin;
-        private int _healthBrightnessValueStatusNeutralMax;
-        private int _healthBrightnessValueStatusBadMin;
+        private int _healthUpdateStatusAbnormallyMinimumInSeconds;
+        private int _healthChargingValueStatusGoodMinimumInSeconds;
+        private int _healthChargingValueStatusNeutralMinimumInSeconds;
+        private int _healthChargingValueStatusNeutralMaximumInSeconds;
+        private int _healthChargingValueStatusBadMinimumInSeconds;
+        private int _healthBrightnessValueStatusGoodMinimumInSeconds;
+        private int _healthBrightnessValueStatusNeutralMinimumInSeconds;
+        private int _healthBrightnessValueStatusNeutralMaximumInSeconds;
+        private int _healthBrightnessValueStatusBadMinimumInSeconds;
 
         public TabletHealthAppService(IRepository<TabletHealth, Guid> repository, ITabletAppService tabletAppService,
             IRepository<AdvertisementSetting> advertisementSettingRepository, IConfiguration configuration)
@@ -55,6 +55,7 @@ namespace CarShareAd.TabletsHealth
         public override async Task<PagedResultDto<TabletHealthDto>> GetListAsync(TabletHealthSearchFilterDto input)
         {
             PagedResultDto<TabletHealthDto> healthDtos = new();
+            List<Guid> tabletsByVehicle = [];
 
             if (input.IsFilteringByDates)
             {
@@ -64,12 +65,19 @@ namespace CarShareAd.TabletsHealth
                 }
             }
 
+            if (input.IsFilteringByVehicleId)
+            {
+                var tablets = await _tabletAppService.GetTabletsByVehicleIdAsync(input.VehicleId!.Value);
+                tabletsByVehicle = tablets.Select(e => e.Id).ToList();
+            }
+
             var queryable = await Repository.GetQueryableAsync();
             var query = queryable
                 .WhereIf(input.IsFilteringByHealthType, e => e.Type == (HealthType)input.HealthType)
                 .WhereIf(input.IsFilteringByStartDate, e => (e.LastModificationTime.HasValue ? e.LastModificationTime : e.CreationTime) >= input.StartDate.GetValueOrDefault())
                 .WhereIf(input.IsFilteringByEndDate, e => (e.LastModificationTime.HasValue ? e.LastModificationTime : e.CreationTime) <= input.EndDate.GetValueOrDefault())
                 .WhereIf(input.IsFilteringByTabletId, e => e.TabletId == input.TabletId)
+                .WhereIf(input.IsFilteringByVehicleId, e => tabletsByVehicle.Contains(e.TabletId))
                 .OrderBy(health => input.Sorting ?? nameof(TabletHealth.CreationTime).ToLower());
 
             var count = await AsyncExecuter
@@ -114,7 +122,7 @@ namespace CarShareAd.TabletsHealth
             }
 
             GeneralUtility utility = new();
-            healthDtos.Items = await utility.OrderListAsync(healthDtos, input.Sorting!);
+            healthDtos.Items = await utility.OrderListAsync(healthDtos, input!.Sorting!);
 
             return healthDtos;
         }
@@ -146,7 +154,7 @@ namespace CarShareAd.TabletsHealth
             {
                 return HealthUpdateStatus.Normally;
             }
-            else if (Math.Abs(timeUntilNextUpdate.TotalSeconds) >= _healthUpdateStatusAbnormallyMin)
+            else if (Math.Abs(timeUntilNextUpdate.TotalSeconds) >= _healthUpdateStatusAbnormallyMinimumInSeconds)
             {
                 return HealthUpdateStatus.Abnormally;
             }
@@ -158,23 +166,23 @@ namespace CarShareAd.TabletsHealth
 
         private HealthValueStatus GetHealthValueStatus(TabletHealthDto tabletHealthDto)
         {
-            if (!int.TryParse(tabletHealthDto.HealthValue, out int valueToCheck))
+            if (!decimal.TryParse(tabletHealthDto.HealthValue, out decimal valueToCheck))
                 return HealthValueStatus.Unknown;
 
             int goodMinThreshold, neutralMinThreshold, neutralMaxThreshold, badMinThreshold;
             switch (tabletHealthDto.HealthType)
             {
                 case HealthType.Charging:
-                    goodMinThreshold = _healthChargingValueStatusGoodMin;
-                    neutralMinThreshold = _healthChargingValueStatusNeutralMin;
-                    neutralMaxThreshold = _healthChargingValueStatusNeutralMax;
-                    badMinThreshold = _healthChargingValueStatusBadMin;
+                    goodMinThreshold = _healthChargingValueStatusGoodMinimumInSeconds;
+                    neutralMinThreshold = _healthChargingValueStatusNeutralMinimumInSeconds;
+                    neutralMaxThreshold = _healthChargingValueStatusNeutralMaximumInSeconds;
+                    badMinThreshold = _healthChargingValueStatusBadMinimumInSeconds;
                     break;
                 case HealthType.Brightness:
-                    goodMinThreshold = _healthBrightnessValueStatusGoodMin;
-                    neutralMinThreshold = _healthBrightnessValueStatusNeutralMin;
-                    neutralMaxThreshold = _healthBrightnessValueStatusNeutralMax;
-                    badMinThreshold = _healthBrightnessValueStatusBadMin;
+                    goodMinThreshold = _healthBrightnessValueStatusGoodMinimumInSeconds;
+                    neutralMinThreshold = _healthBrightnessValueStatusNeutralMinimumInSeconds;
+                    neutralMaxThreshold = _healthBrightnessValueStatusNeutralMaximumInSeconds;
+                    badMinThreshold = _healthBrightnessValueStatusBadMinimumInSeconds;
                     break;
                 default:
                     return HealthValueStatus.Unknown;
@@ -192,15 +200,15 @@ namespace CarShareAd.TabletsHealth
 
         private async Task LoadConfigurationValues()
         {
-            if (!int.TryParse(_configuration["TabletsHealth:HealthUpdateStatusAbnormallyRangeIsGreaterThan"], out _healthUpdateStatusAbnormallyMin) ||
-                !int.TryParse(_configuration["TabletsHealth:HealthChargingValueStatusGoodRangeIsGreaterThan"], out _healthChargingValueStatusGoodMin) ||
-                !int.TryParse(_configuration["TabletsHealth:HealthChargingValueStatusNeutralRangeWithin"]!.Split('-')[0], out _healthChargingValueStatusNeutralMin) ||
-                !int.TryParse(_configuration["TabletsHealth:HealthChargingValueStatusNeutralRangeWithin"]!.Split('-')[1], out _healthChargingValueStatusNeutralMax) ||
-                !int.TryParse(_configuration["TabletsHealth:HealthChargingValueStatusBadRangeIsLessThan"], out _healthChargingValueStatusBadMin) ||
-                !int.TryParse(_configuration["TabletsHealth:HealthBrightnessValueStatusGoodRangeIsGreaterThan"], out _healthBrightnessValueStatusGoodMin) ||
-                !int.TryParse(_configuration["TabletsHealth:HealthBrightnessValueStatusNeutralRangeWithin"]!.Split('-')[0], out _healthBrightnessValueStatusNeutralMin) ||
-                !int.TryParse(_configuration["TabletsHealth:HealthBrightnessValueStatusNeutralRangeWithin"]!.Split('-')[1], out _healthBrightnessValueStatusNeutralMax) ||
-                !int.TryParse(_configuration["TabletsHealth:HealthBrightnessValueStatusBadRangeIsLessThan"], out _healthBrightnessValueStatusBadMin))
+            if (!int.TryParse(_configuration["TabletsHealth:HealthUpdateStatusAbnormallyRangeIsGreaterThan_Seconds"], out _healthUpdateStatusAbnormallyMinimumInSeconds) ||
+                !int.TryParse(_configuration["TabletsHealth:HealthChargingValueStatusGoodRangeIsGreaterThan_Seconds"], out _healthChargingValueStatusGoodMinimumInSeconds) ||
+                !int.TryParse(_configuration["TabletsHealth:HealthChargingValueStatusNeutralRangeWithin_Seconds"]!.Split('-')[0], out _healthChargingValueStatusNeutralMinimumInSeconds) ||
+                !int.TryParse(_configuration["TabletsHealth:HealthChargingValueStatusNeutralRangeWithin_Seconds"]!.Split('-')[1], out _healthChargingValueStatusNeutralMaximumInSeconds) ||
+                !int.TryParse(_configuration["TabletsHealth:HealthChargingValueStatusBadRangeIsLessThan_Seconds"], out _healthChargingValueStatusBadMinimumInSeconds) ||
+                !int.TryParse(_configuration["TabletsHealth:HealthBrightnessValueStatusGoodRangeIsGreaterThan_Seconds"], out _healthBrightnessValueStatusGoodMinimumInSeconds) ||
+                !int.TryParse(_configuration["TabletsHealth:HealthBrightnessValueStatusNeutralRangeWithin_Seconds"]!.Split('-')[0], out _healthBrightnessValueStatusNeutralMinimumInSeconds) ||
+                !int.TryParse(_configuration["TabletsHealth:HealthBrightnessValueStatusNeutralRangeWithin_Seconds"]!.Split('-')[1], out _healthBrightnessValueStatusNeutralMaximumInSeconds) ||
+                !int.TryParse(_configuration["TabletsHealth:HealthBrightnessValueStatusBadRangeIsLessThan_Seconds"], out _healthBrightnessValueStatusBadMinimumInSeconds))
             {
                 throw new Exception("Failed to load tablets health configuration values");
             }

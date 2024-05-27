@@ -105,6 +105,14 @@
                                     }
                                 },
                                 {
+                                    text: l('ViewTabletsHealthData'),
+                                    visible: abp.auth.isGranted('CarShareAd.TabletsHealth'),
+                                    action: function (data) {
+                                        window.location.href = "TabletsHealth?vehicleId="
+                                            + data.record.id;
+                                    }
+                                },
+                                {
                                     text: l('ShowVehicleInformation'),
                                     visible: true,
                                     action: function (data) {

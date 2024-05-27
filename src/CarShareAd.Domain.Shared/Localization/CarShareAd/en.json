@@ -12,7 +12,7 @@
     "TabletsCount": "Tablets count",
     "AvgDailyWorkingHours": "Average working hours",
     "CreationTime": "Creation time",
-    "Status": "Status",
+    "TabletStatus": "Tablet status",
     "Enum:DriverStatus.1": "Active",
     "Enum:DriverStatus.2": "InActive",
     "NewVehicle": "New Vehicle",
@@ -249,6 +249,12 @@
     "Enum:HealthValueStatus.1": "Good",
     "Enum:HealthValueStatus.2": "Neutral",
     "Enum:HealthValueStatus.3": "Bad",
-    "ViewTabletHealthData": "View tablet health"
+    "ViewTabletHealthData": "View tablet health",
+    "ViewTabletsHealthData": "View tablets health",
+    "AdvertisementsSyncStatus": "Advertisements sync status",
+    "Enum:AdvertisementsSyncStatus.0": "Unknown",
+    "Enum:AdvertisementsSyncStatus.1": "Normally",
+    "Enum:AdvertisementsSyncStatus.2": "Overdue",
+    "Enum:AdvertisementsSyncStatus.3": "Abnormally"
   }
 }

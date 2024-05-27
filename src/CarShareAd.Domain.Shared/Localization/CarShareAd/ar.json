@@ -12,7 +12,7 @@
     "TabletsCount": "عدد الأجهزة اللوحية",
     "AvgDailyWorkingHours": "متوسط ساعات العمل",
     "CreationTime": "تاريخ الإنشاء",
-    "Status": "الحالة",
+    "TabletStatus": "حالة الجهاز اللّوحي",
     "Enum:DriverStatus.1": "فعّال",
     "Enum:DriverStatus.2": "غير فعّال",
     "NewVehicle": "مركبة جديدة",
@@ -249,6 +249,12 @@
     "Enum:HealthValueStatus.1": "جيدة",
     "Enum:HealthValueStatus.2": "حيادية",
     "Enum:HealthValueStatus.3": "سيئة",
-    "ViewTabletHealthData": "عرض صحة الجهاز اللّوحي"
+    "ViewTabletHealthData": "عرض صحة الجهاز اللّوحي",
+    "ViewTabletsHealthData": "عرض صحة الأجهزة اللّوحية",
+    "AdvertisementsSyncStatus": "حالة مزامنة الإعلانات",
+    "Enum:AdvertisementsSyncStatus.0": "غير معروفة",
+    "Enum:AdvertisementsSyncStatus.1": "طبيعي",
+    "Enum:AdvertisementsSyncStatus.2": "متأخر",
+    "Enum:AdvertisementsSyncStatus.3": "غير طبيعي"
   }
 }
