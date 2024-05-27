@@ -53,7 +53,6 @@ namespace CarShareAd.Tablets
 
             var tablet = await _tabletRepository.InsertAsync(new Tablet()
             {
-                AdvertisementsLastSyncDate = DateTime.Now,
                 BrandName = input.BrandName,
                 InstallationPlacement = input.InstallationPlacement,
                 Status = TabletStatus.Active,

@@ -255,6 +255,9 @@
     "Enum:AdvertisementsSyncStatus.0": "غير معروفة",
     "Enum:AdvertisementsSyncStatus.1": "طبيعي",
     "Enum:AdvertisementsSyncStatus.2": "متأخر",
-    "Enum:AdvertisementsSyncStatus.3": "غير طبيعي"
+    "Enum:AdvertisementsSyncStatus.3": "غير طبيعي",
+    "Enum:AdvertisementsSyncStatus.4": "في انتظار المزامنة الأولى",
+    "UnavailableAdvertisementsSync": "غير متوفره",
+    "HoursSinceLastAdvertisementsSync": "عدد الساعات منذ المزامنة الأخيرة"
   }
 }

@@ -66,6 +66,10 @@
                     }
                 },
                 {
+                    title: l('HoursSinceLastAdvertisementsSync'),
+                    data: "hoursSinceLastAdvertisementsSync"
+                },
+                {
                     title: l('AdvertisementsSyncStatus'),
                     data: "advertisementsSyncStatus",
                     render: function (data) {
@@ -80,6 +84,7 @@
                                 backgroundColor = 'orange';
                                 break;
                             case 3: // Abnormally
+                            case 4: // WaitingFirstSync
                                 backgroundColor = 'red';
                                 break;
                             default:

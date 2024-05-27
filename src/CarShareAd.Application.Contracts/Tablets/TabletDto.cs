@@ -17,5 +17,6 @@ namespace CarShareAd.Tablets
         public TabletStatus Status { get; set; }
         public Guid VehicleId { get; set; }
         public AdvertisementsSyncStatus AdvertisementsSyncStatus { get; set; }
+        public string HoursSinceLastAdvertisementsSync {  get; set; }
     }
 }

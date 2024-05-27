@@ -1,4 +1,5 @@
 ﻿using AutoMapper.Internal;
+using CarShareAd.Advertisements;
 using CarShareAd.AdvertisementsSettings;
 using CarShareAd.Enums;
 using CarShareAd.Firebase.Contracts;
@@ -36,10 +37,11 @@ namespace CarShareAd.Tablets
         private readonly IRepository<AdvertisementSetting> _advertisementSettingRepository;
         private readonly IConfiguration _configuration;
         private int _advertisementsStatusAbnormallyMinimumInSeconds;
+        private readonly IStringLocalizer<Localization.CarShareAdResource> _stringLocalizer;
 
         public TabletAppService(IRepository<Tablet, Guid> repository,
             IVehicleAppService vehicleAppService, IRepository<AdvertisementSetting> advertisementSettingRepository,
-            IConfiguration configuration)
+            IConfiguration configuration, IStringLocalizer<Localization.CarShareAdResource> stringLocalizer)
             : base(repository)
         {
             GetPolicyName = CarShareAdPermissions.Tablets.Default;
@@ -50,6 +52,7 @@ namespace CarShareAd.Tablets
             _vehicleAppService = vehicleAppService;
             _advertisementSettingRepository = advertisementSettingRepository;
             _configuration = configuration;
+            _stringLocalizer = stringLocalizer;
             LoadConfigurationValues().Wait();
         }
 
@@ -156,7 +159,12 @@ namespace CarShareAd.Tablets
 
             await Parallel.ForEachAsync(tabletsDto.Items, parallelOptions, async (tabletDto, ct) =>
             {
-                tabletDto.AdvertisementsSyncStatus = await GetAdvertisementsSyncStatusAsync(tabletDto);
+                var syncInfo = await GetAdvertisementsSyncInfoAsync(tabletDto);
+                if (syncInfo != null) 
+                {
+                    tabletDto.AdvertisementsSyncStatus = syncInfo.AdvertisementsSyncStatus;
+                    tabletDto.HoursSinceLastAdvertisementsSync = syncInfo.HoursSinceLastAdvertisementsSync;
+                }     
             });
 
             List<TabletDto> orderedTablets = [];
@@ -313,7 +321,7 @@ namespace CarShareAd.Tablets
             await base.DeleteAsync(id);
         }
 
-        private async Task<AdvertisementsSyncStatus> GetAdvertisementsSyncStatusAsync(TabletDto tabletDto)
+        private async Task<AdvertisementsSyncInfoDto> GetAdvertisementsSyncInfoAsync(TabletDto tabletDto)
         {
             int secondsSyncRound = _cachedSettings.DurationBetweenAdvertisementsSyncInSeconds;
 
@@ -327,15 +335,33 @@ namespace CarShareAd.Tablets
 
             if (timeUntilNextSync >= TimeSpan.Zero)
             {
-                return AdvertisementsSyncStatus.Normally;
+                return new AdvertisementsSyncInfoDto() { 
+                    AdvertisementsSyncStatus = AdvertisementsSyncStatus.Normally,
+                    HoursSinceLastAdvertisementsSync = (DateTime.Now - tabletDto.AdvertisementsLastSyncDate).TotalHours.ToString("0.00")
+                };
             }
             else if (Math.Abs(timeUntilNextSync.TotalSeconds) >= _advertisementsStatusAbnormallyMinimumInSeconds)
             {
-                return AdvertisementsSyncStatus.Abnormally;
+                if (tabletDto.AdvertisementsLastSyncDate == DateTime.MinValue) 
+                {
+                    return new AdvertisementsSyncInfoDto() { 
+                        AdvertisementsSyncStatus = AdvertisementsSyncStatus.WaitingFirstSync,
+                        HoursSinceLastAdvertisementsSync = _stringLocalizer.GetString("UnavailableAdvertisementsSync")
+                    };
+                }
+                return new AdvertisementsSyncInfoDto()
+                {
+                    AdvertisementsSyncStatus = AdvertisementsSyncStatus.Abnormally,
+                    HoursSinceLastAdvertisementsSync = (DateTime.Now - tabletDto.AdvertisementsLastSyncDate).TotalHours.ToString("0.00")
+                };
             }
             else
             {
-                return AdvertisementsSyncStatus.Overdue;
+                return new AdvertisementsSyncInfoDto()
+                {
+                    AdvertisementsSyncStatus = AdvertisementsSyncStatus.Overdue,
+                    HoursSinceLastAdvertisementsSync = (DateTime.Now - tabletDto.AdvertisementsLastSyncDate).TotalHours.ToString("0.00")
+                };
             }
         }
 

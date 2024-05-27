@@ -255,6 +255,9 @@
     "Enum:AdvertisementsSyncStatus.0": "Unknown",
     "Enum:AdvertisementsSyncStatus.1": "Normally",
     "Enum:AdvertisementsSyncStatus.2": "Overdue",
-    "Enum:AdvertisementsSyncStatus.3": "Abnormally"
+    "Enum:AdvertisementsSyncStatus.3": "Abnormally",
+    "Enum:AdvertisementsSyncStatus.4": "Waiting first sync",
+    "UnavailableAdvertisementsSync": "Unavailable",
+    "HoursSinceLastAdvertisementsSync": "Hours since last sync"
   }
 }
