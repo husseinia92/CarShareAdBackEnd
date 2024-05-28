@@ -8,13 +8,25 @@
 @{
     Layout = null;
 }
-<abp-dynamic-form abp-model="Vehicle" asp-page="/Vehicles/EditModal">
+<form asp-page="/Vehicles/EditModal">
     <abp-modal>
         <abp-modal-header title="@L["UpdateVehicle"].Value"></abp-modal-header>
         <abp-modal-body>
             <abp-input asp-for="Id" />
-            <abp-form-content />
+            <abp-input asp-for="Vehicle.DriverName" label="@L["DriverName"].Value*" />
+            <abp-input asp-for="Vehicle.DriverPhoneNumber" label="@L["DriverPhoneNumber"].Value*" />
+            <abp-input asp-for="Vehicle.AvgDailyWorkingHours" label="@L["AvgDailyWorkingHours"].Value*" />
+            <abp-input asp-for="Vehicle.DriverAddress" label="@L["DriverAddress"].Value*" />
+            <abp-date-picker date-format="YYYY/MM/DD hh:mm" time-picker=true asp-for="Vehicle.WorkingStartDate" label="@L["WorkingStartDate"].Value*" />
+            <abp-input asp-for="Vehicle.DriverAppName" label="@L["DriverAppName"].Value*" />
+            <abp-input asp-for="Vehicle.DriverAppRating" label="@L["DriverAppRating"].Value*" />
+            <abp-input asp-for="Vehicle.PlateNumber" label="@L["PlateNumber"].Value*" />
+            <abp-input asp-for="Vehicle.DriverAppUserName" label="@L["DriverAppUserName"].Value*" />
+            <abp-input asp-for="Vehicle.Make" label="@L["Make"].Value*" />
+            <abp-input asp-for="Vehicle.Model" label="@L["Model"].Value*" />
+            <abp-input asp-for="Vehicle.Year" label="@L["Year"].Value*" />
+            <abp-select asp-for="Vehicle.Status" label="@L["VehicleStatus"].Value*" />
         </abp-modal-body>
         <abp-modal-footer buttons="@(AbpModalButtons.Cancel|AbpModalButtons.Save)"></abp-modal-footer>
     </abp-modal>
-</abp-dynamic-form>
+</form>

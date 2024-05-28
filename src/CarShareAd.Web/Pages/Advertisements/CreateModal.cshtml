@@ -48,7 +48,7 @@
         <abp-modal-body>
             <abp-select asp-for="Advertisement.AdvertismentType" label="@L["AdvertisementType"].Value" onclick="toggleEnableVideoVolumeVisibility(this.value)" />
             <abp-input asp-for="Advertisement.Name" label="@L["AdvertismentName"].Value" />
-            <abp-select asp-for="Advertisement.AdvertiserId" asp-items="Model.advertisersList" label="@L["AdvertiserName"].Value" />
+            <abp-select asp-for="Advertisement.AdvertiserId" asp-items="Model.AdvertisersList" label="@L["AdvertiserName"].Value" />
             <abp-date-picker time-picker=true asp-for="Advertisement.StartDate" label="@L["StartDate"].Value" />
             <abp-date-picker time-picker=true asp-for="Advertisement.EndDate" label="@L["EndDate"].Value" />
             <abp-input asp-for="Advertisement.Duration" label="@L["Duration"].Value" />

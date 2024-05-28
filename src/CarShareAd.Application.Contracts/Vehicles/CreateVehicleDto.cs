@@ -18,7 +18,7 @@ namespace CarShareAd.Vehicles
         [StringLength(500)]
         public string DriverAddress { get; set; }
         [Required]
-        [DataType(DataType.Date)]
+        [DataType(DataType.DateTime)]
         public DateTime WorkingStartDate { get; set; }
         [Required]
         [StringLength(100)]

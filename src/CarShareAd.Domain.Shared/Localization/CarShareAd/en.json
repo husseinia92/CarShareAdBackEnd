@@ -258,6 +258,7 @@
     "Enum:AdvertisementsSyncStatus.3": "Abnormally",
     "Enum:AdvertisementsSyncStatus.4": "Waiting first sync",
     "UnavailableAdvertisementsSync": "Unavailable",
-    "HoursSinceLastAdvertisementsSync": "Hours since last sync"
+    "HoursSinceLastAdvertisementsSync": "Hours since last sync",
+    "VehicleStatus": "Vehicle status"
   }
 }
