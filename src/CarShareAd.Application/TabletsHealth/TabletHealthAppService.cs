@@ -92,18 +92,11 @@ namespace CarShareAd.TabletsHealth
                 var tabletSearchFilterDto = ObjectMapper.Map<TabletHealthSearchFilterDto, TabletSearchFilterDto>(input);
                 tabletSearchFilterDto.Sorting = "uniqueNumber desc";
                 var tabletsDto = await _tabletAppService.GetListAsync(tabletSearchFilterDto);
-                foreach (var tabletDto in tabletsDto.Items)
-                {
-                    var isAdded = healthDtos.Items.Any(e => e.TabletId == tabletDto.Id);
-                    if (!isAdded)
-                    {
-                        var tabletByFilter = ObjectMapper.Map<TabletDto, TabletHealthDto>(tabletDto);
-                        tabletsByFilter.Add(tabletByFilter);
-                    }
-                }
-
-                healthDtos.Items = [.. healthDtos.Items, .. tabletsByFilter.AsEnumerable()];
-                healthDtos.TotalCount += tabletsByFilter.Count;
+                var commonTabletIds = tabletsDto.Items.Select(tablet => tablet.Id)
+                                    .Intersect(healthDtos.Items.Select(health => health.TabletId));
+                var commonTablets = healthDtos.Items.Where(health => commonTabletIds.Contains(health.TabletId)).ToList();
+                healthDtos.Items = commonTablets;
+                healthDtos.TotalCount = commonTablets.Count;
             }
 
             foreach (var healthDto in healthDtos.Items)
