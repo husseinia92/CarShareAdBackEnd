@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 
 namespace CarShareAd.Controllers.AdvertisementsSettings
 {
+    [Route("api/app/advertisement-setting-mobile")]
     public class AdvertisementSettingMobileController(IAdvertisementSettingMobileAppService advertisementSettingMobileAppService) : CarShareAdController
     {
         protected readonly IAdvertisementSettingMobileAppService _advertisementSettingMobileAppService = advertisementSettingMobileAppService;

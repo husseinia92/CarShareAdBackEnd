@@ -3,11 +3,13 @@ using System.Threading.Tasks;
 using CarShareAd.Tablets;
 using CarShareAd.VehicleGeolocations;
 using Microsoft.AspNetCore.Authorization;
+using Volo.Abp;
 using Volo.Abp.Domain.Repositories;
 
 namespace CarShareAd.Vehicles
 {
     [Authorize]
+    [RemoteService(IsEnabled = false)]
     public class VehicleMobileAppService : CarShareAdAppService, IVehicleMobileAppService
     {
         private readonly IRepository<Tablet, Guid> _tabletRepository;

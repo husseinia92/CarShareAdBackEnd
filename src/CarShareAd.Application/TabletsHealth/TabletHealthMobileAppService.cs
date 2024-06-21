@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Configuration;
 using System;
 using System.Threading.Tasks;
+using Volo.Abp;
 using Volo.Abp.Domain.Repositories;
 using Volo.Abp.Emailing;
 using Volo.Abp.TextTemplating;
@@ -13,6 +14,7 @@ using Volo.Abp.TextTemplating;
 namespace CarShareAd.TabletsHealth
 {
     [Authorize]
+    [RemoteService(IsEnabled = false)]
     public class TabletHealthMobileAppService : CarShareAdAppService, ITabletHealthMobileAppService
     {
         protected readonly IRepository<TabletHealth, Guid> _repository;

@@ -19,5 +19,7 @@ namespace CarShareAd.Tablets
         public TabletStatus Status { get; set; }
         public ICollection<Advertisement> Advertisements { get; set; }
         public string FireBaseRegistrationToken { get; set; }
+        public LockModeStatus LockModeStatus { get; set; }
+        public DateTime LockModeDate { get; set; }
     }
 }

@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CarShareAd.Controllers.TabletsHealth
 {
+    [Route("api/app/tablet-health-mobile")]
     public class TabletHealthMobileController : CarShareAdController
     {
         private readonly ITabletHealthMobileAppService _tabletHealthMobileAppService;
@@ -12,7 +13,8 @@ namespace CarShareAd.Controllers.TabletsHealth
             _tabletHealthMobileAppService = tabletHealthMobileAppService;
         }
 
-        public async Task<IActionResult> Create(TabletsHealthCreateDto input)
+        [HttpPost]
+        public async Task<IActionResult> Create([FromBody] TabletsHealthCreateDto input)
         {
             await _tabletHealthMobileAppService.CreateAsync(input);
             return Ok();

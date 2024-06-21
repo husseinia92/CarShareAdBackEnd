@@ -7,11 +7,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Volo.Abp;
 using Volo.Abp.Domain.Repositories;
 
 namespace CarShareAd.Tablets
 {
     [Authorize]
+    [RemoteService(IsEnabled = false)]
     public class TabletMobileAppService : CarShareAdAppService, ITabletMobileAppService
     {
         private readonly IRepository<Vehicle> _vehicleRepository;

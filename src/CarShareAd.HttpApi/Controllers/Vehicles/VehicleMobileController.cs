@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CarShareAd.Controllers.Vehicles
 {
+    [Route("api/app/vehicle-mobile")]
     public class VehicleMobileController : CarShareAdController
     {
         protected readonly IVehicleMobileAppService _vehicleMobileAppService;
@@ -16,7 +17,9 @@ namespace CarShareAd.Controllers.Vehicles
         {
             _vehicleMobileAppService = vehicleMobileAppService;
         }
-        public async Task<IActionResult> UpdateVehicleGeolocation(UpdateVehicleGeolocationDto input)
+
+        [HttpPost]
+        public async Task<IActionResult> UpdateVehicleGeolocation([FromBody] UpdateVehicleGeolocationDto input)
         {
             await _vehicleMobileAppService.UpdateVehicleGeolocation(input);
             return Ok();

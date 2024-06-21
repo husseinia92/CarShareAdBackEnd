@@ -3,6 +3,7 @@ using CarShareAd.AdvertisementLeads;
 using CarShareAd.Advertisements;
 using CarShareAd.AdvertisementsSettings;
 using CarShareAd.Advertisers;
+using CarShareAd.LockModeFailedTrials;
 using CarShareAd.ScanCounts;
 using CarShareAd.Tablets;
 using CarShareAd.TabletsHealth;
@@ -163,6 +164,12 @@ public class CarShareAdDbContext :
             b.ToTable(CarShareAdConsts.DbTablePrefix + "VoucherDownloads", CarShareAdConsts.DbSchema);
             b.ConfigureByConvention(); //auto configure for the base class props
             b.HasOne(s => s.Advertisement);
+        });
+
+        builder.Entity<LockModeFailedTrial>(b =>
+        {
+            b.ToTable(CarShareAdConsts.DbTablePrefix + "LockModeFailedTrials", CarShareAdConsts.DbSchema);
+            b.ConfigureByConvention();
         });
     }
 }
