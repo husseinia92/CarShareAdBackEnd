@@ -25,7 +25,11 @@ namespace CarShareAd.Advertisements
             _tabletRepository = tabletRepository;
             _blobContainer = blobContainer;
         }
-
+        public async Task<AdvertisementMobileDto> GetAsync(Guid id)
+        {
+            var data = await _repository.GetAsync(id);
+            return ObjectMapper.Map<Advertisement, AdvertisementMobileDto>(data);
+        }
         public async Task<List<AdvertisementMobileDto>> List(GetAdvertisementListMobileDto input)
         {
             var date = DateTime.Now;

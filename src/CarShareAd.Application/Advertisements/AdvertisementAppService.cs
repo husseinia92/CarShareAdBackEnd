@@ -20,6 +20,7 @@ using Microsoft.Extensions.Configuration;
 using CarShareAd.AdvertisementsFiles;
 using Volo.Abp;
 using Volo.Abp.Data;
+using CarShareAd.Notification;
 
 namespace CarShareAd.Advertisements
 {
@@ -104,7 +105,14 @@ namespace CarShareAd.Advertisements
                 await _advertisementFileService.SaveFileAsync(advertisement.Id,
                     voucherBytes, "_voucher", input.VoucherFile.FileName);
             }
-
+            var notification = new EntityChangeNotification()
+            {
+                Id = advertisement.Id,
+                EntityType = NotificationEntityType.Advertisement,
+                NotificationType = NotificationType.Create,
+            };
+            string topic = _configuration.GetSection("Firebase:Topic").Value!;
+            await _firebaseCMService.SendNotificationByTopic(topic, notification);
             return advertisement;
         }
 
@@ -148,7 +156,7 @@ namespace CarShareAd.Advertisements
                 var voucherBytes = voucherStream.ToArray();
                 var visibility = await CheckAdvertisementVisibilityFeatures(id);
 
-                ArchiveFileDto archiveFileDto = 
+                ArchiveFileDto archiveFileDto =
                     await _advertisementFileService.ArchiveFileAsync(id,
                          fileType, visibility.VoucherFileName);
 
@@ -181,8 +189,14 @@ namespace CarShareAd.Advertisements
             }
 
             var updatedAdvertisement = await base.UpdateAsync(id, input);
+            var notification = new EntityChangeNotification()
+            {
+                Id = updatedAdvertisement.Id,
+                EntityType = NotificationEntityType.Advertisement,
+                NotificationType = NotificationType.Update,
+            };
             string topic = _configuration.GetSection("Firebase:Topic").Value!;
-            await _firebaseCMService.SendNotificationByTopic(topic, updatedAdvertisement);
+            await _firebaseCMService.SendNotificationByTopic(topic, notification);
             return updatedAdvertisement;
         }
 
@@ -237,15 +251,16 @@ namespace CarShareAd.Advertisements
         }
 
         public override async Task DeleteAsync(Guid id)
-        {  
+        {
             await base.DeleteAsync(id);
-            string topic = _configuration.GetSection("Firebase:Topic").Value!;
-            var deletedData = new
+            var notification = new EntityChangeNotification()
             {
-                IsDeleted = true,
-                Id = id
+                Id = id,
+                EntityType = NotificationEntityType.Advertisement,
+                NotificationType = NotificationType.Delete,
             };
-            await _firebaseCMService.SendNotificationByTopic(topic, deletedData);
+            string topic = _configuration.GetSection("Firebase:Topic").Value!;
+            await _firebaseCMService.SendNotificationByTopic(topic, notification);
         }
 
         [AllowAnonymous]

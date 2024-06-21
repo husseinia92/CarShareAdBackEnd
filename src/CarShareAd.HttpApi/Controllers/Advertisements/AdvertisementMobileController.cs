@@ -21,6 +21,11 @@ namespace CarShareAd.Controllers.Advertisements
             _contentTypeProvider = new FileExtensionContentTypeProvider();
         }
         [HttpGet]
+        public Task<AdvertisementMobileDto> Get(Guid id)
+        {
+            return _advertisementMobileAppService.GetAsync(id);
+        }
+        [HttpGet]
         [Route("list")]
         public Task<List<AdvertisementMobileDto>> List(GetAdvertisementListMobileDto input)
         {

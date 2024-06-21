@@ -8,5 +8,6 @@ namespace CarShareAd.Advertisements
     {
         Task<List<AdvertisementMobileDto>> List(GetAdvertisementListMobileDto input);
         Task<DownloadResourceDto> Download(Guid id);
+        Task<AdvertisementMobileDto> GetAsync(Guid id);
     }
 }
