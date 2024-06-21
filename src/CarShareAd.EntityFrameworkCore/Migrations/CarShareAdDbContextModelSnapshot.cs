@@ -642,11 +642,11 @@ namespace CarShareAd.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("LastModifierId");
 
-                    b.Property<DateTime>("LockModeDate")
-                        .HasColumnType("datetime2");
-
                     b.Property<int>("LockModeStatus")
                         .HasColumnType("int");
+
+                    b.Property<DateTime>("LockUnlockModeDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<int>("Status")
                         .HasColumnType("int");

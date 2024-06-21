@@ -37,7 +37,7 @@ namespace CarShareAd.TabletsLockMode
                             .FirstOrDefaultAsync(e => e.Id == input.TabletId && !e.IsDeleted)
                             ?? throw new InvalidTabletIdException();
             tablet.LockModeStatus = LockModeStatus.Locked;
-            tablet.LockModeDate = DateTime.Now;
+            tablet.LockUnlockModeDate = DateTime.Now;
             return true;
         }
 
