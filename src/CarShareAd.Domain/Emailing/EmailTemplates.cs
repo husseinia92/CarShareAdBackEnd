@@ -13,5 +13,8 @@ namespace CarShareAd.Emailing
         public const string NewAdvertiser = "CarSharAd.NewAdvertiser";
         public const string TabletHealthIssue = "CarSharAd.TabletHealthIssue";
         public const string NewLead = "CarSharAd.NewLead";
+        public const string NotifySuccessUnlockTablet = "CarSharAd.NotifySuccessUnlockTablet";
+        public const string NotifyFailedUnlockTablet = "CarSharAd.NotifyFailedUnlockTablet";
+        public const string NotifyUnlockTabletModeBlock = "CarSharAd.NotifyUnlockTabletModeBlock";
     }
 }

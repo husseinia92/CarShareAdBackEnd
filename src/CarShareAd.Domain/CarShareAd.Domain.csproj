@@ -12,18 +12,30 @@
   <ItemGroup>
     <None Remove="Emailing\Templates\Layout.tpl" />
     <None Remove="Emailing\Templates\NewAdvertiser.tpl" />
+    <None Remove="Emailing\Templates\NotifyFailedUnlockTablet.tpl" />
+    <None Remove="Emailing\Templates\NotifySuccessUnlockTablet.tpl" />
+    <None Remove="Emailing\Templates\NotifyUnlockTabletModeBlock.tpl" />
     <None Remove="Emailing\Templates\TabletHealthIssue.tpl" />
   </ItemGroup>
 
   <ItemGroup>
     <EmbeddedResource Include="Emailing\Templates\Layout.tpl">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Emailing\Templates\NotifyUnlockTabletModeBlock.tpl">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Emailing\Templates\NotifyFailedUnlockTablet.tpl">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Emailing\Templates\NotifySuccessUnlockTablet.tpl">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
     <EmbeddedResource Include="Emailing\Templates\TabletHealthIssue.tpl">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
     <EmbeddedResource Include="Emailing\Templates\NewAdvertiser.tpl">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
   </ItemGroup>
 
@@ -51,7 +63,7 @@
 
   <ItemGroup>
     <None Update="Emailing\Templates\NewLead.tpl">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
   </ItemGroup>
 

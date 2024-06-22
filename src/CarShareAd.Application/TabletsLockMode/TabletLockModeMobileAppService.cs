@@ -1,41 +1,46 @@
-﻿using CarShareAd.Enums;
+﻿using CarShareAd.Emailing;
+using CarShareAd.Enums;
+using CarShareAd.LockModeFailedTrials;
 using CarShareAd.Tablets;
-using CarShareAd.TabletsHealth;
+using CarShareAd.Vehicles;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.Extensions.Configuration;
 using System;
 using System.Threading.Tasks;
 using Volo.Abp;
 using Volo.Abp.Domain.Repositories;
 using Volo.Abp.Emailing;
-using Volo.Abp.SettingManagement;
-using Volo.Abp.Settings;
 using Volo.Abp.TextTemplating;
 
 namespace CarShareAd.TabletsLockMode
 {
     [Authorize]
-    [RemoteService(IsEnabled = true)]
+    [RemoteService(IsEnabled = false)]
     public class TabletLockModeMobileAppService : CarShareAdAppService, ITabletLockModeMobileAppService
     {
         private readonly IRepository<Tablet, Guid> _tabletRepository;
         private readonly IEmailSender _emailSender;
         private readonly ITemplateRenderer _templateRenderer;
-        private readonly ISettingManager _settingManager;
+        private readonly IConfiguration _configuration;
+        private readonly IRepository<LockModeFailedTrial, Guid> _lockModeFailedTrialRepository;
+        private readonly IRepository<Vehicle, Guid> _vehicleRepository;
 
         public TabletLockModeMobileAppService(IRepository<Tablet, Guid> tabletRepository, IEmailSender emailSender,
-                                      ITemplateRenderer templateRenderer, ISettingManager settingManager)
+                                      ITemplateRenderer templateRenderer, IConfiguration configuration, 
+                                      IRepository<LockModeFailedTrial, Guid> lockModeFailedTrialRepository,
+                                      IRepository<Vehicle, Guid> vehicleRepository)
         {
             _tabletRepository = tabletRepository;
             _emailSender = emailSender;
             _templateRenderer = templateRenderer;
-            _settingManager = settingManager;
+            _configuration = configuration;
+            _lockModeFailedTrialRepository = lockModeFailedTrialRepository;
+            _vehicleRepository = vehicleRepository;
         }
 
         public async Task<bool> NotifyLockModeAsync(TabletsLockModeNotifyDto input)
         {
-            var tablet = await _tabletRepository
-                            .FirstOrDefaultAsync(e => e.Id == input.TabletId && !e.IsDeleted)
-                            ?? throw new InvalidTabletIdException();
+            var tablet = await _tabletRepository.GetAsync(input.TabletId) ?? throw new InvalidTabletIdException();
             tablet.LockModeStatus = LockModeStatus.Locked;
             tablet.LockUnlockModeDate = DateTime.Now;
             return true;
@@ -43,10 +48,66 @@ namespace CarShareAd.TabletsLockMode
 
         public async Task<bool> ValidateUnlockModeAsync(TabletsLockModeValidateDto input)
         {
-            var settings = await _settingManager.GetAllConfigurationAsync();
+            var tablet = await _tabletRepository.GetAsync(input.TabletId) ?? throw new InvalidTabletIdException();
+            if (!tablet.EnableUnlockMode) throw new UnlockTabletModeIsDisabledException();
 
+            DateTime currentDate = DateTime.Now;
+            int.TryParse(_configuration["TabletsLockMode:BlockAfterFailedTrialsCount"],
+                out int blockAfterFailedTrialsCount);
+            if (blockAfterFailedTrialsCount <= 0) blockAfterFailedTrialsCount = 2;
+            int.TryParse(_configuration["TabletsLockMode:PeriodToCheckForFailedTrialsInDays"],
+                out int periodToCheckForFailedTrialsInDays);
+            if (periodToCheckForFailedTrialsInDays <= 0) periodToCheckForFailedTrialsInDays = 30;
 
-            throw new NotImplementedException();
+            var failedTrials = await _lockModeFailedTrialRepository
+                .CountAsync(e => e.TabletId == input.TabletId && !e.IsDeleted
+                && e.CreationTime >= currentDate.AddDays(-periodToCheckForFailedTrialsInDays));
+            if (failedTrials >= blockAfterFailedTrialsCount)
+                throw new UnlockTabletModeIsBlockedException();
+
+            string password = _configuration["TabletsLockMode:UnlockPassword"]!;
+            bool success = false;
+            var vehicle = await _vehicleRepository.GetAsync(tablet.VehicleId);
+            var model = new
+            {
+                uniquenumber = tablet.UniqueNumber,
+                drivername = vehicle.DriverName,
+                driverphonenumber = vehicle.DriverPhoneNumber,
+                vehicleuniquenumber = vehicle.UniqueNumber,
+                currentdate = currentDate.ToString(),
+                failedtrials = failedTrials + 1,
+                failedtrialsperioddays = periodToCheckForFailedTrialsInDays
+            };
+
+            if (input.Password == password)
+            {
+                success = true;
+                tablet.LockModeStatus = LockModeStatus.Unlocked;
+                tablet.LockUnlockModeDate = currentDate;
+                var text = await _templateRenderer.RenderAsync(EmailTemplates.NotifySuccessUnlockTablet, model);
+                await _emailSender.SendAsync(_configuration["TabletsHealth:NotifiedEmail"]!,
+                        "Important - Tablet Unlocked Successfully", text);
+            }
+            else 
+            {
+                await _lockModeFailedTrialRepository.InsertAsync(new LockModeFailedTrial()
+                {
+                    TabletId = input.TabletId
+                }, true);
+
+                string template = failedTrials + 1 < blockAfterFailedTrialsCount
+                    ? EmailTemplates.NotifyFailedUnlockTablet
+                    : EmailTemplates.NotifyUnlockTabletModeBlock;
+
+                string subject = failedTrials + 1 < blockAfterFailedTrialsCount
+                    ? "Important - Tablet Unlock Mode Failed"
+                    : "Important - Tablet Unlock Mode Blocked";
+
+                var text = await _templateRenderer.RenderAsync(template, model);
+                await _emailSender.SendAsync(_configuration["TabletsHealth:NotifiedEmail"]!, subject, text);
+            }
+
+            return success;
         }
     }
 }

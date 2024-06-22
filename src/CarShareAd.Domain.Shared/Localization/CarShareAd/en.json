@@ -259,6 +259,8 @@
     "Enum:AdvertisementsSyncStatus.4": "Waiting first sync",
     "UnavailableAdvertisementsSync": "Unavailable",
     "HoursSinceLastAdvertisementsSync": "Hours since last sync",
-    "VehicleStatus": "Vehicle status"
+    "VehicleStatus": "Vehicle status",
+    "CarShareAd:00019": "Unlock tablet mode is blocked",
+    "CarShareAd:00020": "Unlock tablet mode is disabled"
   }
 }

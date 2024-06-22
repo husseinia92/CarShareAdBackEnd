@@ -1,4 +1,5 @@
 ﻿using CarShareAd.Tablets;
+using CarShareAd.TabletsLockMode;
 using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -9,9 +10,13 @@ namespace CarShareAd.Controllers.Tablets
     public class TabletMobileController : CarShareAdController
     {
         private readonly ITabletMobileAppService _tabletMobileAppService;
-        public TabletMobileController(ITabletMobileAppService tabletMobileAppService)
+        private readonly ITabletLockModeMobileAppService _tabletLockModeMobileAppService;
+
+        public TabletMobileController(ITabletMobileAppService tabletMobileAppService,
+            ITabletLockModeMobileAppService tabletLockModeMobileAppService)
         {
             _tabletMobileAppService = tabletMobileAppService;
+            _tabletLockModeMobileAppService = tabletLockModeMobileAppService;
         }
 
         [HttpPost]
@@ -21,10 +26,24 @@ namespace CarShareAd.Controllers.Tablets
         }
 
         [HttpGet]
-        [Route("Installation-Placement-Values")]
+        [Route("installation-placement-values")]
         public async Task<IActionResult> GetInstallationPlacementValues()
         {
             return Ok(await _tabletMobileAppService.GetInstallationPlacementValues());
+        }
+
+        [HttpPost]
+        [Route("notify-lock-mode")]
+        public async Task<IActionResult> NotifyLockMode([FromBody] TabletsLockModeNotifyDto input)
+        {
+            return Ok(await _tabletLockModeMobileAppService.NotifyLockModeAsync(input));
+        }
+
+        [HttpPost]
+        [Route("validate-unlock-mode")]
+        public async Task<IActionResult> ValidateUnlockMode([FromBody] TabletsLockModeValidateDto input)
+        {
+            return Ok(await _tabletLockModeMobileAppService.ValidateUnlockModeAsync(input));
         }
     }
 }

@@ -259,6 +259,8 @@
     "Enum:AdvertisementsSyncStatus.4": "في انتظار المزامنة الأولى",
     "UnavailableAdvertisementsSync": "غير متوفره",
     "HoursSinceLastAdvertisementsSync": "عدد الساعات منذ المزامنة الأخيرة",
-    "VehicleStatus": "حالة المركبة"
+    "VehicleStatus": "حالة المركبة",
+    "CarShareAd:00019": "فتح وضع الجهاز اللّوحي محظور",
+    "CarShareAd:00020": "فتح وضع الجهاز اللّوحي معطل"
   }
 }

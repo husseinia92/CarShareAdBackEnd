@@ -75,6 +75,7 @@ public class CarShareAdDbContext :
     public DbSet<TabletHealth> TabletsHealth { get; set; }
     public DbSet<ScanCount> ScanCounts { get; set; }
     public DbSet<VoucherDownload> VoucherDownloads { get; set; }
+    public DbSet<LockModeFailedTrial> LockModeFailedTrials { get; set; }
     #endregion
 
     public CarShareAdDbContext(DbContextOptions<CarShareAdDbContext> options)

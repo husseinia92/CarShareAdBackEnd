@@ -20,4 +20,6 @@ public static class CarShareAdDomainErrorCodes
     public const string WrongInstallationPlacementValue = "CarShareAd:00016";
     public const string InvalidTabletId = "CarShareAd:00017";
     public const string WrongTabletHealthValue = "CarShareAd:00018";
+    public const string UnlockTabletModeIsBlocked = "CarShareAd:00019";
+    public const string UnlockTabletModeIsDisabled = "CarShareAd:00020";
 }
