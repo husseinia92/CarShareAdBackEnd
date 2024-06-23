@@ -76,6 +76,8 @@ namespace CarShareAd.Web.Pages.Tablets
             public InstallationPlacement InstallationPlacement { get; set; }
             [Required]
             public TabletStatus Status { get; set; }
+            [Required]
+            public bool EnableUnlockMode { get; set; }
         }
     }
 }

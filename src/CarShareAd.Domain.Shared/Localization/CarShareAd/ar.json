@@ -261,6 +261,12 @@
     "HoursSinceLastAdvertisementsSync": "عدد الساعات منذ المزامنة الأخيرة",
     "VehicleStatus": "حالة المركبة",
     "CarShareAd:00019": "فتح وضع الجهاز اللّوحي محظور",
-    "CarShareAd:00020": "فتح وضع الجهاز اللّوحي معطل"
+    "CarShareAd:00020": "فتح وضع الجهاز اللّوحي معطل",
+    "TabletLockModeStatus": "حالة وضع القفل",
+    "Enum:TabletLockModeStatus.0": "غير معروفة",
+    "Enum:TabletLockModeStatus.1": "مقفل",
+    "Enum:TabletLockModeStatus.2": "غير مقفل",
+    "LockUnlockModeDate": "تاريخ تغير حالة القفل",
+    "EnableUnlockMode": "تفعيل وضع إلغاء القفل"
   }
 }

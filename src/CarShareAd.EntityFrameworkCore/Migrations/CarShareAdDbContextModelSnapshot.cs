@@ -465,7 +465,6 @@ namespace CarShareAd.Migrations
             modelBuilder.Entity("CarShareAd.LockModeFailedTrials.LockModeFailedTrial", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("ConcurrencyStamp")
@@ -618,6 +617,9 @@ namespace CarShareAd.Migrations
 
                     b.Property<bool>("EnableUnlockMode")
                         .HasColumnType("bit");
+
+                    b.Property<DateTime>("EnableUnlockModeDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("ExtraProperties")
                         .IsRequired()

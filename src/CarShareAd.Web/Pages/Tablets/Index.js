@@ -128,6 +128,40 @@
                     data: "vehicleUniqueNumber"
                 },
                 {
+                    title: l('TabletLockModeStatus'),
+                    data: "lockModeStatus",
+                    render: function (data) {
+                        var statusText = l('Enum:TabletLockModeStatus.' + data);
+                        var statusStyle = '';
+                        var backgroundColor = '';
+                        switch (data) {
+                            case 0: // Unknown
+                                backgroundColor = 'orange';
+                                break;
+                            case 1: // Locked
+                                backgroundColor = 'green';
+                                break;
+                            case 2: // Unlocked
+                                backgroundColor = 'red';
+                                break;
+                            default:
+                                break;
+                        }
+                        statusStyle = 'background-color: ' + backgroundColor + '; color: #fff; padding: 4px 8px; border-radius: 10px; display: inline-block; font-weight: bold;';
+                        return '<span style="' + statusStyle + '">' + statusText + '</span>';
+                    }
+                },
+                {
+                    title: l('LockUnlockModeDate'), data: "lockUnlockModeDate",
+                    render: function (data) {
+                        return luxon
+                            .DateTime
+                            .fromISO(data, {
+                                locale: abp.localization.currentCulture.name
+                            }).toLocaleString(luxon.DateTime.DATETIME_SHORT);
+                    }
+                },
+                {
                     title: l('Actions'),
                     rowAction: {
                         items:

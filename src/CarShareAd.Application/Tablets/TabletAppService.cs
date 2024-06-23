@@ -281,10 +281,16 @@ namespace CarShareAd.Tablets
 
             #region Update Tablet
             // Fill updated info
+            bool originalEnableUnlockMode = tablet.EnableUnlockMode;
             tablet.VehicleId = newVehicleId == Guid.Empty ? oldVehicleId : newVehicleId;
             tablet.BrandName = input.BrandName;
             tablet.InstallationPlacement = input.InstallationPlacement;
             tablet.Status = input.Status;
+            if (originalEnableUnlockMode != input.EnableUnlockMode)
+            {
+                tablet.EnableUnlockMode = input.EnableUnlockMode;
+                tablet.EnableUnlockModeDate = DateTime.Now;
+            }
             await Repository.UpdateAsync(tablet, true);
             #endregion
 

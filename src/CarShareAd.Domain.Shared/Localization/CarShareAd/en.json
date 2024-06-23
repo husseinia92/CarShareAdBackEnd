@@ -261,6 +261,12 @@
     "HoursSinceLastAdvertisementsSync": "Hours since last sync",
     "VehicleStatus": "Vehicle status",
     "CarShareAd:00019": "Unlock tablet mode is blocked",
-    "CarShareAd:00020": "Unlock tablet mode is disabled"
+    "CarShareAd:00020": "Unlock tablet mode is disabled",
+    "TabletLockModeStatus": "Lock mode status",
+    "Enum:TabletLockModeStatus.0": "Unknown",
+    "Enum:TabletLockModeStatus.1": "Locked",
+    "Enum:TabletLockModeStatus.2": "Unlocked",
+    "LockUnlockModeDate": "Lock unlock mode date",
+    "EnableUnlockMode": "Enable unlock mode"
   }
 }

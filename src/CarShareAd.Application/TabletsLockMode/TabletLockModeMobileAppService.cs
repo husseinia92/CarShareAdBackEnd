@@ -6,6 +6,8 @@ using CarShareAd.Vehicles;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Configuration;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Volo.Abp;
 using Volo.Abp.Domain.Repositories;
@@ -79,20 +81,24 @@ namespace CarShareAd.TabletsLockMode
                 failedtrialsperioddays = periodToCheckForFailedTrialsInDays
             };
 
+            List<string> adminEmails = [.. _configuration.GetSection("AdminNotificationEmails").Value!.Split(',')];
             if (input.Password == password)
             {
                 success = true;
                 tablet.LockModeStatus = LockModeStatus.Unlocked;
                 tablet.LockUnlockModeDate = currentDate;
                 var text = await _templateRenderer.RenderAsync(EmailTemplates.NotifySuccessUnlockTablet, model);
-                await _emailSender.SendAsync(_configuration["TabletsHealth:NotifiedEmail"]!,
-                        "Important - Tablet Unlocked Successfully", text);
+                foreach ( var adminEmail in adminEmails )
+                {
+                    await _emailSender.SendAsync(adminEmail, "Important - Tablet Unlocked Successfully", text);
+                }
             }
             else 
             {
                 await _lockModeFailedTrialRepository.InsertAsync(new LockModeFailedTrial()
                 {
-                    TabletId = input.TabletId
+                    TabletId = input.TabletId,
+                    CreationTime = currentDate
                 }, true);
 
                 string template = failedTrials + 1 < blockAfterFailedTrialsCount
@@ -104,7 +110,10 @@ namespace CarShareAd.TabletsLockMode
                     : "Important - Tablet Unlock Mode Blocked";
 
                 var text = await _templateRenderer.RenderAsync(template, model);
-                await _emailSender.SendAsync(_configuration["TabletsHealth:NotifiedEmail"]!, subject, text);
+                foreach (var adminEmail in adminEmails)
+                {
+                    await _emailSender.SendAsync(adminEmail, subject, text);
+                }
             }
 
             return success;

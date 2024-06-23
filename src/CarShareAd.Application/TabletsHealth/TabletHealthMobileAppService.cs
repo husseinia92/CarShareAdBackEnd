@@ -5,6 +5,7 @@ using CarShareAd.Vehicles;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Configuration;
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using Volo.Abp;
 using Volo.Abp.Domain.Repositories;
@@ -91,8 +92,11 @@ namespace CarShareAd.TabletsHealth
                         value = input.Value
                     };
                     var text = await _templateRenderer.RenderAsync(EmailTemplates.TabletHealthIssue, model);
-                    await _emailSender.SendAsync(_configuration["TabletsHealth:NotifiedEmail"]!,
-                        "Warning - Tablet Health Issue", text);
+                    List<string> adminEmails = [.. _configuration.GetSection("AdminNotificationEmails").Value!.Split(',')];
+                    foreach (var adminEmail in adminEmails)
+                    {
+                        await _emailSender.SendAsync(adminEmail, "Warning - Tablet Health Issue", text);
+                    }
                 }
             }
         }

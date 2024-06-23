@@ -15,5 +15,7 @@ namespace CarShareAd.Tablets
         [Required]
         public int VehicleUniqueNumber { get; set; }
         public string FireBaseRegistrationToken { get; set; } = string.Empty;
+        [Required]
+        public bool EnableUnlockMode { get; set; }
     }
 }

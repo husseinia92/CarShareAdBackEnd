@@ -18,5 +18,9 @@ namespace CarShareAd.Tablets
         public Guid VehicleId { get; set; }
         public AdvertisementsSyncStatus AdvertisementsSyncStatus { get; set; }
         public string HoursSinceLastAdvertisementsSync {  get; set; }
+        public LockModeStatus LockModeStatus { get; set; }
+        public DateTime LockUnlockModeDate { get; set; }
+        public bool EnableUnlockMode { get; set; }
+
     }
 }
