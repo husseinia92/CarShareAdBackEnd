@@ -1,5 +1,4 @@
-﻿using CarShareAd.Enums;
-using System;
+﻿using System;
 using Volo.Abp.Application.Dtos;
 
 namespace CarShareAd.TabletsHealth
@@ -36,7 +35,6 @@ namespace CarShareAd.TabletsHealth
                 return IsFilteringByStartDate && IsFilteringByEndDate;
             }
         }
-
 
         public bool IsFilteringByHealthType
         {

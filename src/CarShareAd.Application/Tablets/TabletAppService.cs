@@ -2,14 +2,12 @@
 using CarShareAd.Advertisements;
 using CarShareAd.AdvertisementsSettings;
 using CarShareAd.Enums;
-using CarShareAd.Firebase.Contracts;
 using CarShareAd.Permissions;
 using CarShareAd.Utilities;
 using CarShareAd.Vehicles;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Localization;
-using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.Linq;

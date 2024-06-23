@@ -5,9 +5,11 @@ using CarShareAd.AdvertisementsLeads;
 using CarShareAd.AdvertisementsSettings;
 using CarShareAd.Advertisers;
 using CarShareAd.Enums;
+using CarShareAd.LockModeFailedTrials;
 using CarShareAd.Resolvers;
 using CarShareAd.Tablets;
 using CarShareAd.TabletsHealth;
+using CarShareAd.TabletsLockMode;
 using CarShareAd.Vehicles;
 using System;
 using System.Linq;
@@ -81,5 +83,7 @@ public class CarShareAdApplicationAutoMapperProfile : Profile
         CreateMap<TabletDto, TabletHealthDto>()
             .ForMember(d => d.TabletUniqueNumber, opt => opt.MapFrom(s => s.UniqueNumber))
             .ForMember(d => d.TabletId, opt => opt.MapFrom(s => s.Id));
+        CreateMap<LockModeFailedTrial, TabletsUnlockModeBlockedDto>();
+        CreateMap<TabletsUnlockModeBlockSearchFilterDto, TabletSearchFilterDto>();
     }
 }

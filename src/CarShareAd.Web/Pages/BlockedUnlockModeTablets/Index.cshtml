@@ -1,0 +1,31 @@
+﻿@page
+@using CarShareAd.Localization
+@using Microsoft.Extensions.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Layout
+@using Microsoft.AspNetCore.Authorization
+@using CarShareAd.Permissions
+@model CarShareAd.Web.Pages.BlockedUnlockModeTablets.IndexModel
+@inject IStringLocalizer<CarShareAdResource> L
+@inject IPageLayout PageLayout
+@{
+    PageLayout.Content.MenuItemName = "BlockedUnlockModeTablets";
+    PageLayout.Content.Title = L["BlockedUnlockModeTablets"].Value;
+}
+@inject IAuthorizationService AuthorizationService
+@section scripts
+{
+    <abp-script src="/Pages/BlockedUnlockModeTablets/Index.js" />
+}
+
+<abp-card>
+    <abp-card-header>
+        <div class="row">
+            <div class="col-12">
+                <h2>@L["BlockedUnlockModeTablets"]</h2>
+            </div>
+        </div>
+    </abp-card-header>
+    <abp-card-body>
+        <abp-table striped-rows="true" id="BlockedUnlockModeTabletsTable"></abp-table>
+    </abp-card-body>
+</abp-card>

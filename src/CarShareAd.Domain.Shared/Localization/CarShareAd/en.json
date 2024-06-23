@@ -267,6 +267,9 @@
     "Enum:TabletLockModeStatus.1": "Locked",
     "Enum:TabletLockModeStatus.2": "Unlocked",
     "LockUnlockModeDate": "Lock unlock mode date",
-    "EnableUnlockMode": "Enable unlock mode"
+    "EnableUnlockMode": "Enable unlock mode",
+    "Menu:BlockedUnlockModeTablets": "Unlock mode - Blocked tablets",
+    "Permission:BlockedUnlockModeTablets": "View unlock mode - blocked tablets",
+    "Permission:BlockedUnlockModeTablets.UnblockUnlockModeTablet": "Unblock unlock mode tablet"
   }
 }

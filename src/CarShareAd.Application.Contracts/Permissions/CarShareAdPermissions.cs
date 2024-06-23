@@ -62,4 +62,10 @@ public static class CarShareAdPermissions
     {
         public const string Default = GroupName + ".TabletsHealth";
     }
+
+    public static class BlockedUnlockModeTablets
+    {
+        public const string Default = GroupName + ".BlockedUnlockModeTablets";
+        public const string UnblockUnlockModeTablet = Default + ".UnblockUnlockModeTablet";
+    }
 }

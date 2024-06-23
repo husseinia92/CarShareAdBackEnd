@@ -267,6 +267,9 @@
     "Enum:TabletLockModeStatus.1": "مقفل",
     "Enum:TabletLockModeStatus.2": "غير مقفل",
     "LockUnlockModeDate": "تاريخ تغير حالة القفل",
-    "EnableUnlockMode": "تفعيل وضع إلغاء القفل"
+    "EnableUnlockMode": "تفعيل وضع إلغاء القفل",
+    "Menu:BlockedUnlockModeTablets": "وضع إلغاء القفل - الأجهزة اللّوحية المحظورة",
+    "Permission:BlockedUnlockModeTablets": "عرض وضع إلغاء القفل - الأجهزة اللّوحية المحظورة",
+    "Permission:BlockedUnlockModeTablets.UnblockUnlockModeTablet": "إلغاء حظر وضع فتح الجهاز اللّوحي"
   }
 }
