@@ -60,7 +60,7 @@
     "Permission:Tablets.Delete": "حذف جهاز لوحي",
     "TabletsSuccessfullyEdited": "تم تعديل الجهاز لوحي بنجاح",
     "TabletsSuccessfullyDeleted": "تم حذف الجهاز اللّوحي بنجاح",
-    "TabletDeletionConfirmationMessage": "هل أنت متأكد من حذف الجهاز اللوحي المثبت على '{0}' برقم تعريف '{1}' للسائق '{2}'؟",
+    "TabletDeletionConfirmationMessage": "هل أنت متأكد من حذف الجهاز اللّوحي المثبت على '{0}' برقم تعريف '{1}' للسائق '{2}'؟",
     "UpdateTablet": "تعديل الجهاز اللّوحي",
     "BrandName": "اسم العلامة التجارية",
     "InstallationPlacement": "مكان التثبيت",
@@ -258,7 +258,7 @@
     "Enum:AdvertisementsSyncStatus.3": "غير طبيعي",
     "Enum:AdvertisementsSyncStatus.4": "في انتظار المزامنة الأولى",
     "UnavailableAdvertisementsSync": "غير متوفره",
-    "HoursSinceLastAdvertisementsSync": "عدد الساعات منذ المزامنة الأخيرة",
+    "HoursSinceLastAdvertisementsSync": "عدد الساعات منذ اخر مزامنة للإعلانات",
     "VehicleStatus": "حالة المركبة",
     "CarShareAd:00019": "فتح وضع الجهاز اللّوحي محظور",
     "CarShareAd:00020": "فتح وضع الجهاز اللّوحي معطل",
@@ -268,8 +268,15 @@
     "Enum:TabletLockModeStatus.2": "غير مقفل",
     "LockUnlockModeDate": "تاريخ تغير حالة القفل",
     "EnableUnlockMode": "تفعيل وضع إلغاء القفل",
-    "Menu:BlockedUnlockModeTablets": "وضع إلغاء القفل - الأجهزة اللّوحية المحظورة",
+    "Menu:BlockedUnlockModeTablets": "الأجهزة المحظورة",
+    "BlockedUnlockModeTablets": "الأجهزة المحظورة",
     "Permission:BlockedUnlockModeTablets": "عرض وضع إلغاء القفل - الأجهزة اللّوحية المحظورة",
-    "Permission:BlockedUnlockModeTablets.UnblockUnlockModeTablet": "إلغاء حظر وضع فتح الجهاز اللّوحي"
+    "Permission:BlockedUnlockModeTablets.UnblockUnlockModeTablet": "إلغاء حظر وضع فتح الجهاز اللّوحي",
+    "TabletBlockDate": "تاريخ الحظر",
+    "TabletUnblockConfirmationMessage": "هل أنت متأكد من رفع الحظر عن الجهاز اللّوحي برقم تعريف '{0}' للسائق '{1}'؟",
+    "TabletsSuccessfullyUnblocked": "تم إلغاء حظر الجهاز اللّوحي بنجاح",
+    "UnblockTabletUnlock": "إلغاء حظر الجهاز اللّوحي",
+    "BlockingStartDate": "تاريخ بدء الخظر",
+    "BlockingEndDate": "تاريخ انتهاء الحظر"
   }
 }

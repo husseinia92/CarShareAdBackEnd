@@ -92,6 +92,17 @@ namespace CarShareAd.TabletsLockMode
                 {
                     await _emailSender.SendAsync(adminEmail, "Important - Tablet Unlocked Successfully", text);
                 }
+
+                bool.TryParse(_configuration["TabletsLockMode:DeleteFailedTrialsAfterSuccessfulUnlock"],
+                out bool deleteFailedTrialsAfterSuccessfulUnlock);
+                if (deleteFailedTrialsAfterSuccessfulUnlock) 
+                {
+                    var queryable = await _lockModeFailedTrialRepository.GetQueryableAsync();
+                    var query = queryable.Where(e => e.TabletId == input.TabletId
+                        && e.CreationTime >= DateTime.Now.AddDays(-periodToCheckForFailedTrialsInDays));
+                    var failedLockTrials = await AsyncExecuter.ToListAsync(query);
+                    await _lockModeFailedTrialRepository.DeleteManyAsync(failedLockTrials);
+                }
             }
             else 
             {

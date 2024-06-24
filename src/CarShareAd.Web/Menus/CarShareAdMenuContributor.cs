@@ -132,7 +132,7 @@ public class CarShareAdMenuContributor : IMenuContributor
           l["Menu:TabletsHealth"],
           url: "/TabletsHealth"
       ).RequirePermissions(CarShareAdPermissions.TabletsHealth.Default)
-  ).AddItem(
+      ).AddItem(
           new ApplicationMenuItem(
           "Monitoring.BlockedUnlockModeTablets",
           l["Menu:BlockedUnlockModeTablets"],

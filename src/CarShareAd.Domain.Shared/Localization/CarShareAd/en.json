@@ -258,7 +258,7 @@
     "Enum:AdvertisementsSyncStatus.3": "Abnormally",
     "Enum:AdvertisementsSyncStatus.4": "Waiting first sync",
     "UnavailableAdvertisementsSync": "Unavailable",
-    "HoursSinceLastAdvertisementsSync": "Hours since last sync",
+    "HoursSinceLastAdvertisementsSync": "Hours since last advertisement sync",
     "VehicleStatus": "Vehicle status",
     "CarShareAd:00019": "Unlock tablet mode is blocked",
     "CarShareAd:00020": "Unlock tablet mode is disabled",
@@ -268,8 +268,15 @@
     "Enum:TabletLockModeStatus.2": "Unlocked",
     "LockUnlockModeDate": "Lock unlock mode date",
     "EnableUnlockMode": "Enable unlock mode",
-    "Menu:BlockedUnlockModeTablets": "Unlock mode - Blocked tablets",
+    "Menu:BlockedUnlockModeTablets": "Blocked tablets",
+    "BlockedUnlockModeTablets": "Blocked tablets",
     "Permission:BlockedUnlockModeTablets": "View unlock mode - blocked tablets",
-    "Permission:BlockedUnlockModeTablets.UnblockUnlockModeTablet": "Unblock unlock mode tablet"
+    "Permission:BlockedUnlockModeTablets.UnblockUnlockModeTablet": "Unblock unlock mode tablet",
+    "TabletBlockDate": "Block date",
+    "TabletUnblockConfirmationMessage": "Are you sure to unblock the tablet with unique number '{0}' for driver '{1}'?",
+    "TabletsSuccessfullyUnblocked": "Tablet successfully unblocked",
+    "UnblockTabletUnlock": "Unblock tablet",
+    "BlockingStartDate": "Blocking start date",
+    "BlockingEndDate": "Blocking end date"
   }
 }

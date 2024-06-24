@@ -145,7 +145,9 @@ namespace CarShareAd.Tablets
                                 CreatorId = item.CreatorId,
                                 Id = item.Id,
                                 LastModificationTime = item.LastModificationTime,
-                                LastModifierId = item.LastModifierId
+                                LastModifierId = item.LastModifierId,
+                                LockModeStatus = item.LockModeStatus,
+                                LockUnlockModeDate = item.LockUnlockModeDate
                             });
                         }
                     }

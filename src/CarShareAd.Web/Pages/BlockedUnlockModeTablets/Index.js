@@ -2,7 +2,9 @@
     var l = abp.localization.getResource('CarShareAd');
     var getFilter = function () {
         return {
-            filter: $("input[name='Search']").val()
+            filter: $("input[name='Search']").val(),
+            startDate: $("#StartDate").val(),
+            endDate: $("#EndDate").val()
         };
     };
 
@@ -13,7 +15,7 @@
             order: [[0, "desc"]],
             searching: true,
             scrollX: true,
-            ajax: abp.libs.datatables.createAjax(carShareAd.tablets.tablet.getList, getFilter),
+            ajax: abp.libs.datatables.createAjax(carShareAd.tabletsLockMode.tabletLockMode.getList, getFilter),
             columnDefs: [
                 {
                     title: l('TabletUniqueNumber'),
@@ -32,7 +34,7 @@
                     data: "driverPhoneNumber"
                 },
                 {
-                    title: l('BlockDate'), data: "blockDate",
+                    title: l('TabletBlockDate'), data: "blockDate",
                     render: function (data) {
                         return luxon
                             .DateTime
@@ -48,18 +50,17 @@
                             [
                                 {
                                     text: l('UnblockTabletUnlock'),
-                                    visible: abp.auth.isGranted('CarShareAd.Tablets.Delete'),
+                                    visible: abp.auth.isGranted('CarShareAd.BlockedUnlockModeTablets.UnblockUnlockModeTablet'),
                                     confirmMessage: function (data) {
-                                        return l('TabletDeletionConfirmationMessage',
-                                            l('Enum:InstallationPlacement.' + data.record.installationPlacement),
-                                            data.record.uniqueNumber,
+                                        return l('TabletUnblockConfirmationMessage',
+                                            data.record.tabletUniqueNumber,
                                             data.record.driverName);
                                     },
                                     action: function (data) {
-                                        carShareAd.tablets.tablet
+                                        carShareAd.tabletsLockMode.tabletLockMode
                                             .delete(data.record.id)
                                             .then(function () {
-                                                abp.notify.success(l('TabletsSuccessfullyDeleted'));
+                                                abp.notify.success(l('TabletsSuccessfullyUnblocked'));
                                                 dataTable.ajax.reload();
                                             });
                                     }
@@ -72,6 +73,14 @@
     );
 
     $("input[name='Search'").change(function () {
+        dataTable.ajax.reload();
+    });
+
+    $("#StartDate").change(function () {
+        dataTable.ajax.reload();
+    });
+
+    $("#EndDate").change(function () {
         dataTable.ajax.reload();
     });
 });

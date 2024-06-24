@@ -32,13 +32,5 @@ namespace CarShareAd.TabletsLockMode
                 return IsFilteringByStartDate && IsFilteringByEndDate;
             }
         }
-
-        public bool IsAnyFilterApplied
-        {
-            get
-            {
-                return IsFilteringByStartDate || IsFilteringByEndDate || !string.IsNullOrWhiteSpace(Filter);
-            }
-        }
     }
 }

@@ -1,11 +1,12 @@
-﻿using System.Threading.Tasks;
-using Volo.Abp.Application.Dtos;
+﻿using System;
+using Volo.Abp.Application.Services;
 
 namespace CarShareAd.TabletsLockMode
 {
-    public interface ITabletLockModeAppService
-    {
-        public Task<PagedResultDto<TabletsUnlockModeBlockedDto>> GetBlockedUnlockModeTabletsListAsync(TabletsUnlockModeBlockSearchFilterDto input);
-        public Task<bool> UnblockUnlockModeTabletAsync(UnblockUnlockModeTabletDto input);
-    }
+    public interface ITabletLockModeAppService : ICrudAppService<
+        TabletsUnlockModeBlockedDto,
+        Guid,
+        TabletsUnlockModeBlockSearchFilterDto,
+        object>
+    { }
 }

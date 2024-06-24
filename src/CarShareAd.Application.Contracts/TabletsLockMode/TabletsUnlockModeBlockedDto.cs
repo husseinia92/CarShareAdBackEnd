@@ -1,8 +1,9 @@
 ﻿using System;
+using Volo.Abp.Application.Dtos;
 
 namespace CarShareAd.TabletsLockMode
 {
-    public class TabletsUnlockModeBlockedDto
+    public class TabletsUnlockModeBlockedDto : AuditedEntityDto<Guid>
     {
         public Guid TabletId { get; set; }
         public int TabletUniqueNumber {  get; set; }
