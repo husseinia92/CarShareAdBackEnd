@@ -3,7 +3,7 @@
   "texts": {
     "Menu:Home": "الصفحة الرئيسية",
     "Welcome": "مرحباً",
-    "LongWelcomeMessage": "مرحبا بكم في CarShareAd.",
+    "LongWelcomeMessage": "مرحبا بكم في Advytech",
     "Menu:Vehicles": "المركبات",
     "Vehicles": "المركبات",
     "UniqueNumber": "رقم التعريف",
@@ -269,7 +269,7 @@
     "LockUnlockModeDate": "تاريخ تغير حالة القفل",
     "EnableUnlockMode": "تفعيل وضع إلغاء القفل",
     "Menu:BlockedUnlockModeTablets": "الأجهزة المحظورة",
-    "BlockedUnlockModeTablets": "الأجهزة المحظورة",
+    "BlockedUnlockModeTablets": "الأجهزة اللّوحية المحظورة",
     "Permission:BlockedUnlockModeTablets": "عرض وضع إلغاء القفل - الأجهزة اللّوحية المحظورة",
     "Permission:BlockedUnlockModeTablets.UnblockUnlockModeTablet": "إلغاء حظر وضع فتح الجهاز اللّوحي",
     "TabletBlockDate": "تاريخ الحظر",

@@ -3,7 +3,7 @@
   "texts": {
     "Menu:Home": "Home",
     "Welcome": "Welcome",
-    "LongWelcomeMessage": "Welcome to the CarShareAd.",
+    "LongWelcomeMessage": "Welcome to Advytech",
     "Menu:Vehicles": "Vehicles",
     "Vehicles": "Vehicles",
     "UniqueNumber": "Unique number",
@@ -171,7 +171,7 @@
     "Permission:Advertisements.Create": "Create advertisement",
     "Permission:Advertisements.Edit": "Edit advertisement",
     "Permission:Advertisements.Delete": "Delete advertisement",
-    "WelcomeEmailSubject": "Welcome to CarShareAd",
+    "WelcomeEmailSubject": "Welcome to Advytech",
     "VideoVolumePerAdvertisement": "Video Volume",
     "Voucher": "Discount Voucher",
     "DownloadVoucher": "Download Voucher",
