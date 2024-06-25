@@ -26,5 +26,6 @@ namespace CarShareAd.AdvertisementsSettings
         public string? EntertainmentUrl1 { get; set; }
         public string? EntertainmentUrl2 { get; set; }
         public string? EntertainmentUrl3 { get; set; }
+        public string? ExternalResourceUrl {  get; set; }
     }
 }

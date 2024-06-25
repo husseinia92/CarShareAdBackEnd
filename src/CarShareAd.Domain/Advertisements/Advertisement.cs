@@ -32,5 +32,8 @@ namespace CarShareAd.Advertisements
         public int VoucherScanCount { get; set; }
         public int LeadScanCount { get; set; }
         public int VideoVolumePerAdvertisement { get; set; }
+        public bool EnableExternalResourceURL { get; set; }
+        public string? ExternalResourceURL { get; set; }
+        public int ExternalResourceScanCount { get; set; }
     }
 }

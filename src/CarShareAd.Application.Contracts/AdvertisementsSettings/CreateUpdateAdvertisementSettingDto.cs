@@ -42,7 +42,9 @@ namespace CarShareAd.AdvertisementsSettings
         public int ThirdThresholdBatteryChargePercentageValue { get; set; }
 
         [DataType(DataType.Url)]
+        [Required]
         public string? VoucherUrl { get; set; }
+        [Required]
         [DataType(DataType.Url)]
         public string? LeadUrl { get; set; }
 
@@ -64,5 +66,8 @@ namespace CarShareAd.AdvertisementsSettings
         public string? EntertainmentUrl2 { get; set; }
         [DataType(DataType.Url)]
         public string? EntertainmentUrl3 { get; set; }
+        [Required]
+        [DataType(DataType.Url)]
+        public string? ExternalResourceURL { get; set; }
     }
 }

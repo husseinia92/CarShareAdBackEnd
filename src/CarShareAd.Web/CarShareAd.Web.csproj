@@ -24,6 +24,7 @@
 
   <ItemGroup>
     <Content Remove="Pages\AdvertisementsLeads\Info.cshtml" />
+    <Content Remove="Pages\Advertisements\External.cshtml" />
   </ItemGroup>
 
   <ItemGroup>
@@ -71,10 +72,16 @@
 
   <ItemGroup>
     <_ContentIncludedByDefault Remove="Pages\AdvertisementsLeads\Info.cshtml" />
+    <_ContentIncludedByDefault Remove="Pages\Advertisements\External.cshtml" />
   </ItemGroup>
 
   <ItemGroup>
     <None Include="Pages\AdvertisementsLeads\Info.cshtml" />
+    <None Include="Pages\Advertisements\External.cshtml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <UpToDateCheckInput Remove="Pages\Advertisements\External.cshtml" />
   </ItemGroup>
 
 </Project>

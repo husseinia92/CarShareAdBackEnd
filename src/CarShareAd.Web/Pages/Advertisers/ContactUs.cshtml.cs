@@ -11,7 +11,6 @@ using System.Threading.Tasks;
 using Volo.Abp.Domain.Repositories;
 using CarShareAd.AdvertisementsLeads;
 using CarShareAd.Utilities;
-using Castle.Components.DictionaryAdapter.Xml;
 using Microsoft.Extensions.Configuration;
 
 namespace CarShareAd.Web.Pages.Advertisers

@@ -82,6 +82,10 @@ namespace CarShareAd.Advertisements
             {
                 input.EnableLeadFormEmail = "";
             }
+            if (input.EnableExternalResourceURL == false)
+            {
+                input.ExternalResourceURL = "";
+            }
 
             bool isVoucherEnabled = false;
             if (input.EnableVoucher && input.VoucherFile != null
@@ -138,6 +142,11 @@ namespace CarShareAd.Advertisements
             if (input.EnableLeadForm == false)
             {
                 input.EnableLeadFormEmail = "";
+            }
+            // Erase external resource URL if the feature is disabled
+            if (input.EnableExternalResourceURL == false)
+            {
+                input.ExternalResourceURL = "";
             }
 
             bool isVoucherEnabled = false;
@@ -339,7 +348,9 @@ namespace CarShareAd.Advertisements
                     IsLeadFormEnabled = advertisement.EnableLeadForm,
                     IsVoucherEnabled = advertisement.EnableVoucher,
                     AdvertisementFileName = advertisement.FileName,
-                    VoucherFileName = advertisement.VoucherFileName
+                    VoucherFileName = advertisement.VoucherFileName,
+                    IsExternalResourceEnabled = advertisement.EnableExternalResourceURL,
+                    ExternalResourceURL = advertisement.ExternalResourceURL
                 };
             }
             catch (Exception)

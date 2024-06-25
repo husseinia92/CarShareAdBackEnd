@@ -9,5 +9,6 @@ namespace CarShareAd.Enums
         None = 0,
         Voucher = 1,
         Lead = 2,
+        ExternalURL = 3
     }
 }

@@ -19,7 +19,7 @@ namespace CarShareAd.AdvertisementsSettings
             var settings = await _repository.GetListAsync();
             if (settings == null || settings.Count == 0) 
             {
-                return new AdvertisementSettingMobileDto();
+                throw new WrongAdvertisementSettingsException();
             }
             var result = ObjectMapper.Map<AdvertisementSetting, AdvertisementSettingMobileDto>(settings.FirstOrDefault());
             var setting = settings.FirstOrDefault();

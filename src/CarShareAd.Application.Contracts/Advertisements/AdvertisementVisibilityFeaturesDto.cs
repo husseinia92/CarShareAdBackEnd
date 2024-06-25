@@ -10,5 +10,7 @@ namespace CarShareAd.Advertisements
         public bool IsVoucherEnabled { get; set; }
         public string AdvertisementFileName { get; set; }
         public string VoucherFileName { get; set; }
+        public bool IsExternalResourceEnabled { get; set; }
+        public string ExternalResourceURL { get; set; }
     }
 }

@@ -215,6 +215,9 @@ namespace CarShareAd.Migrations
                     b.Property<int>("Duration")
                         .HasColumnType("int");
 
+                    b.Property<bool>("EnableExternalResourceURL")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("EnableLeadForm")
                         .HasColumnType("bit");
 
@@ -226,6 +229,12 @@ namespace CarShareAd.Migrations
 
                     b.Property<DateTime>("EndDate")
                         .HasColumnType("datetime2");
+
+                    b.Property<int>("ExternalResourceScanCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ExternalResourceURL")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ExtraProperties")
                         .IsRequired()
@@ -336,6 +345,9 @@ namespace CarShareAd.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("EntertainmentUrls")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ExternalResourceUrl")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("ExtraProperties")

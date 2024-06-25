@@ -37,6 +37,19 @@
             document.getElementById("Advertisement_VoucherFile").required = false; 
         }
     }
+
+    function toggleEnableExternalResourceURLVisibility() {
+        const enableExternalResourceURLCheckbox = document.getElementById("enableExternalResourceURLCheckbox");
+        const enableExternalResourceURLWrapper = document.getElementById("enableExternalResourceURLWrapper");
+
+        if (enableExternalResourceURLCheckbox.checked) {
+            enableExternalResourceURLWrapper.style.display = 'block';
+            document.getElementById("Advertisement_ExternalResourceURL").required = true;
+        } else {
+            enableExternalResourceURLWrapper.style.display = 'none';
+            document.getElementById("Advertisement_ExternalResourceURL").required = false;
+        }
+    }
 </script>
 
 <form asp-page="/Advertisements/EditModal" enctype="multipart/form-data">
@@ -61,6 +74,10 @@
             <abp-input asp-for="Advertisement.EnableVoucher" id="enableVoucherCheckbox" onchange="toggleEnableVoucherVisibility()" label="@L["EnableVoucher"].Value" />
             <div id="enableVoucherFileWrapper" style="display: none;">
                 <abp-input asp-for="Advertisement.VoucherFile" label="@L["VoucherFile"].Value" accept="image/*" />
+            </div>
+            <abp-input asp-for="Advertisement.EnableExternalResourceURL" id="enableExternalResourceURLCheckbox" onchange="toggleEnableExternalResourceURLVisibility()" label="@L["EnableExternalResourceURL"].Value" />
+            <div id="enableExternalResourceURLWrapper" style="display: none;">
+                <abp-input asp-for="Advertisement.ExternalResourceURL" label="@L["ExternalResourceURL"].Value" />
             </div>
         </abp-modal-body>
         <abp-modal-footer buttons="@(AbpModalButtons.Cancel|AbpModalButtons.Save)"></abp-modal-footer>

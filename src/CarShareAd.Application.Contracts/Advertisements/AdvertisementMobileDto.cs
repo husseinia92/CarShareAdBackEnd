@@ -10,6 +10,7 @@ namespace CarShareAd.Advertisements
         public int Duration { get; set; }
         public bool EnableLeadForm { get; set; }
         public bool EnableVoucher { get; set; }
+        public bool EnableExternalResourceURL { get; set; } = false;
         public string Name { get; set; }
         public int VideoVolumePerAdvertisement { get; set; }
     }

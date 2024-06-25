@@ -30,5 +30,9 @@ namespace CarShareAd.Advertisements
         [Required]
         [Range(0, 10)]
         public decimal VideoVolumePerAdvertisement { get; set; }
+        [Required]
+        public bool EnableExternalResourceURL { get; set; } = false;
+        [DataType(DataType.Url)]
+        public string? ExternalResourceURL { get; set; }
     }
 }
