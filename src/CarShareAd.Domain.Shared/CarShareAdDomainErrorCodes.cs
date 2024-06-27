@@ -23,4 +23,6 @@ public static class CarShareAdDomainErrorCodes
     public const string UnlockTabletModeIsBlocked = "CarShareAd:00019";
     public const string UnlockTabletModeIsDisabled = "CarShareAd:00020";
     public const string InvalidAdvertisementSettings = "CarShareAd:00021";
+    public const string InvalidVehicleGeolocationLatitude = "CarShareAd:00022";
+    public const string InvalidVehicleGeolocationLongitude = "CarShareAd:00023";
 }

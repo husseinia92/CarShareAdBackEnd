@@ -4,15 +4,14 @@ using CarShareAd.Advertisements;
 using CarShareAd.AdvertisementsLeads;
 using CarShareAd.AdvertisementsSettings;
 using CarShareAd.Advertisers;
-using CarShareAd.Enums;
 using CarShareAd.LockModeFailedTrials;
 using CarShareAd.Resolvers;
 using CarShareAd.Tablets;
 using CarShareAd.TabletsHealth;
 using CarShareAd.TabletsLockMode;
+using CarShareAd.VehicleGeolocations;
 using CarShareAd.Vehicles;
 using System;
-using System.Linq;
 using Volo.Abp.AutoMapper;
 
 namespace CarShareAd;
@@ -85,5 +84,7 @@ public class CarShareAdApplicationAutoMapperProfile : Profile
             .ForMember(d => d.TabletId, opt => opt.MapFrom(s => s.Id));
         CreateMap<LockModeFailedTrial, TabletsUnlockModeBlockedDto>();
         CreateMap<TabletsUnlockModeBlockSearchFilterDto, TabletSearchFilterDto>();
+        CreateMap<UpdateVehicleGeolocationDto, VehicleGeolocation>();
+        CreateMap<UpdateVehicleGeolocationDto, VehicleGeolocationDto>();
     }
 }

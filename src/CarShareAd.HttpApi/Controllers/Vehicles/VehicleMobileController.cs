@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using CarShareAd.Vehicles;
 using Microsoft.AspNetCore.Mvc;
 
@@ -19,6 +15,7 @@ namespace CarShareAd.Controllers.Vehicles
         }
 
         [HttpPost]
+        [Route("location")]
         public async Task<IActionResult> UpdateVehicleGeolocation([FromBody] UpdateVehicleGeolocationDto input)
         {
             await _vehicleMobileAppService.UpdateVehicleGeolocation(input);

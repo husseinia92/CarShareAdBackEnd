@@ -3,7 +3,6 @@ using CarShareAd.EmailSending;
 using CarShareAd.Firebase;
 using CarShareAd.Utilities;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.DependencyInjection.Extensions;
 using Volo.Abp.Account;
 using Volo.Abp.AutoMapper;
 using Volo.Abp.BlobStoring;

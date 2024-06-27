@@ -281,6 +281,8 @@
     "EnableExternalResourceURL": "Enable external resource Url",
     "ExternalResourceURL": "External resource Url",
     "ExternalResourceURLFeatureDisabledMsg": "We are sorry, based on advertiser request, external resource feature has been disabled",
-    "CarShareAd:00021": "Invalid or empty advertisement settings"
+    "CarShareAd:00021": "Invalid or empty advertisement settings",
+    "CarShareAd:00022": "'{latitude}' is invalid latitude",
+    "CarShareAd:00023": "'{longitude}' is invalid longitude"
   }
 }

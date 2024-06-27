@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MongoDB.Driver" Version="2.26.0" />
+    <PackageReference Include="MongoDB.Driver.Core" Version="2.26.0" />
+    <PackageReference Include="Volo.Abp.AutoMapper" Version="8.0.3" />
+    <PackageReference Include="Volo.Abp.Core" Version="8.0.3" />
+    <PackageReference Include="Volo.Abp.MongoDB" Version="8.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\src\CarShareAd.Application.Contracts\CarShareAd.Application.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\CarShareAd.Firebase\CarShareAd.Firebase.csproj" />
+    <ProjectReference Include="..\..\CarShareAd.MongoDB\CarShareAd.MongoDB.csproj" />
     <ProjectReference Include="..\CarShareAd.Domain\CarShareAd.Domain.csproj" />
     <ProjectReference Include="..\CarShareAd.Application.Contracts\CarShareAd.Application.Contracts.csproj" />
   </ItemGroup>

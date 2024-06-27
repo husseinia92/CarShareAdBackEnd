@@ -281,6 +281,8 @@
     "EnableExternalResourceURL": "تفعيل رابط خارجي",
     "ExternalResourceURL": "رابط المورد الخارجي",
     "ExternalResourceURLFeatureDisabledMsg": "نأسف، بناءً على طلب المعلن، تم تعطيل ميزة الروابط الخارجية",
-    "CarShareAd:00021": "إعدادات الإعلانات غير صالحة أو غير معرّفة"
+    "CarShareAd:00021": "إعدادات الإعلانات غير صالحة أو غير معرّفة",
+    "CarShareAd:00022": "'{latitude}' خط عرض غير صالح",
+    "CarShareAd:00023": "'{longitude}' خط طول غير صالح"
   }
 }
