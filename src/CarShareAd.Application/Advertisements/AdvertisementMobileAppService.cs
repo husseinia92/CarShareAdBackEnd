@@ -25,10 +25,22 @@ namespace CarShareAd.Advertisements
             _tabletRepository = tabletRepository;
             _blobContainer = blobContainer;
         }
-        public async Task<AdvertisementMobileDto> GetAsync(Guid id)
+        public async Task<AdvertisementMobileDto> GetAsync(Guid id, Guid tabletId)
         {
             var data = await _repository.GetAsync(id);
+            var tablet = await _tabletRepository.GetAsync(tabletId);
+            if (tablet.Advertisements == null)
+                tablet.Advertisements = new List<Advertisement>();
+            tablet.Advertisements.AddIfNotContains(data);
+            await _tabletRepository.UpdateAsync(tablet);
             return ObjectMapper.Map<Advertisement, AdvertisementMobileDto>(data);
+        }
+        public async Task DeleteAsync(Guid id, Guid tabletId)
+        {
+            var data = await _repository.GetAsync(id);
+            var tablet = await _tabletRepository.GetAsync(tabletId);
+            tablet.Advertisements.Remove(data);
+            await _tabletRepository.UpdateAsync(tablet);
         }
         public async Task<List<AdvertisementMobileDto>> List(GetAdvertisementListMobileDto input)
         {
@@ -37,6 +49,9 @@ namespace CarShareAd.Advertisements
 
             var tablet = await _tabletRepository.GetAsync(input.TabletId);
             tablet.AdvertisementsLastSyncDate = DateTime.Now;
+            if (tablet.Advertisements == null)
+                tablet.Advertisements = new List<Advertisement>();
+            tablet.Advertisements.AddIfNotContains(List);
             await _tabletRepository.UpdateAsync(tablet);
 
             return ObjectMapper.Map<List<Advertisement>, List<AdvertisementMobileDto>>(List);
