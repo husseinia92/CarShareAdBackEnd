@@ -49,7 +49,7 @@
                     }
                 },
                 {
-                    title: l('Status'),
+                    title: l('VehicleStatus'),
                     data: "status",
                     render: function (data) {
                         var statusText = l('Enum:DriverStatus.' + data);
