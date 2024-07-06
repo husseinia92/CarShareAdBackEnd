@@ -41,9 +41,14 @@ namespace CarShareAd.Tablets
                           ?? throw new WrongVehicleUniqueNumberException(input.VehicleUniqueNumber);
 
             var tablets = await _tabletAppService.GetTabletsByVehicleIdAsync(vehicle.Id);
-            if (tablets.Any(e => e.Status == TabletStatus.Active && e.InstallationPlacement == input.InstallationPlacement))
+            var sameInstallationPlacementTablet = tablets.Where(e => 
+                e.Status == TabletStatus.Active && !e.IsDeleted
+                && e.InstallationPlacement == input.InstallationPlacement)
+                .FirstOrDefault();
+            if (sameInstallationPlacementTablet != null)
             {
-                throw new WrongTabletInstallationPlacementException();
+                throw new WrongTabletInstallationPlacementException(sameInstallationPlacementTablet.UniqueNumber,
+                    _stringLocalizer.GetString($"Enum:InstallationPlacement.{(int)sameInstallationPlacementTablet.InstallationPlacement}"));
             }
 
             if (!Enum.IsDefined(typeof(InstallationPlacement), input.InstallationPlacement))

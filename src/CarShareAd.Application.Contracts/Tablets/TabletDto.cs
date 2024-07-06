@@ -21,6 +21,6 @@ namespace CarShareAd.Tablets
         public LockModeStatus LockModeStatus { get; set; }
         public DateTime LockUnlockModeDate { get; set; }
         public bool EnableUnlockMode { get; set; }
-
+        public bool IsDeleted { get; set; }
     }
 }

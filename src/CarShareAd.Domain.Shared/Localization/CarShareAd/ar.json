@@ -64,7 +64,7 @@
     "UpdateTablet": "تعديل الجهاز اللّوحي",
     "BrandName": "اسم العلامة التجارية",
     "InstallationPlacement": "مكان التثبيت",
-    "Enum:InstallationPlacement.1": "المقعد الامامي",
+    "Enum:InstallationPlacement.1": "المقعد الأمامي",
     "Enum:InstallationPlacement.2": "المقعد الخلفي الأيمن",
     "Enum:InstallationPlacement.3": "المقعد الخلفي الأيسر",
     "Enum:InstallationPlacement.4": "المقعد الخلفي في الوسط",
@@ -223,7 +223,7 @@
     "Menu:Monitoring": "المراقبة",
     "Menu:TabletsHealth": "صحة الأجهزة اللّوحية",
     "Permission:TabletsHealth": "عرض مراقبة صحة الأجهزة اللّوحية",
-    "CarShareAd:00015": "جهاز لّوحي فعّال في نفس موضع التثبيت موجود بالفعل",
+    "CarShareAd:00015": "جهاز لّوحي فعّال برقم تعريف '{uniqueNumber}' في نفس موضع التثبيت '{installationPlacement}' موجود بالفعل",
     "CarShareAd:00016": "قيمة موضع التثبيت غير صالحة",
     "CarShareAd:00017": "الجهاز اللّوحي غير موجود أو غير فعّال",
     "CarShareAd:00018": "قيمة غير صحيحة لنوع صحة الجهاز اللّوحي",
@@ -283,6 +283,7 @@
     "ExternalResourceURLFeatureDisabledMsg": "نأسف، بناءً على طلب المعلن، تم تعطيل ميزة الروابط الخارجية",
     "CarShareAd:00021": "إعدادات الإعلانات غير صالحة أو غير معرّفة",
     "CarShareAd:00022": "'{latitude}' خط عرض غير صالح",
-    "CarShareAd:00023": "'{longitude}' خط طول غير صالح"
+    "CarShareAd:00023": "'{longitude}' خط طول غير صالح",
+    "Status": "حالة الجهاز اللّوحي"
   }
 }

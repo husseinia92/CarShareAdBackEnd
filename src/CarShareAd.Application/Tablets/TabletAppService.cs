@@ -234,8 +234,20 @@ namespace CarShareAd.Tablets
                 needToUpdateCurrentVehicle = true;
             }
 
+            #region Mix Logic & Validation
             if (isDifferentVehicle)
             {
+                var newVehicleTablets = await GetTabletsByVehicleIdAsync(newVehicleId);
+                var sameInstallationPlacementTablet = newVehicleTablets.Where(e =>
+                              e.Status == TabletStatus.Active && !e.IsDeleted
+                              && e.InstallationPlacement == input.InstallationPlacement)
+                              .FirstOrDefault();
+                if (sameInstallationPlacementTablet != null)
+                {
+                    throw new WrongTabletInstallationPlacementException(sameInstallationPlacementTablet.UniqueNumber,
+                        _stringLocalizer.GetString($"Enum:InstallationPlacement.{(int)sameInstallationPlacementTablet.InstallationPlacement}"));
+                }
+
                 // Reduce tablets count for the current vehicle if the tablet assigned for different vehicle
                 currentVehicle.TabletsCount--;
                 needToUpdateCurrentVehicle = true;
@@ -244,6 +256,16 @@ namespace CarShareAd.Tablets
             {
                 if (tabletToUpdate != null)
                 {
+                    var sameInstallationPlacementTablet = vehicleTablets.Where(e =>
+                               e.Status == TabletStatus.Active && !e.IsDeleted
+                               && e.InstallationPlacement == input.InstallationPlacement)
+                               .FirstOrDefault();
+                    if (sameInstallationPlacementTablet != null)
+                    {
+                        throw new WrongTabletInstallationPlacementException(sameInstallationPlacementTablet.UniqueNumber,
+                            _stringLocalizer.GetString($"Enum:InstallationPlacement.{(int)sameInstallationPlacementTablet.InstallationPlacement}"));
+                    }
+
                     if (tabletToUpdate.Status == TabletStatus.Active)
                     {
                         // Reduce tablets count for the current vehicle if the new status is inactive
@@ -266,6 +288,7 @@ namespace CarShareAd.Tablets
                     }
                 }
             }
+            #endregion
 
             if (needToUpdateCurrentVehicle)
             {
