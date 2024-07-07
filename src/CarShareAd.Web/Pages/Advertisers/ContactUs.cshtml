@@ -47,6 +47,8 @@
         </div>
         <form method="post" id="contact-form">
             <abp-input asp-for="AdvertisementId" />
+            <abp-input asp-for="Longitude" />
+            <abp-input asp-for="Latitude" />
             <input type="hidden" name="CaptchaInput" id="CaptchaInput" />
 
             <div class="card">
@@ -199,7 +201,6 @@
 {
     Response.Redirect("/AdvertisementFeatures/Index?feature=contactadvertiser");
 }
-
 
 <script src="https://www.google.com/recaptcha/api.js?render=@Configuration["GoogleReCaptcha:SiteKey"]"></script>
 <script>

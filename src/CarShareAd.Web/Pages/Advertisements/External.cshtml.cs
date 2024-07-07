@@ -1,6 +1,7 @@
 using CarShareAd.Advertisements;
 using CarShareAd.ScanCounts;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.CodeAnalysis;
 using System;
 using System.Threading.Tasks;
 using Volo.Abp.Domain.Repositories;
@@ -21,11 +22,14 @@ namespace CarShareAd.Web.Pages.Advertisements
             _scanCountRepository = scanCountRepository;
         }
 
-        [HiddenInput]
         [BindProperty(SupportsGet = true)]
         public string ExternalResourceURL { get; set; }
+        [BindProperty(SupportsGet = true)]
+        public string Longitude { get; set; }
+        [BindProperty(SupportsGet = true)]
+        public string Latitude { get; set; }
 
-        public async Task OnGet(Guid Id)
+        public async Task OnGet(Guid Id, string location)
         {
             var visibility = await _advertisementAppService.CheckAdvertisementVisibilityFeatures(Id);
             if (!visibility.IsExternalResourceEnabled || string.IsNullOrWhiteSpace(visibility.ExternalResourceURL))
@@ -36,6 +40,16 @@ namespace CarShareAd.Web.Pages.Advertisements
             {
                 var advertisement = await _advertisementRepository.GetAsync(Id);
                 var isRefresh = Request.Cookies["isRefresh"];
+                try
+                {
+                    if (!string.IsNullOrWhiteSpace(location))
+                    {
+                        Longitude = location.Split(',')[0];
+                        Latitude = location.Split(',')[1];
+                    }
+                }
+                catch (Exception)
+                { }
 
                 if (string.IsNullOrEmpty(isRefresh))
                 {
@@ -46,6 +60,8 @@ namespace CarShareAd.Web.Pages.Advertisements
                         Date = DateTime.Now,
                         AdvertisementId = Id,
                         ScanType = Enums.ScanType.ExternalURL,
+                        Longitude = !string.IsNullOrWhiteSpace(Longitude) ? Longitude : "",
+                        Latitude = !string.IsNullOrWhiteSpace(Latitude) ? Latitude : ""
                     });
                 }
 

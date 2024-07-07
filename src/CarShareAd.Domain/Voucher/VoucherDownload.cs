@@ -15,5 +15,7 @@ namespace CarShareAd.Voucher
         public Guid AdvertisementId { get; set; }
         [ForeignKey("AdvertisementId")]
         public Advertisement Advertisement { get; set; }
+        public string Longitude { get; set; }
+        public string Latitude { get; set; }
     }
 }

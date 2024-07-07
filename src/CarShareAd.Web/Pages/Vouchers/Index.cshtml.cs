@@ -1,8 +1,6 @@
 using System;
-using System.Collections;
 using System.Globalization;
 using System.IO;
-using System.IO.Pipelines;
 using System.Threading.Tasks;
 using CarShareAd.Advertisements;
 using CarShareAd.Advertisers;
@@ -10,8 +8,6 @@ using CarShareAd.ScanCounts;
 using CarShareAd.Voucher;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Localization;
 using Volo.Abp.Domain.Repositories;
@@ -37,6 +33,13 @@ namespace CarShareAd.Web.Pages.Voucher
         public string AdvertiserName { get; set; }
         public string ErrorMsgAR { get; set; }
         public string ErrorMsgEN { get; set; }
+        [HiddenInput]
+        [BindProperty(SupportsGet = true)]
+        public string Longitude { get; set; }
+        [HiddenInput]
+        [BindProperty(SupportsGet = true)]
+        public string Latitude { get; set; }
+
         private readonly IAdvertisementAppService _advertisementAppService;
         private readonly IRepository<Advertisement, Guid> _repository;
         private readonly IRepository<ScanCount, Guid> _scanCountRepository;
@@ -62,7 +65,7 @@ namespace CarShareAd.Web.Pages.Voucher
             _configuration = configuration;
         }
 
-        public async Task OnGet([FromQuery] Guid Id)
+        public async Task OnGet([FromQuery] Guid Id, [FromQuery] string location)
         {
             var visibility = await _advertisementAppService.CheckAdvertisementVisibilityFeatures(Id);
             if (!visibility.IsVoucherEnabled)
@@ -71,6 +74,16 @@ namespace CarShareAd.Web.Pages.Voucher
             }
             else
             {
+                try
+                {
+                    if (!string.IsNullOrWhiteSpace(location))
+                    {
+                        Longitude = location.Split(',')[0];
+                        Latitude = location.Split(',')[1];
+                    }
+                }
+                catch (Exception)
+                { }
                 AdvertisementId = Id;
                 AdvertiserName = await _advertiserAppService
                    .GetAdvertiserNameByIdByAdvertisementId(AdvertisementId);
@@ -125,7 +138,9 @@ namespace CarShareAd.Web.Pages.Voucher
                     {
                         Date = DateTime.Now,
                         AdvertisementId = Id,
-                        ScanType = Enums.ScanType.Voucher
+                        ScanType = Enums.ScanType.Voucher,
+                        Longitude = !string.IsNullOrWhiteSpace(Longitude) ? Longitude : "",
+                        Latitude = !string.IsNullOrWhiteSpace(Latitude) ? Latitude : ""
                     });
                 }
             } 
@@ -156,7 +171,9 @@ namespace CarShareAd.Web.Pages.Voucher
                     await _voucherRepository.InsertAsync(new VoucherDownload()
                     {
                         Date = DateTime.Now,
-                        AdvertisementId = AdvertisementId
+                        AdvertisementId = AdvertisementId,
+                        Longitude = !string.IsNullOrWhiteSpace(Longitude) ? Longitude : "",
+                        Latitude = !string.IsNullOrWhiteSpace(Latitude) ? Latitude : ""
                     });
             }
         }

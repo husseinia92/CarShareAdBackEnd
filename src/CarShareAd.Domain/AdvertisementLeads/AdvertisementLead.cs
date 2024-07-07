@@ -16,5 +16,7 @@ namespace CarShareAd.AdvertisementLeads
         public string? PhoneNumber { get; set; }
         public string? Notes { get; set; }
         public bool? IsEmailSent { get; set; }
+        public string Longitude { get; set; }
+        public string Latitude { get; set; }
     }
 }
