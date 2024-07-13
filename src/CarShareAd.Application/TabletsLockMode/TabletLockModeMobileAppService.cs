@@ -45,6 +45,7 @@ namespace CarShareAd.TabletsLockMode
             var tablet = await _tabletRepository.GetAsync(input.TabletId) ?? throw new InvalidTabletIdException();
             tablet.LockModeStatus = LockModeStatus.Locked;
             tablet.LockUnlockModeDate = DateTime.Now;
+            tablet.Status = TabletStatus.Active;
             return true;
         }
 
@@ -87,6 +88,7 @@ namespace CarShareAd.TabletsLockMode
                 success = true;
                 tablet.LockModeStatus = LockModeStatus.Unlocked;
                 tablet.LockUnlockModeDate = currentDate;
+                tablet.Status = TabletStatus.InActive;
                 var text = await _templateRenderer.RenderAsync(EmailTemplates.NotifySuccessUnlockTablet, model);
                 foreach ( var adminEmail in adminEmails )
                 {
