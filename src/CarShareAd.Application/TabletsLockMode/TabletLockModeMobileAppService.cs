@@ -43,6 +43,11 @@ namespace CarShareAd.TabletsLockMode
         public async Task<bool> NotifyLockModeAsync(TabletsLockModeNotifyDto input)
         {
             var tablet = await _tabletRepository.GetAsync(input.TabletId) ?? throw new InvalidTabletIdException();
+            var vehicle = await _vehicleRepository.GetAsync(tablet.VehicleId) ?? throw new InvalidVehicleIdException();
+            if (vehicle.Status == DriverStatus.InActive) 
+            {
+                throw new InvalidVehicleStatusException();
+            }
             tablet.LockModeStatus = LockModeStatus.Locked;
             tablet.LockUnlockModeDate = DateTime.Now;
             tablet.Status = TabletStatus.Active;

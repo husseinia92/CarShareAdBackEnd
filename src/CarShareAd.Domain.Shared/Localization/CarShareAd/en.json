@@ -284,6 +284,8 @@
     "CarShareAd:00021": "Invalid or empty advertisement settings",
     "CarShareAd:00022": "'{latitude}' is invalid latitude",
     "CarShareAd:00023": "'{longitude}' is invalid longitude",
-    "Status": "Tablet status"
+    "Status": "Tablet status",
+    "CarShareAd:00024": "The tablet is not linked to a valid vehicle",
+    "CarShareAd:00025": "The tablet is linked to an inactive vehicle status"
   }
 }
