@@ -12,6 +12,7 @@
   <ItemGroup>
     <None Remove="Emailing\Templates\Layout.tpl" />
     <None Remove="Emailing\Templates\NewAdvertiser.tpl" />
+    <None Remove="Emailing\Templates\NewLead.tpl" />
     <None Remove="Emailing\Templates\NotifyFailedUnlockTablet.tpl" />
     <None Remove="Emailing\Templates\NotifySuccessUnlockTablet.tpl" />
     <None Remove="Emailing\Templates\NotifyUnlockTabletModeBlock.tpl" />
@@ -20,6 +21,9 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Emailing\Templates\Layout.tpl">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Emailing\Templates\NewLead.tpl">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
     <EmbeddedResource Include="Emailing\Templates\NotifyUnlockTabletModeBlock.tpl">
@@ -59,12 +63,6 @@
 
   <ItemGroup>
     <Service Include="{508349b6-6b84-4df5-91f0-309beebad82d}" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <None Update="Emailing\Templates\NewLead.tpl">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
   </ItemGroup>
 
 </Project>
