@@ -21,7 +21,7 @@
                     <div class="col-12 d-flex justify-content-center align-items-center">
                         @if (Model.IsVideo)
                         {
-                            <div class="embed-responsive embed-responsive-16by9">
+                            <div class="video-container">
                                 <video controls class="embed-responsive-item">
                                     <source src="@Model.AdvertisementFileUrl" type="video/mp4">
                                 </video>
@@ -29,7 +29,7 @@
                         }
                         else
                         {
-                            <img src="@Model.AdvertisementFileUrl" class="img-fluid" />
+                            <img src="@Model.AdvertisementFileUrl" class="img-container" />
                         }
                     </div>
                 }
@@ -44,14 +44,29 @@
 </abp-modal>
 
 <style>
+    .video-container {
+        width: 400px; 
+        height: 300px; 
+    }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+        }
+
+    .img-container {
+        width: 400px; 
+        height: 300px; 
+        object-fit: contain; 
+    }
+
     img {
         display: block;
         margin: auto;
-        max-width: 100%;
-        height: auto;
     }
 
     .card-header {
         text-align: center;
     }
 </style>
+

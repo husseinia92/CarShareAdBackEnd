@@ -4,6 +4,7 @@ using System.IO;
 using System.Threading.Tasks;
 using CarShareAd.Tablets;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.EntityFrameworkCore;
 using Volo.Abp;
 using Volo.Abp.BlobStoring;
 using Volo.Abp.Domain.Repositories;
@@ -45,28 +46,46 @@ namespace CarShareAd.Advertisements
         public async Task<List<AdvertisementMobileDto>> List(GetAdvertisementListMobileDto input)
         {
             var date = DateTime.Now;
-            var List = await _repository.GetListAsync(x => x.StartDate <= date && x.EndDate >= date);
+            var list = await _repository.GetListAsync(x => x.StartDate <= date && x.EndDate >= date);
+            var tablet = await (await _tabletRepository.GetQueryableAsync())
+                 .Include(t => t.Advertisements)
+                 .FirstOrDefaultAsync(t => t.Id == input.TabletId);
+            if (tablet != null)
+            {
+                tablet.AdvertisementsLastSyncDate = DateTime.Now;
+                tablet.Advertisements ??= [];
+                tablet.Advertisements.AddIfNotContains(list);
+                await _tabletRepository.UpdateAsync(tablet);
+            }
+            else
+            {
+                throw new InvalidTabletIdException();
+            }
 
-            var tablet = await _tabletRepository.GetAsync(input.TabletId);
-            tablet.AdvertisementsLastSyncDate = DateTime.Now;
-            if (tablet.Advertisements == null)
-                tablet.Advertisements = new List<Advertisement>();
-            tablet.Advertisements.AddIfNotContains(List);
-            await _tabletRepository.UpdateAsync(tablet);
-
-            return ObjectMapper.Map<List<Advertisement>, List<AdvertisementMobileDto>>(List);
+            return ObjectMapper.Map<List<Advertisement>, List<AdvertisementMobileDto>>(list);
         }
 
-        public async Task<DownloadResourceDto> Download(Guid id)
+        public async Task<DownloadResourceMobileDto> Download(Guid id)
         {
             var advertisement = await _repository.GetAsync(id);
             var blobName = string.Concat(advertisement.Id, "_advertisement", Path.GetExtension(advertisement.FileName)).ToString();
             var stream = await _blobContainer.GetAsync(blobName);
-            return new DownloadResourceDto()
+            var ad = new DownloadResourceMobileDto()
             {
-                File = stream,
-                FileName = advertisement.FileName
+                FileName = advertisement.FileName,
+                Base64 = ConvertStreamToBase64(stream),
+                IsVideo = advertisement.AdvertismentType == Enums.AdvertisementType.Video,
+                Success = true
             };
+            return ad;
+        }
+
+        private string ConvertStreamToBase64(Stream stream)
+        {
+            using var memoryStream = new MemoryStream();
+            stream.CopyTo(memoryStream);
+            byte[] bytes = memoryStream.ToArray();
+            return Convert.ToBase64String(bytes);
         }
     }
 }

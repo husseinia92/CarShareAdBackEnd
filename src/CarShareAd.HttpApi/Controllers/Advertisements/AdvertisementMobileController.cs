@@ -38,22 +38,9 @@ namespace CarShareAd.Controllers.Advertisements
         }
         [HttpGet]
         [Route("download/{id}")]
-        public async Task<FileStreamResult> Download(Guid id)
+        public async Task<DownloadResourceMobileDto> Download(Guid id)
         {
-            var advertisementFile = await _advertisementMobileAppService.Download(id);
-            var stream = new MemoryStream();
-            await advertisementFile.File.CopyToAsync(stream);
-            stream.Position = 0;
-            if (!_contentTypeProvider.TryGetContentType(advertisementFile.FileName, out var contentType))
-            {
-                contentType = "application/octet-stream"; // Default content type
-            }
-            var fileName = id.ToString();
-
-            return new FileStreamResult(stream, contentType)
-            { 
-            FileDownloadName = fileName,
-            };
+            return await _advertisementMobileAppService.Download(id);            
         }
     }
 }

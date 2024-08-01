@@ -39,7 +39,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CarShareAd.DbMigrator", "sr
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CarShareAd.Firebase", "CarShareAd.Firebase\CarShareAd.Firebase.csproj", "{E97C6086-F5C5-4205-B576-3497C99966B2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CarShareAd.MongoDB", "CarShareAd.MongoDB\CarShareAd.MongoDB.csproj", "{2DC54CDE-3244-4500-A791-9BABCBACAB74}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CarShareAd.MongoDB", "CarShareAd.MongoDB\CarShareAd.MongoDB.csproj", "{2DC54CDE-3244-4500-A791-9BABCBACAB74}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
