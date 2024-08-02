@@ -121,24 +121,32 @@ namespace CarShareAd.Advertisements
 
             var advertiser = await _advertiserRepository.GetAsync(input.AdvertiserId);
             bool isDemoAd = advertiser.CommercialNumber == _configuration["Demo:AdvertiserCommercialNumber"];
+            string? vehicleNumbers = _configuration["Demo:VehiclesUniqueNumbers"];
             List<Guid> notificationTargetTablets = [];
-            if (isDemoAd)
+            List<int> demoVehicles = [];
+            if (!string.IsNullOrWhiteSpace(vehicleNumbers))
             {
-                List<int> demoVehicles = _configuration["Demo:VehiclesUniqueNumbers"]!.Split(',')
-                    .Select(int.Parse).ToList();
-                notificationTargetTablets = await (await _vehicleRepository.GetQueryableAsync())
-                .Include(v => v.Tablets)  
-                .Where(v => demoVehicles.Select(e => e).Contains(v.UniqueNumber)) 
-                .SelectMany(v => v.Tablets)
-                .Select(e => e.Id)
-                .ToListAsync();                    
+                demoVehicles = vehicleNumbers
+                    .Split(',')
+                    .Select(int.Parse)
+                    .ToList();
             }
+            if (isDemoAd && demoVehicles.Count > 0)
+            {
+                notificationTargetTablets = await (await _vehicleRepository.GetQueryableAsync())
+                    .Include(v => v.Tablets)
+                    .Where(v => demoVehicles.Select(e => e).Contains(v.UniqueNumber))
+                    .SelectMany(v => v.Tablets)
+                    .Select(e => e.Id)
+                    .ToListAsync();
+            }
+           
             var notification = new EntityChangeNotification()
             {
                 Id = advertisement.Id,
                 EntityType = NotificationEntityType.Advertisement,
                 NotificationType = NotificationType.Create,
-                TargetAll = !isDemoAd,
+                TargetAll = !isDemoAd || notificationTargetTablets.Count <= 0,
                 TargetTablets = notificationTargetTablets
             };
             string topic = _configuration.GetSection("Firebase:Topic").Value!;
@@ -229,6 +237,7 @@ namespace CarShareAd.Advertisements
                 Id = updatedAdvertisement.Id,
                 EntityType = NotificationEntityType.Advertisement,
                 NotificationType = NotificationType.Update,
+                TargetAll = true
             };
             string topic = _configuration.GetSection("Firebase:Topic").Value!;
             await _firebaseCMService.SendNotificationByTopic(topic, notification);
@@ -293,6 +302,7 @@ namespace CarShareAd.Advertisements
                 Id = id,
                 EntityType = NotificationEntityType.Advertisement,
                 NotificationType = NotificationType.Delete,
+                TargetAll = true
             };
             string topic = _configuration.GetSection("Firebase:Topic").Value!;
             await _firebaseCMService.SendNotificationByTopic(topic, notification);

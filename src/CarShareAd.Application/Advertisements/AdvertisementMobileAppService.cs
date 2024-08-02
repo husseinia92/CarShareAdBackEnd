@@ -66,12 +66,31 @@ namespace CarShareAd.Advertisements
                     ?? throw new InvalidTabletIdException();
 
             var vehicle = await _vehicleRepository.GetAsync(tablet.VehicleId);
-            List<int> demoVehicles = _configuration["Demo:VehiclesUniqueNumbers"]!.Split(',')
-                .Select(int.Parse).ToList();
-            list = list.WhereIf(demoVehicles.Count > 0
-                && demoVehicles.Contains(vehicle.UniqueNumber),
-                    e => e.Advertiser.CommercialNumber
-                    == _configuration["Demo:AdvertiserCommercialNumber"]).ToList();
+            var demoVehicles = new List<int>();
+            var vehicleNumbers = _configuration["Demo:VehiclesUniqueNumbers"];
+            var demoAdvertiser = _configuration["Demo:AdvertiserCommercialNumber"];
+
+            if (!string.IsNullOrWhiteSpace(vehicleNumbers))
+            {
+                demoVehicles = vehicleNumbers
+                     .Split(',')
+                     .Select(int.Parse)
+                     .ToList();
+            }
+
+            if (!string.IsNullOrWhiteSpace(demoAdvertiser))
+            {
+                if (demoVehicles.Contains(vehicle.UniqueNumber)) // Demo tablet
+                {
+                    list = list.Where(e => e.Advertiser.CommercialNumber == demoAdvertiser).ToList();
+                }
+                else
+                {
+                    // Real tablet
+                    list.RemoveAll(e => e.Advertiser.CommercialNumber == demoAdvertiser);
+                }
+            }
+
             tablet.AdvertisementsLastSyncDate = date;
             tablet.Advertisements ??= [];
             tablet.Advertisements.AddIfNotContains(list);
