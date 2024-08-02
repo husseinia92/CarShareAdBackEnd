@@ -1,10 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
 using CarShareAd.Tablets;
+using CarShareAd.Vehicles;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Volo.Abp;
 using Volo.Abp.BlobStoring;
 using Volo.Abp.Domain.Repositories;
@@ -18,13 +21,20 @@ namespace CarShareAd.Advertisements
         protected readonly IRepository<Advertisement, Guid> _repository;
         protected readonly IRepository<Tablet, Guid> _tabletRepository;
         private readonly IBlobContainer<AdvertisementContainer> _blobContainer;
+        private readonly IConfiguration _configuration;
+        private readonly IRepository<Vehicle, Guid> _vehicleRepository;
+
         public AdvertisementMobileAppService(IRepository<Advertisement, Guid> repository,
                                              IRepository<Tablet, Guid> tabletRepository,
-                                             IBlobContainer<AdvertisementContainer> blobContainer)
+                                             IBlobContainer<AdvertisementContainer> blobContainer,
+                                             IConfiguration configuration,
+                                             IRepository<Vehicle, Guid> vehicleRepository)
         {
             _repository = repository;
             _tabletRepository = tabletRepository;
             _blobContainer = blobContainer;
+            _configuration = configuration;
+            _vehicleRepository = vehicleRepository;
         }
         public async Task<AdvertisementMobileDto> GetAsync(Guid id, Guid tabletId)
         {
@@ -46,21 +56,26 @@ namespace CarShareAd.Advertisements
         public async Task<List<AdvertisementMobileDto>> List(GetAdvertisementListMobileDto input)
         {
             var date = DateTime.Now;
-            var list = await _repository.GetListAsync(x => x.StartDate <= date && x.EndDate >= date);
+            var list = await (await _repository.GetQueryableAsync())
+                .Where(x => x.StartDate <= date && x.EndDate >= date)
+                .Include(ad => ad.Advertiser) 
+                .ToListAsync();
             var tablet = await (await _tabletRepository.GetQueryableAsync())
                  .Include(t => t.Advertisements)
-                 .FirstOrDefaultAsync(t => t.Id == input.TabletId);
-            if (tablet != null)
-            {
-                tablet.AdvertisementsLastSyncDate = DateTime.Now;
-                tablet.Advertisements ??= [];
-                tablet.Advertisements.AddIfNotContains(list);
-                await _tabletRepository.UpdateAsync(tablet);
-            }
-            else
-            {
-                throw new InvalidTabletIdException();
-            }
+                 .FirstOrDefaultAsync(t => t.Id == input.TabletId)
+                    ?? throw new InvalidTabletIdException();
+
+            var vehicle = await _vehicleRepository.GetAsync(tablet.VehicleId);
+            List<int> demoVehicles = _configuration["Demo:VehiclesUniqueNumbers"]!.Split(',')
+                .Select(int.Parse).ToList();
+            list = list.WhereIf(demoVehicles.Count > 0
+                && demoVehicles.Contains(vehicle.UniqueNumber),
+                    e => e.Advertiser.CommercialNumber
+                    == _configuration["Demo:AdvertiserCommercialNumber"]).ToList();
+            tablet.AdvertisementsLastSyncDate = date;
+            tablet.Advertisements ??= [];
+            tablet.Advertisements.AddIfNotContains(list);
+            await _tabletRepository.UpdateAsync(tablet);
 
             return ObjectMapper.Map<List<Advertisement>, List<AdvertisementMobileDto>>(list);
         }

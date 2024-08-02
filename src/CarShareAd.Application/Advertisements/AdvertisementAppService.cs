@@ -21,6 +21,9 @@ using CarShareAd.AdvertisementsFiles;
 using Volo.Abp;
 using Volo.Abp.Data;
 using CarShareAd.Notification;
+using CarShareAd.Tablets;
+using CarShareAd.Vehicles;
+using Microsoft.EntityFrameworkCore;
 
 namespace CarShareAd.Advertisements
 {
@@ -44,6 +47,8 @@ namespace CarShareAd.Advertisements
         private readonly IConfiguration _configuration;
         private readonly IAdvertisementFileService _advertisementFileService;
         private readonly IDataFilter _dataFilter;
+        private readonly IRepository<Tablet, Guid> _tabletRepository;
+        private readonly IRepository<Vehicle, Guid> _vehicleRepository;
 
         public AdvertisementAppService(IRepository<Advertisement, Guid> advertisementRepository,
             IBlobContainer<AdvertisementContainer> blobAdvertisementContainer,
@@ -54,7 +59,9 @@ namespace CarShareAd.Advertisements
             IFirebaseCMService firebaseCMService,
             IConfiguration configuration,
             IAdvertisementFileService advertisementFileService,
-            IDataFilter dataFilter)
+            IDataFilter dataFilter,
+            IRepository<Tablet, Guid> tabletRepository,
+            IRepository<Vehicle, Guid> vehicleRepository)
             : base(advertisementRepository)
         {
             _blobAdvertisementContainer = blobAdvertisementContainer;
@@ -67,6 +74,8 @@ namespace CarShareAd.Advertisements
             _configuration = configuration;
             _advertisementFileService = advertisementFileService;
             _dataFilter = dataFilter;
+            _tabletRepository = tabletRepository;
+            _vehicleRepository = vehicleRepository;
         }
 
         [Authorize(CarShareAdPermissions.Advertisements.Create)]
@@ -76,7 +85,7 @@ namespace CarShareAd.Advertisements
             ValidateAdvertisementDates(input.StartDate, input.EndDate);
             if (input.EnableVoucher)
             {
-                ValidateVoucherFile(input.VoucherFile);
+                ValidateVoucherFile(input.VoucherFile!);
             }
             if (input.EnableLeadForm == false)
             {
@@ -109,11 +118,28 @@ namespace CarShareAd.Advertisements
                 await _advertisementFileService.SaveFileAsync(advertisement.Id,
                     voucherBytes, "_voucher", input.VoucherFile.FileName);
             }
+
+            var advertiser = await _advertiserRepository.GetAsync(input.AdvertiserId);
+            bool isDemoAd = advertiser.CommercialNumber == _configuration["Demo:AdvertiserCommercialNumber"];
+            List<Guid> notificationTargetTablets = [];
+            if (isDemoAd)
+            {
+                List<int> demoVehicles = _configuration["Demo:VehiclesUniqueNumbers"]!.Split(',')
+                    .Select(int.Parse).ToList();
+                notificationTargetTablets = await (await _vehicleRepository.GetQueryableAsync())
+                .Include(v => v.Tablets)  
+                .Where(v => demoVehicles.Select(e => e).Contains(v.UniqueNumber)) 
+                .SelectMany(v => v.Tablets)
+                .Select(e => e.Id)
+                .ToListAsync();                    
+            }
             var notification = new EntityChangeNotification()
             {
                 Id = advertisement.Id,
                 EntityType = NotificationEntityType.Advertisement,
                 NotificationType = NotificationType.Create,
+                TargetAll = !isDemoAd,
+                TargetTablets = notificationTargetTablets
             };
             string topic = _configuration.GetSection("Firebase:Topic").Value!;
             await _firebaseCMService.SendNotificationByTopic(topic, notification);

@@ -208,6 +208,17 @@ namespace CarShareAd.Tablets
                 newVehicleId = newVehicle.Id;
                 bool isFirstActiveTablet = newVehicle.TabletsCount == 0;
 
+                var newVehicleTablets = await GetTabletsByVehicleIdAsync(newVehicleId);
+                var sameInstallationPlacementTablet = newVehicleTablets.Where(e =>
+                              e.Status == TabletStatus.Active && !e.IsDeleted
+                              && e.InstallationPlacement == input.InstallationPlacement)
+                              .FirstOrDefault();
+                if (sameInstallationPlacementTablet != null)
+                {
+                    throw new WrongTabletInstallationPlacementException(sameInstallationPlacementTablet.UniqueNumber,
+                        _stringLocalizer.GetString($"Enum:InstallationPlacement.{(int)sameInstallationPlacementTablet.InstallationPlacement}"));
+                }
+
                 // Increase tablets count for the new vehicle if the new status is active
                 // And link tablet with the new vehicle
                 var updatedNewVehicleInfo = new UpdateVehicleTabletsDto()
@@ -237,17 +248,6 @@ namespace CarShareAd.Tablets
             #region Mix Logic & Validation
             if (isDifferentVehicle)
             {
-                var newVehicleTablets = await GetTabletsByVehicleIdAsync(newVehicleId);
-                var sameInstallationPlacementTablet = newVehicleTablets.Where(e =>
-                              e.Status == TabletStatus.Active && !e.IsDeleted
-                              && e.InstallationPlacement == input.InstallationPlacement)
-                              .FirstOrDefault();
-                if (sameInstallationPlacementTablet != null)
-                {
-                    throw new WrongTabletInstallationPlacementException(sameInstallationPlacementTablet.UniqueNumber,
-                        _stringLocalizer.GetString($"Enum:InstallationPlacement.{(int)sameInstallationPlacementTablet.InstallationPlacement}"));
-                }
-
                 // Reduce tablets count for the current vehicle if the tablet assigned for different vehicle
                 currentVehicle.TabletsCount--;
                 needToUpdateCurrentVehicle = true;
