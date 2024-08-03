@@ -19,8 +19,8 @@ namespace CarShareAd.Controllers.AdvertisementCounts
             _advertisementCountMobileAppService = advertisementCountMobileAppService;
         }
 
-        [HttpGet]
-        public async Task<IActionResult> UpdateAdvertisementCount(List<UpdateAdvertisementCountDto> input)
+        [HttpPost]
+        public async Task<IActionResult> UpdateAdvertisementCount([FromBody] List<UpdateAdvertisementCountDto> input)
         {
             await _advertisementCountMobileAppService.UpdateAdvertisementCount(input);
             return Ok();
