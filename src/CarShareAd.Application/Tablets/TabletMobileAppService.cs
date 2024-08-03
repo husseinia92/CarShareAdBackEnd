@@ -2,6 +2,7 @@
 using CarShareAd.Firebase.Contracts;
 using CarShareAd.Vehicles;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Localization;
 using System;
 using System.Collections.Generic;
@@ -21,16 +22,20 @@ namespace CarShareAd.Tablets
         private readonly ITabletAppService _tabletAppService;
         private readonly IRepository<Tablet> _tabletRepository;
         private readonly IStringLocalizer<Localization.CarShareAdResource> _stringLocalizer;
+        private readonly IConfiguration _configuration;
 
         public TabletMobileAppService(IRepository<Vehicle> vehicleRepository,
             IFirebaseCMService firebaseCMService, ITabletAppService tabletAppService,
-            IRepository<Tablet> tabletRepository, IStringLocalizer<Localization.CarShareAdResource> stringLocalizer)
+            IRepository<Tablet> tabletRepository,
+            IStringLocalizer<Localization.CarShareAdResource> stringLocalizer,
+            IConfiguration configuration)
         {
             _vehicleRepository = vehicleRepository;
             _firebaseCMService = firebaseCMService;
             _tabletAppService = tabletAppService;
             _tabletRepository = tabletRepository;
             _stringLocalizer = stringLocalizer;
+            _configuration = configuration;
         }
 
         public async Task<TabletMobileDto> CreateAsync(CreateTabletDto input)
@@ -66,7 +71,8 @@ namespace CarShareAd.Tablets
                 VehicleId = vehicle.Id,
                 FireBaseRegistrationToken = input.FireBaseRegistrationToken
             }, true);
-            await _firebaseCMService.RegisterToTopic(input.FireBaseRegistrationToken, "CarShareAdd");
+            await _firebaseCMService.RegisterToTopic(input.FireBaseRegistrationToken,
+                _configuration["Firebase:Topic"]!);
             return ObjectMapper.Map<Tablet, TabletMobileDto>(tablet);
         }
 
