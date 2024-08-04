@@ -11,6 +11,7 @@ using Microsoft.Extensions.Configuration;
 using Volo.Abp;
 using Volo.Abp.BlobStoring;
 using Volo.Abp.Domain.Repositories;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace CarShareAd.Advertisements
 {
@@ -39,9 +40,10 @@ namespace CarShareAd.Advertisements
         public async Task<AdvertisementMobileDto> GetAsync(Guid id, Guid tabletId)
         {
             var data = await _repository.GetAsync(id);
-            var tablet = await _tabletRepository.GetAsync(tabletId);
-            if (tablet.Advertisements == null)
-                tablet.Advertisements = new List<Advertisement>();
+            var tablet = await (await _tabletRepository.GetQueryableAsync())
+                             .Include(t => t.Advertisements)
+                             .FirstOrDefaultAsync(t => t.Id == tabletId)
+                                ?? throw new InvalidTabletIdException();
             tablet.Advertisements.AddIfNotContains(data);
             await _tabletRepository.UpdateAsync(tablet);
             return ObjectMapper.Map<Advertisement, AdvertisementMobileDto>(data);
@@ -49,7 +51,10 @@ namespace CarShareAd.Advertisements
         public async Task DeleteAsync(Guid id, Guid tabletId)
         {
             var data = await _repository.GetAsync(id);
-            var tablet = await _tabletRepository.GetAsync(tabletId);
+            var tablet = await (await _tabletRepository.GetQueryableAsync())
+                                        .Include(t => t.Advertisements)
+                                        .FirstOrDefaultAsync(t => t.Id == tabletId)
+                                           ?? throw new InvalidTabletIdException();
             tablet.Advertisements.Remove(data);
             await _tabletRepository.UpdateAsync(tablet);
         }
@@ -92,7 +97,6 @@ namespace CarShareAd.Advertisements
             }
 
             tablet.AdvertisementsLastSyncDate = date;
-            tablet.Advertisements ??= [];
             tablet.Advertisements.AddIfNotContains(list);
             await _tabletRepository.UpdateAsync(tablet);
 
