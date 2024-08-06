@@ -13,5 +13,6 @@ namespace CarShareAd.Advertisers
         public string Email { get; set; }
         public string LineOfBusiness { get; set; }
         public string Address { get; set; }
+        public DateTime CreationTime { get; set; }
     }
 }

@@ -294,6 +294,7 @@ namespace CarShareAd.Advertisements
             return advertisementsDto;
         }
 
+        [Authorize(CarShareAdPermissions.Advertisements.Delete)]
         public override async Task DeleteAsync(Guid id)
         {
             await base.DeleteAsync(id);

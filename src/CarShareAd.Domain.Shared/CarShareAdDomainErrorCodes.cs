@@ -27,4 +27,5 @@ public static class CarShareAdDomainErrorCodes
     public const string InvalidVehicleGeolocationLongitude = "CarShareAd:00023";
     public const string InvalidVehicleId = "CarShareAd:00024";
     public const string InvalidVehicleStatus = "CarShareAd:00025";
+    public const string InvalidAdvertiserLogoImageMimeType = "CarShareAd:00026";
 }
