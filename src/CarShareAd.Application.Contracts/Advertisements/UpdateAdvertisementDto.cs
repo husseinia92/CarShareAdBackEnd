@@ -29,10 +29,13 @@ namespace CarShareAd.Advertisements
         public IFormFile? VoucherFile { get; set; }
         [Required]
         [Range(0, 10)]
-        public decimal VideoVolumePerAdvertisement { get; set; }
+        public int VideoVolumePerAdvertisement { get; set; }
         [Required]
         public bool EnableExternalResourceURL { get; set; } = false;
         [DataType(DataType.Url)]
         public string? ExternalResourceURL { get; set; }
+        [Required]
+        [Range(1, 60)]
+        public int Duration { get; set; }
     }
 }

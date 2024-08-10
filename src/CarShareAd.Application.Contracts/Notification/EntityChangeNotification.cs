@@ -10,7 +10,5 @@ namespace CarShareAd.Notification
         public Guid Id { get; set; }
         public NotificationEntityType EntityType { get; set; }
         public NotificationType NotificationType { get; set; }
-        public bool TargetAll { get; set; }
-        public List<Guid> TargetTablets { get; set; } = [];
     }
 }

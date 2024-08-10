@@ -12,6 +12,9 @@ namespace CarShareAd.Tablets
         public InstallationPlacement InstallationPlacement { get; set; }
         [Required]
         public int VehicleUniqueNumber { get; set; }
-        public string FireBaseRegistrationToken { get; set; } = string.Empty;
+        [Required]
+        public string FireBaseRegistrationToken { get; set; }
+        [Required]
+        public bool IsDemo { get; set; }
     }
 }

@@ -44,17 +44,22 @@ namespace CarShareAd.Tablets
                    .FirstOrDefaultAsync(e => e.UniqueNumber == input.VehicleUniqueNumber && !e.IsDeleted
                    && e.Status == DriverStatus.Active)
                           ?? throw new WrongVehicleUniqueNumberException(input.VehicleUniqueNumber);
+            string notTopic = _configuration["Firebase:DemoTopic"]!;
 
-            var tablets = await _tabletAppService.GetTabletsByVehicleIdAsync(vehicle.Id);
-            var sameInstallationPlacementTablet = tablets.Where(e => 
-                e.Status == TabletStatus.Active && !e.IsDeleted
-                && e.InstallationPlacement == input.InstallationPlacement)
-                .FirstOrDefault();
-            if (sameInstallationPlacementTablet != null)
+            if (!input.IsDemo)
             {
-                throw new WrongTabletInstallationPlacementException(sameInstallationPlacementTablet.UniqueNumber,
-                    _stringLocalizer.GetString($"Enum:InstallationPlacement.{(int)sameInstallationPlacementTablet.InstallationPlacement}"));
-            }
+                var tablets = await _tabletAppService.GetTabletsByVehicleIdAsync(vehicle.Id);
+                var sameInstallationPlacementTablet = tablets.Where(e =>
+                    e.Status == TabletStatus.Active && !e.IsDeleted
+                    && e.InstallationPlacement == input.InstallationPlacement)
+                    .FirstOrDefault();
+                if (sameInstallationPlacementTablet != null)
+                {
+                    throw new WrongTabletInstallationPlacementException(sameInstallationPlacementTablet.UniqueNumber,
+                        _stringLocalizer.GetString($"Enum:InstallationPlacement.{(int)sameInstallationPlacementTablet.InstallationPlacement}"));
+                }
+                notTopic = _configuration["Firebase:Topic"]!;
+            }  
 
             if (!Enum.IsDefined(typeof(InstallationPlacement), input.InstallationPlacement))
             {
@@ -69,10 +74,11 @@ namespace CarShareAd.Tablets
                 InstallationPlacement = input.InstallationPlacement,
                 Status = TabletStatus.Active,
                 VehicleId = vehicle.Id,
-                FireBaseRegistrationToken = input.FireBaseRegistrationToken
+                FireBaseRegistrationToken = input.FireBaseRegistrationToken,
+                IsDemo = input.IsDemo
             }, true);
-            await _firebaseCMService.RegisterToTopic(input.FireBaseRegistrationToken,
-                _configuration["Firebase:Topic"]!);
+
+            await _firebaseCMService.RegisterToTopic(input.FireBaseRegistrationToken, notTopic);
             return ObjectMapper.Map<Tablet, TabletMobileDto>(tablet);
         }
 

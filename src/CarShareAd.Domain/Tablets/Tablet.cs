@@ -23,5 +23,6 @@ namespace CarShareAd.Tablets
         public DateTime LockUnlockModeDate { get; set; }
         public bool EnableUnlockMode { get; set; }
         public DateTime EnableUnlockModeDate { get; set; }
+        public bool IsDemo {  get; set; }
     }
 }

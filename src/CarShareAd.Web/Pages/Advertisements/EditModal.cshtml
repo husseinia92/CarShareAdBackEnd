@@ -61,6 +61,7 @@
             <abp-input asp-for="Advertisement.Name" label="@L["AdvertismentName"].Value" />
             <abp-date-picker time-picker=true asp-for="@Model.Advertisement.StartDate" label="@L["StartDate"].Value" />
             <abp-date-picker time-picker=true asp-for="@Model.Advertisement.EndDate" label="@L["EndDate"].Value" />
+            <abp-input asp-for="Advertisement.Duration" label="@L["Duration"].Value" />
             @if (Model.Advertisement.AdvertismentType == AdvertisementType.Video)
             {
                 <div id="enableVideoVolumeWrapper">

@@ -145,9 +145,7 @@ namespace CarShareAd.Advertisements
             {
                 Id = advertisement.Id,
                 EntityType = NotificationEntityType.Advertisement,
-                NotificationType = NotificationType.Create,
-                TargetAll = !isDemoAd || notificationTargetTablets.Count <= 0,
-                TargetTablets = notificationTargetTablets
+                NotificationType = NotificationType.Create
             };
             string topic = _configuration.GetSection("Firebase:Topic").Value!;
             await _firebaseCMService.SendNotificationByTopic(topic, notification);
@@ -236,8 +234,7 @@ namespace CarShareAd.Advertisements
             {
                 Id = updatedAdvertisement.Id,
                 EntityType = NotificationEntityType.Advertisement,
-                NotificationType = NotificationType.Update,
-                TargetAll = true
+                NotificationType = NotificationType.Update
             };
             string topic = _configuration.GetSection("Firebase:Topic").Value!;
             await _firebaseCMService.SendNotificationByTopic(topic, notification);
@@ -302,8 +299,7 @@ namespace CarShareAd.Advertisements
             {
                 Id = id,
                 EntityType = NotificationEntityType.Advertisement,
-                NotificationType = NotificationType.Delete,
-                TargetAll = true
+                NotificationType = NotificationType.Delete
             };
             string topic = _configuration.GetSection("Firebase:Topic").Value!;
             await _firebaseCMService.SendNotificationByTopic(topic, notification);
