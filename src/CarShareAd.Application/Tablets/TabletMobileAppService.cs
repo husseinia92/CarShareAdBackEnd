@@ -92,9 +92,10 @@ namespace CarShareAd.Tablets
             var tablet = await _tabletRepository
                 .FirstOrDefaultAsync(e => e.Id == input.TabletId && !e.IsDeleted && e.Status == TabletStatus.Active)
                 ?? throw new InvalidTabletIdException();
-            await _firebaseCMService.UnRegisterToTopic(tablet.FireBaseRegistrationToken, "CarShareAdd");
+            string topic = _configuration.GetSection("Firebase:Topic").Value!;
+            await _firebaseCMService.UnRegisterToTopic(tablet.FireBaseRegistrationToken, topic);
             tablet.FireBaseRegistrationToken = input.FireBaseRegistrationToken;
-            await _firebaseCMService.RegisterToTopic(input.FireBaseRegistrationToken, "CarShareAdd");
+            await _firebaseCMService.RegisterToTopic(input.FireBaseRegistrationToken, topic);
         }
     }
 }
