@@ -40,25 +40,25 @@ namespace CarShareAd.Tablets
 
         public async Task<TabletMobileDto> CreateAsync(CreateTabletDto input)
         {
+            string notTopic = input.IsDemo ? _configuration["Firebase:DemoTopic"]! : _configuration["Firebase:Topic"]!;
             var vehicle = await _vehicleRepository
-                   .FirstOrDefaultAsync(e => e.UniqueNumber == input.VehicleUniqueNumber && !e.IsDeleted
-                   && e.Status == DriverStatus.Active)
-                          ?? throw new WrongVehicleUniqueNumberException(input.VehicleUniqueNumber);
-            string notTopic = _configuration["Firebase:DemoTopic"]!;
+                   .FirstOrDefaultAsync(e => e.UniqueNumber == input.VehicleUniqueNumber 
+                   && !e.IsDeleted && e.Status == DriverStatus.Active)
+                   ?? throw new WrongVehicleUniqueNumberException(input.VehicleUniqueNumber);
 
             if (!input.IsDemo)
             {
                 var tablets = await _tabletAppService.GetTabletsByVehicleIdAsync(vehicle.Id);
-                var sameInstallationPlacementTablet = tablets.Where(e =>
-                    e.Status == TabletStatus.Active && !e.IsDeleted
-                    && e.InstallationPlacement == input.InstallationPlacement)
+                var sameplaceTablet = tablets.Where(e => e.Status == TabletStatus.Active 
+                    && !e.IsDeleted && e.InstallationPlacement == input.InstallationPlacement)
                     .FirstOrDefault();
-                if (sameInstallationPlacementTablet != null)
+
+                if (sameplaceTablet != null)
                 {
-                    throw new WrongTabletInstallationPlacementException(sameInstallationPlacementTablet.UniqueNumber,
-                        _stringLocalizer.GetString($"Enum:InstallationPlacement.{(int)sameInstallationPlacementTablet.InstallationPlacement}"));
+                    throw new WrongTabletInstallationPlacementException(sameplaceTablet.UniqueNumber,
+                        _stringLocalizer.GetString($"Enum:InstallationPlacement" +
+                        $".{(int)sameplaceTablet.InstallationPlacement}"));
                 }
-                notTopic = _configuration["Firebase:Topic"]!;
             }  
 
             if (!Enum.IsDefined(typeof(InstallationPlacement), input.InstallationPlacement))
@@ -98,7 +98,11 @@ namespace CarShareAd.Tablets
             var tablet = await _tabletRepository
                 .FirstOrDefaultAsync(e => e.Id == input.TabletId && !e.IsDeleted && e.Status == TabletStatus.Active)
                 ?? throw new InvalidTabletIdException();
-            string topic = _configuration.GetSection("Firebase:Topic").Value!;
+
+            string topic = tablet.IsDemo
+                ? _configuration.GetSection("Firebase:DemoTopic").Value!
+                : _configuration.GetSection("Firebase:Topic").Value!;
+
             await _firebaseCMService.UnRegisterToTopic(tablet.FireBaseRegistrationToken, topic);
             tablet.FireBaseRegistrationToken = input.FireBaseRegistrationToken;
             await _firebaseCMService.RegisterToTopic(input.FireBaseRegistrationToken, topic);

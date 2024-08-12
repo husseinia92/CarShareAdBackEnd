@@ -61,39 +61,12 @@ namespace CarShareAd.Advertisements
         public async Task<List<AdvertisementMobileDto>> List(GetAdvertisementListMobileDto input)
         {
             var date = DateTime.Now;
-            var list = await (await _repository.GetQueryableAsync())
-                .Where(x => x.StartDate <= date && x.EndDate >= date)
-                .Include(ad => ad.Advertiser) 
-                .ToListAsync();
-            var tablet = await (await _tabletRepository.GetQueryableAsync())
-                 .Include(t => t.Advertisements)
-                 .FirstOrDefaultAsync(t => t.Id == input.TabletId)
-                    ?? throw new InvalidTabletIdException();
+            var tablet = await _tabletRepository.GetAsync(t => t.Id == input.TabletId) ?? throw new InvalidTabletIdException();
+            var list = await _repository.GetListAsync(x => x.StartDate <= date && x.EndDate >= date);
 
-            var vehicle = await _vehicleRepository.GetAsync(tablet.VehicleId);
-            var demoVehicles = new List<int>();
-            var vehicleNumbers = _configuration["Demo:VehiclesUniqueNumbers"];
-            var demoAdvertiser = _configuration["Demo:AdvertiserCommercialNumber"];
-
-            if (!string.IsNullOrWhiteSpace(vehicleNumbers))
+            if (tablet.IsDemo)
             {
-                demoVehicles = vehicleNumbers
-                     .Split(',')
-                     .Select(int.Parse)
-                     .ToList();
-            }
-
-            if (!string.IsNullOrWhiteSpace(demoAdvertiser))
-            {
-                if (demoVehicles.Contains(vehicle.UniqueNumber)) // Demo tablet
-                {
-                    list = list.Where(e => e.Advertiser.CommercialNumber == demoAdvertiser).ToList();
-                }
-                else
-                {
-                    // Real tablet
-                    list.RemoveAll(e => e.Advertiser.CommercialNumber == demoAdvertiser);
-                }
+                list = list.Where(e => e.IsDemo).ToList();
             }
 
             tablet.AdvertisementsLastSyncDate = date;

@@ -287,6 +287,7 @@
     "Status": "Tablet status",
     "CarShareAd:00024": "The tablet is not linked to a valid vehicle",
     "CarShareAd:00025": "The tablet is linked to an inactive vehicle status",
-    "CarShareAd:00026": "The uploaded company logo file should be an image"
+    "CarShareAd:00026": "The uploaded company logo file should be an image",
+    "IsDemoAdvertisement": "Is demo advertisement"
   }
 }

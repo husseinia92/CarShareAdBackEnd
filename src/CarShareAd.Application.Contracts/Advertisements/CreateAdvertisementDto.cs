@@ -47,6 +47,8 @@ namespace CarShareAd.Advertisements
         public bool EnableExternalResourceURL { get; set; } = false;
         [DataType(DataType.Url)]
         public string? ExternalResourceURL { get; set; }
+        [Required]
+        public bool IsDemo { get; set; }
 
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {

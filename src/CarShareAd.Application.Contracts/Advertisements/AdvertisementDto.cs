@@ -26,5 +26,6 @@ namespace CarShareAd.Advertisements
         public AdvertisementStatus AdvertisementStatus { get; set; }
         public bool EnableExternalResourceURL { get; set; } = false;
         public string? ExternalResourceURL { get; set; }
+        public bool IsDemo { get; set; }
     }
 }
