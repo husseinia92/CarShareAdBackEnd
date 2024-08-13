@@ -291,6 +291,9 @@
     "IsDemoAdvertisement": "إعلان تجريبي؟",
     "ShowDemoAdvertisementsOnly": "عرض الإعلانات التجريبية",
     "ShowDemoTabletsOnly": "عرض الأجهزة اللّوحية التجريبية",
-    "ViewRunningAdvertisements": "عرض الإعلانات الجارية"
+    "ViewRunningAdvertisements": "عرض الإعلانات الجارية",
+    "FlushTabletAdvertisements": "إزالة جميع الإعلانات من الجهاز اللّوحي",
+    "FlushTabletAdvertisementsConfirmationMessage": "هل أنت متأكد من إزالة جميع الإعلانات الخاصة بالجهاز اللّوحي المثبت على '{0}' برقم تعريف '{1}' للسائق '{2}'؟",
+    "TabletsSuccessfullyFlushed": "تم إزالة جميع الإعلانات الخاصة بالجهاز اللّوحي"
   }
 }

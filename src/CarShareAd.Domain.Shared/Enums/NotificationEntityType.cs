@@ -8,5 +8,6 @@ namespace CarShareAd.Enums
     {
         None = 0,
         Advertisement = 1,
+        Tablet = 2
     }
 }

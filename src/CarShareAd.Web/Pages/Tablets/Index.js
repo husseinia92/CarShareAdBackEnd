@@ -205,6 +205,24 @@
                                         window.location.href = "Advertisements?tabletId="
                                             + data.record.id;
                                     }
+                                },
+                                {
+                                    text: l('FlushTabletAdvertisements'),
+                                    visible: abp.auth.isGranted('CarShareAd.Tablets.Delete'),
+                                    confirmMessage: function (data) {
+                                        return l('FlushTabletAdvertisementsConfirmationMessage',
+                                            l('Enum:InstallationPlacement.' + data.record.installationPlacement),
+                                            data.record.uniqueNumber,
+                                            data.record.driverName);
+                                    },
+                                    action: function (data) {
+                                        carShareAd.tablets.tablet
+                                            .flushTabletAdvertisements(data.record.id)
+                                            .then(function () {
+                                                abp.notify.success(l('TabletsSuccessfullyFlushed'));
+                                                dataTable.ajax.reload();
+                                            });
+                                    }
                                 }
                             ]
                     }

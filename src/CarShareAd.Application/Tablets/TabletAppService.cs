@@ -2,6 +2,8 @@
 using CarShareAd.Advertisements;
 using CarShareAd.AdvertisementsSettings;
 using CarShareAd.Enums;
+using CarShareAd.Firebase.Contracts;
+using CarShareAd.Notification;
 using CarShareAd.Permissions;
 using CarShareAd.Utilities;
 using CarShareAd.Vehicles;
@@ -37,11 +39,13 @@ namespace CarShareAd.Tablets
         private int _advertisementsStatusAbnormallyMinimumInSeconds;
         private readonly IStringLocalizer<Localization.CarShareAdResource> _stringLocalizer;
         private readonly IRepository<Vehicle> _vehicleRepository;
+        private readonly IFirebaseCMService _firebaseCMService;
 
         public TabletAppService(IRepository<Tablet, Guid> repository,
             IVehicleAppService vehicleAppService, IRepository<AdvertisementSetting> advertisementSettingRepository,
             IConfiguration configuration, IStringLocalizer<Localization.CarShareAdResource> stringLocalizer,
-            IRepository<Vehicle> vehicleRepository)
+            IRepository<Vehicle> vehicleRepository,
+            IFirebaseCMService firebaseCMService)
             : base(repository)
         {
             GetPolicyName = CarShareAdPermissions.Tablets.Default;
@@ -54,6 +58,7 @@ namespace CarShareAd.Tablets
             _configuration = configuration;
             _stringLocalizer = stringLocalizer;
             _vehicleRepository = vehicleRepository;
+            _firebaseCMService = firebaseCMService;
             LoadConfigurationValues().Wait();
         }
 
@@ -425,6 +430,21 @@ namespace CarShareAd.Tablets
                     }
                 }
             }
+        }
+
+        public async Task FlushTabletAdvertisementsAsync(Guid id)
+        {
+            var tablet = await base.GetAsync(id) ?? throw new InvalidTabletIdException();
+            var notification = new EntityChangeNotification()
+            {
+                Id = id,
+                EntityType = NotificationEntityType.Tablet,
+                NotificationType = NotificationType.Flush
+            };
+            string topic = tablet.IsDemo
+                  ? _configuration.GetSection("Firebase:DemoTopic").Value!
+                  : _configuration.GetSection("Firebase:Topic").Value!;
+            await _firebaseCMService.SendNotificationByTopic(topic, notification);
         }
     }
 }
