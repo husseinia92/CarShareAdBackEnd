@@ -24,6 +24,7 @@ using CarShareAd.Notification;
 using CarShareAd.Tablets;
 using CarShareAd.Vehicles;
 using Microsoft.EntityFrameworkCore;
+using Volo.Abp.ObjectMapping;
 
 namespace CarShareAd.Advertisements
 {
@@ -226,13 +227,54 @@ namespace CarShareAd.Advertisements
         [Authorize(CarShareAdPermissions.Advertisements.Default)]
         public override async Task<PagedResultDto<AdvertisementDto>> GetListAsync(AdvertisementSearchFilterDto input)
         {
+            GeneralUtility utility = new();
+
+            if (input.IsFilteringByTablet)
+            {
+                var tablet = await (await _tabletRepository.GetQueryableAsync())
+                    .Include(t => t.Advertisements)
+                        .ThenInclude(ad => ad.Advertiser)
+                    .FirstOrDefaultAsync(t => t.Id == input.TabletId)
+                    ?? throw new InvalidTabletIdException();
+
+                var filteredAds = tablet.Advertisements
+                    .Where(ad => !input.ShowDemoAdvertisementsOnly || ad.IsDemo)
+                    .ToList();
+
+                var advertisementDtos = ObjectMapper.Map<List<Advertisement>, List<AdvertisementDto>>(filteredAds);
+
+                foreach (var adDto in advertisementDtos)
+                {
+                    var ad = filteredAds.FirstOrDefault(e => e.Id == adDto.Id);
+                    if (ad?.Advertiser != null)
+                    {
+                        adDto.AdvertiserName = ad.Advertiser.Name;
+                        adDto.AdvertiserPhoneNumber = ad.Advertiser.PhoneNumber;
+                        adDto.AdvertiserEmail = ad.Advertiser.Email;
+                    }
+                }
+
+                var runningAdsByTabletDto = new PagedResultDto<AdvertisementDto>
+                {
+                    Items = advertisementDtos,
+                    TotalCount = advertisementDtos.Count
+                };
+
+                runningAdsByTabletDto.Items = await utility.OrderListAsync(runningAdsByTabletDto, input!.Sorting!);
+
+                return runningAdsByTabletDto;
+            }
+
             var queryable = await _advertisementRepository.WithDetailsAsync(s => s.Advertiser);
             var query = queryable
-            .WhereIf(!string.IsNullOrWhiteSpace(input.Filter),
-            adv => adv.Name.ToLower().Contains(input.Filter!.Trim().ToLower()))
-            .WhereIf(input.IsFilteringByAdvertiser, adv => adv.AdvertiserId == input.AdvertiserId)
-            .OrderBy(adv => input.Sorting ?? nameof(Advertisement.CreationTime).ToLower())
-            .PageBy(input);
+                .WhereIf(!string.IsNullOrWhiteSpace(input.Filter),
+                    adv => adv.Name.ToLower().Contains(input.Filter!.Trim().ToLower()))
+                .WhereIf(input.IsFilteringByAdvertiser, adv => adv.AdvertiserId == input.AdvertiserId)
+                .WhereIf(input.ShowDemoAdvertisementsOnly, adv =>
+                    string.IsNullOrWhiteSpace(input.Filter) ? adv.IsDemo == true :
+                    adv.IsDemo == true && adv.Name.ToLower().Contains(input.Filter!.Trim().ToLower()))
+                .OrderBy(adv => input.Sorting ?? nameof(Advertisement.CreationTime).ToLower())
+                .PageBy(input);
 
             var advertisements = await AsyncExecuter.ToListAsync(query);
             var advertisementsDto = new PagedResultDto<AdvertisementDto>
@@ -243,22 +285,21 @@ namespace CarShareAd.Advertisements
             if (input != null && !string.IsNullOrWhiteSpace(input.Filter))
             {
                 var advertisementsByAdvertiserFilter = new List<AdvertisementDto>();
-                var advertiserSearchFilterDto = ObjectMapper
-                .Map<AdvertisementSearchFilterDto, AdvertiserSearchFilterDto>(input);
+                var advertiserSearchFilterDto = ObjectMapper.Map<AdvertisementSearchFilterDto, AdvertiserSearchFilterDto>(input);
                 advertiserSearchFilterDto.Sorting = "name desc";
                 var advertisersDto = await _advertiserAppService.GetListAsync(advertiserSearchFilterDto);
                 foreach (var advertiserDto in advertisersDto.Items)
                 {
-                    var advertiserAds = await _advertisementRepository
-                        .GetListAsync(e => e.AdvertiserId == advertiserDto.Id);
+                    var queryableAdvertiser = await _advertisementRepository.GetQueryableAsync();
+                    var queryAdvertiser = queryableAdvertiser.Where(e => e.AdvertiserId == advertiserDto.Id)
+                        .WhereIf(input.ShowDemoAdvertisementsOnly, ad => ad.IsDemo == true);
+                    var advertiserAds = await AsyncExecuter.ToListAsync(queryAdvertiser);
                     foreach (var advertiserAd in advertiserAds)
                     {
-                        var isAdded = advertisementsDto.Items
-                            .Any(e => e.Id == advertiserAd.Id);
+                        var isAdded = advertisementsDto.Items.Any(e => e.Id == advertiserAd.Id);
                         if (!isAdded)
                         {
-                            var advertisementByAdvertiserFilter = ObjectMapper
-                                .Map<Advertisement, AdvertisementDto>(advertiserAd);
+                            var advertisementByAdvertiserFilter = ObjectMapper.Map<Advertisement, AdvertisementDto>(advertiserAd);
                             advertisementsByAdvertiserFilter.Add(advertisementByAdvertiserFilter);
                         }
                     }
@@ -267,8 +308,7 @@ namespace CarShareAd.Advertisements
                 advertisementsDto.Items = advertisementsDto.Items.Concat(advertisementsByAdvertiserFilter.AsEnumerable()).ToList();
                 advertisementsDto.TotalCount += advertisementsByAdvertiserFilter.Count;
             }
-            GeneralUtility utility = new();
-            advertisementsDto.Items = await utility.OrderListAsync(advertisementsDto, input.Sorting);
+            advertisementsDto.Items = await utility.OrderListAsync(advertisementsDto, input!.Sorting!);
 
             return advertisementsDto;
         }

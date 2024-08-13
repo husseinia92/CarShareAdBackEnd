@@ -9,12 +9,15 @@ namespace CarShareAd.Advertisements
     {
         public string? Filter { get; set; }
         public Guid AdvertiserId { get; set; }
+        public bool ShowDemoAdvertisementsOnly { get; set; }
+        public Guid TabletId { get; set; }
 
         public bool IsAnyFilterApplied
         {
             get
             {
-                return IsFilteringByAdvertiser || !string.IsNullOrWhiteSpace(Filter);
+                return IsFilteringByAdvertiser || !string.IsNullOrWhiteSpace(Filter) || ShowDemoAdvertisementsOnly
+                    || IsFilteringByTablet;
             }
         }
 
@@ -23,6 +26,14 @@ namespace CarShareAd.Advertisements
             get
             {
                 return AdvertiserId != Guid.Empty;
+            }
+        }
+
+        public bool IsFilteringByTablet
+        {
+            get
+            {
+                return TabletId != Guid.Empty;
             }
         }
     }

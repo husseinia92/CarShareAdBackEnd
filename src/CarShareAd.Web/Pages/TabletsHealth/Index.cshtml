@@ -27,19 +27,18 @@
             </div>
         </div>
     </abp-card-header>
-    <br />
-    <div class="row">
-        <div class="col-md-4" id="Search_Start_Date">
-            <abp-date-picker id="StartDate" date-format="YYYY/MM/DD hh:mm" time-picker=true asp-for="@Model.HealthStartDate" label="@L["HealthStartDate"].Value" />
-        </div>
-        <div class="col-md-4" id="Search_End_Date">
-            <abp-date-picker id="EndDate" date-format="YYYY/MM/DD hh:mm" time-picker=true asp-for="@Model.HealthEndDate" label="@L["HealthEndDate"].Value" />
-        </div>
-        <div class="col-md-4" id="HealthType_DDL">
-            <abp-select asp-for="@Model.HealthType" abp-id-name="HealthType" asp-items="@Model.HealthTypes" />
-        </div>
-    </div>
     <abp-card-body>
+        <div class="row">
+            <div class="col-md-4" id="Search_Start_Date">
+                <abp-date-picker id="StartDate" date-format="YYYY/MM/DD hh:mm" time-picker=true asp-for="@Model.HealthStartDate" label="@L["HealthStartDate"].Value" />
+            </div>
+            <div class="col-md-4" id="Search_End_Date">
+                <abp-date-picker id="EndDate" date-format="YYYY/MM/DD hh:mm" time-picker=true asp-for="@Model.HealthEndDate" label="@L["HealthEndDate"].Value" />
+            </div>
+            <div class="col-md-4" id="HealthType_DDL">
+                <abp-select asp-for="@Model.HealthType" abp-id-name="HealthType" asp-items="@Model.HealthTypes" />
+            </div>
+        </div>
         <abp-table striped-rows="true" id="TabletsHealthTable"></abp-table>
     </abp-card-body>
 </abp-card>

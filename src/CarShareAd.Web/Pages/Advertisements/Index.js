@@ -5,14 +5,17 @@
     var showAdvertisementModal = new abp.ModalManager(abp.appPath + 'Advertisements/ShowAdvertisementModal');
     var showVoucherModal = new abp.ModalManager(abp.appPath + 'Advertisements/ShowVoucherModal');
     var getFilter = function () {
-        var advertiserIdVal = "00000000-0000-0000-0000-000000000000"
+        var defaultId = "00000000-0000-0000-0000-000000000000";
+        var advertiserIdVal = defaultId;
+        var tabletIdVal = defaultId;
         var hasQueryString = window.location.search !== '';
         if (hasQueryString) {
             var urlParams = new URLSearchParams(window.location.search);
             $('#AdvertisementsTable_filter').hide();
             $('#NewAdvertisementButton').hide();
             $('.dataTable_footer').hide();
-            advertiserIdVal = urlParams.get('advertiserId');
+            advertiserIdVal = urlParams.get('advertiserId') || defaultId;
+            tabletIdVal = urlParams.get('tabletId') || defaultId;
         }
         else {
             $('#btn-showAll').hide();
@@ -20,7 +23,9 @@
 
         return {
             filter: $("input[name='Search']").val(),
-            advertiserId: advertiserIdVal
+            advertiserId: advertiserIdVal,
+            showDemoAdvertisementsOnly: $('#ShowDemoAdvertisementsOnly input').is(':checked'),
+            tabletId: tabletIdVal
         };
     };
 
@@ -184,5 +189,9 @@
 
     document.getElementById("btn-showAll").addEventListener("click", function () {
         window.location.href = "/Advertisements";
+    });
+
+    $('#ShowDemoAdvertisementsOnly input').change(function () {
+        dataTable.ajax.reload();
     });
 });

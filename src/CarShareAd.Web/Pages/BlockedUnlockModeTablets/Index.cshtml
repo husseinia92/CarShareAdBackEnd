@@ -25,16 +25,15 @@
             </div>
         </div>
     </abp-card-header>
-    <br />
-    <div class="row">
-        <div class="col-md-6" id="Search_Start_Date">
-            <abp-date-picker id="StartDate" date-format="YYYY/MM/DD hh:mm" time-picker=true asp-for="@Model.BlockingStartDate" label="@L["BlockingStartDate"].Value" />
-        </div>
-        <div class="col-md-6" id="Search_End_Date">
-            <abp-date-picker id="EndDate" date-format="YYYY/MM/DD hh:mm" time-picker=true asp-for="@Model.BlockingEndDate" label="@L["BlockingEndDate"].Value" />
-        </div>
-    </div>
     <abp-card-body>
+        <div class="row">
+            <div class="col-md-6" id="Search_Start_Date">
+                <abp-date-picker id="StartDate" date-format="YYYY/MM/DD hh:mm" time-picker=true asp-for="@Model.BlockingStartDate" label="@L["BlockingStartDate"].Value" />
+            </div>
+            <div class="col-md-6" id="Search_End_Date">
+                <abp-date-picker id="EndDate" date-format="YYYY/MM/DD hh:mm" time-picker=true asp-for="@Model.BlockingEndDate" label="@L["BlockingEndDate"].Value" />
+            </div>
+        </div>
         <abp-table striped-rows="true" id="BlockedUnlockModeTabletsTable"></abp-table>
     </abp-card-body>
 </abp-card>

@@ -36,10 +36,12 @@ namespace CarShareAd.Tablets
         private readonly IConfiguration _configuration;
         private int _advertisementsStatusAbnormallyMinimumInSeconds;
         private readonly IStringLocalizer<Localization.CarShareAdResource> _stringLocalizer;
+        private readonly IRepository<Vehicle> _vehicleRepository;
 
         public TabletAppService(IRepository<Tablet, Guid> repository,
             IVehicleAppService vehicleAppService, IRepository<AdvertisementSetting> advertisementSettingRepository,
-            IConfiguration configuration, IStringLocalizer<Localization.CarShareAdResource> stringLocalizer)
+            IConfiguration configuration, IStringLocalizer<Localization.CarShareAdResource> stringLocalizer,
+            IRepository<Vehicle> vehicleRepository)
             : base(repository)
         {
             GetPolicyName = CarShareAdPermissions.Tablets.Default;
@@ -51,6 +53,7 @@ namespace CarShareAd.Tablets
             _advertisementSettingRepository = advertisementSettingRepository;
             _configuration = configuration;
             _stringLocalizer = stringLocalizer;
+            _vehicleRepository = vehicleRepository;
             LoadConfigurationValues().Wait();
         }
 
@@ -70,6 +73,10 @@ namespace CarShareAd.Tablets
             tablet => tablet.UniqueNumber == filter
             || tablet.BrandName.ToLower().Contains(input.Filter!.Trim().ToLower()))
             .WhereIf(input.IsFilteringByVehicleId, tablet => tablet.VehicleId == input.VehicleId)
+            .WhereIf(input.ShowDemoTabletsOnly, t =>
+                    string.IsNullOrWhiteSpace(input.Filter) ? t.IsDemo == true :
+                    t.IsDemo == true && (t.UniqueNumber == filter
+            || t.BrandName.ToLower().Contains(input.Filter!.Trim().ToLower())))
             .OrderBy(tablet => input.Sorting ?? nameof(Tablet.UniqueNumber).ToLower())
             .PageBy(input);
 
@@ -88,8 +95,7 @@ namespace CarShareAd.Tablets
             await Parallel.ForEachAsync(allTabletsDto, parallelOptions, async (tablet, ct) =>
             {
                 var vehicle = await _vehicleAppService.GetAsync(tablet.VehicleId);
-                var tabletDto = allTabletsDto
-                    .FirstOrDefault(e => e.UniqueNumber == tablet.UniqueNumber);
+                var tabletDto = allTabletsDto.FirstOrDefault(e => e.UniqueNumber == tablet.UniqueNumber);
                 if (tabletDto != null)
                 {
                     tabletDto.DriverName = vehicle.DriverName;
@@ -121,14 +127,14 @@ namespace CarShareAd.Tablets
                 vehiclesDto = await _vehicleAppService.GetListAsync(vehicleSearchFilterDto);
                 foreach (var vehicleDto in vehiclesDto.Items)
                 {
-                    var vehicle = await _vehicleAppService
-                        .GetVehicleByUniqueNumberAsync(vehicleDto.UniqueNumber);
-                    var isAdded = tabletsDto.Items
-                        .Any(e => e.VehicleUniqueNumber == vehicle.UniqueNumber);
+                    var vehicle = await _vehicleAppService.GetVehicleByUniqueNumberAsync(vehicleDto.UniqueNumber);
+                    var isAdded = tabletsDto.Items.Any(e => e.VehicleUniqueNumber == vehicle.UniqueNumber);
                     if (vehicle != null && !isAdded)
                     {
                         var listTabletDto = allTabletsDto
-                        .Where(e => e.VehicleUniqueNumber == vehicle.UniqueNumber).ToList();
+                            .Where(e => e.VehicleUniqueNumber == vehicle.UniqueNumber)
+                            .Where(t => !input.ShowDemoTabletsOnly || t.IsDemo)
+                            .ToList();
                         foreach (var item in listTabletDto)
                         {
                             tabletDtos.Add(new TabletDto()
@@ -160,11 +166,11 @@ namespace CarShareAd.Tablets
             await Parallel.ForEachAsync(tabletsDto.Items, parallelOptions, async (tabletDto, ct) =>
             {
                 var syncInfo = await GetAdvertisementsSyncInfoAsync(tabletDto);
-                if (syncInfo != null) 
+                if (syncInfo != null)
                 {
                     tabletDto.AdvertisementsSyncStatus = syncInfo.AdvertisementsSyncStatus;
                     tabletDto.HoursSinceLastAdvertisementsSync = syncInfo.HoursSinceLastAdvertisementsSync;
-                }     
+                }
             });
 
             List<TabletDto> orderedTablets = [];
@@ -364,16 +370,18 @@ namespace CarShareAd.Tablets
 
             if (timeUntilNextSync >= TimeSpan.Zero)
             {
-                return new AdvertisementsSyncInfoDto() { 
+                return new AdvertisementsSyncInfoDto()
+                {
                     AdvertisementsSyncStatus = AdvertisementsSyncStatus.Normally,
                     HoursSinceLastAdvertisementsSync = (DateTime.Now - tabletDto.AdvertisementsLastSyncDate).TotalHours.ToString("0.00")
                 };
             }
             else if (Math.Abs(timeUntilNextSync.TotalSeconds) >= _advertisementsStatusAbnormallyMinimumInSeconds)
             {
-                if (tabletDto.AdvertisementsLastSyncDate == DateTime.MinValue) 
+                if (tabletDto.AdvertisementsLastSyncDate == DateTime.MinValue)
                 {
-                    return new AdvertisementsSyncInfoDto() { 
+                    return new AdvertisementsSyncInfoDto()
+                    {
                         AdvertisementsSyncStatus = AdvertisementsSyncStatus.WaitingFirstSync,
                         HoursSinceLastAdvertisementsSync = _stringLocalizer.GetString("UnavailableAdvertisementsSync")
                     };

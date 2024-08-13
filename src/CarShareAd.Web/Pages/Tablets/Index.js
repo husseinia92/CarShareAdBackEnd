@@ -17,7 +17,8 @@
 
         return {
             filter: $("input[name='Search']").val(),
-            vehicleId: vehicleIdVal
+            vehicleId: vehicleIdVal,
+            showDemoTabletsOnly: $('#ShowDemoTabletsOnly input').is(':checked') 
         };
     };
 
@@ -198,6 +199,14 @@
                                         window.location.href = "TabletsHealth?tabletId="
                                             + data.record.id;
                                     }
+                                },
+                                {
+                                    text: l('ViewRunningAdvertisements'),
+                                    visible: abp.auth.isGranted('CarShareAd.Advertisements'),
+                                    action: function (data) {
+                                        window.location.href = "Advertisements?tabletId="
+                                            + data.record.id;
+                                    }
                                 }
                             ]
                     }
@@ -217,5 +226,9 @@
 
     document.getElementById("btn-showAll").addEventListener("click", function () {
         window.location.href = "/Tablets";
+    });
+
+    $('#ShowDemoTabletsOnly input').change(function () {
+        dataTable.ajax.reload();
     });
 });

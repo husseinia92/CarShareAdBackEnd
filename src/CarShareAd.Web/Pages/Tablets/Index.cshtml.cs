@@ -1,10 +1,11 @@
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace CarShareAd.Web.Pages.Tablets
 {
     public class IndexModel : CarShareAdPageModel
     {
+        [BindProperty(SupportsGet = true)]
+        public bool ShowDemoTabletsOnly { get; set; }
         public void OnGet()
         {
         }

@@ -29,6 +29,11 @@
         </div>
     </abp-card-header>
     <abp-card-body>
+        <div class="row">
+            <div class="col-md-4" id="ShowDemoTabletsOnly">
+                <abp-input asp-for="@Model.ShowDemoTabletsOnly" abp-id-name="ShowDemoTabletsOnly" label="@L["ShowDemoTabletsOnly"].Value" />
+            </div>
+        </div>
         <abp-table striped-rows="true" id="TabletsTable"></abp-table>
     </abp-card-body>
 </abp-card>

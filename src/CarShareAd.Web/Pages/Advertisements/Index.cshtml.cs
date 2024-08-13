@@ -1,10 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace CarShareAd.Web.Pages.Advertisements
 {
-    public class IndexModel : PageModel
+    public class IndexModel : CarShareAdPageModel
     {
+        [BindProperty(SupportsGet = true)]
+        public bool ShowDemoAdvertisementsOnly { get; set; }
+        
         public void OnGet()
         {
 		

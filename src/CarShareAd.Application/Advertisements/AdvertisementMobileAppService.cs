@@ -62,13 +62,10 @@ namespace CarShareAd.Advertisements
         {
             var date = DateTime.Now;
             var tablet = await _tabletRepository.GetAsync(t => t.Id == input.TabletId) ?? throw new InvalidTabletIdException();
-            var list = await _repository.GetListAsync(x => x.StartDate <= date && x.EndDate >= date);
-
-            if (tablet.IsDemo)
-            {
-                list = list.Where(e => e.IsDemo).ToList();
-            }
-
+            var queryable = await _repository.GetQueryableAsync();
+            var query = queryable.Where(x => x.StartDate <= date && x.EndDate >= date)
+                .WhereIf(tablet.IsDemo, ad => ad.IsDemo == true);
+            var list = await AsyncExecuter.ToListAsync(query);
             tablet.AdvertisementsLastSyncDate = date;
             tablet.Advertisements.AddIfNotContains(list);
             await _tabletRepository.UpdateAsync(tablet);

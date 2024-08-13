@@ -9,6 +9,7 @@ namespace CarShareAd.Tablets
     {
         public string? Filter { get; set; }
         public Guid VehicleId { get; set; }
+        public bool ShowDemoTabletsOnly { get; set; }
 
         public bool IsFilteringByVehicleId
         {
@@ -21,7 +22,7 @@ namespace CarShareAd.Tablets
         {
             get
             {
-                return !string.IsNullOrWhiteSpace(Filter) || IsFilteringByVehicleId;
+                return !string.IsNullOrWhiteSpace(Filter) || IsFilteringByVehicleId || ShowDemoTabletsOnly;
             }
         }
     }
