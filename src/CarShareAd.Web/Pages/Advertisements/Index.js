@@ -11,9 +11,6 @@
         var hasQueryString = window.location.search !== '';
         if (hasQueryString) {
             var urlParams = new URLSearchParams(window.location.search);
-            $('#AdvertisementsTable_filter').hide();
-            $('#NewAdvertisementButton').hide();
-            $('.dataTable_footer').hide();
             advertiserIdVal = urlParams.get('advertiserId') || defaultId;
             tabletIdVal = urlParams.get('tabletId') || defaultId;
         }

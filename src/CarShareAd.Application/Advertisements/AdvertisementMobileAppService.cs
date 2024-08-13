@@ -58,6 +58,15 @@ namespace CarShareAd.Advertisements
             tablet.Advertisements.Remove(data);
             await _tabletRepository.UpdateAsync(tablet);
         }
+        public async Task DeleteAllAsync(Guid tabletId)
+        {
+            var tablet = await (await _tabletRepository.GetQueryableAsync())
+                                        .Include(t => t.Advertisements)
+                                        .FirstOrDefaultAsync(t => t.Id == tabletId)
+                                           ?? throw new InvalidTabletIdException();
+            tablet.Advertisements.RemoveAll(tablet.Advertisements);
+            await _tabletRepository.UpdateAsync(tablet);
+        }
         public async Task<List<AdvertisementMobileDto>> List(GetAdvertisementListMobileDto input)
         {
             var date = DateTime.Now;

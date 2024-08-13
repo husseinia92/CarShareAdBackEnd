@@ -6,12 +6,7 @@
         var vehicleIdVal = "00000000-0000-0000-0000-000000000000"
         var hasQueryString = window.location.search !== '';
         if (hasQueryString) {
-            var urlParams = new URLSearchParams(window.location.search);
-            $('#Search_Start_Date').hide();
-            $('#Search_End_Date').hide();
-            $('#HealthType_DDL').hide();
-            $('#TabletsHealthTable_filter').hide();
-            $('.dataTable_footer').hide();
+            var urlParams = new URLSearchParams(window.location.search);    
             tabletIdVal = urlParams.get('tabletId');
             vehicleIdVal = urlParams.get('vehicleId');
         }

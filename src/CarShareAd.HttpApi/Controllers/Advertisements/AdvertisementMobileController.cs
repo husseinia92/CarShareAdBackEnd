@@ -42,5 +42,11 @@ namespace CarShareAd.Controllers.Advertisements
         {
             return await _advertisementMobileAppService.Download(id);            
         }
+        [HttpDelete]
+        [Route("DeleteAll/{tabletId}")]
+        public Task DeleteAll(Guid tabletId)
+        {
+            return _advertisementMobileAppService.DeleteAllAsync(tabletId);
+        }
     }
 }

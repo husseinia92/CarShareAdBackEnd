@@ -228,7 +228,7 @@
     "CarShareAd:00017": "الجهاز اللّوحي غير موجود أو غير فعّال",
     "CarShareAd:00018": "قيمة غير صحيحة لنوع صحة الجهاز اللّوحي",
     "TabletsHealth": "صحة الأجهزة اللّوحية",
-    "ShowAllTabletsHealthBtn": "إظهار جميع صحة الأجهزة اللّوحية",
+    "ShowAllTabletsHealthBtn": "إظهار بيانات جميع الأجهزة اللّوحية",
     "HealthStartDate": "تاريخ بدء البحث",
     "HealthEndDate": "تاريخ نهاية البحث",
     "HealthTypeSelectAll": "الكل",

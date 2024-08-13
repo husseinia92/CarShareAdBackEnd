@@ -7,8 +7,6 @@
         var hasQueryString = window.location.search !== '';
         if (hasQueryString) {
             var urlParams = new URLSearchParams(window.location.search);
-            $('#TabletsTable_filter').hide();
-            $('.dataTable_footer').hide();
             vehicleIdVal = urlParams.get('vehicleId');
         }
         else {

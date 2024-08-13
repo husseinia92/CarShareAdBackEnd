@@ -6,11 +6,6 @@
         var hasQueryString = window.location.search !== '';
         if (hasQueryString) {
             var urlParams = new URLSearchParams(window.location.search);
-            $('#Advertiser_DDL').hide();
-            $('#Search_Start_Date').hide();
-            $('#Search_End_Date').hide();
-            $('#AdvertisementsLeadsTable_filter').hide();
-            $('.dataTable_footer').hide();
             idVal = urlParams.get('id');
         }
         else {

@@ -10,5 +10,6 @@ namespace CarShareAd.Advertisements
         Task<DownloadResourceMobileDto> Download(Guid id);
         Task<AdvertisementMobileDto> GetAsync(Guid id, Guid tabletId);
         Task DeleteAsync(Guid id, Guid tabletId);
+        Task DeleteAllAsync(Guid tabletId);
     }
 }
