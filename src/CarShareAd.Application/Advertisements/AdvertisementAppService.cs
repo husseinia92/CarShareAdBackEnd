@@ -436,11 +436,11 @@ namespace CarShareAd.Advertisements
                 throw new AdvertisementEndDateMustBeGreaterThanStartDateException(endDate, startDate);
             }
 
-            DateTime currentDate = DateTime.Now;
-            if (currentDate >= startDate && currentDate >= endDate)
-            {
-                throw new InvalidAdvertisementDatesException(endDate, currentDate);
-            }
+            //DateTime currentDate = DateTime.Now;
+            //if (currentDate >= startDate && currentDate >= endDate)
+            //{
+            //    throw new InvalidAdvertisementDatesException(endDate, currentDate);
+            //}
         }
 
         private void ValidateVoucherFile(IFormFile voucherFile)
