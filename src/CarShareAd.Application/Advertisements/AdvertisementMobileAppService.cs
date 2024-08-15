@@ -43,7 +43,7 @@ namespace CarShareAd.Advertisements
             var tablet = await (await _tabletRepository.GetQueryableAsync())
                              .Include(t => t.Advertisements)
                              .FirstOrDefaultAsync(t => t.Id == tabletId)
-                                ?? throw new InvalidTabletIdException();
+                             ?? throw new InvalidTabletIdException();
             tablet.Advertisements.AddIfNotContains(data);
             await _tabletRepository.UpdateAsync(tablet);
             return ObjectMapper.Map<Advertisement, AdvertisementMobileDto>(data);
@@ -54,7 +54,7 @@ namespace CarShareAd.Advertisements
             var tablet = await (await _tabletRepository.GetQueryableAsync())
                                         .Include(t => t.Advertisements)
                                         .FirstOrDefaultAsync(t => t.Id == tabletId)
-                                           ?? throw new InvalidTabletIdException();
+                                        ?? throw new InvalidTabletIdException();
             tablet.Advertisements.Remove(data);
             await _tabletRepository.UpdateAsync(tablet);
         }
@@ -63,14 +63,17 @@ namespace CarShareAd.Advertisements
             var tablet = await (await _tabletRepository.GetQueryableAsync())
                                         .Include(t => t.Advertisements)
                                         .FirstOrDefaultAsync(t => t.Id == tabletId)
-                                           ?? throw new InvalidTabletIdException();
+                                        ?? throw new InvalidTabletIdException();
             tablet.Advertisements.RemoveAll(tablet.Advertisements);
             await _tabletRepository.UpdateAsync(tablet);
         }
         public async Task<List<AdvertisementMobileDto>> List(GetAdvertisementListMobileDto input)
         {
             var date = DateTime.Now;
-            var tablet = await _tabletRepository.GetAsync(t => t.Id == input.TabletId) ?? throw new InvalidTabletIdException();
+            var tablet = await (await _tabletRepository.GetQueryableAsync())
+                            .Include(t => t.Advertisements)
+                            .FirstOrDefaultAsync(t => t.Id == input.TabletId)
+                            ?? throw new InvalidTabletIdException();
             var queryable = await _repository.GetQueryableAsync();
             var query = queryable.Where(x => x.StartDate <= date && x.EndDate >= date)
                 .WhereIf(tablet.IsDemo, ad => ad.IsDemo == true);
