@@ -3,6 +3,7 @@ using CarShareAd.Permissions;
 using CarShareAd.Tablets;
 using CarShareAd.Utilities;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -40,8 +41,8 @@ namespace CarShareAd.Vehicles
         public override async Task<PagedResultDto<VehicleDto>> GetListAsync(VehicleSearchFilterDto input)
         {
             int.TryParse(input.Filter, out int filter);
-            var queryable = await base.Repository.GetQueryableAsync();
-            var query = queryable
+            var queryable = await Repository.GetQueryableAsync();
+            var query = queryable.Include(v => v.Tablets)
            .WhereIf(!string.IsNullOrWhiteSpace(input.Filter),
            vehicle => vehicle.DriverName.ToLower().Contains(input.Filter!.Trim().ToLower())
            || vehicle.DriverPhoneNumber.ToLower().Contains(input.Filter.Trim().ToLower())
@@ -53,7 +54,11 @@ namespace CarShareAd.Vehicles
                 .CountAsync(string.IsNullOrWhiteSpace(input.Filter) ? queryable : query);
             var vehicles = await AsyncExecuter.ToListAsync(query);
             var result = ObjectMapper.Map<List<Vehicle>, List<VehicleDto>>(vehicles);
-            var vehiclesDto = new PagedResultDto<VehicleDto> { Items = result, TotalCount = count };
+            var vehiclesDto = new PagedResultDto<VehicleDto>
+            {
+                Items = result,
+                TotalCount = count
+            };
             List<VehicleDto> orderedVehicles = [];
             GeneralUtility utility = new();
             orderedVehicles = await utility.OrderListAsync(vehiclesDto, input.Sorting);
@@ -117,8 +122,11 @@ namespace CarShareAd.Vehicles
         [Authorize(CarShareAdPermissions.Vehicles.Default)]
         public async Task<VehicleDto> GetVehicleByUniqueNumberAsync(int uniqueNumber)
         {
-            var vehicle = await Repository
-                .FirstOrDefaultAsync(e => e.UniqueNumber == uniqueNumber && !e.IsDeleted);
+            var vehicle = await (await Repository.GetQueryableAsync())
+                .Include(t => t.Tablets)
+                .FirstOrDefaultAsync(e => e.UniqueNumber == uniqueNumber && !e.IsDeleted)
+                ?? throw new InvalidVehicleIdException();
+      
             return ObjectMapper.Map<Vehicle, VehicleDto>(vehicle);
         }
 
@@ -127,8 +135,7 @@ namespace CarShareAd.Vehicles
         {
             var vehicle = await Repository.GetAsync(input.VehicleId, true);
             vehicle.Status = input.DriverStatus;
-            vehicle.TabletsCount = input.TabletsCount;
-            if (input.DriverStatus == DriverStatus.InActive) 
+            if (input.DriverStatus == DriverStatus.InActive)
             {
                 vehicle.WorkingEndDate = DateTime.Now;
             }
@@ -136,7 +143,7 @@ namespace CarShareAd.Vehicles
             {
                 vehicle.WorkingEndDate = DateTime.MinValue;
             }
-            if (input.IsNewVehicle) 
+            if (input.IsNewVehicle)
             {
                 var tablet = await _tabletRepository.GetAsync(input.TabletId, true);
                 tablet.VehicleId = input.VehicleId;
@@ -149,7 +156,7 @@ namespace CarShareAd.Vehicles
         public async Task<List<VehicleDto>> GetAllVehiclesAsync()
         {
             var queryable = await Repository.GetQueryableAsync();
-            var vehicles = await AsyncExecuter.ToListAsync(queryable);
+            var vehicles = await AsyncExecuter.ToListAsync(queryable.Include(e => e.Tablets));
             return ObjectMapper.Map<List<Vehicle>, List<VehicleDto>>(vehicles);
         }
     }

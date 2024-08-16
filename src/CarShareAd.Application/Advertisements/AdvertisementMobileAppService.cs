@@ -76,7 +76,7 @@ namespace CarShareAd.Advertisements
                             ?? throw new InvalidTabletIdException();
             var queryable = await _repository.GetQueryableAsync();
             var query = queryable.Where(x => x.StartDate <= date && x.EndDate >= date)
-                .WhereIf(tablet.IsDemo, ad => ad.IsDemo == true);
+                .Where(ad => ad.IsDemo == tablet.IsDemo);
             var list = await AsyncExecuter.ToListAsync(query);
             tablet.AdvertisementsLastSyncDate = date;
             tablet.Advertisements.AddIfNotContains(list);

@@ -9,6 +9,7 @@ namespace CarShareAd.Enums
         FrontSeat = 1,
         BackRightSeat = 2,
         BackLeftSeat = 3,
-        BackInBetweenSeat = 4
+        BackInBetweenSeat = 4,
+        VirtualDemo = 5
     }
 }

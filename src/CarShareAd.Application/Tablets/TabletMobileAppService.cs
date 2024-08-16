@@ -2,6 +2,7 @@
 using CarShareAd.Firebase.Contracts;
 using CarShareAd.Vehicles;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Localization;
 using System;
@@ -41,15 +42,15 @@ namespace CarShareAd.Tablets
         public async Task<TabletMobileDto> CreateAsync(CreateTabletDto input)
         {
             string notTopic = input.IsDemo ? _configuration["Firebase:DemoTopic"]! : _configuration["Firebase:Topic"]!;
-            var vehicle = await _vehicleRepository
-                   .FirstOrDefaultAsync(e => e.UniqueNumber == input.VehicleUniqueNumber 
-                   && !e.IsDeleted && e.Status == DriverStatus.Active)
-                   ?? throw new WrongVehicleUniqueNumberException(input.VehicleUniqueNumber);
+            var vehicle = await (await _vehicleRepository.GetQueryableAsync())
+                      .Include(t => t.Tablets)
+                      .FirstOrDefaultAsync(e => e.UniqueNumber == input.VehicleUniqueNumber
+                      && !e.IsDeleted && e.Status == DriverStatus.Active)
+                      ?? throw new WrongVehicleUniqueNumberException(input.VehicleUniqueNumber);
 
             if (!input.IsDemo)
             {
-                var tablets = await _tabletAppService.GetTabletsByVehicleIdAsync(vehicle.Id);
-                var sameplaceTablet = tablets.Where(e => e.Status == TabletStatus.Active 
+                var sameplaceTablet = vehicle.Tablets.Where(e => e.Status == TabletStatus.Active 
                     && !e.IsDeleted && e.InstallationPlacement == input.InstallationPlacement)
                     .FirstOrDefault();
 
@@ -59,14 +60,17 @@ namespace CarShareAd.Tablets
                         _stringLocalizer.GetString($"Enum:InstallationPlacement" +
                         $".{(int)sameplaceTablet.InstallationPlacement}"));
                 }
+
+                if (!Enum.IsDefined(typeof(InstallationPlacement), input.InstallationPlacement) 
+                    || input.InstallationPlacement == InstallationPlacement.VirtualDemo)
+                {
+                    throw new WrongInstallationPlacementValueException();
+                }
             }  
-
-            if (!Enum.IsDefined(typeof(InstallationPlacement), input.InstallationPlacement))
+            else
             {
-                throw new WrongInstallationPlacementValueException();
+                input.InstallationPlacement = InstallationPlacement.VirtualDemo;
             }
-
-            vehicle.TabletsCount++;
 
             var tablet = await _tabletRepository.InsertAsync(new Tablet()
             {
@@ -84,7 +88,9 @@ namespace CarShareAd.Tablets
 
         public async Task<IEnumerable<InstallationPlacementDto>> GetInstallationPlacementValues()
         {
-            var values = Enum.GetValues(typeof(InstallationPlacement)).Cast<InstallationPlacement>();
+            var values = Enum.GetValues(typeof(InstallationPlacement))
+                .Cast<InstallationPlacement>()
+                .Where(v => v != InstallationPlacement.VirtualDemo);
             var placementDtos = values.Select(v => new InstallationPlacementDto
             {
                 Id = (int)v,

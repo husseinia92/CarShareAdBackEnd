@@ -18,8 +18,9 @@ public class CarShareAdWebAutoMapperProfile : Profile
         CreateMap<AdvertisementDto, UpdateAdvertisementDto>();
         CreateMap<VehicleDto, UpdateVehicleDto>();
         CreateMap<TabletDto, UpdateTabletDto>();
-        CreateMap<TabletDto, UpdateTabletDtoViewModel>().ForMember(dest => dest.Vehicle,
-            opt => opt.MapFrom(src => src.VehicleUniqueNumber));
+        CreateMap<TabletDto, UpdateTabletDtoViewModel>()
+            .ForMember(dest => dest.Vehicle,opt => opt.MapFrom(src => src.VehicleUniqueNumber))
+            .ForMember(dest => dest.IsDemoTablet, opt => opt.MapFrom(src => src.IsDemo));
         CreateMap<UpdateTabletDtoViewModel, UpdateTabletDto>().ForMember(dest => dest.VehicleUniqueNumber,
             opt => opt.MapFrom(src => src.Vehicle));
         CreateMap<AdvertisementSetting, CreateUpdateAdvertisementSettingDto>()

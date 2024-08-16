@@ -9,6 +9,8 @@ using System.Threading;
 using System.ComponentModel.DataAnnotations;
 using CarShareAd.Enums;
 using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Form;
+using System.Linq;
+using Microsoft.Extensions.Localization;
 
 namespace CarShareAd.Web.Pages.Tablets
 {
@@ -17,20 +19,22 @@ namespace CarShareAd.Web.Pages.Tablets
         [HiddenInput]
         [BindProperty(SupportsGet = true)]
         public Guid Id { get; set; }
-
         [BindProperty]
         public UpdateTabletDtoViewModel Tablet { get; set; }
-
         public List<SelectListItem> VehicleDropdownItems { get; set; } = [];
+        public List<SelectListItem> InstallationPlacementDropdownItems { get; set; } = [];
 
         private readonly ITabletAppService _tabletAppService;
         private readonly IVehicleAppService _vehicleAppService;
+        private readonly IStringLocalizer<Localization.CarShareAdResource> _stringLocalizer;
 
         public EditModalModel(ITabletAppService tabletAppService,
-            IVehicleAppService vehicleAppService)
+            IVehicleAppService vehicleAppService,
+            IStringLocalizer<Localization.CarShareAdResource> stringLocalizer)
         {
             _tabletAppService = tabletAppService;
             _vehicleAppService = vehicleAppService;
+            _stringLocalizer = stringLocalizer;
         }
 
         public async Task OnGetAsync()
@@ -55,6 +59,18 @@ namespace CarShareAd.Web.Pages.Tablets
                 };
                 VehicleDropdownItems.Add(vehicleItem);
             });
+
+            var values = Enum.GetValues(typeof(InstallationPlacement))
+                .Cast<InstallationPlacement>()
+                .Where(v => v != InstallationPlacement.VirtualDemo);
+            foreach (var value in values)
+            {
+                InstallationPlacementDropdownItems.Add(new SelectListItem()
+                {
+                    Text = _stringLocalizer.GetString($"Enum:InstallationPlacement.{(int)value}"),
+                    Value = Convert.ToString((int)value)
+                });
+            }
         }
 
         public async Task<IActionResult> OnPostAsync()
@@ -78,6 +94,8 @@ namespace CarShareAd.Web.Pages.Tablets
             public TabletStatus Status { get; set; }
             [Required]
             public bool EnableUnlockMode { get; set; }
+            [Required]
+            public bool IsDemoTablet { get; set; }
         }
     }
 }

@@ -63,10 +63,10 @@
             <abp-input asp-for="Advertisement.Duration" label="@L["Duration"].Value" />
             <abp-input asp-for="Advertisement.AdvertisementFile" label="@L["AdvertisementFile"].Value" accept="image/*,video/*" />
             <abp-input asp-for="Advertisement.Price" label="@L["Price"].Value" />
-            <abp-input asp-for="Advertisement.IsDemo" label="@L["IsDemoAdvertisement"].Value" />
             <div id="enableVideoVolumeWrapper" style="display:none;">
                 <abp-input asp-for="Advertisement.VideoVolumePerAdvertisement" label="@L["VideoVolumePerAdvertisement"].Value" />
             </div>
+            <abp-input asp-for="Advertisement.IsDemo" label="@L["IsDemoAdvertisement"].Value" />
             <abp-input asp-for="Advertisement.EnableLeadForm" id="enableLeadFormCheckbox" onchange="toggleEnableLeadFormEmailVisibility()" label="@L["EnableLeadForm"].Value" />
             <div id="enableLeadFormEmailWrapper" style="display: none;">
                 <abp-input asp-for="Advertisement.EnableLeadFormEmail" label="@L["LeadFormEmail"].Value" />

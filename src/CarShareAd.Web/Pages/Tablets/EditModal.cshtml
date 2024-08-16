@@ -8,13 +8,29 @@
 @{
     Layout = null;
 }
-<abp-dynamic-form abp-model="Tablet" asp-page="/Tablets/EditModal">
+
+<form asp-page="/Tablets/EditModal" enctype="multipart/form-data">
     <abp-modal>
         <abp-modal-header title="@L["UpdateTablet"].Value"></abp-modal-header>
         <abp-modal-body>
-            <abp-input asp-for="Id" />
-            <abp-form-content />
+            <abp-input asp-for="Id" type="hidden" value="@Model.Id" />
+            <abp-select asp-for="Tablet.Vehicle" asp-items="@Model.VehicleDropdownItems" label="@L["Vehicle"].Value" />
+            <abp-input asp-for="Tablet.BrandName" label="@L["BrandName"].Value" />
+            @if (@Model.Tablet.IsDemoTablet) 
+            {
+                <abp-select asp-for="Tablet.InstallationPlacement" label="@L["InstallationPlacement"].Value" disabled="true" />
+            }
+            else
+            {
+                <abp-select asp-for="Tablet.InstallationPlacement" asp-items="@Model.InstallationPlacementDropdownItems" label="@L["InstallationPlacement"].Value" />
+            }
+            <abp-input type="hidden" asp-for="Tablet.InstallationPlacement" value="@Model.Tablet.InstallationPlacement" />
+            <abp-select asp-for="Tablet.Status" label="@L["Status"].Value" />
+            <abp-input asp-for="Tablet.EnableUnlockMode" label="@L["EnableUnlockMode"].Value" />
+            <abp-input asp-for="Tablet.IsDemoTablet" label="@L["IsDemoTablet"].Value" disabled="true" />
+            <abp-input type="hidden" asp-for="Tablet.IsDemoTablet" value="@Model.Tablet.IsDemoTablet" />
         </abp-modal-body>
         <abp-modal-footer buttons="@(AbpModalButtons.Cancel|AbpModalButtons.Save)"></abp-modal-footer>
     </abp-modal>
-</abp-dynamic-form>
+</form>
+

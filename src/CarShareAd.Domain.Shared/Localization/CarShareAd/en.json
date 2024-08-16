@@ -294,6 +294,8 @@
     "ViewRunningAdvertisements": "View running advertisements",
     "FlushTabletAdvertisements": "Flush tablet advertisements",
     "FlushTabletAdvertisementsConfirmationMessage": "Are you sure to flush all tablet advertisements for '{0}' tablet with unique number '{1}' for driver '{2}'?",
-    "TabletsSuccessfullyFlushed": "Tablet advertisements successfully flushed"
+    "TabletsSuccessfullyFlushed": "Tablet advertisements successfully flushed",
+    "Enum:InstallationPlacement.5": "Not installed (Demo)",
+    "IsDemoTablet": "Is demo tablet"
   }
 }

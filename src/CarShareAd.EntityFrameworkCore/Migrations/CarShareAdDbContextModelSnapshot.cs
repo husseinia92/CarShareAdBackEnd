@@ -925,9 +925,6 @@ namespace CarShareAd.Migrations
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
-                    b.Property<int>("TabletsCount")
-                        .HasColumnType("int");
-
                     b.Property<int>("UniqueNumber")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
