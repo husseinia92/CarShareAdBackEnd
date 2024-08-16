@@ -80,6 +80,8 @@
             <div id="enableExternalResourceURLWrapper" style="display: none;">
                 <abp-input asp-for="Advertisement.ExternalResourceURL" label="@L["ExternalResourceURL"].Value" />
             </div>
+            <abp-input asp-for="Advertisement.IsDemoAdvertisement" label="@L["IsDemoAdvertisement"].Value" disabled="true" />
+            <abp-input type="hidden" asp-for="Advertisement.IsDemoAdvertisement" value="@Model.Advertisement.IsDemoAdvertisement" />
         </abp-modal-body>
         <abp-modal-footer buttons="@(AbpModalButtons.Cancel|AbpModalButtons.Save)"></abp-modal-footer>
     </abp-modal>

@@ -1,8 +1,6 @@
 ﻿using CarShareAd.Enums;
 using Microsoft.AspNetCore.Http;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
 namespace CarShareAd.Advertisements
@@ -37,5 +35,7 @@ namespace CarShareAd.Advertisements
         [Required]
         [Range(1, 60)]
         public int Duration { get; set; }
+        [Required]
+        public bool IsDemoAdvertisement { get; set; }
     }
 }
