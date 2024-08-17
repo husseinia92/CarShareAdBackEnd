@@ -24,8 +24,6 @@ using CarShareAd.Notification;
 using CarShareAd.Tablets;
 using CarShareAd.Vehicles;
 using Microsoft.EntityFrameworkCore;
-using Volo.Abp.ObjectMapping;
-using Amazon.Auth.AccessControlPolicy;
 
 namespace CarShareAd.Advertisements
 {
@@ -249,8 +247,9 @@ namespace CarShareAd.Advertisements
                     ?? throw new InvalidTabletIdException();
 
                 tabletAdvertisements = tablet.Advertisements
-                    .Where(ad => !input.ShowDemoAdvertisementsOnly || ad.IsDemo)
-                    .ToList();
+                        .WhereIf(input.ShowDemoAdvertisementsOnly, adv => adv.IsDemo == true)
+                        .WhereIf(!input.ShowDemoAdvertisementsOnly, adv => adv.IsDemo == false)
+                        .ToList();
             }
 
             var queryable = await _advertisementRepository.WithDetailsAsync(s => s.Advertiser);
@@ -262,6 +261,9 @@ namespace CarShareAd.Advertisements
                 .WhereIf(input.ShowDemoAdvertisementsOnly, adv =>
                     string.IsNullOrWhiteSpace(input.Filter) ? adv.IsDemo == true :
                     adv.IsDemo == true && adv.Name.ToLower().Contains(input.Filter!.Trim().ToLower()))
+                .WhereIf(!input.ShowDemoAdvertisementsOnly, adv =>
+                    string.IsNullOrWhiteSpace(input.Filter) ? adv.IsDemo == false :
+                    adv.IsDemo == false && adv.Name.ToLower().Contains(input.Filter!.Trim().ToLower()))
                 .WhereIf((AdvertisementStatus)input.AdvertisementStatus == AdvertisementStatus.NotStarted,
                     adv => DateTime.Now < adv.StartDate)
                 .WhereIf((AdvertisementStatus)input.AdvertisementStatus == AdvertisementStatus.Expired,
@@ -288,7 +290,8 @@ namespace CarShareAd.Advertisements
                     var queryAdvertiser = queryableAdvertiser.Where(e => e.AdvertiserId == advertiserDto.Id)
                         .WhereIf(input.IsFilteringByAdvertiser, adv => adv.AdvertiserId == input.AdvertiserId)
                         .WhereIf(input.IsFilteringByTablet, adv => tabletAdvertisements.Contains(adv))
-                        .WhereIf(input.ShowDemoAdvertisementsOnly, ad => ad.IsDemo == true)
+                        .WhereIf(input.ShowDemoAdvertisementsOnly, adv =>adv.IsDemo == true)
+                        .WhereIf(!input.ShowDemoAdvertisementsOnly, adv => adv.IsDemo == false)
                         .WhereIf((AdvertisementStatus)input.AdvertisementStatus == AdvertisementStatus.NotStarted,
                         adv => DateTime.Now < adv.StartDate)
                         .WhereIf((AdvertisementStatus)input.AdvertisementStatus == AdvertisementStatus.Expired,

@@ -17,8 +17,9 @@ namespace CarShareAd.Advertisements
         {
             get
             {
-                return IsFilteringByAdvertiser || !string.IsNullOrWhiteSpace(Filter) || ShowDemoAdvertisementsOnly
-                    || IsFilteringByTablet || IsFilteringByAdvertisementStatus;
+                return IsFilteringByAdvertiser || !string.IsNullOrWhiteSpace(Filter) 
+                    || IsFilteringByTablet || IsFilteringByAdvertisementStatus || ShowDemoAdvertisementsOnly 
+                    || !ShowDemoAdvertisementsOnly;
             }
         }
 

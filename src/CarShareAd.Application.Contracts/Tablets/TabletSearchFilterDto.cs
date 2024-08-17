@@ -22,7 +22,7 @@ namespace CarShareAd.Tablets
         {
             get
             {
-                return !string.IsNullOrWhiteSpace(Filter) || IsFilteringByVehicleId || ShowDemoTabletsOnly;
+                return !string.IsNullOrWhiteSpace(Filter) || IsFilteringByVehicleId || ShowDemoTabletsOnly || !ShowDemoTabletsOnly;
             }
         }
     }

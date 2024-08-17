@@ -83,6 +83,10 @@ namespace CarShareAd.Tablets
                     string.IsNullOrWhiteSpace(input.Filter) ? t.IsDemo == true :
                     t.IsDemo == true && (t.UniqueNumber == filter
             || t.BrandName.ToLower().Contains(input.Filter!.Trim().ToLower())))
+            .WhereIf(!input.ShowDemoTabletsOnly, t =>
+                    string.IsNullOrWhiteSpace(input.Filter) ? t.IsDemo == false :
+                    t.IsDemo == false && (t.UniqueNumber == filter
+            || t.BrandName.ToLower().Contains(input.Filter!.Trim().ToLower())))
             .OrderBy(tablet => input.Sorting ?? nameof(Tablet.UniqueNumber).ToLower());
 
             var count = await AsyncExecuter.CountAsync(input.IsAnyFilterApplied ? query : queryable);
@@ -136,7 +140,8 @@ namespace CarShareAd.Tablets
                     {
                         var listTabletDto = allTabletsDto
                             .Where(e => e.VehicleUniqueNumber == vehicle.UniqueNumber)
-                            .Where(t => !input.ShowDemoTabletsOnly || t.IsDemo)
+                            .WhereIf(input.ShowDemoTabletsOnly, t => t.IsDemo == true)
+                            .WhereIf(!input.ShowDemoTabletsOnly, t => t.IsDemo == false)
                             .WhereIf(input.IsFilteringByVehicleId, t => t.VehicleId == input.VehicleId)
                             .ToList();
 
