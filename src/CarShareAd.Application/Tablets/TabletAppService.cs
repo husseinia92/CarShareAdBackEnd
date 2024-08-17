@@ -83,12 +83,10 @@ namespace CarShareAd.Tablets
                     string.IsNullOrWhiteSpace(input.Filter) ? t.IsDemo == true :
                     t.IsDemo == true && (t.UniqueNumber == filter
             || t.BrandName.ToLower().Contains(input.Filter!.Trim().ToLower())))
-            .OrderBy(tablet => input.Sorting ?? nameof(Tablet.UniqueNumber).ToLower())
-            .PageBy(input);
+            .OrderBy(tablet => input.Sorting ?? nameof(Tablet.UniqueNumber).ToLower());
 
-            var count = await AsyncExecuter
-                .CountAsync(input.IsAnyFilterApplied ? query : queryable);
-            var tablets = await AsyncExecuter.ToListAsync(query);
+            var count = await AsyncExecuter.CountAsync(input.IsAnyFilterApplied ? query : queryable);
+            var tablets = await AsyncExecuter.ToListAsync(query.PageBy(input));
 
             var result = ObjectMapper.Map<List<Tablet>, List<TabletDto>>(tablets);
             var cts = new CancellationTokenSource();
@@ -127,8 +125,7 @@ namespace CarShareAd.Tablets
 
             if (input != null && !string.IsNullOrWhiteSpace(input.Filter))
             {
-                var vehicleSearchFilterDto = ObjectMapper
-                .Map<TabletSearchFilterDto, VehicleSearchFilterDto>(input);
+                var vehicleSearchFilterDto = ObjectMapper.Map<TabletSearchFilterDto, VehicleSearchFilterDto>(input);
                 vehicleSearchFilterDto.Sorting = "uniqueNumber desc";
                 vehiclesDto = await _vehicleAppService.GetListAsync(vehicleSearchFilterDto);
                 foreach (var vehicleDto in vehiclesDto.Items)
@@ -140,7 +137,9 @@ namespace CarShareAd.Tablets
                         var listTabletDto = allTabletsDto
                             .Where(e => e.VehicleUniqueNumber == vehicle.UniqueNumber)
                             .Where(t => !input.ShowDemoTabletsOnly || t.IsDemo)
+                            .WhereIf(input.IsFilteringByVehicleId, t => t.VehicleId == input.VehicleId)
                             .ToList();
+
                         foreach (var item in listTabletDto)
                         {
                             tabletDtos.Add(new TabletDto()
@@ -333,6 +332,10 @@ namespace CarShareAd.Tablets
             }
 
             await base.DeleteAsync(id);
+            string topic = tablet.IsDemo
+                             ? _configuration.GetSection("Firebase:DemoTopic").Value!
+                             : _configuration.GetSection("Firebase:Topic").Value!;
+            await _firebaseCMService.UnRegisterToTopic(tablet.FireBaseRegistrationToken, topic);
         }
 
         private async Task<AdvertisementsSyncInfoDto> GetAdvertisementsSyncInfoAsync(TabletDto tabletDto)
@@ -408,17 +411,16 @@ namespace CarShareAd.Tablets
 
         public async Task FlushTabletAdvertisementsAsync(Guid id)
         {
-            var tablet = await base.GetAsync(id) ?? throw new InvalidTabletIdException();
+            var tablet = await Repository.GetAsync(id) ?? throw new InvalidTabletIdException();
             var notification = new EntityChangeNotification()
             {
                 Id = id,
                 EntityType = NotificationEntityType.Tablet,
                 NotificationType = NotificationType.Flush
             };
-            string topic = tablet.IsDemo
-                  ? _configuration.GetSection("Firebase:DemoTopic").Value!
-                  : _configuration.GetSection("Firebase:Topic").Value!;
-            await _firebaseCMService.SendNotificationByTopic(topic, notification);
+
+            await _firebaseCMService.SendNotificationByToken(tablet.FireBaseRegistrationToken,
+                notification);    
         }
     }
 }

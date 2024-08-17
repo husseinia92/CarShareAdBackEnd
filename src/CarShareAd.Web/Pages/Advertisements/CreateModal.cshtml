@@ -66,7 +66,6 @@
             <div id="enableVideoVolumeWrapper" style="display:none;">
                 <abp-input asp-for="Advertisement.VideoVolumePerAdvertisement" label="@L["VideoVolumePerAdvertisement"].Value" />
             </div>
-            <abp-input asp-for="Advertisement.IsDemo" label="@L["IsDemoAdvertisement"].Value" />
             <abp-input asp-for="Advertisement.EnableLeadForm" id="enableLeadFormCheckbox" onchange="toggleEnableLeadFormEmailVisibility()" label="@L["EnableLeadForm"].Value" />
             <div id="enableLeadFormEmailWrapper" style="display: none;">
                 <abp-input asp-for="Advertisement.EnableLeadFormEmail" label="@L["LeadFormEmail"].Value" />
@@ -79,6 +78,7 @@
             <div id="enableExternalResourceURLWrapper" style="display: none;">
                 <abp-input asp-for="Advertisement.ExternalResourceURL" label="@L["ExternalResourceURL"].Value" />
             </div>
+            <abp-input asp-for="Advertisement.IsDemo" label="@L["IsDemoAdvertisement"].Value" />
         </abp-modal-body>
         <abp-modal-footer buttons="@(AbpModalButtons.Cancel|AbpModalButtons.Save)"></abp-modal-footer>
     </abp-modal>

@@ -22,7 +22,8 @@
             filter: $("input[name='Search']").val(),
             advertiserId: advertiserIdVal,
             showDemoAdvertisementsOnly: $('#ShowDemoAdvertisementsOnly input').is(':checked'),
-            tabletId: tabletIdVal
+            tabletId: tabletIdVal,
+            advertisementStatus: $("#AdvertisementStatus").val(),
         };
     };
 
@@ -189,6 +190,10 @@
     });
 
     $('#ShowDemoAdvertisementsOnly input').change(function () {
+        dataTable.ajax.reload();
+    });
+
+    $("select[name='AdvertisementStatus']").change(function () {
         dataTable.ajax.reload();
     });
 });

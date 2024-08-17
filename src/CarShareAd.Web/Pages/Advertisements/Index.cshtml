@@ -37,8 +37,13 @@
     </abp-card-header>
     <abp-card-body>
         <div class="row">
-            <div class="col-md-4" id="ShowDemoAdvertisementsOnly">
+            <div class="col-md-12" id="ShowDemoAdvertisementsOnly">
                 <abp-input asp-for="@Model.ShowDemoAdvertisementsOnly" abp-id-name="ShowDemoAdvertisementsOnly" label="@L["ShowDemoAdvertisementsOnly"].Value" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4" id="AdvertisementsStatus_DDL">
+                <abp-select asp-for="@Model.AdvertisementStatus" abp-id-name="AdvertisementStatus" asp-items="@Model.AdvertisementStatuses" />
             </div>
         </div>
         <abp-table striped-rows="true" id="AdvertisementsTable"></abp-table>

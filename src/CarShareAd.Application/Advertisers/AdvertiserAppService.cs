@@ -171,8 +171,7 @@ namespace CarShareAd.Advertisers
            .OrderBy(e => input.Sorting ?? nameof(e.CreationTime))
            .PageBy(input);
 
-            var count = await AsyncExecuter
-                .CountAsync(string.IsNullOrWhiteSpace(input.Filter) ? queryable : query);
+            var count = await AsyncExecuter.CountAsync(string.IsNullOrWhiteSpace(input.Filter) ? queryable : query);
             var advertisers = await AsyncExecuter.ToListAsync(query);
             var result = ObjectMapper.Map<List<Advertiser>, List<AdvertiserDto>>(advertisers);
             var advertisersDto = new PagedResultDto<AdvertiserDto> { Items = result, TotalCount = count };
@@ -232,8 +231,7 @@ namespace CarShareAd.Advertisers
         [Authorize(CarShareAdPermissions.Advertisers.Delete)]
         public override async Task DeleteAsync(Guid id)
         {
-            var advertisements = await _advertisementRepository
-                .GetListAsync(e => e.AdvertiserId == id);
+            var advertisements = await _advertisementRepository.GetListAsync(e => e.AdvertiserId == id);
             if (advertisements.Count > 0)
             {
                 string advertisementNames = string.Join(",", advertisements.Select(ad => ad.Name));

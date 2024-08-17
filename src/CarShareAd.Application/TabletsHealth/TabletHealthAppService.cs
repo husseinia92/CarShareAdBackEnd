@@ -80,8 +80,7 @@ namespace CarShareAd.TabletsHealth
                 .WhereIf(input.IsFilteringByVehicleId, e => tabletsByVehicle.Contains(e.TabletId))
                 .OrderBy(health => input.Sorting ?? nameof(TabletHealth.CreationTime).ToLower());
 
-            var count = await AsyncExecuter
-               .CountAsync(input.IsAnyFilterApplied ? query : queryable);
+            var count = await AsyncExecuter.CountAsync(input.IsAnyFilterApplied ? query : queryable);
             var healthList = await AsyncExecuter.ToListAsync(query.PageBy(input));
             healthDtos.Items = ObjectMapper.Map<List<TabletHealth>, List<TabletHealthDto>>(healthList);
             healthDtos.TotalCount = count;

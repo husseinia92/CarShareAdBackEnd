@@ -276,7 +276,7 @@
     "TabletUnblockConfirmationMessage": "هل أنت متأكد من رفع الحظر عن الجهاز اللّوحي برقم تعريف '{0}' للسائق '{1}'؟",
     "TabletsSuccessfullyUnblocked": "تم إلغاء حظر الجهاز اللّوحي بنجاح",
     "UnblockTabletUnlock": "إلغاء حظر الجهاز اللّوحي",
-    "BlockingStartDate": "تاريخ بدء الخظر",
+    "BlockingStartDate": "تاريخ بدء الحظر",
     "BlockingEndDate": "تاريخ انتهاء الحظر",
     "EnableExternalResourceURL": "تفعيل رابط خارجي",
     "ExternalResourceURL": "رابط المورد الخارجي",
@@ -296,6 +296,7 @@
     "FlushTabletAdvertisementsConfirmationMessage": "هل أنت متأكد من إزالة جميع الإعلانات الخاصة بالجهاز اللّوحي المثبت على '{0}' برقم تعريف '{1}' للسائق '{2}'؟",
     "TabletsSuccessfullyFlushed": "تم إزالة جميع الإعلانات الخاصة بالجهاز اللّوحي",
     "Enum:InstallationPlacement.5": "غير مثبت (تجريبي)",
-    "IsDemoTablet": "هل هو جهاز لّوحي تجريبي؟"
+    "IsDemoTablet": "هل هو جهاز لّوحي تجريبي؟",
+    "AdvertisementStatusSelectAll": "الكل"
   }
 }

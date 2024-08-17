@@ -25,6 +25,7 @@ using CarShareAd.Tablets;
 using CarShareAd.Vehicles;
 using Microsoft.EntityFrameworkCore;
 using Volo.Abp.ObjectMapping;
+using Amazon.Auth.AccessControlPolicy;
 
 namespace CarShareAd.Advertisements
 {
@@ -261,10 +262,15 @@ namespace CarShareAd.Advertisements
                 .WhereIf(input.ShowDemoAdvertisementsOnly, adv =>
                     string.IsNullOrWhiteSpace(input.Filter) ? adv.IsDemo == true :
                     adv.IsDemo == true && adv.Name.ToLower().Contains(input.Filter!.Trim().ToLower()))
-                .OrderBy(adv => input.Sorting ?? nameof(Advertisement.CreationTime).ToLower())
-                .PageBy(input);
+                .WhereIf((AdvertisementStatus)input.AdvertisementStatus == AdvertisementStatus.NotStarted,
+                    adv => DateTime.Now < adv.StartDate)
+                .WhereIf((AdvertisementStatus)input.AdvertisementStatus == AdvertisementStatus.Expired,
+                    adv => DateTime.Now > adv.EndDate)
+                .WhereIf((AdvertisementStatus)input.AdvertisementStatus == AdvertisementStatus.Active,
+                    adv => DateTime.Now >= adv.StartDate && DateTime.Now <= adv.EndDate)
+                .OrderBy(adv => input.Sorting ?? nameof(Advertisement.CreationTime).ToLower());
 
-            var advertisements = await AsyncExecuter.ToListAsync(query);
+            var advertisements = await AsyncExecuter.ToListAsync(query.PageBy(input));
             var advertisementsDto = new PagedResultDto<AdvertisementDto>
             {
                 Items = ObjectMapper.Map<List<Advertisement>, List<AdvertisementDto>>(advertisements),
@@ -280,7 +286,15 @@ namespace CarShareAd.Advertisements
                 {
                     var queryableAdvertiser = await _advertisementRepository.GetQueryableAsync();
                     var queryAdvertiser = queryableAdvertiser.Where(e => e.AdvertiserId == advertiserDto.Id)
-                        .WhereIf(input.ShowDemoAdvertisementsOnly, ad => ad.IsDemo == true);
+                        .WhereIf(input.IsFilteringByAdvertiser, adv => adv.AdvertiserId == input.AdvertiserId)
+                        .WhereIf(input.IsFilteringByTablet, adv => tabletAdvertisements.Contains(adv))
+                        .WhereIf(input.ShowDemoAdvertisementsOnly, ad => ad.IsDemo == true)
+                        .WhereIf((AdvertisementStatus)input.AdvertisementStatus == AdvertisementStatus.NotStarted,
+                        adv => DateTime.Now < adv.StartDate)
+                        .WhereIf((AdvertisementStatus)input.AdvertisementStatus == AdvertisementStatus.Expired,
+                        adv => DateTime.Now > adv.EndDate)
+                        .WhereIf((AdvertisementStatus)input.AdvertisementStatus == AdvertisementStatus.Active,
+                        adv => DateTime.Now >= adv.StartDate && DateTime.Now <= adv.EndDate);
                     var advertiserAds = await AsyncExecuter.ToListAsync(queryAdvertiser);
                     foreach (var advertiserAd in advertiserAds)
                     {

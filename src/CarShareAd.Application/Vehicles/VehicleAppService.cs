@@ -50,8 +50,7 @@ namespace CarShareAd.Vehicles
            .OrderBy(vehicle => input.Sorting ?? nameof(Vehicle.UniqueNumber).ToLower())
            .PageBy(input);
 
-            var count = await AsyncExecuter
-                .CountAsync(string.IsNullOrWhiteSpace(input.Filter) ? queryable : query);
+            var count = await AsyncExecuter.CountAsync(string.IsNullOrWhiteSpace(input.Filter) ? queryable : query);
             var vehicles = await AsyncExecuter.ToListAsync(query);
             var result = ObjectMapper.Map<List<Vehicle>, List<VehicleDto>>(vehicles);
             var vehiclesDto = new PagedResultDto<VehicleDto>
@@ -61,7 +60,7 @@ namespace CarShareAd.Vehicles
             };
             List<VehicleDto> orderedVehicles = [];
             GeneralUtility utility = new();
-            orderedVehicles = await utility.OrderListAsync(vehiclesDto, input.Sorting);
+            orderedVehicles = await utility.OrderListAsync(vehiclesDto, input.Sorting!);
             vehiclesDto.Items = orderedVehicles;
 
             return vehiclesDto;

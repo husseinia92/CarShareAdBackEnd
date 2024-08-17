@@ -125,8 +125,7 @@ namespace CarShareAd.AdvertisementsLeads
         }
 
         [Authorize(CarShareAdPermissions.AdvertisementsLeads.Default)]
-        public override async Task<PagedResultDto<AdvertisementLeadDto>> 
-            GetListAsync(AdvertisementLeadSearchFilterDto input)
+        public override async Task<PagedResultDto<AdvertisementLeadDto>> GetListAsync(AdvertisementLeadSearchFilterDto input)
         {
             PagedResultDto<AdvertisementLeadDto> leadsDto = new();
             List<Guid> adsIds = [];
@@ -154,8 +153,7 @@ namespace CarShareAd.AdvertisementsLeads
                 isAdmin = true;
             }
 
-            var allAds = await _advertisementAppService
-                    .GetAllAdvertisementsIncludingDeletedAsync(isAdmin ? null : input.AdvertiserId);
+            var allAds = await _advertisementAppService.GetAllAdvertisementsIncludingDeletedAsync(isAdmin ? null : input.AdvertiserId);
             adsIds = allAds.Select(e => e.Id).ToList();
 
             bool isLeadBelongsToAdvertiser = false;
@@ -201,8 +199,7 @@ namespace CarShareAd.AdvertisementsLeads
                 .WhereIf(input.IsFilteringByLeadId, lead => lead.Id == input.Id)
                 .OrderBy(tablet => input.Sorting ?? nameof(AdvertisementLead.CreationTime).ToLower());
 
-            var count = await AsyncExecuter
-               .CountAsync(input.IsAnyFilterApplied ? query : queryable);
+            var count = await AsyncExecuter.CountAsync(input.IsAnyFilterApplied ? query : queryable);
             var leadsList = await AsyncExecuter.ToListAsync(query.PageBy(input));
             leadsDto.Items = ObjectMapper.Map<List<AdvertisementLead>, List<AdvertisementLeadDto>>(leadsList);
             leadsDto.TotalCount = count;

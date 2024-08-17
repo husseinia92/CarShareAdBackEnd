@@ -89,8 +89,7 @@ namespace CarShareAd.Tablets
         public async Task<IEnumerable<InstallationPlacementDto>> GetInstallationPlacementValues()
         {
             var values = Enum.GetValues(typeof(InstallationPlacement))
-                .Cast<InstallationPlacement>()
-                .Where(v => v != InstallationPlacement.VirtualDemo);
+                .Cast<InstallationPlacement>();
             var placementDtos = values.Select(v => new InstallationPlacementDto
             {
                 Id = (int)v,
