@@ -78,12 +78,12 @@ namespace CarShareAd.Tablets
             .WhereIf(!string.IsNullOrWhiteSpace(input.Filter),
             tablet => tablet.UniqueNumber == filter
             || tablet.BrandName.ToLower().Contains(input.Filter!.Trim().ToLower()))
-            .WhereIf(input.IsFilteringByVehicleId, tablet => tablet.VehicleId == input.VehicleId)
-            .WhereIf(input.ShowDemoTabletsOnly, t =>
+            .WhereIf(input.IsFilteringByVehicleId, t => t.VehicleId == input.VehicleId)
+            .WhereIf(input.ShowDemoTabletsOnly && !input.IsFilteringByVehicleId, t =>
                     string.IsNullOrWhiteSpace(input.Filter) ? t.IsDemo == true :
                     t.IsDemo == true && (t.UniqueNumber == filter
             || t.BrandName.ToLower().Contains(input.Filter!.Trim().ToLower())))
-            .WhereIf(!input.ShowDemoTabletsOnly, t =>
+            .WhereIf(!input.ShowDemoTabletsOnly && !input.IsFilteringByVehicleId, t =>
                     string.IsNullOrWhiteSpace(input.Filter) ? t.IsDemo == false :
                     t.IsDemo == false && (t.UniqueNumber == filter
             || t.BrandName.ToLower().Contains(input.Filter!.Trim().ToLower())))
@@ -140,8 +140,10 @@ namespace CarShareAd.Tablets
                     {
                         var listTabletDto = allTabletsDto
                             .Where(e => e.VehicleUniqueNumber == vehicle.UniqueNumber)
-                            .WhereIf(input.ShowDemoTabletsOnly, t => t.IsDemo == true)
-                            .WhereIf(!input.ShowDemoTabletsOnly, t => t.IsDemo == false)
+                            .WhereIf(input.ShowDemoTabletsOnly && !input.IsFilteringByVehicleId,
+                                t => t.IsDemo == true)
+                            .WhereIf(!input.ShowDemoTabletsOnly && !input.IsFilteringByVehicleId,
+                                t => t.IsDemo == false)
                             .WhereIf(input.IsFilteringByVehicleId, t => t.VehicleId == input.VehicleId)
                             .ToList();
 

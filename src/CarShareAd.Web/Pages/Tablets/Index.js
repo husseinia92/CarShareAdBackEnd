@@ -8,6 +8,7 @@
         if (hasQueryString) {
             var urlParams = new URLSearchParams(window.location.search);
             vehicleIdVal = urlParams.get('vehicleId');
+            $('#ShowDemoTabletsOnly').hide();
         }
         else {
             $('#btn-showAll').hide();
