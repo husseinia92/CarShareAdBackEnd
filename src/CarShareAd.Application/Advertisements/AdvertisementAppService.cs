@@ -247,9 +247,11 @@ namespace CarShareAd.Advertisements
                     ?? throw new InvalidTabletIdException();
 
                 tabletAdvertisements = tablet.Advertisements
-                        .WhereIf(input.ShowDemoAdvertisementsOnly, adv => adv.IsDemo == true)
-                        .WhereIf(!input.ShowDemoAdvertisementsOnly, adv => adv.IsDemo == false)
-                        .ToList();
+                .WhereIf(input.AdvertisementNatureType == (int)AdvertisementNatureType.Demo,
+                adv => adv.IsDemo == true)
+                .WhereIf(input.AdvertisementNatureType == (int)AdvertisementNatureType.Real,
+                adv => adv.IsDemo == false)
+                .ToList();
             }
 
             var queryable = await _advertisementRepository.WithDetailsAsync(s => s.Advertiser);
@@ -258,18 +260,18 @@ namespace CarShareAd.Advertisements
                     adv => adv.Name.ToLower().Contains(input.Filter!.Trim().ToLower()))
                 .WhereIf(input.IsFilteringByAdvertiser, adv => adv.AdvertiserId == input.AdvertiserId)
                 .WhereIf(input.IsFilteringByTablet, adv => tabletAdvertisements.Contains(adv))
-                .WhereIf(input.ShowDemoAdvertisementsOnly, adv =>
-                    string.IsNullOrWhiteSpace(input.Filter) ? adv.IsDemo == true :
-                    adv.IsDemo == true && adv.Name.ToLower().Contains(input.Filter!.Trim().ToLower()))
-                .WhereIf(!input.ShowDemoAdvertisementsOnly, adv =>
-                    string.IsNullOrWhiteSpace(input.Filter) ? adv.IsDemo == false :
-                    adv.IsDemo == false && adv.Name.ToLower().Contains(input.Filter!.Trim().ToLower()))
+                .WhereIf(input.AdvertisementNatureType == (int)AdvertisementNatureType.Demo,
+                 adv => string.IsNullOrWhiteSpace(input.Filter) ? adv.IsDemo == true :
+                 adv.IsDemo == true && adv.Name.ToLower().Contains(input.Filter!.Trim().ToLower()))
+                .WhereIf(input.AdvertisementNatureType == (int)AdvertisementNatureType.Real,
+                adv => string.IsNullOrWhiteSpace(input.Filter) ? adv.IsDemo == false :
+                adv.IsDemo == false && adv.Name.ToLower().Contains(input.Filter!.Trim().ToLower()))
                 .WhereIf((AdvertisementStatus)input.AdvertisementStatus == AdvertisementStatus.NotStarted,
-                    adv => DateTime.Now < adv.StartDate)
+                 adv => DateTime.Now < adv.StartDate)
                 .WhereIf((AdvertisementStatus)input.AdvertisementStatus == AdvertisementStatus.Expired,
-                    adv => DateTime.Now > adv.EndDate)
+                 adv => DateTime.Now > adv.EndDate)
                 .WhereIf((AdvertisementStatus)input.AdvertisementStatus == AdvertisementStatus.Active,
-                    adv => DateTime.Now >= adv.StartDate && DateTime.Now <= adv.EndDate)
+                 adv => DateTime.Now >= adv.StartDate && DateTime.Now <= adv.EndDate)
                 .OrderBy(adv => input.Sorting ?? nameof(Advertisement.CreationTime).ToLower());
 
             var advertisements = await AsyncExecuter.ToListAsync(query.PageBy(input));
@@ -290,8 +292,10 @@ namespace CarShareAd.Advertisements
                     var queryAdvertiser = queryableAdvertiser.Where(e => e.AdvertiserId == advertiserDto.Id)
                         .WhereIf(input.IsFilteringByAdvertiser, adv => adv.AdvertiserId == input.AdvertiserId)
                         .WhereIf(input.IsFilteringByTablet, adv => tabletAdvertisements.Contains(adv))
-                        .WhereIf(input.ShowDemoAdvertisementsOnly, adv =>adv.IsDemo == true)
-                        .WhereIf(!input.ShowDemoAdvertisementsOnly, adv => adv.IsDemo == false)
+                        .WhereIf(input.AdvertisementNatureType == (int)AdvertisementNatureType.Demo,
+                        adv =>adv.IsDemo == true)
+                        .WhereIf(input.AdvertisementNatureType == (int)AdvertisementNatureType.Real,
+                        adv => adv.IsDemo == false)
                         .WhereIf((AdvertisementStatus)input.AdvertisementStatus == AdvertisementStatus.NotStarted,
                         adv => DateTime.Now < adv.StartDate)
                         .WhereIf((AdvertisementStatus)input.AdvertisementStatus == AdvertisementStatus.Expired,

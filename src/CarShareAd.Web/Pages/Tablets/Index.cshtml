@@ -30,8 +30,8 @@
     </abp-card-header>
     <abp-card-body>
         <div class="row">
-            <div class="col-md-4" id="ShowDemoTabletsOnly">
-                <abp-input asp-for="@Model.ShowDemoTabletsOnly" abp-id-name="ShowDemoTabletsOnly" label="@L["ShowDemoTabletsOnly"].Value" />
+            <div class="col-md-4" id="TabletNatureType_DDL">
+                <abp-select asp-for="@Model.TabletNatureType" abp-id-name="TabletNatureType" asp-items="@Model.TabletNatureTypes" />
             </div>
         </div>
         <abp-table striped-rows="true" id="TabletsTable"></abp-table>

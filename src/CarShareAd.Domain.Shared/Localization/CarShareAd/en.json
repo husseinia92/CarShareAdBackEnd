@@ -297,6 +297,14 @@
     "TabletsSuccessfullyFlushed": "Tablet advertisements successfully flushed",
     "Enum:InstallationPlacement.5": "Not installed (Demo)",
     "IsDemoTablet": "Is demo tablet",
-    "AdvertisementStatusSelectAll": "All"
+    "AdvertisementStatusSelectAll": "All",
+    "AdvertisementNatureTypeAll": "All",
+    "Enum:AdvertisementNatureType.1": "Real advertisements",
+    "Enum:AdvertisementNatureType.2": "Demo advertisements",
+    "AdvertisementNatureType": "Advertisement nature type",
+    "TabletNatureTypeAll": "All",
+    "Enum:TabletNatureType.1": "Real tablets",
+    "Enum:TabletNatureType.2": "Demo tablets",
+    "TabletNatureType": "Tablet nature type"
   }
 }

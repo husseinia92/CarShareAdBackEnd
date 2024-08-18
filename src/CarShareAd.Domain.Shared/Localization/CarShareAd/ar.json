@@ -297,6 +297,14 @@
     "TabletsSuccessfullyFlushed": "تم إزالة جميع الإعلانات الخاصة بالجهاز اللّوحي",
     "Enum:InstallationPlacement.5": "غير مثبت (تجريبي)",
     "IsDemoTablet": "هل هو جهاز لّوحي تجريبي؟",
-    "AdvertisementStatusSelectAll": "الكل"
+    "AdvertisementStatusSelectAll": "الكل",
+    "AdvertisementNatureTypeAll": "الكل",
+    "Enum:AdvertisementNatureType.1": "إعلانات حقيقية",
+    "Enum:AdvertisementNatureType.2": "إعلانات تجريبية",
+    "AdvertisementNatureType": "نوع طبيعة الإعلان",
+    "TabletNatureTypeAll": "الكل",
+    "Enum:TabletNatureType.1": "الأجهزة اللّوحية الحقيقية",
+    "Enum:TabletNatureType.2": "الأجهزة اللّوحية التجريبية",
+    "TabletNatureType": "نوع طبيعة الجهاز اللّوحي"
   }
 }

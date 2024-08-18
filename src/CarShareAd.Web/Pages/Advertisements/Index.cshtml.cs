@@ -11,10 +11,10 @@ namespace CarShareAd.Web.Pages.Advertisements
 {
     public class IndexModel : CarShareAdPageModel
     {
-        [BindProperty(SupportsGet = true)]
-        public bool ShowDemoAdvertisementsOnly { get; set; }
+        public int AdvertisementNatureType { get; set; }
         public int AdvertisementStatus { get; set; }
         public List<SelectListItem> AdvertisementStatuses { get; set; } = [];
+        public List<SelectListItem> AdvertisementNatureTypes { get; set; } = [];
         private readonly IStringLocalizer<Localization.CarShareAdResource> _stringLocalizer;
 
         public IndexModel(IStringLocalizer<Localization.CarShareAdResource> stringLocalizer)
@@ -37,6 +37,23 @@ namespace CarShareAd.Web.Pages.Advertisements
                 AdvertisementStatuses.Add(new SelectListItem()
                 {
                     Text = _stringLocalizer.GetString($"Enum:AdvertisementStatus.{(int)value}"),
+                    Value = Convert.ToString((int)value)
+                });
+            }
+
+            AdvertisementNatureTypes.Add(new SelectListItem()
+            {
+                Text = _stringLocalizer.GetString("AdvertisementNatureTypeAll"),
+                Value = "0",
+                Selected = true
+            });
+            var values2 = Enum.GetValues(typeof(AdvertisementNatureType)).Cast<AdvertisementNatureType>()
+                .Where(e => e != Enums.AdvertisementNatureType.None);
+            foreach (var value in values2)
+            {
+                AdvertisementNatureTypes.Add(new SelectListItem()
+                {
+                    Text = _stringLocalizer.GetString($"Enum:AdvertisementNatureType.{(int)value}"),
                     Value = Convert.ToString((int)value)
                 });
             }

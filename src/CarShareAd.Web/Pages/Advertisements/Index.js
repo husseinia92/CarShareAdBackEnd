@@ -21,9 +21,9 @@
         return {
             filter: $("input[name='Search']").val(),
             advertiserId: advertiserIdVal,
-            showDemoAdvertisementsOnly: $('#ShowDemoAdvertisementsOnly input').is(':checked'),
             tabletId: tabletIdVal,
             advertisementStatus: $("#AdvertisementStatus").val(),
+            advertisementNatureType: $("#AdvertisementNatureType").val()
         };
     };
 
@@ -189,7 +189,7 @@
         window.location.href = "/Advertisements";
     });
 
-    $('#ShowDemoAdvertisementsOnly input').change(function () {
+    $("select[name='AdvertisementNatureType']").change(function () {
         dataTable.ajax.reload();
     });
 

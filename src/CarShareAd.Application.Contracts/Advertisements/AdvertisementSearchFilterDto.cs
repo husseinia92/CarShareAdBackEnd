@@ -9,17 +9,17 @@ namespace CarShareAd.Advertisements
     {
         public string? Filter { get; set; }
         public Guid AdvertiserId { get; set; }
-        public bool ShowDemoAdvertisementsOnly { get; set; }
         public Guid TabletId { get; set; }
         public int AdvertisementStatus { get; set; }
+        public int AdvertisementNatureType { get; set; }
 
         public bool IsAnyFilterApplied
         {
             get
             {
-                return IsFilteringByAdvertiser || !string.IsNullOrWhiteSpace(Filter) 
-                    || IsFilteringByTablet || IsFilteringByAdvertisementStatus || ShowDemoAdvertisementsOnly 
-                    || !ShowDemoAdvertisementsOnly;
+                return IsFilteringByAdvertiser || !string.IsNullOrWhiteSpace(Filter)
+                    || IsFilteringByTablet || IsFilteringByAdvertisementStatus
+                    || IsFilteringByAdvertisementNatureType;
             }
         }
 
@@ -44,6 +44,14 @@ namespace CarShareAd.Advertisements
             get
             {
                 return AdvertisementStatus > 0;
+            }
+        }
+
+        public bool IsFilteringByAdvertisementNatureType
+        {
+            get
+            {
+                return AdvertisementNatureType > 0;
             }
         }
     }

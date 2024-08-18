@@ -8,7 +8,6 @@
         if (hasQueryString) {
             var urlParams = new URLSearchParams(window.location.search);
             vehicleIdVal = urlParams.get('vehicleId');
-            $('#ShowDemoTabletsOnly').hide();
         }
         else {
             $('#btn-showAll').hide();
@@ -17,7 +16,7 @@
         return {
             filter: $("input[name='Search']").val(),
             vehicleId: vehicleIdVal,
-            showDemoTabletsOnly: $('#ShowDemoTabletsOnly input').is(':checked') 
+            tabletNatureType: $("#TabletNatureType").val()
         };
     };
 
@@ -245,7 +244,7 @@
         window.location.href = "/Tablets";
     });
 
-    $('#ShowDemoTabletsOnly input').change(function () {
+    $("select[name='TabletNatureType']").change(function () {
         dataTable.ajax.reload();
     });
 });
