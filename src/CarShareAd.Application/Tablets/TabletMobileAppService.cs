@@ -44,8 +44,8 @@ namespace CarShareAd.Tablets
             string notTopic = input.IsDemo ? _configuration["Firebase:DemoTopic"]! : _configuration["Firebase:Topic"]!;
             var vehicle = await (await _vehicleRepository.GetQueryableAsync())
                       .Include(t => t.Tablets)
-                      .FirstOrDefaultAsync(e => e.UniqueNumber == input.VehicleUniqueNumber
-                      && !e.IsDeleted && e.Status == DriverStatus.Active)
+                      .FirstOrDefaultAsync(e => e.UniqueNumber == input.VehicleUniqueNumber 
+                      && !e.IsDeleted)
                       ?? throw new WrongVehicleUniqueNumberException(input.VehicleUniqueNumber);
 
             if (!input.IsDemo)
@@ -81,6 +81,13 @@ namespace CarShareAd.Tablets
                 FireBaseRegistrationToken = input.FireBaseRegistrationToken,
                 IsDemo = input.IsDemo
             }, true);
+
+            if (vehicle.Status == DriverStatus.InActive)
+            {
+                vehicle.Status = DriverStatus.Active;
+                vehicle.WorkingEndDate = DateTime.MinValue;
+                await _vehicleRepository.UpdateAsync(vehicle, true);
+            }
 
             await _firebaseCMService.RegisterToTopic(input.FireBaseRegistrationToken, notTopic);
             return ObjectMapper.Map<Tablet, TabletMobileDto>(tablet);
