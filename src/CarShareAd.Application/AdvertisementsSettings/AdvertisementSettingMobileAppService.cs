@@ -3,11 +3,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Volo.Abp;
 using Volo.Abp.Domain.Repositories;
 
 namespace CarShareAd.AdvertisementsSettings
 {
     [Authorize]
+    [RemoteService(IsEnabled = false)]
     public class AdvertisementSettingMobileAppService(IRepository<AdvertisementSetting, Guid> repository) : CarShareAdAppService, IAdvertisementSettingMobileAppService
     {
         protected readonly IRepository<AdvertisementSetting, Guid> _repository = repository;
@@ -17,7 +19,7 @@ namespace CarShareAd.AdvertisementsSettings
             var settings = await _repository.GetListAsync();
             if (settings == null || settings.Count == 0) 
             {
-                return new AdvertisementSettingMobileDto();
+                throw new WrongAdvertisementSettingsException();
             }
             var result = ObjectMapper.Map<AdvertisementSetting, AdvertisementSettingMobileDto>(settings.FirstOrDefault());
             var setting = settings.FirstOrDefault();

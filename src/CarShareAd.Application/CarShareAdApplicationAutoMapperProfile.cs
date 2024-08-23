@@ -4,12 +4,14 @@ using CarShareAd.Advertisements;
 using CarShareAd.AdvertisementsLeads;
 using CarShareAd.AdvertisementsSettings;
 using CarShareAd.Advertisers;
-using CarShareAd.Enums;
+using CarShareAd.LockModeFailedTrials;
+using CarShareAd.Resolvers;
 using CarShareAd.Tablets;
 using CarShareAd.TabletsHealth;
+using CarShareAd.TabletsLockMode;
+using CarShareAd.VehicleGeolocations;
 using CarShareAd.Vehicles;
 using System;
-using System.Linq;
 using Volo.Abp.AutoMapper;
 
 namespace CarShareAd;
@@ -44,9 +46,8 @@ public class CarShareAdApplicationAutoMapperProfile : Profile
             .Ignore(x => x.AdvertisementLeads);
 
 
-        CreateMap<Tablet, TabletDto>()
-                        .ForMember(dest => dest.DriverName, opt => opt.MapFrom(src => src.VehicleId));
-        CreateMap<CreateUpdateTabletDto, Tablet>().Ignore(x => x.Advertisements);
+        CreateMap<Tablet, TabletDto>();
+        CreateMap<UpdateTabletDto, Tablet>().Ignore(x => x.Advertisements);
         CreateMap<TabletSearchFilterDto, VehicleSearchFilterDto>();
         CreateMap<AdvertisementSetting, AdvertisementSettingDto>();
         CreateMap<AdvertisementLead, AdvertisementLeadDto>()
@@ -64,32 +65,26 @@ public class CarShareAdApplicationAutoMapperProfile : Profile
             opt => opt.MapFrom(s => s.LeadPhoneNumber));
         CreateMap<AdvertisementSearchFilterDto, AdvertiserSearchFilterDto>();
         CreateMap<Advertisement, AdvertisementMobileDto>();
-    }
-
-    public class AdvertisementStatusResolver
-        : IValueResolver<Advertisement, object, AdvertisementStatus>
-    {
-        public AdvertisementStatus Resolve(Advertisement source, object destination,
-            AdvertisementStatus destMember, ResolutionContext context)
-        {
-            DateTime currentDate = DateTime.Now;
-
-            if (currentDate >= source.StartDate && currentDate <= source.EndDate)
-            {
-                return AdvertisementStatus.Active;
-            }
-            else if (currentDate < source.StartDate)
-            {
-                return AdvertisementStatus.NotStarted;
-            }
-            else if (currentDate > source.EndDate)
-            {
-                return AdvertisementStatus.Expired;
-            }
-            else
-            {
-                return AdvertisementStatus.None;
-            }
-        }
+        CreateMap<Tablet, TabletMobileDto>();
+        CreateMap<TabletHealth, TabletHealthDto>()
+     .ForMember(d => d.RecentUpdateDate,
+                opt => opt.MapFrom(s =>
+                    s.LastModificationTime > s.CreationTime ?
+                    s.LastModificationTime : s.CreationTime))
+     .ForMember(d => d.SecondsSinceLastUpdate,
+                opt => opt.MapFrom(s =>
+                    (DateTime.Now - (s.LastModificationTime > s.CreationTime ?
+                                          s.LastModificationTime :
+                                          s.CreationTime)).Value.TotalSeconds))
+     .ForMember(d => d.HealthValue, opt => opt.MapFrom(s => s.Value))
+     .ForMember(d => d.HealthType, opt => opt.MapFrom(s => s.Type));
+        CreateMap<TabletHealthSearchFilterDto, TabletSearchFilterDto>();
+        CreateMap<TabletDto, TabletHealthDto>()
+            .ForMember(d => d.TabletUniqueNumber, opt => opt.MapFrom(s => s.UniqueNumber))
+            .ForMember(d => d.TabletId, opt => opt.MapFrom(s => s.Id));
+        CreateMap<LockModeFailedTrial, TabletsUnlockModeBlockedDto>();
+        CreateMap<TabletsUnlockModeBlockSearchFilterDto, TabletSearchFilterDto>();
+        CreateMap<UpdateVehicleGeolocationDto, VehicleGeolocation>();
+        CreateMap<UpdateVehicleGeolocationDto, VehicleGeolocationDto>();
     }
 }

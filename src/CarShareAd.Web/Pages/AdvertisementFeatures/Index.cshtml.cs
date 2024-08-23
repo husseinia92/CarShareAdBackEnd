@@ -26,6 +26,9 @@ namespace CarShareAd.Web.Pages.NotFound
                 case "voucher":
                     msgID = "VoucherFeatureDisabledMsg";
                     break;
+                case "externalresource":
+                    msgID = "ExternalResourceURLFeatureDisabledMsg";
+                    break;
                 default:
                     msgID = "GeneralFeatureDisabledMsg";
                     break;

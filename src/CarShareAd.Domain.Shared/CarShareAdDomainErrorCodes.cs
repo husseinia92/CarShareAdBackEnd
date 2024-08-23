@@ -16,4 +16,16 @@ public static class CarShareAdDomainErrorCodes
     public const string InvalidAdvertisementDates = "CarShareAd:00012";
     public const string InvalidAdvertisementVoucherImageMimeType = "CarShareAd:00013";
     public const string UpdateAdvertisementVoucherRollback = "CarShareAd:00014";
+    public const string WrongTabletInstallationPlacement = "CarShareAd:00015";
+    public const string WrongInstallationPlacementValue = "CarShareAd:00016";
+    public const string InvalidTabletId = "CarShareAd:00017";
+    public const string WrongTabletHealthValue = "CarShareAd:00018";
+    public const string UnlockTabletModeIsBlocked = "CarShareAd:00019";
+    public const string UnlockTabletModeIsDisabled = "CarShareAd:00020";
+    public const string InvalidAdvertisementSettings = "CarShareAd:00021";
+    public const string InvalidVehicleGeolocationLatitude = "CarShareAd:00022";
+    public const string InvalidVehicleGeolocationLongitude = "CarShareAd:00023";
+    public const string InvalidVehicleId = "CarShareAd:00024";
+    public const string InvalidVehicleStatus = "CarShareAd:00025";
+    public const string InvalidAdvertiserLogoImageMimeType = "CarShareAd:00026";
 }

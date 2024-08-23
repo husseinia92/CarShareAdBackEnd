@@ -58,8 +58,14 @@ public static class CarShareAdPermissions
         public const string Delete = Default + ".Delete";
     }
 
-    public static class Monitoring
+    public static class TabletsHealth
     {
-        public const string Default = GroupName + ".Monitoring";
+        public const string Default = GroupName + ".TabletsHealth";
+    }
+
+    public static class BlockedUnlockModeTablets
+    {
+        public const string Default = GroupName + ".BlockedUnlockModeTablets";
+        public const string UnblockUnlockModeTablet = Default + ".UnblockUnlockModeTablet";
     }
 }

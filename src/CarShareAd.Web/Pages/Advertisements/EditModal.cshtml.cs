@@ -2,9 +2,6 @@ using System;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using CarShareAd.Advertisements;
-using System.IO;
-using Volo.Abp.BlobStoring;
-using CarShareAd.AdvertisementsFiles;
 
 namespace CarShareAd.Web.Pages.Advertisements
 {

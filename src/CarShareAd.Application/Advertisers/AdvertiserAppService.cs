@@ -1,13 +1,11 @@
 ﻿using CarShareAd.Advertisements;
 using CarShareAd.Emailing;
 using CarShareAd.Permissions;
-using CarShareAd.Tablets;
 using CarShareAd.Utilities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Localization;
-using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using PasswordGenerator;
 using System;
@@ -74,8 +72,18 @@ namespace CarShareAd.Advertisers
             _stringLocalizer = stringLocalizer;
             _advertisementRepository = advertisementRepository;
         }
+
+        [Authorize(CarShareAdPermissions.Advertisers.Create)]
         public override async Task<AdvertiserDto> CreateAsync(CreateUpdateAdvertiserDto input)
         {
+            if (input.Logo != null && input.Logo.Length > 0)
+            {
+                if (input.Logo.ContentType.ToLower().Contains("video"))
+                {
+                    throw new InvalidAdvertiserLogoImageMimeTypeException();
+                }
+            }
+
             var createDto = await base.CreateAsync(input);
 
             if (input.Logo != null && input.Logo.Length > 0)
@@ -135,6 +143,7 @@ namespace CarShareAd.Advertisers
             return createDto;
         }
 
+        [Authorize(CarShareAdPermissions.Advertisers.Edit)]
         public override async Task<AdvertiserDto> UpdateAsync(Guid id, CreateUpdateAdvertiserDto input)
         {
             if (input.Logo != null && input.Logo.Length > 0)
@@ -151,6 +160,7 @@ namespace CarShareAd.Advertisers
             return await base.UpdateAsync(id, input);
         }
 
+        [Authorize(CarShareAdPermissions.Advertisers.Default)]
         public override async Task<PagedResultDto<AdvertiserDto>> GetListAsync(AdvertiserSearchFilterDto input)
         {
             var queryable = await base.Repository.GetQueryableAsync();
@@ -163,8 +173,7 @@ namespace CarShareAd.Advertisers
            .OrderBy(e => input.Sorting ?? nameof(e.CreationTime))
            .PageBy(input);
 
-            var count = await AsyncExecuter
-                .CountAsync(string.IsNullOrWhiteSpace(input.Filter) ? queryable : query);
+            var count = await AsyncExecuter.CountAsync(string.IsNullOrWhiteSpace(input.Filter) ? queryable : query);
             var advertisers = await AsyncExecuter.ToListAsync(query);
             var result = ObjectMapper.Map<List<Advertiser>, List<AdvertiserDto>>(advertisers);
             var advertisersDto = new PagedResultDto<AdvertiserDto> { Items = result, TotalCount = count };
@@ -175,6 +184,7 @@ namespace CarShareAd.Advertisers
 
             return advertisersDto;
         }
+
         protected virtual async Task UpdateUserByInput(IdentityUser user, IdentityUserCreateOrUpdateDtoBase input)
         {
             if (!string.Equals(user.Email, input.Email, StringComparison.InvariantCultureIgnoreCase))
@@ -220,10 +230,10 @@ namespace CarShareAd.Advertisers
             return advertiser.Name;
         }
 
+        [Authorize(CarShareAdPermissions.Advertisers.Delete)]
         public override async Task DeleteAsync(Guid id)
         {
-            var advertisements = await _advertisementRepository
-                .GetListAsync(e => e.AdvertiserId == id);
+            var advertisements = await _advertisementRepository.GetListAsync(e => e.AdvertiserId == id);
             if (advertisements.Count > 0)
             {
                 string advertisementNames = string.Join(",", advertisements.Select(ad => ad.Name));

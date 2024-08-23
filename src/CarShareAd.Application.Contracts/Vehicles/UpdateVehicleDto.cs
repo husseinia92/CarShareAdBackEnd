@@ -19,7 +19,7 @@ namespace CarShareAd.Vehicles
         [Required]
         public string DriverAddress { get; set; }
         [Required]
-        [DataType(DataType.Date)]
+        [DataType(DataType.DateTime)]
         public DateTime WorkingStartDate { get; set; }
         [Required]
         [StringLength(100)]
@@ -39,7 +39,7 @@ namespace CarShareAd.Vehicles
         [StringLength(100)]
         public string Model { get; set; }
         [Required]
-        [Range(2010, int.MaxValue)]
+        [Range(2010, 2050)]
         public int Year { get; set; }
         public DriverStatus Status { get; set; }
     }

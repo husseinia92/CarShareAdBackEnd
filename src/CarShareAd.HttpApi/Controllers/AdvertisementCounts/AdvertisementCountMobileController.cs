@@ -9,16 +9,18 @@ using Volo.Abp.AspNetCore.Mvc;
 
 namespace CarShareAd.Controllers.AdvertisementCounts
 {
-    public class AdvertisementCountController : AbpControllerBase
+    [Route("api/app/advertisement-count-mobile")]
+    public class AdvertisementCountMobileController : CarShareAdController
     {
         protected readonly IAdvertisementCountMobileAppService _advertisementCountMobileAppService;
 
-        public AdvertisementCountController(IAdvertisementCountMobileAppService advertisementCountMobileAppService)
+        public AdvertisementCountMobileController(IAdvertisementCountMobileAppService advertisementCountMobileAppService)
         {
             _advertisementCountMobileAppService = advertisementCountMobileAppService;
         }
 
-        public async Task<IActionResult> UpdateAdvertisementCount(List<UpdateAdvertisementCountDto> input)
+        [HttpPost]
+        public async Task<IActionResult> UpdateAdvertisementCount([FromBody] List<UpdateAdvertisementCountDto> input)
         {
             await _advertisementCountMobileAppService.UpdateAdvertisementCount(input);
             return Ok();

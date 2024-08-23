@@ -13,5 +13,7 @@ namespace CarShareAd.AdvertisementsLeads
         public string LeadEmailAddress { get; set; }
         [DataType(DataType.PhoneNumber)]
         public string LeadPhoneNumber { get; set; }
+        public string Longitude { get; set; }
+        public string Latitude { get; set; }
     }
 }

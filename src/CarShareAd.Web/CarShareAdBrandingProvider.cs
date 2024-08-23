@@ -6,5 +6,5 @@ namespace CarShareAd.Web;
 [Dependency(ReplaceServices = true)]
 public class CarShareAdBrandingProvider : DefaultBrandingProvider
 {
-    public override string AppName => "CarShareAd";
+    public override string AppName => "Advytech";
 }

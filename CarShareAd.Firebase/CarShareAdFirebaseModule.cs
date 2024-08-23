@@ -12,7 +12,7 @@ namespace CarShareAd.Firebase
         {
             var configuration = context.Services.GetConfiguration();
 
-           
+
             FirebaseApp.Create(new AppOptions()
             {
                 Credential = GoogleCredential.FromFile(configuration["Firebase:KeyPath"]),//GoogleCredential.GetApplicationDefault(),

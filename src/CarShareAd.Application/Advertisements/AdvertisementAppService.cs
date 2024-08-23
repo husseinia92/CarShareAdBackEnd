@@ -20,7 +20,10 @@ using Microsoft.Extensions.Configuration;
 using CarShareAd.AdvertisementsFiles;
 using Volo.Abp;
 using Volo.Abp.Data;
-using System.Linq.Expressions;
+using CarShareAd.Notification;
+using CarShareAd.Tablets;
+using CarShareAd.Vehicles;
+using Microsoft.EntityFrameworkCore;
 
 namespace CarShareAd.Advertisements
 {
@@ -44,6 +47,8 @@ namespace CarShareAd.Advertisements
         private readonly IConfiguration _configuration;
         private readonly IAdvertisementFileService _advertisementFileService;
         private readonly IDataFilter _dataFilter;
+        private readonly IRepository<Tablet, Guid> _tabletRepository;
+        private readonly IRepository<Vehicle, Guid> _vehicleRepository;
 
         public AdvertisementAppService(IRepository<Advertisement, Guid> advertisementRepository,
             IBlobContainer<AdvertisementContainer> blobAdvertisementContainer,
@@ -54,7 +59,9 @@ namespace CarShareAd.Advertisements
             IFirebaseCMService firebaseCMService,
             IConfiguration configuration,
             IAdvertisementFileService advertisementFileService,
-            IDataFilter dataFilter)
+            IDataFilter dataFilter,
+            IRepository<Tablet, Guid> tabletRepository,
+            IRepository<Vehicle, Guid> vehicleRepository)
             : base(advertisementRepository)
         {
             _blobAdvertisementContainer = blobAdvertisementContainer;
@@ -67,6 +74,8 @@ namespace CarShareAd.Advertisements
             _configuration = configuration;
             _advertisementFileService = advertisementFileService;
             _dataFilter = dataFilter;
+            _tabletRepository = tabletRepository;
+            _vehicleRepository = vehicleRepository;
         }
 
         [Authorize(CarShareAdPermissions.Advertisements.Create)]
@@ -76,11 +85,15 @@ namespace CarShareAd.Advertisements
             ValidateAdvertisementDates(input.StartDate, input.EndDate);
             if (input.EnableVoucher)
             {
-                ValidateVoucherFile(input.VoucherFile);
+                ValidateVoucherFile(input.VoucherFile!);
             }
             if (input.EnableLeadForm == false)
             {
                 input.EnableLeadFormEmail = "";
+            }
+            if (input.EnableExternalResourceURL == false)
+            {
+                input.ExternalResourceURL = "";
             }
 
             bool isVoucherEnabled = false;
@@ -106,12 +119,25 @@ namespace CarShareAd.Advertisements
                     voucherBytes, "_voucher", input.VoucherFile.FileName);
             }
 
+            if (advertisement.AdvertisementStatus == AdvertisementStatus.Active) 
+            {
+                var notification = new EntityChangeNotification()
+                {
+                    Id = advertisement.Id,
+                    EntityType = NotificationEntityType.Advertisement,
+                    NotificationType = NotificationType.Create
+                };
+                string topic = advertisement.IsDemo
+                    ? _configuration.GetSection("Firebase:DemoTopic").Value!
+                    : _configuration.GetSection("Firebase:Topic").Value!;
+                await _firebaseCMService.SendNotificationByTopic(topic, notification);
+            }
+           
             return advertisement;
         }
 
         [Authorize(CarShareAdPermissions.Advertisements.Edit)]
-        public override async Task<AdvertisementDto> UpdateAsync(Guid id,
-            UpdateAdvertisementDto input)
+        public override async Task<AdvertisementDto> UpdateAsync(Guid id, UpdateAdvertisementDto input)
         {
             ValidateAdvertisementDates(input.StartDate, input.EndDate);
             if (input.EnableVoucher)
@@ -132,10 +158,14 @@ namespace CarShareAd.Advertisements
             {
                 input.EnableLeadFormEmail = "";
             }
+            // Erase external resource URL if the feature is disabled
+            if (input.EnableExternalResourceURL == false)
+            {
+                input.ExternalResourceURL = "";
+            }
 
             bool isVoucherEnabled = false;
-            if (input.EnableVoucher && input.VoucherFile != null
-                && input.VoucherFile.Length > 0)
+            if (input.EnableVoucher && input.VoucherFile != null && input.VoucherFile.Length > 0)
             {
                 input.VoucherFileName = input.VoucherFile.FileName;
                 isVoucherEnabled = true;
@@ -149,7 +179,7 @@ namespace CarShareAd.Advertisements
                 var voucherBytes = voucherStream.ToArray();
                 var visibility = await CheckAdvertisementVisibilityFeatures(id);
 
-                ArchiveFileDto archiveFileDto = 
+                ArchiveFileDto archiveFileDto =
                     await _advertisementFileService.ArchiveFileAsync(id,
                          fileType, visibility.VoucherFileName);
 
@@ -181,24 +211,70 @@ namespace CarShareAd.Advertisements
                 }
             }
 
+            var beforeUpdateAdvertisement = await base.GetAsync(id);
             var updatedAdvertisement = await base.UpdateAsync(id, input);
-            string topic = _configuration.GetSection("Firebase:Topic").Value!;
-            await _firebaseCMService.SendNotificationByTopic(topic, updatedAdvertisement);
+
+            if (IsNotificationRequired(beforeUpdateAdvertisement, updatedAdvertisement,
+                out NotificationType notificationType))
+            {
+                var notification = new EntityChangeNotification()
+                {
+                    Id = updatedAdvertisement.Id,
+                    EntityType = NotificationEntityType.Advertisement,
+                    NotificationType = notificationType
+                };
+                string topic = updatedAdvertisement.IsDemo
+                          ? _configuration.GetSection("Firebase:DemoTopic").Value!
+                          : _configuration.GetSection("Firebase:Topic").Value!;
+                await _firebaseCMService.SendNotificationByTopic(topic, notification);
+            }
+          
             return updatedAdvertisement;
         }
 
         [Authorize(CarShareAdPermissions.Advertisements.Default)]
         public override async Task<PagedResultDto<AdvertisementDto>> GetListAsync(AdvertisementSearchFilterDto input)
         {
+            GeneralUtility utility = new();
+            List<Advertisement> tabletAdvertisements = [];
+
+            if (input.IsFilteringByTablet)
+            {
+                var tablet = await (await _tabletRepository.GetQueryableAsync())
+                    .Include(t => t.Advertisements)
+                        .ThenInclude(ad => ad.Advertiser)
+                    .FirstOrDefaultAsync(t => t.Id == input.TabletId)
+                    ?? throw new InvalidTabletIdException();
+
+                tabletAdvertisements = tablet.Advertisements
+                .WhereIf(input.AdvertisementNatureType == (int)AdvertisementNatureType.Demo,
+                adv => adv.IsDemo == true)
+                .WhereIf(input.AdvertisementNatureType == (int)AdvertisementNatureType.Real,
+                adv => adv.IsDemo == false)
+                .ToList();
+            }
+
             var queryable = await _advertisementRepository.WithDetailsAsync(s => s.Advertiser);
             var query = queryable
-            .WhereIf(!string.IsNullOrWhiteSpace(input.Filter),
-            adv => adv.Name.ToLower().Contains(input.Filter!.Trim().ToLower()))
-            .WhereIf(input.IsFilteringByAdvertiser, adv => adv.AdvertiserId == input.AdvertiserId)
-            .OrderBy(adv => input.Sorting ?? nameof(Advertisement.CreationTime).ToLower())
-            .PageBy(input);
+                .WhereIf(!string.IsNullOrWhiteSpace(input.Filter),
+                    adv => adv.Name.ToLower().Contains(input.Filter!.Trim().ToLower()))
+                .WhereIf(input.IsFilteringByAdvertiser, adv => adv.AdvertiserId == input.AdvertiserId)
+                .WhereIf(input.IsFilteringByTablet, adv => tabletAdvertisements.Contains(adv))
+                .WhereIf(input.AdvertisementNatureType == (int)AdvertisementNatureType.Demo,
+                 adv => string.IsNullOrWhiteSpace(input.Filter) ? adv.IsDemo == true :
+                 adv.IsDemo == true && adv.Name.ToLower().Contains(input.Filter!.Trim().ToLower()))
+                .WhereIf(input.AdvertisementNatureType == (int)AdvertisementNatureType.Real,
+                adv => string.IsNullOrWhiteSpace(input.Filter) ? adv.IsDemo == false :
+                adv.IsDemo == false && adv.Name.ToLower().Contains(input.Filter!.Trim().ToLower()))
+                .WhereIf((AdvertisementStatus)input.AdvertisementStatus == AdvertisementStatus.NotStarted,
+                 adv => DateTime.Now < adv.StartDate)
+                .WhereIf((AdvertisementStatus)input.AdvertisementStatus == AdvertisementStatus.Expired,
+                 adv => DateTime.Now > adv.EndDate)
+                .WhereIf((AdvertisementStatus)input.AdvertisementStatus == AdvertisementStatus.Active,
+                 adv => DateTime.Now >= adv.StartDate && DateTime.Now <= adv.EndDate)
+                .OrderBy(adv => input.Sorting ?? nameof(Advertisement.CreationTime).ToLower());
 
-            var advertisements = await AsyncExecuter.ToListAsync(query);
+            var advertisements = await AsyncExecuter.ToListAsync(query.PageBy(input));
             var advertisementsDto = new PagedResultDto<AdvertisementDto>
             {
                 Items = ObjectMapper.Map<List<Advertisement>, List<AdvertisementDto>>(advertisements),
@@ -207,22 +283,32 @@ namespace CarShareAd.Advertisements
             if (input != null && !string.IsNullOrWhiteSpace(input.Filter))
             {
                 var advertisementsByAdvertiserFilter = new List<AdvertisementDto>();
-                var advertiserSearchFilterDto = ObjectMapper
-                .Map<AdvertisementSearchFilterDto, AdvertiserSearchFilterDto>(input);
+                var advertiserSearchFilterDto = ObjectMapper.Map<AdvertisementSearchFilterDto, AdvertiserSearchFilterDto>(input);
                 advertiserSearchFilterDto.Sorting = "name desc";
                 var advertisersDto = await _advertiserAppService.GetListAsync(advertiserSearchFilterDto);
                 foreach (var advertiserDto in advertisersDto.Items)
                 {
-                    var advertiserAds = await _advertisementRepository
-                        .GetListAsync(e => e.AdvertiserId == advertiserDto.Id);
+                    var queryableAdvertiser = await _advertisementRepository.GetQueryableAsync();
+                    var queryAdvertiser = queryableAdvertiser.Where(e => e.AdvertiserId == advertiserDto.Id)
+                        .WhereIf(input.IsFilteringByAdvertiser, adv => adv.AdvertiserId == input.AdvertiserId)
+                        .WhereIf(input.IsFilteringByTablet, adv => tabletAdvertisements.Contains(adv))
+                        .WhereIf(input.AdvertisementNatureType == (int)AdvertisementNatureType.Demo,
+                        adv =>adv.IsDemo == true)
+                        .WhereIf(input.AdvertisementNatureType == (int)AdvertisementNatureType.Real,
+                        adv => adv.IsDemo == false)
+                        .WhereIf((AdvertisementStatus)input.AdvertisementStatus == AdvertisementStatus.NotStarted,
+                        adv => DateTime.Now < adv.StartDate)
+                        .WhereIf((AdvertisementStatus)input.AdvertisementStatus == AdvertisementStatus.Expired,
+                        adv => DateTime.Now > adv.EndDate)
+                        .WhereIf((AdvertisementStatus)input.AdvertisementStatus == AdvertisementStatus.Active,
+                        adv => DateTime.Now >= adv.StartDate && DateTime.Now <= adv.EndDate);
+                    var advertiserAds = await AsyncExecuter.ToListAsync(queryAdvertiser);
                     foreach (var advertiserAd in advertiserAds)
                     {
-                        var isAdded = advertisementsDto.Items
-                            .Any(e => e.Id == advertiserAd.Id);
+                        var isAdded = advertisementsDto.Items.Any(e => e.Id == advertiserAd.Id);
                         if (!isAdded)
                         {
-                            var advertisementByAdvertiserFilter = ObjectMapper
-                                .Map<Advertisement, AdvertisementDto>(advertiserAd);
+                            var advertisementByAdvertiserFilter = ObjectMapper.Map<Advertisement, AdvertisementDto>(advertiserAd);
                             advertisementsByAdvertiserFilter.Add(advertisementByAdvertiserFilter);
                         }
                     }
@@ -231,22 +317,26 @@ namespace CarShareAd.Advertisements
                 advertisementsDto.Items = advertisementsDto.Items.Concat(advertisementsByAdvertiserFilter.AsEnumerable()).ToList();
                 advertisementsDto.TotalCount += advertisementsByAdvertiserFilter.Count;
             }
-            GeneralUtility utility = new();
-            advertisementsDto.Items = await utility.OrderListAsync(advertisementsDto, input.Sorting);
+            advertisementsDto.Items = await utility.OrderListAsync(advertisementsDto, input!.Sorting!);
 
             return advertisementsDto;
         }
 
+        [Authorize(CarShareAdPermissions.Advertisements.Delete)]
         public override async Task DeleteAsync(Guid id)
-        {  
+        {
+            var advertisement = await base.GetAsync(id);
             await base.DeleteAsync(id);
-            string topic = _configuration.GetSection("Firebase:Topic").Value!;
-            var deletedData = new
+            var notification = new EntityChangeNotification()
             {
-                IsDeleted = true,
-                Id = id
+                Id = id,
+                EntityType = NotificationEntityType.Advertisement,
+                NotificationType = NotificationType.Delete
             };
-            await _firebaseCMService.SendNotificationByTopic(topic, deletedData);
+            string topic = advertisement.IsDemo
+                ? _configuration.GetSection("Firebase:DemoTopic").Value!
+                : _configuration.GetSection("Firebase:Topic").Value!;
+            await _firebaseCMService.SendNotificationByTopic(topic, notification);
         }
 
         [AllowAnonymous]
@@ -325,7 +415,9 @@ namespace CarShareAd.Advertisements
                     IsLeadFormEnabled = advertisement.EnableLeadForm,
                     IsVoucherEnabled = advertisement.EnableVoucher,
                     AdvertisementFileName = advertisement.FileName,
-                    VoucherFileName = advertisement.VoucherFileName
+                    VoucherFileName = advertisement.VoucherFileName,
+                    IsExternalResourceEnabled = advertisement.EnableExternalResourceURL,
+                    ExternalResourceURL = advertisement.ExternalResourceURL
                 };
             }
             catch (Exception)
@@ -365,11 +457,11 @@ namespace CarShareAd.Advertisements
                 throw new AdvertisementEndDateMustBeGreaterThanStartDateException(endDate, startDate);
             }
 
-            DateTime currentDate = DateTime.Now;
-            if (currentDate >= startDate && currentDate >= endDate)
-            {
-                throw new InvalidAdvertisementDatesException(endDate, currentDate);
-            }
+            //DateTime currentDate = DateTime.Now;
+            //if (currentDate >= startDate && currentDate >= endDate)
+            //{
+            //    throw new InvalidAdvertisementDatesException(endDate, currentDate);
+            //}
         }
 
         private void ValidateVoucherFile(IFormFile voucherFile)
@@ -381,6 +473,63 @@ namespace CarShareAd.Advertisements
                     throw new InvalidAdvertisementVoucherImageMimeTypeException();
                 }
             }
+        }
+
+        private bool IsNotificationRequired(AdvertisementDto current, AdvertisementDto updated, out NotificationType notificationType)
+        {
+            bool required = false;
+            notificationType = NotificationType.None;
+
+            switch (current.AdvertisementStatus)
+            {
+                case AdvertisementStatus.NotStarted:
+                    switch (updated.AdvertisementStatus)
+                    {
+                        case AdvertisementStatus.Active:
+                            notificationType = NotificationType.Create;
+                            required = true;
+                            break;
+
+                        case AdvertisementStatus.NotStarted:
+                        case AdvertisementStatus.Expired:
+                            break;
+                    }
+                    break;
+
+                case AdvertisementStatus.Active:
+                    switch (updated.AdvertisementStatus)
+                    {
+                        case AdvertisementStatus.NotStarted:
+                        case AdvertisementStatus.Expired:
+                            notificationType = NotificationType.Delete;
+                            required = true;
+                            break;
+
+                        case AdvertisementStatus.Active:
+                            notificationType = NotificationType.Update;
+                            required = true;
+                            break;
+                    }
+                    break;
+
+                case AdvertisementStatus.Expired:
+                    switch (updated.AdvertisementStatus)
+                    {
+                        case AdvertisementStatus.NotStarted:
+                        case AdvertisementStatus.Expired:
+                            notificationType = NotificationType.Delete;
+                            required = true;
+                            break;
+
+                        case AdvertisementStatus.Active:
+                            notificationType = NotificationType.Create;
+                            required = true;
+                            break;
+                    }
+                    break;
+            }
+
+            return required;
         }
     }
 }

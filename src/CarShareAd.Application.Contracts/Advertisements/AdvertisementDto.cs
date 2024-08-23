@@ -1,8 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
 using CarShareAd.Advertisers;
 using CarShareAd.Enums;
-using Microsoft.AspNetCore.Http;
 using Volo.Abp.Application.Dtos;
 
 namespace CarShareAd.Advertisements
@@ -26,5 +24,8 @@ namespace CarShareAd.Advertisements
         public int VideoVolumePerAdvertisement { get; set; }
         public DateTime CreationTime { get; set; }
         public AdvertisementStatus AdvertisementStatus { get; set; }
+        public bool EnableExternalResourceURL { get; set; } = false;
+        public string? ExternalResourceURL { get; set; }
+        public bool IsDemo { get; set; }
     }
 }

@@ -1,8 +1,5 @@
 ﻿using CarShareAd.Enums;
 using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Text;
 using Volo.Abp.Application.Dtos;
 
 namespace CarShareAd.Tablets
@@ -18,5 +15,13 @@ namespace CarShareAd.Tablets
         public InstallationPlacement InstallationPlacement { get; set; }
         public DateTime AdvertisementsLastSyncDate { get; set; }
         public TabletStatus Status { get; set; }
+        public Guid VehicleId { get; set; }
+        public AdvertisementsSyncStatus AdvertisementsSyncStatus { get; set; }
+        public string HoursSinceLastAdvertisementsSync {  get; set; }
+        public LockModeStatus LockModeStatus { get; set; }
+        public DateTime LockUnlockModeDate { get; set; }
+        public bool EnableUnlockMode { get; set; }
+        public bool IsDeleted { get; set; }
+        public bool IsDemo { get; set; }
     }
 }

@@ -17,7 +17,7 @@ namespace CarShareAd.Advertisements
         public string Name { get; set; }
         [Required]
         [Range(1, 60)]
-        public decimal Duration { get; set; }
+        public int Duration { get; set; }
         [Required]
         [DataType(DataType.DateTime)]
         public DateTime StartDate { get; set; }
@@ -42,7 +42,13 @@ namespace CarShareAd.Advertisements
         public string? VoucherFileName { get; set; }
         [Required]
         [Range(0,10)]
-        public decimal VideoVolumePerAdvertisement { get; set; }
+        public int VideoVolumePerAdvertisement { get; set; }
+        [Required]
+        public bool EnableExternalResourceURL { get; set; } = false;
+        [DataType(DataType.Url)]
+        public string? ExternalResourceURL { get; set; }
+        [Required]
+        public bool IsDemo { get; set; }
 
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {

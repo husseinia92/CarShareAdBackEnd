@@ -11,7 +11,6 @@ using System.Threading.Tasks;
 using Volo.Abp.Domain.Repositories;
 using CarShareAd.AdvertisementsLeads;
 using CarShareAd.Utilities;
-using Castle.Components.DictionaryAdapter.Xml;
 using Microsoft.Extensions.Configuration;
 
 namespace CarShareAd.Web.Pages.Advertisers
@@ -62,12 +61,17 @@ namespace CarShareAd.Web.Pages.Advertisers
         public string FailureMsgEN { get; set; }
         public string TitleAR { get; set; }
         public string TitleEN { get; set; }
-
         [HiddenInput]
         [BindProperty(SupportsGet = true)]
         public string CaptchaInput { get; set; }
+        [HiddenInput]
+        [BindProperty(SupportsGet = true)]
+        public string Longitude { get; set; }
+        [HiddenInput]
+        [BindProperty(SupportsGet = true)]
+        public string Latitude { get; set; }
 
-        public async Task OnGet(Guid Id, string notes)
+        public async Task OnGet(Guid Id, string location, string notes)
         {
             var visibility = await _advertisementAppService.CheckAdvertisementVisibilityFeatures(Id);
             if (!visibility.IsLeadFormEnabled) 
@@ -80,7 +84,16 @@ namespace CarShareAd.Web.Pages.Advertisers
                 var showSuccessMsg = Request.Cookies["showSuccessMsg"];
                 var showErrorMsg = Request.Cookies["showErrorMsg"];
                 var showInvalidCaptchaMsg = Request.Cookies["showInvalidCaptchaMsg"];
-
+                try
+                {
+                    if (!string.IsNullOrWhiteSpace(location))
+                    {
+                        Longitude = location.Split(',')[0];
+                        Latitude = location.Split(',')[1];
+                    }
+                }
+                catch (Exception)
+                { }
                 AdvertisementId = Id;
                 AdvertiserName = await _advertiseiserAppService
                     .GetAdvertiserNameByIdByAdvertisementId(AdvertisementId);
@@ -114,11 +127,14 @@ namespace CarShareAd.Web.Pages.Advertisers
                     Response.Cookies.Append("isRefresh", "true");
                     var advertisement = await _repository.GetAsync(Id);
                     advertisement.LeadScanCount++;
+
                     await _scanCountRepository.InsertAsync(new ScanCount()
                     {
                         Date = DateTime.Now,
                         AdvertisementId = Id,
                         ScanType = Enums.ScanType.Lead,
+                        Longitude = !string.IsNullOrWhiteSpace(Longitude) ? Longitude : "",
+                        Latitude = !string.IsNullOrWhiteSpace(Latitude) ? Latitude : ""
                     });
                 }
 
@@ -154,6 +170,8 @@ namespace CarShareAd.Web.Pages.Advertisers
                 return Page();
             }
 
+            string queryParam = $"?id={AdvertisementId}&location={Longitude},{Latitude}&notes={LeadContactUsDto.Notes}";
+
             var isCaptchaValid = await _googleCaptchaService.VerifyToken(CaptchaInput);
             if (isCaptchaValid)
             {
@@ -161,14 +179,14 @@ namespace CarShareAd.Web.Pages.Advertisers
                 if (LeadContactUsDto == null)
                 {
                     Response.Cookies.Append("showErrorMsg", "true");
-                    return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}&notes={LeadContactUsDto.Notes}");
+                    return Redirect(HttpContext.Request.Path + queryParam);
                 }
 
                 // Check if LeadEmailAddress and LeadPhoneNumber are both empty
                 if (string.IsNullOrEmpty(LeadContactUsDto.Email) && string.IsNullOrEmpty(LeadContactUsDto.Phone))
                 {
                     Response.Cookies.Append("showErrorMsg", "true");
-                    return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}&notes={LeadContactUsDto.Notes}");
+                    return Redirect(HttpContext.Request.Path + queryParam);
                 }
 
                 // Check if AdvertisementId is empty
@@ -183,7 +201,7 @@ namespace CarShareAd.Web.Pages.Advertisers
                     || !IsValidEmail(LeadContactUsDto.Email)))
                 {
                     Response.Cookies.Append("showErrorMsg", "true");
-                    return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}&notes={LeadContactUsDto.Notes}");
+                    return Redirect(HttpContext.Request.Path + queryParam);
                 }
 
                 // Check if LeadEmailAddress is not valid and LeadPhoneNumber is empty or not valid
@@ -192,7 +210,7 @@ namespace CarShareAd.Web.Pages.Advertisers
                     || !IsValidPhoneNumber(LeadContactUsDto.Phone)))
                 {
                     Response.Cookies.Append("showErrorMsg", "true");
-                    return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}&notes={LeadContactUsDto.Notes}");
+                    return Redirect(HttpContext.Request.Path + queryParam);
                 }
 
                 string email = LeadContactUsDto.Email;
@@ -226,15 +244,17 @@ namespace CarShareAd.Web.Pages.Advertisers
                     LeadEmailAddress = email,
                     LeadName = LeadContactUsDto.Name,
                     LeadPhoneNumber = phone,
+                    Longitude = !string.IsNullOrWhiteSpace(Longitude) ? Longitude : "",
+                    Latitude = !string.IsNullOrWhiteSpace(Latitude) ? Latitude : ""
                 }, AdvertisementId, LeadContactUsDto.Notes);
 
                 Response.Cookies.Append("showSuccessMsg", "true");
-                return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}");
+                return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}&location={Longitude},{Latitude}");
             }
             else
             {
                 Response.Cookies.Append("showInvalidCaptchaMsg", "true");
-                return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}&notes={LeadContactUsDto?.Notes}");
+                return Redirect(HttpContext.Request.Path + queryParam);
             }
 
         }

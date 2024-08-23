@@ -19,7 +19,7 @@ namespace CarShareAd.Web.Pages.Advertisements
         private readonly IAdvertisementAppService _advertisementAppService;
         private readonly IAdvertiserAppService _advertiserAppService;
         private readonly IAdvertisementFileService _advertisementFileService;
-        public List<SelectListItem> advertisersList { get; set; }
+        public List<SelectListItem> AdvertisersList { get; set; }
 
         public CreateModalModel(IAdvertisementAppService advertisementAppService,
             IAdvertiserAppService advertiserAppService,
@@ -33,7 +33,7 @@ namespace CarShareAd.Web.Pages.Advertisements
         public async Task<IActionResult> OnGetAsync()
         {
             Advertisement = new CreateAdvertisementDto();
-            advertisersList = await GetAdvertisers();
+            AdvertisersList = await GetAdvertisers();
             return Page();
         }
 

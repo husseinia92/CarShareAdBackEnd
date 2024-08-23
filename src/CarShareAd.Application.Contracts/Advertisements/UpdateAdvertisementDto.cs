@@ -1,8 +1,6 @@
 ﻿using CarShareAd.Enums;
 using Microsoft.AspNetCore.Http;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
 namespace CarShareAd.Advertisements
@@ -29,6 +27,15 @@ namespace CarShareAd.Advertisements
         public IFormFile? VoucherFile { get; set; }
         [Required]
         [Range(0, 10)]
-        public decimal VideoVolumePerAdvertisement { get; set; }
+        public int VideoVolumePerAdvertisement { get; set; }
+        [Required]
+        public bool EnableExternalResourceURL { get; set; } = false;
+        [DataType(DataType.Url)]
+        public string? ExternalResourceURL { get; set; }
+        [Required]
+        [Range(1, 60)]
+        public int Duration { get; set; }
+        [Required]
+        public bool IsDemoAdvertisement { get; set; }
     }
 }

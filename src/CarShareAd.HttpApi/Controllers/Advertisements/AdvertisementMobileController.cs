@@ -21,6 +21,16 @@ namespace CarShareAd.Controllers.Advertisements
             _contentTypeProvider = new FileExtensionContentTypeProvider();
         }
         [HttpGet]
+        public Task<AdvertisementMobileDto> Get(Guid id, Guid tabletId)
+        {
+            return _advertisementMobileAppService.GetAsync(id, tabletId);
+        }
+        [HttpDelete]
+        public Task Delete(Guid id, Guid tabletId)
+        {
+            return _advertisementMobileAppService.DeleteAsync(id, tabletId);
+        }
+        [HttpGet]
         [Route("list")]
         public Task<List<AdvertisementMobileDto>> List(GetAdvertisementListMobileDto input)
         {
@@ -28,22 +38,15 @@ namespace CarShareAd.Controllers.Advertisements
         }
         [HttpGet]
         [Route("download/{id}")]
-        public async Task<FileStreamResult> Download(Guid id)
+        public async Task<DownloadResourceMobileDto> Download(Guid id)
         {
-            var advertisementFile = await _advertisementMobileAppService.Download(id);
-            var stream = new MemoryStream();
-            await advertisementFile.File.CopyToAsync(stream);
-            stream.Position = 0;
-            if (!_contentTypeProvider.TryGetContentType(advertisementFile.FileName, out var contentType))
-            {
-                contentType = "application/octet-stream"; // Default content type
-            }
-            var fileName = id.ToString();
-
-            return new FileStreamResult(stream, contentType)
-            { 
-            FileDownloadName = fileName,
-            };
+            return await _advertisementMobileAppService.Download(id);            
+        }
+        [HttpDelete]
+        [Route("DeleteAll/{tabletId}")]
+        public Task DeleteAll(Guid tabletId)
+        {
+            return _advertisementMobileAppService.DeleteAllAsync(tabletId);
         }
     }
 }

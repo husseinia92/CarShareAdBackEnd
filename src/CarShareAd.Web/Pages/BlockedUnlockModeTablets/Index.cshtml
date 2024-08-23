@@ -1,0 +1,39 @@
+﻿@page
+@using CarShareAd.Localization
+@using Microsoft.Extensions.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Layout
+@using Microsoft.AspNetCore.Authorization
+@using CarShareAd.Permissions
+@model CarShareAd.Web.Pages.BlockedUnlockModeTablets.IndexModel
+@inject IStringLocalizer<CarShareAdResource> L
+@inject IPageLayout PageLayout
+@{
+    PageLayout.Content.MenuItemName = "BlockedUnlockModeTablets";
+    PageLayout.Content.Title = L["BlockedUnlockModeTablets"].Value;
+}
+@inject IAuthorizationService AuthorizationService
+@section scripts
+{
+    <abp-script src="/Pages/BlockedUnlockModeTablets/Index.js" />
+}
+
+<abp-card>
+    <abp-card-header>
+        <div class="row">
+            <div class="col-12">
+                <h2>@L["BlockedUnlockModeTablets"]</h2>
+            </div>
+        </div>
+    </abp-card-header>
+    <abp-card-body>
+        <div class="row">
+            <div class="col-md-6" id="Search_Start_Date">
+                <abp-date-picker id="StartDate" date-format="YYYY/MM/DD hh:mm" time-picker=true asp-for="@Model.BlockingStartDate" label="@L["BlockingStartDate"].Value" />
+            </div>
+            <div class="col-md-6" id="Search_End_Date">
+                <abp-date-picker id="EndDate" date-format="YYYY/MM/DD hh:mm" time-picker=true asp-for="@Model.BlockingEndDate" label="@L["BlockingEndDate"].Value" />
+            </div>
+        </div>
+        <abp-table striped-rows="true" id="BlockedUnlockModeTabletsTable"></abp-table>
+    </abp-card-body>
+</abp-card>

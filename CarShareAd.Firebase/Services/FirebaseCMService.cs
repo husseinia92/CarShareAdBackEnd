@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using CarShareAd.Firebase.Contracts;
+﻿using CarShareAd.Firebase.Contracts;
 using CarShareAd.Firebase.FlatDictionary;
 using FirebaseAdmin.Messaging;
 using Volo.Abp.DependencyInjection;
@@ -66,6 +61,19 @@ namespace CarShareAd.Firebase.Services
             // topic
             var response = await FirebaseMessaging.DefaultInstance.SubscribeToTopicAsync(
                 registrationTokens, topic);
+        }
+
+        public async Task SendNotificationByToken(string token, object data)
+        {
+
+            var dictionary = _flatDictionaryProvider.Execute(data);
+            var message = new Message()
+            {
+                Data = dictionary,
+                Token = token
+            };
+
+            string response = await FirebaseMessaging.DefaultInstance.SendAsync(message);
         }
     }
 }

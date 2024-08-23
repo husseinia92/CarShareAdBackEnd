@@ -130,9 +130,14 @@ public class CarShareAdMenuContributor : IMenuContributor
           new ApplicationMenuItem(
           "Monitoring.TabletsHealth",
           l["Menu:TabletsHealth"],
-          url: "/Monitoring"
-      ).RequirePermissions(CarShareAdPermissions.Monitoring.Default)
-  )
+          url: "/TabletsHealth"
+      ).RequirePermissions(CarShareAdPermissions.TabletsHealth.Default)
+      ).AddItem(
+          new ApplicationMenuItem(
+          "Monitoring.BlockedUnlockModeTablets",
+          l["Menu:BlockedUnlockModeTablets"],
+          url: "/BlockedUnlockModeTablets"
+      ).RequirePermissions(CarShareAdPermissions.BlockedUnlockModeTablets.Default))
 );
 
         if (MultiTenancyConsts.IsEnabled)

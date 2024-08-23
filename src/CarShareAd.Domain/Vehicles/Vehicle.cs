@@ -17,7 +17,6 @@ namespace CarShareAd.Vehicles
         public string DriverPhoneNumber { get; set; }
         public string DriverAddress { get; set; }
         public string PlateNumber { get; set; }
-        public int TabletsCount { get; set; }
         public string DriverAppUserName { get; set; }
         public double DriverAppRating { get; set; }
         public string DriverAppName { get; set; }

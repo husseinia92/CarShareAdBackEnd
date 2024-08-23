@@ -1,11 +1,7 @@
 ﻿using CarShareAd.Advertisements;
 using CarShareAd.Enums;
 using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Volo.Abp.Domain.Entities.Auditing;
 
 namespace CarShareAd.ScanCounts
@@ -17,5 +13,7 @@ namespace CarShareAd.ScanCounts
         [ForeignKey("AdvertisementId")]
         public Advertisement Advertisement { get; set; }
         public ScanType ScanType { get; set; }
+        public string Longitude { get; set; }
+        public string Latitude { get; set; }
     }
 }

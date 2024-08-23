@@ -31,6 +31,15 @@
         document.getElementById("Advertisement_EnableLeadFormEmail").required = enableLeadFormCheckbox.checked;
     }
 
+    function toggleEnableExternalResourceURLVisibility() {
+        if (enableExternalResourceURLCheckbox.checked) {
+            enableExternalResourceURLWrapper.style.display = 'block';
+        } else {
+            enableExternalResourceURLWrapper.style.display = 'none';
+        }
+        document.getElementById("Advertisement_ExternalResourceURL").required = enableExternalResourceURLCheckbox.checked;
+    }
+
     function toggleEnableVoucherVisibility() {
         if (enableVoucherCheckbox.checked) {
             enableVoucherFileWrapper.style.display = 'block';
@@ -48,7 +57,7 @@
         <abp-modal-body>
             <abp-select asp-for="Advertisement.AdvertismentType" label="@L["AdvertisementType"].Value" onclick="toggleEnableVideoVolumeVisibility(this.value)" />
             <abp-input asp-for="Advertisement.Name" label="@L["AdvertismentName"].Value" />
-            <abp-select asp-for="Advertisement.AdvertiserId" asp-items="Model.advertisersList" label="@L["AdvertiserName"].Value" />
+            <abp-select asp-for="Advertisement.AdvertiserId" asp-items="Model.AdvertisersList" label="@L["AdvertiserName"].Value" />
             <abp-date-picker time-picker=true asp-for="Advertisement.StartDate" label="@L["StartDate"].Value" />
             <abp-date-picker time-picker=true asp-for="Advertisement.EndDate" label="@L["EndDate"].Value" />
             <abp-input asp-for="Advertisement.Duration" label="@L["Duration"].Value" />
@@ -65,6 +74,11 @@
             <div id="enableVoucherFileWrapper" style="display: none;">
                 <abp-input asp-for="Advertisement.VoucherFile" label="@L["VoucherFile"].Value" accept="image/*" />
             </div>
+            <abp-input asp-for="Advertisement.EnableExternalResourceURL" id="enableExternalResourceURLCheckbox" onchange="toggleEnableExternalResourceURLVisibility()" label="@L["EnableExternalResourceURL"].Value" />
+            <div id="enableExternalResourceURLWrapper" style="display: none;">
+                <abp-input asp-for="Advertisement.ExternalResourceURL" label="@L["ExternalResourceURL"].Value" />
+            </div>
+            <abp-input asp-for="Advertisement.IsDemo" label="@L["IsDemoAdvertisement"].Value" />
         </abp-modal-body>
         <abp-modal-footer buttons="@(AbpModalButtons.Cancel|AbpModalButtons.Save)"></abp-modal-footer>
     </abp-modal>

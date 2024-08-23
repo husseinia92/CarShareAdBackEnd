@@ -50,6 +50,36 @@ namespace CarShareAd.Emailing
                   isInlineLocalized: true
               )
           );
+
+            context.Add(
+             new TemplateDefinition(
+                 EmailTemplates.NotifySuccessUnlockTablet,
+                 layout: EmailTemplates.Layout
+             ).WithVirtualFilePath(
+                 "/Emailing/Templates/NotifySuccessUnlockTablet.tpl",
+                 isInlineLocalized: true
+             )
+         );
+
+            context.Add(
+            new TemplateDefinition(
+                EmailTemplates.NotifyFailedUnlockTablet,
+                layout: EmailTemplates.Layout
+            ).WithVirtualFilePath(
+                "/Emailing/Templates/NotifyFailedUnlockTablet.tpl",
+                isInlineLocalized: true
+            )
+        );
+
+            context.Add(
+           new TemplateDefinition(
+               EmailTemplates.NotifyUnlockTabletModeBlock,
+               layout: EmailTemplates.Layout
+           ).WithVirtualFilePath(
+               "/Emailing/Templates/NotifyUnlockTabletModeBlock.tpl",
+               isInlineLocalized: true
+           )
+       );
         }
     }
 }

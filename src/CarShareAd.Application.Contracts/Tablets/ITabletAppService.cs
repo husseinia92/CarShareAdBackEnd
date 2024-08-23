@@ -9,9 +9,10 @@ namespace CarShareAd.Tablets
         TabletDto,
         Guid,
         TabletSearchFilterDto,
-        CreateUpdateTabletDto>
+        CreateTabletDto, UpdateTabletDto>
     {
         Task<List<TabletDto>> GetTabletsByVehicleIdAsync(Guid id);
-        Task UpdateRegistrationToken(UpdateRegistrationTokenDto input);
+        Task FlushTabletAdvertisementsAsync(Guid id);
+        Task<List<DailyUsageReport>> GetAnalyzeUsage(TabletUsageInputDto input);
     }
 }

@@ -1,0 +1,11 @@
+﻿@page
+@model CarShareAd.Web.Pages.Advertisements.ExternalModel
+
+@if (TempData["ExternalResourceDisabled"] != null)
+{
+    Response.Redirect("/AdvertisementFeatures/Index?feature=externalresource");
+}
+else
+{
+    Response.Redirect(@Model.ExternalResourceURL);
+}

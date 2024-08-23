@@ -10,7 +10,7 @@ namespace CarShareAd.Tablets
     public class WrongTabletStatusException : BusinessException
     {
         public WrongTabletStatusException()
-       : base(CarShareAdDomainErrorCodes.WrongTabletStatusForNewVehicle)
+        : base(CarShareAdDomainErrorCodes.WrongTabletStatusForNewVehicle)
         {  }
     }
 }

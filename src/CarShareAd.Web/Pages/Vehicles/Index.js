@@ -49,7 +49,7 @@
                     }
                 },
                 {
-                    title: l('Status'),
+                    title: l('VehicleStatus'),
                     data: "status",
                     render: function (data) {
                         var statusText = l('Enum:DriverStatus.' + data);
@@ -101,6 +101,14 @@
                                     visible: abp.auth.isGranted('CarShareAd.Vehicles.Edit'),
                                     action: function (data) {
                                         window.location.href = "Tablets?vehicleId="
+                                            + data.record.id;
+                                    }
+                                },
+                                {
+                                    text: l('ViewTabletsHealthData'),
+                                    visible: abp.auth.isGranted('CarShareAd.TabletsHealth'),
+                                    action: function (data) {
+                                        window.location.href = "TabletsHealth?vehicleId="
                                             + data.record.id;
                                     }
                                 },

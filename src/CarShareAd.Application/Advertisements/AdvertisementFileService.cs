@@ -60,7 +60,7 @@ namespace CarShareAd.Advertisements
            string voucherOrAdvertisement, string fileName)
         {
             var blobName = string.Concat(id, voucherOrAdvertisement, Path.GetExtension(fileName)).ToString();
-            await _blobContainer.SaveAsync(blobName, bytes);
+            await _blobContainer.SaveAsync(blobName, bytes, true);
         }
     }
 }

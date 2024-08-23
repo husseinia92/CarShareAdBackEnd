@@ -18,6 +18,8 @@ namespace CarShareAd.Vehicles
         }
         public async Task SeedAsync(DataSeedContext context)
         {
+            return;
+
             if (await _vehicleRepository.GetCountAsync() > 0)
                 return;
 
@@ -35,10 +37,8 @@ namespace CarShareAd.Vehicles
                     DriverPhoneNumber = "0795020121",
                     PlateNumber = "36-63952",
                     Status = Enums.DriverStatus.Active,
-                    //UniqueNumber = 1,
                     WorkingStartDate = DateTime.Now,
-                    DriverAppUserName = "user1",
-                    TabletsCount = 1
+                    DriverAppUserName = "user1"
                 },
                 autoSave: true
             );
@@ -57,10 +57,8 @@ namespace CarShareAd.Vehicles
                    DriverPhoneNumber = "0795020121",
                    PlateNumber = "36-63952",
                    Status = Enums.DriverStatus.Active,
-                   //UniqueNumber = 2,
                    WorkingStartDate = DateTime.Now,
-                   DriverAppUserName = "user2",
-                   TabletsCount = 0
+                   DriverAppUserName = "user2"
                },
                autoSave: true
            );

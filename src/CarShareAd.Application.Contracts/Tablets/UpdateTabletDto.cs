@@ -1,12 +1,9 @@
 ﻿using CarShareAd.Enums;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Text;
 
 namespace CarShareAd.Tablets
 {
-    public class CreateUpdateTabletDto
+    public class UpdateTabletDto
     {
         [Required]
         [StringLength(100)]
@@ -18,5 +15,7 @@ namespace CarShareAd.Tablets
         [Required]
         public int VehicleUniqueNumber { get; set; }
         public string FireBaseRegistrationToken { get; set; } = string.Empty;
+        [Required]
+        public bool EnableUnlockMode { get; set; }
     }
 }

@@ -5,6 +5,7 @@
 @using Volo.Abp.AspNetCore.Mvc.UI.Layout
 @using Microsoft.AspNetCore.Authorization
 @using CarShareAd.Web.Pages
+@model CarShareAd.Web.Pages.Advertisements.IndexModel
 @inject IStringLocalizer<CarShareAdResource> L
 @inject IPageLayout PageLayout
 @{
@@ -13,7 +14,6 @@
 }
 @inject IAuthorizationService AuthorizationService
 
-@model IndexModel
 @section scripts
 {
     <abp-script src="/Pages/Advertisements/Index.js" />
@@ -36,6 +36,14 @@
         </div>
     </abp-card-header>
     <abp-card-body>
+        <div class="row">
+            <div class="col-md-6" id="AdvertisementsStatus_DDL">
+                <abp-select asp-for="@Model.AdvertisementStatus" abp-id-name="AdvertisementStatus" asp-items="@Model.AdvertisementStatuses" />
+            </div>
+            <div class="col-md-6" id="AdvertisementNatureType_DDL">
+                <abp-select asp-for="@Model.AdvertisementNatureType" abp-id-name="AdvertisementNatureType" asp-items="@Model.AdvertisementNatureTypes" />
+            </div>
+        </div>
         <abp-table striped-rows="true" id="AdvertisementsTable"></abp-table>
     </abp-card-body>
 </abp-card>
