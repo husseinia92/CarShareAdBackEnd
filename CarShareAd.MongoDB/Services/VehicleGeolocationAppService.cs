@@ -1,13 +1,16 @@
 ﻿using CarShareAd.MongoDB.Contracts;
 using CarShareAd.Tablets;
 using CarShareAd.VehicleGeolocations;
+using Microsoft.Extensions.Configuration;
 using Volo.Abp.DependencyInjection;
 
 namespace CarShareAd.MongoDB.Services
 {
-    public class VehicleGeolocationAppService(IVehicleLocationRepository vehicleLocationRepository) : IVehicleGeolocationAppService, ISingletonDependency
+    public class VehicleGeolocationAppService(IVehicleLocationRepository vehicleLocationRepository,
+        IConfiguration configuration) : IVehicleGeolocationAppService, ISingletonDependency
     {
         private readonly IVehicleLocationRepository _vehicleLocationRepository = vehicleLocationRepository;
+        private readonly IConfiguration _configuration = configuration;
 
         public async Task CreateAsync(VehicleGeolocationDto input)
         {
@@ -16,6 +19,17 @@ namespace CarShareAd.MongoDB.Services
 
         public async Task<List<DailyUsageReport>> GetAnalyzeUsage(TabletUsageInputDto input)
         {
+            if (!int.TryParse(_configuration["TabletAnalyzeUsage:OffThresholdMinutes"],
+                out int offThresholdMinutes))
+            {
+                offThresholdMinutes = 15;
+            }
+            if (!int.TryParse(_configuration["TabletAnalyzeUsage:StartDayOffsetHours"],
+                out int startDayOffsetHours))
+            {
+                startDayOffsetHours = 6;
+            }
+
             var list = await _vehicleLocationRepository.ListAsync(
                 new VehicleListGeolocationDto()
                 {
@@ -42,7 +56,7 @@ namespace CarShareAd.MongoDB.Services
 
                 if (dailyLogs.Count != 0)
                 {
-                    var startTime = currentDay.AddHours(6); // 6 AM
+                    var startTime = currentDay.AddHours(startDayOffsetHours); 
                     var endTime = currentDay.AddDays(1).AddSeconds(-1);
 
                     double totalOnHours = 0;
@@ -68,7 +82,7 @@ namespace CarShareAd.MongoDB.Services
                         {
                             StartTime = currentLog.DateTime,
                             EndTime = nextLog.DateTime,
-                            IsOn = timeDifference.TotalMinutes <= 15
+                            IsOn = timeDifference.TotalMinutes <= offThresholdMinutes
                         };
 
                         report.Periods.Add(period);
