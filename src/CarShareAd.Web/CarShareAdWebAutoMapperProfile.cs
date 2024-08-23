@@ -5,6 +5,8 @@ using CarShareAd.Tablets;
 using static CarShareAd.Web.Pages.Tablets.EditModalModel;
 using CarShareAd.AdvertisementsSettings;
 using CarShareAd.Advertisements;
+using Volo.Abp.MultiTenancy;
+using Volo.Abp.TenantManagement;
 
 namespace CarShareAd.Web;
 
@@ -51,6 +53,9 @@ public class CarShareAdWebAutoMapperProfile : Profile
                 dest => dest.EntertainmentUrl3,
                 opt => opt.MapFrom(src => GetNthUrl(src.EntertainmentUrls, 3)))
             .ReverseMap();
+
+        CreateMap<Tenant, TenantConfiguration>()
+            .ForMember(dest => dest.NormalizedName, opt => opt.Ignore());
     }
 
     private static string GetNthUrl(string urls, int n)

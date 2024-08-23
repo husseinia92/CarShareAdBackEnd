@@ -9,7 +9,6 @@ namespace CarShareAd.Advertisements
     {
         public string? Filter { get; set; }
         public Guid AdvertiserId { get; set; }
-
         public bool IsAnyFilterApplied
         {
             get

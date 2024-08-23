@@ -222,6 +222,17 @@
     "Monitoring": "المراقبة",
     "Menu:Monitoring": "المراقبة",
     "Menu:TabletsHealth": "صحة الأجهزة اللّوحية",
-    "Permission:Monitoring": "عرض المراقبة"
+    "Permission:Monitoring": "عرض المراقبة",
+    "Advertisement": "الإعلان",
+    "FromDate": "من تاريخ",
+    "ToDate": "إلى تاريخ",
+    "TotalVehiclesShowingAd": "إجمالي المركبات التي تٌظهر الإعلان",
+    "TotalFacesDisplayed": "إجمالي الإعلانات المعروضة",
+    "TotalAdTimeInSeconds": "إجمالي وقت الإعلان بالثواني",
+    "LeadsCount": "عدد العملاء المتوقعين",
+    "TotalVoucherScans": "إجمالي القسائم الممسوحة",
+    "TotalVoucherDownloads": "إجمالي القسائم المُحملة",
+    "TotalFacesDisplayedPerDay": "إجمالي الإعلانات المعروضة يوميًا",
+    "LiveLocations": "المواقع المباشرة للمركبات"
   }
 }

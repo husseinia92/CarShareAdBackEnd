@@ -1,9 +1,9 @@
 ﻿using CarShareAd.Advertisements;
 using CarShareAd.EmailSending;
 using CarShareAd.Firebase;
+using CarShareAd.Repositories;
 using CarShareAd.Utilities;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.DependencyInjection.Extensions;
 using Volo.Abp.Account;
 using Volo.Abp.AutoMapper;
 using Volo.Abp.BlobStoring;
@@ -28,7 +28,8 @@ namespace CarShareAd;
     typeof(AbpFeatureManagementApplicationModule),
     typeof(AbpSettingManagementApplicationModule),
     typeof(AbpBlobStoringFileSystemModule),
-    typeof(CarShareAdFirebaseModule)
+    typeof(CarShareAdFirebaseModule),
+    typeof(CarShareAdRepositoriesModule)
     )]
 public class CarShareAdApplicationModule : AbpModule
 {

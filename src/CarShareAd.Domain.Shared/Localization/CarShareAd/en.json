@@ -222,6 +222,17 @@
     "Monitoring": "Monitoring",
     "Menu:Monitoring": "Monitoring",
     "Menu:TabletsHealth": "Tablets health",
-    "Permission:Monitoring": "View monitoring"
+    "Permission:Monitoring": "View monitoring",
+    "Advertisement": "Advertisement",
+    "FromDate": "From Date",
+    "ToDate": "To Date",
+    "TotalVehiclesShowingAd": "Total Vehicles Showing Ad.",
+    "TotalFacesDisplayed": "Total Faces Displayed",
+    "TotalAdTimeInSeconds": "Total Ad. Time In Seconds",
+    "LeadsCount": "Leads Count",
+    "TotalVoucherScans": "Total Voucher Scans",
+    "TotalVoucherDownloads": "Total Voucher Downloads",
+    "TotalFacesDisplayedPerDay": "Total Faces Displayed Per Day",
+    "LiveLocations": "Vehicle Live Locations"
   }
 }

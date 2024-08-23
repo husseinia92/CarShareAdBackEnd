@@ -49,6 +49,7 @@
 
   <ItemGroup>
     <PackageReference Include="Volo.Abp.AspNetCore.Mvc.UI.Theme.LeptonXLite" Version="3.0.*-*" />
+    <PackageReference Include="Volo.Abp.AspNetCore.SignalR" Version="8.0.0" />
     <PackageReference Include="Volo.Abp.BlobStoring.FileSystem" Version="8.0.3" />
   </ItemGroup>
 
@@ -75,6 +76,7 @@
 
   <ItemGroup>
     <None Include="Pages\AdvertisementsLeads\Info.cshtml" />
+    <None Include="wwwroot\icons\icomoon\fonts\icomoone627.svg" />
   </ItemGroup>
 
 </Project>
