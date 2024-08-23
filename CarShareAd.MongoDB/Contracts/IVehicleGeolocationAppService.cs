@@ -1,4 +1,5 @@
-﻿using CarShareAd.VehicleGeolocations;
+﻿using CarShareAd.Tablets;
+using CarShareAd.VehicleGeolocations;
 
 namespace CarShareAd.MongoDB.Contracts
 {
@@ -7,5 +8,6 @@ namespace CarShareAd.MongoDB.Contracts
         Task CreateAsync(VehicleGeolocationDto input);
         Task<VehicleGeolocationDto> GetAsync(string id);
         Task<List<VehicleGeolocationDto>> ListAsync(VehicleListGeolocationDto vehicleListGeolocationDto);
+        Task<List<DailyUsageReport>> GetAnalyzeUsage(TabletUsageInputDto input);
     }
 }

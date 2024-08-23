@@ -50,7 +50,7 @@ namespace CarShareAd.MongoDB.Repositories
             var filter = Builders<VehicleHistoryGeolocation>.Filter.And(
                 Builders<VehicleHistoryGeolocation>.Filter.Gte(l => l.DateTime, vehicleListGeolocationDto.StartDate),
                 Builders<VehicleHistoryGeolocation>.Filter.Lte(l => l.DateTime, vehicleListGeolocationDto.EndDate),
-                Builders<VehicleHistoryGeolocation>.Filter.Lte(l => l.TabletId, vehicleListGeolocationDto.TabletId)
+                Builders<VehicleHistoryGeolocation>.Filter.Eq(l => l.TabletId, vehicleListGeolocationDto.TabletId)
             );
 
             var locations = await _locations.Find(filter).ToListAsync();
@@ -63,7 +63,8 @@ namespace CarShareAd.MongoDB.Repositories
                 Longitude = location.Long,
                 VehicleId = Guid.Parse(location.VehicleId),
                 Accuracy = Convert.ToDouble(location.Accuracy),
-                TabletId = Guid.Parse(location.TabletId)
+                TabletId = Guid.Parse(location.TabletId),
+                DateTime = location.DateTime
             }).ToList();
         }
     }

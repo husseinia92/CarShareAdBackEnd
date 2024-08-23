@@ -9,5 +9,6 @@ namespace CarShareAd.VehicleGeolocations
         public string Latitude { get; set; }
         public string Longitude { get; set; }
         public double Accuracy { get; set; }
+        public DateTime DateTime { get; set; }
     }
 }

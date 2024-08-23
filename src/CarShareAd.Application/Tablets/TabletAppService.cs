@@ -3,6 +3,7 @@ using CarShareAd.Advertisements;
 using CarShareAd.AdvertisementsSettings;
 using CarShareAd.Enums;
 using CarShareAd.Firebase.Contracts;
+using CarShareAd.MongoDB.Contracts;
 using CarShareAd.Notification;
 using CarShareAd.Permissions;
 using CarShareAd.Utilities;
@@ -41,12 +42,14 @@ namespace CarShareAd.Tablets
         private readonly IStringLocalizer<Localization.CarShareAdResource> _stringLocalizer;
         private readonly IRepository<Vehicle> _vehicleRepository;
         private readonly IFirebaseCMService _firebaseCMService;
+        private readonly IVehicleGeolocationAppService _vehicleGeolocationAppService;
 
         public TabletAppService(IRepository<Tablet, Guid> repository,
             IVehicleAppService vehicleAppService, IRepository<AdvertisementSetting> advertisementSettingRepository,
             IConfiguration configuration, IStringLocalizer<Localization.CarShareAdResource> stringLocalizer,
             IRepository<Vehicle> vehicleRepository,
-            IFirebaseCMService firebaseCMService)
+            IFirebaseCMService firebaseCMService,
+            IVehicleGeolocationAppService vehicleGeolocationAppService)
             : base(repository)
         {
             GetPolicyName = CarShareAdPermissions.Tablets.Default;
@@ -60,6 +63,7 @@ namespace CarShareAd.Tablets
             _stringLocalizer = stringLocalizer;
             _vehicleRepository = vehicleRepository;
             _firebaseCMService = firebaseCMService;
+            _vehicleGeolocationAppService = vehicleGeolocationAppService;
             LoadConfigurationValues().Wait();
         }
 
@@ -428,6 +432,18 @@ namespace CarShareAd.Tablets
 
             await _firebaseCMService.SendNotificationByToken(tablet.FireBaseRegistrationToken,
                 notification);    
+        }
+
+        public async Task<List<DailyUsageReport>> GetAnalyzeUsage(TabletUsageInputDto input)
+        {
+            if (!Guid.TryParse(input.TabletId, out Guid tabletId))
+            {
+                throw new InvalidTabletIdException();
+            }
+
+            var tablet = await Repository.GetAsync(tabletId);
+            return tablet == null ? throw new InvalidTabletIdException() 
+                : await _vehicleGeolocationAppService.GetAnalyzeUsage(input);
         }
     }
 }
