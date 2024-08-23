@@ -305,7 +305,7 @@
     "TabletNatureTypeAll": "الكل",
     "Enum:TabletNatureType.1": "الأجهزة اللّوحية الحقيقية",
     "Enum:TabletNatureType.2": "الأجهزة اللّوحية التجريبية",
-    "TabletNatureType": "نوع طبيعة الجهاز اللّوحي"
+    "TabletNatureType": "نوع طبيعة الجهاز اللّوحي",
     "Permission:Monitoring": "عرض المراقبة",
     "Advertisement": "الإعلان",
     "FromDate": "من تاريخ",

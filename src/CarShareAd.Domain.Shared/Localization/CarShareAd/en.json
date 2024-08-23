@@ -305,7 +305,7 @@
     "TabletNatureTypeAll": "All",
     "Enum:TabletNatureType.1": "Real tablets",
     "Enum:TabletNatureType.2": "Demo tablets",
-    "TabletNatureType": "Tablet nature type"
+    "TabletNatureType": "Tablet nature type",
     "Permission:Monitoring": "View monitoring",
     "Advertisement": "Advertisement",
     "FromDate": "From Date",
