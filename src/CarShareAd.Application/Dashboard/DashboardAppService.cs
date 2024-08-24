@@ -61,12 +61,18 @@ namespace CarShareAd.Dashboard
             return dailyStatisticsList;
         }
 
-        public async Task<List<LocationDto>> GetVehiclesGeoLocationAsync(Guid? advertisementId)
+        public async Task<List<LocationDto>> GetVehiclesGeoLocationAsync(
+            Guid? advertisementId,
+            DateTime? startDate,
+            DateTime? endDate)
         {
             var parameters = new
             {
-                AdvertisementId = advertisementId
+                AdvertisementId = advertisementId,
+                StartDate = startDate,
+                EndDate = endDate
             };
+
 
             var result = await _dapperRepository.ExecuteIEnumerableStoredProcedureAsync<dynamic>("GetVehicleGeoLocations", parameters);
             var geoLocationsList = new List<LocationDto>();

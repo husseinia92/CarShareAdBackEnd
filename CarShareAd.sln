@@ -39,9 +39,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CarShareAd.DbMigrator", "sr
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CarShareAd.Firebase", "CarShareAd.Firebase\CarShareAd.Firebase.csproj", "{E97C6086-F5C5-4205-B576-3497C99966B2}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CarShareAd.MongoDB", "CarShareAd.MongoDB\CarShareAd.MongoDB.csproj", "{2DC54CDE-3244-4500-A791-9BABCBACAB74}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CarShareAd.Repositories", "CarShareAd.Repositories\CarShareAd.Repositories.csproj", "{44269B58-FE91-4328-AFBF-6B9F061910D1}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CarShareAd.Repositories", "CarShareAd.Repositories\CarShareAd.Repositories.csproj", "{44269B58-FE91-4328-AFBF-6B9F061910D1}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CarShareAd.MongoDB", "CarShareAd.MongoDB\CarShareAd.MongoDB.csproj", "{17DC9C9C-F2A7-4679-B222-EC2B6CBC4535}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -117,10 +117,10 @@ Global
 		{44269B58-FE91-4328-AFBF-6B9F061910D1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{44269B58-FE91-4328-AFBF-6B9F061910D1}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{44269B58-FE91-4328-AFBF-6B9F061910D1}.Release|Any CPU.Build.0 = Release|Any CPU
-		{2DC54CDE-3244-4500-A791-9BABCBACAB74}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{2DC54CDE-3244-4500-A791-9BABCBACAB74}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{2DC54CDE-3244-4500-A791-9BABCBACAB74}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{2DC54CDE-3244-4500-A791-9BABCBACAB74}.Release|Any CPU.Build.0 = Release|Any CPU
+		{17DC9C9C-F2A7-4679-B222-EC2B6CBC4535}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{17DC9C9C-F2A7-4679-B222-EC2B6CBC4535}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{17DC9C9C-F2A7-4679-B222-EC2B6CBC4535}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{17DC9C9C-F2A7-4679-B222-EC2B6CBC4535}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -143,7 +143,7 @@ Global
 		{AA94D832-1CCC-4715-95A9-A483F23A1A5D} = {CA9AC87F-097E-4F15-8393-4BC07735A5B0}
 		{E97C6086-F5C5-4205-B576-3497C99966B2} = {CA9AC87F-097E-4F15-8393-4BC07735A5B0}
 		{44269B58-FE91-4328-AFBF-6B9F061910D1} = {CA9AC87F-097E-4F15-8393-4BC07735A5B0}
-		{2DC54CDE-3244-4500-A791-9BABCBACAB74} = {CA9AC87F-097E-4F15-8393-4BC07735A5B0}
+		{17DC9C9C-F2A7-4679-B222-EC2B6CBC4535} = {CA9AC87F-097E-4F15-8393-4BC07735A5B0}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {28315BFD-90E7-4E14-A2EA-F3D23AF4126F}

@@ -38,12 +38,6 @@ else
 
     <abp-style src="/Pages/Index.css" />
 }
-@section scripts {
-    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <abp-script type="typeof(SignalRBrowserScriptContributor)" />
-    <abp-script src="/Pages/Index.js" />
-}
 
 @if (!CurrentUser.IsAuthenticated)
 {
@@ -85,7 +79,7 @@ else
                             <select id="advertisement-ddl" class="form-control">
                                 <option value="">
                                 </option>
-                                @if (Model.Advertisements.Count > 0)
+                                @if (Model.Advertisements != null && Model.Advertisements.Count > 0)
                                 {
                                     @foreach (var advertisement in Model.Advertisements)
                                     {
@@ -267,4 +261,15 @@ else
 
     </div>
     <!-- /page content -->
+}
+
+
+
+
+
+@section Scripts {
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <abp-script src="/Pages/Index.js" />
+    <abp-script type="typeof(SignalRBrowserScriptContributor)" />
 }

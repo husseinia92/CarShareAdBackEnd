@@ -102,14 +102,19 @@ public class IndexModel : CarShareAdPageModel
         var result = await _dashboardAppService.GetDailyStatisticsAsync(parameters.AdvertisementId, parameters.StartDate, parameters.EndDate);
         return new JsonResult(result);
     }
-    public async Task<JsonResult> OnGetVehiclesGeoLocationsAsync(Guid? advertisementId)
+    public async Task<JsonResult> OnGetVehiclesGeoLocationsAsync(Guid? advertisementId, DateTime? startDate, DateTime? endDate)
     {
+        startDate ??= new DateTime(1753, 1, 1);
+        endDate ??= DateTime.MaxValue;
+
         var parameters = new
         {
             AdvertisementId = advertisementId ?? Guid.Empty,
+            StartDate = startDate.Value,
+            EndDate = endDate.Value
         };
 
-        var result = await _dashboardAppService.GetVehiclesGeoLocationAsync(parameters.AdvertisementId);
+        var result = await _dashboardAppService.GetVehiclesGeoLocationAsync(parameters.AdvertisementId, parameters.StartDate, parameters.EndDate);
         return new JsonResult(result);
     }
 }

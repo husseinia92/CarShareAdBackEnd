@@ -9,6 +9,6 @@ namespace CarShareAd.Dashboard
     {
         Task<DashboardStatisticsDto?> GetAdvertisementStatisticsAsync(Guid? advertisementId, DateTime? startDate, DateTime? endDate);
         Task<List<DailyStatisticsDto>> GetDailyStatisticsAsync(Guid? advertisementId, DateTime? startDate, DateTime? endDate);
-        Task<List<LocationDto>> GetVehiclesGeoLocationAsync(Guid? advertisementId);
+        Task<List<LocationDto>> GetVehiclesGeoLocationAsync(Guid? advertisementId, DateTime? startDate, DateTime? endDate);
     }
 }

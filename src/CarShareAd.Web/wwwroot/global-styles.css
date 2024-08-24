@@ -5,6 +5,6 @@
     --lpx-logo-icon: url('/images/logo/leptonx/logo-light-thumbnail.png');
 }
 
-.card {
+.card .has-bg-image{
     color: #ffffff !important;
 }
