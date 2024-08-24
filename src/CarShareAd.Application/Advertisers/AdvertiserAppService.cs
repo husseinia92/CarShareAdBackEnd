@@ -22,6 +22,8 @@ using Volo.Abp.Data;
 using Volo.Abp.Domain.Repositories;
 using Volo.Abp.Emailing;
 using Volo.Abp.Identity;
+using Volo.Abp.ObjectExtending;
+using Volo.Abp.ObjectMapping;
 using Volo.Abp.TextTemplating;
 
 namespace CarShareAd.Advertisers
@@ -238,6 +240,22 @@ namespace CarShareAd.Advertisers
                 throw new AdvertiserHasActiveAdvertisementException(advertisementNames);
             }
             await base.DeleteAsync(id);
+        }
+
+        public AdvertiserDto? GetAdvertisorByUserId(Guid id)
+        {
+            var advertiser = Repository
+                .GetListAsync(e => e.Id == id)
+                .Result?
+                .FirstOrDefault();
+
+            if (advertiser != null)
+            {
+                var advertiserDto = ObjectMapper.Map<Advertiser, AdvertiserDto>(advertiser);
+                return advertiserDto;
+            }
+            else
+                return null;
         }
     }
 }

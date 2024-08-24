@@ -2,186 +2,274 @@
 @using Microsoft.AspNetCore.Mvc.Localization
 @using CarShareAd.Localization
 @using Volo.Abp.Users
+@using Volo.Abp.AspNetCore.Mvc.UI.Packages.SignalR
 @model CarShareAd.Web.Pages.IndexModel
 @inject IHtmlLocalizer<CarShareAdResource> L
+
 @inject ICurrentUser CurrentUser
+@{
+    var isEnglish = System.Globalization.CultureInfo.CurrentUICulture.Name.StartsWith("en");
+}
+@if (isEnglish)
+{
+    <link href="~/dashboard/LTR/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/dashboard/LTR/bootstrap_limitless.min.css" rel="stylesheet" />
+    <link href="~/dashboard/LTR/layout.min.css" rel="stylesheet" />
+    <link href="~/dashboard/LTR/colors.min.css" rel="stylesheet" />
+    <link href="~/icons/icomoon/styles.min.css" rel="stylesheet" />
+}
+else
+{
+    <link href="~/dashboard/RTL/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/dashboard/RTL/bootstrap_limitless.min.css" rel="stylesheet" />
+    <link href="~/dashboard/RTL/layout.min.css" rel="stylesheet" />
+    <link href="~/dashboard/RTL/colors.min.css" rel="stylesheet" />
+    <link href="~/icons/icomoon/styles.min.css" rel="stylesheet" />
+}
+<style>
+    #map {
+        height: 260px;
+        width: 500px;
+    }
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
 @section styles {
-<abp-style src="/Pages/Index.css" />
-}
-@section scripts {
-<abp-script src="/Pages/Index.js" />
-}
-<div class="container">
-    <div class="p-5 text-center">
-        <div class="d-inline-block bg-success text-white p-1 h5 rounded mb-4" role="alert">
-            <h5 class="m-1"> <i class="fas fa-rocket"></i> Congratulations, <strong>Advytech</strong> is successfully running!</h5>
-        </div>
-        <h1>Advytech</h1>
 
-        <p class="lead px-lg-5 mx-lg-5">@L["LongWelcomeMessage"]</p>
+    <abp-style src="/Pages/Index.css" />
+}
 
-        @if (!CurrentUser.IsAuthenticated)
-        {
+@if (!CurrentUser.IsAuthenticated)
+{
+    <div class="container">
+
+        <div class="p-5 text-center">
+
+            <div class="d-inline-block bg-success text-white p-1 h5 rounded mb-4" role="alert">
+                <h5 class="m-1"> <i class="fas fa-rocket"></i> Congratulations, <strong>Advytech</strong> is successfully running!</h5>
+            </div>
+
+            <h1>Advytech</h1>
+
+            <p class="lead px-lg-5 mx-lg-5">@L["LongWelcomeMessage"]</p>
+
             <a abp-button="Primary" href="~/Account/Login"><i class="fa fa-sign-in"></i> @L["Login"]</a>
-        }
+
+        </div>
 
     </div>
-   @*  <div class="card">
-        <div class="card-body">
-            <div class="row">
-                <div class="col-md-auto text-center">
-                    <img src="https://abp.io/assets/png/mastering-abp-framework.webp" style="max-width: 400px;" class="w-100 mb-5 my-md-3">
-                </div>
-                <div class="col-md d-flex align-items-center">
-                    <div class="pe-0 pe-md-4">
-                        <small class="text-uppercase text-muted">THE OFFICIAL GUIDE</small>
-                        <h2 class="mb-4">Mastering ABP Framework</h2>
-                        <p class="mb-4">Written by the creator of the ABP Framework, this book will help you gain a complete understanding of the framework and modern web application development techniques.</p>
-                        <div class="mb-4">
-                            <a href="https://www.amazon.com/gp/product/B097Z2DM8Q/ref=dbs_a_def_rwt_hsch_vapi_tkin_p1_i0" class="btn btn-success mb-1">
-                                Buy on Amazon US
-                            </a>
-                            <a href="https://www.packtpub.com/product/mastering-abp-framework/9781801079242" class="btn btn-primary mb-1">
-                                Buy on PACKT
-                            </a>
+}
+else
+{
+    <!-- Page content -->
+    <div class="page-content">
+
+        <!-- Main content -->
+        <div class="content-wrapper" style="width:40%!important">
+
+            <!-- Content area -->
+            <div class="content">
+
+                <div class="row">
+                    <div class="col-sm-6 col-xl-4">
+                        <div class="form-group">
+                            <label class="form-label">
+                                @L["Advertisement"]
+                            </label>
+                            <select id="advertisement-ddl" class="form-control">
+                                <option value="">
+                                </option>
+                                @if (Model.Advertisements != null && Model.Advertisements.Count > 0)
+                                {
+                                    @foreach (var advertisement in Model.Advertisements)
+                                    {
+                                        <option value="@advertisement.Id">@advertisement.Name</option>
+                                    }
+                                }
+                            </select>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="my-3 text-center">
-        <h3>Let's improve your application!</h3>
-        <p>Here are some links to help you get started:</p>
-    </div>
-    <div class="card mt-4 mb-5">
-        <div class="card-body">
-            <div class="row text-center justify-content-md-center">
-                <div class="col-lg-4">
-                    <div class="p-4">
-                        <h5 class="mb-3"><i class="fas fa-book text-secondary d-block my-3 fa-2x"></i> Learn the ABP Framework</h5>
-                        <p>Explore the compherensive documentation to learn how to build a modern web application.</p>
-                        <a href="https://docs.abp.io/en/abp/latest?ref=tmpl" target="_blank" class="btn btn-link px-1">See Documents <i class="fas fa-chevron-right"></i></a>
+                    <div class="col-sm-6 col-xl-4">
+                        <div class="form-group">
+                            <label class="form-label">
+                                @L["FromDate"]
+                            </label>
+                            <input id="from-date" type="text" class="form-control datepicker" />
+                        </div>
                     </div>
-                </div>
-                <div class="col-lg-4 border-start">
-                    <div class="p-4">
-                        <h5 class="mb-3"><i class="fas fa-cubes text-secondary d-block my-3 fa-2x"></i> Samples</h5>
-                        <p>See the example projects built with the ABP Framework.</p>
-                        <a href="https://docs.abp.io/en/abp/latest/Samples/Index?ref=tmpl" target="_blank" class="btn btn-link px-1">All samples <i class="fas fa-chevron-right"></i></a>
-                    </div>
-                </div>
-                <div class="col-lg-4 border-start">
-                    <div class="p-4">
-                        <h5 class="mb-3"><i class="fas fa-users text-secondary d-block my-3 fa-2x"></i> ABP Community</h5>
-                        <p>Get involved with a vibrant community and become a contributor.</p>
-                        <a href="https://community.abp.io/" target="_blank" class="btn btn-link px-1">Community <i class="fas fa-chevron-right"></i></a>
-                        <a href="https://docs.abp.io/en/abp/latest/Contribution/Index?ref=tmpl" target="_blank" class="btn btn-link px-1">Contribute <i class="fas fa-chevron-right"></i></a>
-                    </div>
-                </div>
-            </div>
-            <div class="row text-center mt-lg-3 justify-content-md-center">
-                <div class="col-lg-4">
-                    <div class="p-4">
-                        <h5 class="mb-3"><i class="fas fa-pen-nib text-secondary d-block my-3 fa-2x"></i> ABP Blog</h5>
-                        <p>Take a look at our recently published articles.</p>
-                        <a href="https://blog.abp.io/abp?ref=tmpl" target="_blank" class="btn btn-link px-1">See Blog <i class="fas fa-chevron-right"></i></a>
-                    </div>
-                </div>
-                <div class="col-lg-4 border-start">
-                    <div class="p-4">
-                        <h5 class="mb-3"><i class="fab fa-github text-secondary d-block my-3 fa-2x"></i> Github</h5>
-                        <p>Do you love the ABP Framework? Please <strong>give a star</strong> to support it!</p>
-                        <p class="mb-1">
-                            <a class="github-button" href="https://github.com/abpframework/abp" data-icon="octicon-star" data-size="large" data-show-count="true" aria-label="Star abpframework/abp on GitHub">Star</a>
-                            <a class="github-button" href="https://github.com/abpframework/abp/issues" data-icon="octicon-issue-opened" data-size="large" data-show-count="false" aria-label="Issue abpframework/abp on GitHub">Issue</a>
-                            <a class="github-button" href="https://github.com/abpframework/abp/fork" data-icon="octicon-repo-forked" data-size="large" data-show-count="false" aria-label="Fork abpframework/abp on GitHub">Fork</a>
-                        </p>
-                        <a href="https://github.com/abpframework/abp/issues/new?template=feature.md" target="_blank" class="btn btn-link px-1">Request a feature <i class="fas fa-chevron-right"></i></a>
-                        <script async defer src="https://buttons.github.io/buttons.js"></script>
-                    </div>
-                </div>
-                <div class="col-lg-4 border-start">
-                    <div class="p-4">
-                        <h5 class="mb-3"><i class="fab fa-stack-overflow text-secondary d-block my-3 fa-2x"></i> Stackoverflow</h5>
-                        <p>See answers to previously asked questions or ask a new one.</p>
-                        <a href="https://stackoverflow.com/questions/tagged/abp" target="_blank" class="btn btn-link px-1">Questions <i class="fas fa-chevron-right"></i></a>
-                        <a href="https://stackoverflow.com/questions/ask" target="_blank" class="btn btn-link px-1">Ask a Question <i class="fas fa-chevron-right"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 
-    <div class="mt-5 my-3 text-center">
-        <h3>Meet the ABP Commercial</h3>
-        <p>A Complete Web Application Platform Built on the ABP Framework</p>
-    </div>
+                    <div class="col-sm-6 col-xl-4">
+                        <div class="form-group">
+                            <label class="form-label">
+                                @L["ToDate"]
+                            </label>
+                            <input id="to-date" type="text" class="form-control datepicker" />
+                        </div>
+                    </div>
 
-    <div class="card mt-4 mb-5">
-        <div class="card-body">
-            <p class="px-lg-5 mx-lg-5 py-3 text-center">
-                <a href="https://commercial.abp.io/" target="_blank">ABP Commercial</a> is a platform based on the open source ABP framework. It provides pre-built application modules,
-                rapid application development tooling, professional UI themes, premium support and more.
-            </p>
+                </div>
 
-            <div class="row text-center justify-content-md-center">
-                <div class="col-lg-2">
-                    <div class="p-3">
-                        <h6>
-                            <i class="fas fa-plus d-block mb-3 fa- 2x text-secondary"></i> Startup Templates
-                            <a href="https://commercial.abp.io/startup-templates?ref=tmpl" target="_blank" class="d-block mt-2 btn btn-sm btn-link">Details <i class="fas fa-chevron-right"></i></a>
-                        </h6>
+                <div class="row">
+
+                    <div class="col-sm-6 col-xl-4">
+                        <div class="card card-body bg-danger-400 has-bg-image">
+                            <div class="media">
+                                <div class="media-body">
+                                    <h3 id="total-vehicles-showing-ad" class="mb-0">0</h3>
+                                    <span class="text-uppercase font-size-xs">@L["TotalVehiclesShowingAd"]</span>
+                                </div>
+
+                                <div class="ml-3 align-self-center">
+                                    <i class="icon-car2 icon-3x opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="col-lg-2 border-start">
-                    <div class="p-3">
-                        <h6>
-                            <i class="fas fa-plus d-block mb-3 fa- 2x text-secondary"></i> Application Modules
-                            <a href="https://commercial.abp.io/modules?ref=tmpl" target="_blank" class="d-block mt-2 btn btn-sm btn-link">Details <i class="fas fa-chevron-right"></i></a>
-                        </h6>
+
+                    <div class="col-sm-6 col-xl-4">
+
+                        <div class="card card-body bg-indigo-400 has-bg-image">
+                            <div class="media">
+                                <div class="media-body">
+                                    <h3 id="total-faces-displayed" class="mb-0">0</h3>
+                                    <span class="text-uppercase font-size-xs">@L["TotalFacesDisplayed"]</span>
+                                </div>
+
+                                <div class="ml-3 align-self-center">
+                                    <i class="icon-video-camera icon-3x opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
-                </div>
-                <div class="col-lg-2 border-start">
-                    <div class="p-3">
-                        <h6>
-                            <i class="fas fa-plus d-block mb-3 fa- 2x text-secondary"></i> Developer<br />Tools
-                            <a href="https://commercial.abp.io/tools?ref=tmpl" target="_blank" class="d-block mt-2 btn btn-sm btn-link">Details <i class="fas fa-chevron-right"></i></a>
-                        </h6>
+
+                    <div class="col-sm-6 col-xl-4">
+
+                        <div class="card card-body bg-orange-600 has-bg-image">
+                            <div class="media">
+                                <div class="media-body">
+                                    <h3 id="leads-count" class="mb-0">0</h3>
+                                    <span class="text-uppercase font-size-xs">@L["LeadsCount"]</span>
+                                </div>
+
+                                <div class="ml-3 align-self-center">
+                                    <i class="icon-users4 icon-3x opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
+
                 </div>
-                <div class="col-lg-2 border-start">
-                    <div class="p-3">
-                        <h6>
-                            <i class="fas fa-plus d-block mb-3 fa- 2x text-secondary"></i> UI<br /> Themes
-                            <a href="https://commercial.abp.io/themes?ref=tmpl" target="_blank" class="d-block mt-2 btn btn-sm btn-link">Details <i class="fas fa-chevron-right"></i></a>
-                        </h6>
+
+                <div class="row">
+
+                    <div class="col-sm-6 col-xl-4">
+
+                        <div class="card card-body bg-blue-600 has-bg-image">
+                            <div class="media">
+                                <div class="media-body">
+                                    <h3 id="total-ad-time" class="mb-0">0</h3>
+                                    <span class="text-uppercase font-size-xs">@L["TotalAdTimeInSeconds"]</span>
+                                </div>
+
+                                <div class="ml-3 align-self-center">
+                                    <i class="icon-bubbles4 icon-3x opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
-                </div>
-                <div class="col-lg-2 border-start">
-                    <div class="p-3">
-                        <h6>
-                            <i class="fas fa-plus d-block mb-3 fa- 2x text-secondary"></i> Premium Support
-                            <a href="https://support.abp.io/QA/Questions?ref=tmpl" target="_blank" class="d-block mt-2 btn btn-sm btn-link">Details <i class="fas fa-chevron-right"></i></a>
-                        </h6>
+
+                    <div class="col-sm-6 col-xl-4">
+
+                        <div class="card card-body bg-purple-400 has-bg-image">
+                            <div class="media">
+
+                                <div class="media-body">
+                                    <h3 id="total-voucher-scans" class="mb-0">0</h3>
+                                    <span class="text-uppercase font-size-xs">@L["TotalVoucherScans"]</span>
+                                </div>
+
+                                <div class="mr-3 align-self-center">
+                                    <i class="icon-qrcode icon-3x opacity-75"></i>
+                                </div>
+
+                            </div>
+                        </div>
+
                     </div>
-                </div>
-                <div class="col-lg-2 border-start">
-                    <div class="p-3">
-                        <h6>
-                            <i class="fas fa-plus d-block mb-3 fa- 2x text-secondary"></i> Additional Services
-                            <a href="https://commercial.abp.io/additional-services?ref=tmpl" target="_blank" class="d-block mt-2 btn btn-sm btn-link">Details <i class="fas fa-chevron-right"></i></a>
-                        </h6>
+
+                    <div class="col-sm-6 col-xl-4">
+                        <div class="card card-body bg-success-400 has-bg-image">
+                            <div class="media">
+
+                                <div class="media-body">
+                                    <h3 id="total-voucher-downloads" class="mb-0">0</h3>
+                                    <span class="text-uppercase font-size-xs">@L["TotalVoucherDownloads"]</span>
+                                </div>
+
+                                <div class="mr-3 align-self-center">
+                                    <i class="icon-download4 icon-3x opacity-75"></i>
+                                </div>
+
+                            </div>
+                        </div>
                     </div>
+
                 </div>
+
+                <div class="row">
+
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header header-elements-inline">
+                                <h5 class="card-title" style="color:#161616;font-size:1.25em;font-weight: 500;"> @L["TotalFacesDisplayedPerDay"]</h5>
+                            </div>
+
+                            <div class="card-body">
+                                <div class="chart-container text-center">
+                                    <canvas id="daily-statistics-chart" class="chartjs-render-monitor"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header header-elements-inline">
+                                <h5 class="card-title" style="color:#161616;font-size:1.25em;font-weight: 500;">
+                                    @L["LiveLocations"]
+                                </h5>
+                            </div>
+
+                            <div class="card-body">
+                                <div class="chart-container text-center">
+                                    <div id="map"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
             </div>
+            <!-- /content area -->
+
         </div>
+        <!-- /main content -->
+
     </div>
-    <div class="mb-5 text-center">
-        <p class="align-middle">
-            <a href="https://twitter.com/abpframework" target="_blank" class="mx-2"><i class="fa fa-twitter"></i><span class="text-secondary"> Abp Framework</span></a>
-            <a href="https://twitter.com/abpcommercial" target="_blank" class="mx-2"><i class="fa fa-twitter"></i><span class="text-secondary"> Abp Commercial</span></a>
-            <a href="https://github.com/abpframework/abp" target="_blank" class="mx-2"><i class="fa fa-github"></i><span class="text-secondary"> abpframework</span></a>
-        </p>
-    </div> *@
-</div>
+    <!-- /page content -->
+}
+
+
+
+
+
+@section Scripts {
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <abp-script src="/Pages/Index.js" />
+    <abp-script type="typeof(SignalRBrowserScriptContributor)" />
+}

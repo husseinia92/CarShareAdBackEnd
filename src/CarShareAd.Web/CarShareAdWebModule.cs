@@ -43,6 +43,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using CarShareAd.Permissions;
 using Volo.Abp.BlobStoring;
 using Volo.Abp.BlobStoring.FileSystem;
+using Volo.Abp.AspNetCore.SignalR;
 
 namespace CarShareAd.Web;
 
@@ -57,7 +58,8 @@ namespace CarShareAd.Web;
     typeof(AbpAspNetCoreMvcUiLeptonXLiteThemeModule),
     typeof(AbpTenantManagementWebModule),
     typeof(AbpAspNetCoreSerilogModule),
-    typeof(AbpSwashbuckleModule)
+    typeof(AbpSwashbuckleModule),
+    typeof(AbpAspNetCoreSignalRModule)
     )]
 public class CarShareAdWebModule : AbpModule
 {

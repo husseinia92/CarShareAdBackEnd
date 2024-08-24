@@ -1,3 +1,150 @@
-$(function () {
-    abp.log.debug('Index.js initialized!');
+const vehicleIcon = L.icon({
+    iconUrl: '/images/car.png',
+    iconSize: [32, 32],
+    iconAnchor: [16, 32],
+    popupAnchor: [0, -32]
 });
+let map;
+$(document).ready(function () {
+    abp.log.debug('Index.js initialized!');
+
+    var connection = new signalR.HubConnectionBuilder()
+        .withUrl("/signalr-hubs/location")
+        .configureLogging(signalR.LogLevel.Information)
+        .build();
+    connection.on("ReceiveMessage", function (message) {
+        initializeMap(message[0].lat, message[0].lng, 6);
+        message.forEach(function (location) {
+            L.marker([location.lat, location.lng], { icon: vehicleIcon }).addTo(map);
+        });
+    });
+
+    connection.start().then(function () {
+        console.log("SignalR Connected");
+    }).catch(function (err) {
+        return console.error(err.toString());
+    });
+
+
+    // Initialize the map with default settings (Jordan)
+    initializeMap(31.972037, 35.855252, 6);
+    //
+    var ctx = document.getElementById('daily-statistics-chart').getContext('2d');
+    var dailyStatisticsChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: [],
+            datasets: [{
+                label: '',
+                data: [],
+                backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                borderColor: 'rgba(75, 192, 192, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+    //
+    $('#advertisement-ddl, #from-date, #to-date').change(function () {
+        fetchAndUpdateMap()
+        fetchAndUpdateChart();
+        fetchAndUpdateTiles();
+    });
+    //
+    function fetchAndUpdateTiles() {
+
+        var advertisementId = $('#advertisement-ddl').val();
+        var fromDate = $('#from-date').val();
+        var toDate = $('#to-date').val();
+
+        fetch(`/Index?handler=FilteredData&advertisementId=${advertisementId}&fromDate=${fromDate}&toDate=${toDate}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    console.error(data.error);
+                    return;
+                }
+
+                // Update the tiles with the filtered data
+                $('#total-vehicles-showing-ad').text(data.totalVehiclesShowingAd);
+                $('#total-faces-displayed').text(data.totalFacesDisplayed);
+                $('#leads-count').text(data.leadsCount);
+                $('#total-ad-time').text(data.totalAdTime);
+                $('#total-voucher-scans').text(data.totalVoucherScans);
+                $('#total-voucher-downloads').text(data.totalVoucherDownloads);
+            })
+            .catch(error => console.error('Error fetching filtered data:', error));
+    }
+    function fetchAndUpdateChart(advertisementId, fromDate, toDate) {
+        var advertisementId = $('#advertisement-ddl').val();
+        var fromDate = $('#from-date').val();
+        var toDate = $('#to-date').val();
+
+        $.ajax({
+            url: '/Index?handler=DailyStatistics',
+            data: {
+                advertisementId: advertisementId,
+                startDate: fromDate,
+                endDate: toDate
+            },
+            success: function (data) {
+                updateChart(data);
+            }
+        });
+    }
+    function fetchAndUpdateMap() {
+        var advertisementId = $('#advertisement-ddl').val();
+        var fromDate = $('#from-date').val();
+        var toDate = $('#to-date').val();
+        $.ajax({
+            url: '/Index?handler=VehiclesGeoLocations',
+            type: 'GET',
+            data: {
+                advertisementId: advertisementId,
+                startDate: fromDate,
+                endDate: toDate
+            },
+            success: function (data) {
+                if (data != null && data.length > 0) {
+                    initializeMap(data[0].lat, data[0].lng, 6);
+                    data.forEach(function (location) {
+                        L.marker([location.lat, location.lng], { icon: vehicleIcon }).addTo(map);
+                    });
+                } else {
+                    // Reinitialize map with default view if no locations are returned
+                    initializeMap(31.972037, 35.855252, 6);
+                }
+            },
+        });
+    }
+    function updateChart(data) {
+        if (data != null) {
+
+            var labels = data.map(item => item.dayOfWeek);
+            var values = data.map(item => item.totalFacesDisplayed);
+
+            dailyStatisticsChart.data.labels = labels;
+            dailyStatisticsChart.data.datasets[0].data = values;
+            dailyStatisticsChart.update();
+        }
+    }
+    function initializeMap(lat, lng, zoomLevel) {
+
+        if (map) {
+            map.remove();
+        }
+
+        map = L.map('map').setView([lat, lng], zoomLevel);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19
+        }).addTo(map);
+    }
+});
+

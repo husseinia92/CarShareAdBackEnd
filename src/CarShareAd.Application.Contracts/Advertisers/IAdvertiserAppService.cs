@@ -14,6 +14,7 @@ namespace CarShareAd.Advertisers
             CreateUpdateAdvertiserDto> 
     {
         Task<List<AdvertiserDto>> GetAllActiveAsync();
+        AdvertiserDto? GetAdvertisorByUserId(Guid id);
         Task<string> GetAdvertiserNameByIdByAdvertisementId(Guid id);
     }
 }
