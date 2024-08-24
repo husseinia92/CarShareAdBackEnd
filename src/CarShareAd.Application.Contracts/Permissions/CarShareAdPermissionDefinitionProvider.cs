@@ -47,6 +47,8 @@ public class CarShareAdPermissionDefinitionProvider : PermissionDefinitionProvid
         
         var blockedUnlockModeTablets = myGroup.AddPermission(CarShareAdPermissions.BlockedUnlockModeTablets.Default, L("Permission:BlockedUnlockModeTablets"));
         blockedUnlockModeTablets.AddChild(CarShareAdPermissions.BlockedUnlockModeTablets.UnblockUnlockModeTablet, L("Permission:BlockedUnlockModeTablets.UnblockUnlockModeTablet"));
+
+        myGroup.AddPermission(CarShareAdPermissions.TabletsAnalyzeUsage.Default, L("Permission:TabletsAnalyzeUsage"));
     }
 
     private static LocalizableString L(string name)

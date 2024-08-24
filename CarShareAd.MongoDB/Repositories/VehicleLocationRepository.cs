@@ -41,7 +41,8 @@ namespace CarShareAd.MongoDB.Repositories
                 Longitude = location.Long,
                 VehicleId = Guid.Parse(location.VehicleId),
                 Accuracy = Convert.ToDouble(location.Accuracy),
-                TabletId = Guid.Parse(location.TabletId)
+                TabletId = Guid.Parse(location.TabletId),
+                DateTime = location.DateTime
             };
         }
 

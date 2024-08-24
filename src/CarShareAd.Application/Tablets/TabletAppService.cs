@@ -434,16 +434,11 @@ namespace CarShareAd.Tablets
                 notification);    
         }
 
-        public async Task<List<DailyUsageReport>> GetAnalyzeUsage(TabletUsageInputDto input)
+        public async Task<List<TabletDto>> GetAllTabletsAsync()
         {
-            if (!Guid.TryParse(input.TabletId, out Guid tabletId))
-            {
-                throw new InvalidTabletIdException();
-            }
-
-            var tablet = await Repository.GetAsync(tabletId);
-            return tablet == null ? throw new InvalidTabletIdException() 
-                : await _vehicleGeolocationAppService.GetAnalyzeUsage(input);
+            var queryable = await Repository.GetQueryableAsync();
+            var tablets = await AsyncExecuter.ToListAsync(queryable);
+            return ObjectMapper.Map<List<Tablet>, List<TabletDto>>(tablets);
         }
     }
 }

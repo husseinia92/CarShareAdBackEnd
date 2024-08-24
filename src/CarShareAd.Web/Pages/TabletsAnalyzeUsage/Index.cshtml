@@ -1,0 +1,46 @@
+﻿@page
+@using CarShareAd.Localization
+@using Microsoft.Extensions.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Layout
+@using Microsoft.AspNetCore.Authorization
+@using CarShareAd.Permissions
+@model CarShareAd.Web.Pages.TabletsAnalyzeUsage.IndexModel
+@inject IStringLocalizer<CarShareAdResource> L
+@inject IPageLayout PageLayout
+@{
+    PageLayout.Content.MenuItemName = "TabletsAnalyzeUsage";
+    PageLayout.Content.Title = L["TabletsAnalyzeUsage"].Value;
+}
+@inject IAuthorizationService AuthorizationService
+@section scripts
+{
+    <abp-script src="/Pages/TabletsAnalyzeUsage/Index.js" />
+}
+
+<abp-card>
+    <abp-card-header>
+        <div class="row">
+            <div class="col-12">
+                <h2>@L["TabletsAnalyzeUsage"]</h2>
+            </div>
+            <div class="col-12">
+                <abp-button id="btn-ResetFilter" style="font-size:x-large" button-type="Outline_Secondary" text="@L["TabletsAnalyzeUsageResetResult"].Value" type="button" hidden="hidden"></abp-button>
+            </div>
+        </div>
+    </abp-card-header>
+    <abp-card-body>
+        <div class="row">
+            <div class="col-md-4" id="Tablet_DDL">
+                <abp-select asp-for="@Model.TabletId" abp-id-name="TabletId" asp-items="@Model.TabletsDropdownItems" />
+            </div>
+            <div class="col-md-4" id="Search_Start_Date">
+                <abp-date-picker id="StartDate" date-format="YYYY/MM/DD hh:mm" time-picker=true asp-for="@Model.StartDate" label="@L["StartDate"].Value" />
+            </div>
+            <div class="col-md-4" id="Search_End_Date">
+                <abp-date-picker id="EndDate" date-format="YYYY/MM/DD hh:mm" time-picker=true asp-for="@Model.EndDate" label="@L["EndDate"].Value" />
+            </div>
+        </div>
+        <abp-table striped-rows="true" id="TabletsAnalyzeUsageTable"></abp-table>
+    </abp-card-body>
+</abp-card>
+

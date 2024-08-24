@@ -305,6 +305,21 @@
     "TabletNatureTypeAll": "All",
     "Enum:TabletNatureType.1": "Real tablets",
     "Enum:TabletNatureType.2": "Demo tablets",
-    "TabletNatureType": "Tablet nature type"
+    "TabletNatureType": "Tablet nature type",
+    "TabletsAnalyzeUsage": "Tablets analyze usage",
+    "TabletsAnalyzeUsageResetResult": "Reset filter",
+    "TabletId": "Tablet",
+    "Permission:TabletsAnalyzeUsage": "View tablets analyze usage",
+    "Date": "Day date",
+    "CheckIn": "Check-In date",
+    "CheckOut": "Check-Out date",
+    "TotalWorkingHours": "Total working (hours)",
+    "TotalWorkingMinutes": "Total working (minutes)",
+    "TotalOnHours": "Total on (hours)",
+    "TotalOffHours": "Total off (hours)",
+    "TotalOnMinutes": "Total on (minutes)",
+    "TotalOffMinutes": "Total off (minutes)",
+    "Monitoring.TabletsAnalyzeUsage": "Tablets analyze usage",
+    "Menu:TabletsAnalyzeUsage": "Tablets analyze usage"
   }
 }

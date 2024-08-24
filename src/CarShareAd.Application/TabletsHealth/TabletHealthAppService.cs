@@ -10,8 +10,10 @@ using CarShareAd.Tablets;
 using CarShareAd.Utilities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Configuration;
+using Volo.Abp;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
+using Volo.Abp.Data;
 using Volo.Abp.Domain.Repositories;
 
 namespace CarShareAd.TabletsHealth
@@ -39,9 +41,11 @@ namespace CarShareAd.TabletsHealth
         private int _healthBrightnessValueStatusNeutralMinimumInSeconds;
         private int _healthBrightnessValueStatusNeutralMaximumInSeconds;
         private int _healthBrightnessValueStatusBadMinimumInSeconds;
+        private readonly IDataFilter _dataFilter;
 
         public TabletHealthAppService(IRepository<TabletHealth, Guid> repository, ITabletAppService tabletAppService,
-            IRepository<AdvertisementSetting> advertisementSettingRepository, IConfiguration configuration)
+            IRepository<AdvertisementSetting> advertisementSettingRepository,
+            IConfiguration configuration, IDataFilter dataFilter)
             : base(repository)
         {
             GetPolicyName = CarShareAdPermissions.TabletsHealth.Default;
@@ -49,6 +53,7 @@ namespace CarShareAd.TabletsHealth
             _tabletAppService = tabletAppService;
             _advertisementSettingRepository = advertisementSettingRepository;
             _configuration = configuration;
+            _dataFilter = dataFilter;
             LoadConfigurationValues().Wait();
         }
 
@@ -100,16 +105,19 @@ namespace CarShareAd.TabletsHealth
 
             foreach (var healthDto in healthDtos.Items)
             {
-                var tablet = await _tabletAppService.GetAsync(healthDto.TabletId);
-                var matchingHealthDto = healthDtos.Items.FirstOrDefault(e => e.Id == healthDto.Id);
-                if (matchingHealthDto != null)
+                using (_dataFilter.Disable<ISoftDelete>())
                 {
-                    matchingHealthDto.DriverName = tablet.DriverName;
-                    matchingHealthDto.DriverPhoneNumber = tablet.DriverPhoneNumber;
-                    matchingHealthDto.TabletUniqueNumber = tablet.UniqueNumber;
-                    matchingHealthDto.VehicleUniqueNumber = tablet.VehicleUniqueNumber;
-                    matchingHealthDto.HealthUpdateStatus = await GetHealthUpdateStatusAsync(matchingHealthDto);
-                    matchingHealthDto.HealthValueStatus = GetHealthValueStatus(matchingHealthDto);
+                    var tablet = await _tabletAppService.GetAsync(healthDto.TabletId);
+                    var matchingHealthDto = healthDtos.Items.FirstOrDefault(e => e.Id == healthDto.Id);
+                    if (matchingHealthDto != null)
+                    {
+                        matchingHealthDto.DriverName = tablet.DriverName;
+                        matchingHealthDto.DriverPhoneNumber = tablet.DriverPhoneNumber;
+                        matchingHealthDto.TabletUniqueNumber = tablet.UniqueNumber;
+                        matchingHealthDto.VehicleUniqueNumber = tablet.VehicleUniqueNumber;
+                        matchingHealthDto.HealthUpdateStatus = await GetHealthUpdateStatusAsync(matchingHealthDto);
+                        matchingHealthDto.HealthValueStatus = GetHealthValueStatus(matchingHealthDto);
+                    }
                 }
             }
 

@@ -7,11 +7,14 @@ using CarShareAd.Advertisers;
 using CarShareAd.LockModeFailedTrials;
 using CarShareAd.Resolvers;
 using CarShareAd.Tablets;
+using CarShareAd.TabletsAnalyzeUsage;
 using CarShareAd.TabletsHealth;
 using CarShareAd.TabletsLockMode;
 using CarShareAd.VehicleGeolocations;
 using CarShareAd.Vehicles;
 using System;
+using System.Collections.Generic;
+using Volo.Abp.Application.Dtos;
 using Volo.Abp.AutoMapper;
 
 namespace CarShareAd;
@@ -86,5 +89,6 @@ public class CarShareAdApplicationAutoMapperProfile : Profile
         CreateMap<TabletsUnlockModeBlockSearchFilterDto, TabletSearchFilterDto>();
         CreateMap<UpdateVehicleGeolocationDto, VehicleGeolocation>();
         CreateMap<UpdateVehicleGeolocationDto, VehicleGeolocationDto>();
+        CreateMap<TabletAnalyzeUsageSearchFilterDto, TabletUsageInputDto>();
     }
 }

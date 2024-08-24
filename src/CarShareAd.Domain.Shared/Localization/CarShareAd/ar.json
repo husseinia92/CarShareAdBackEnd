@@ -305,6 +305,21 @@
     "TabletNatureTypeAll": "الكل",
     "Enum:TabletNatureType.1": "الأجهزة اللّوحية الحقيقية",
     "Enum:TabletNatureType.2": "الأجهزة اللّوحية التجريبية",
-    "TabletNatureType": "نوع طبيعة الجهاز اللّوحي"
+    "TabletNatureType": "نوع طبيعة الجهاز اللّوحي",
+    "TabletsAnalyzeUsage": "تحليل عمل الأجهزة اللّوحية",
+    "TabletsAnalyzeUsageResetResult": "إلغاء الفلتر",
+    "TabletId": "الجهاز اللّوحي",
+    "Permission:TabletsAnalyzeUsage": "عرض تحليل عمل الأجهزة اللّوحية",
+    "Date": "تاريخ اليوم",
+    "CheckIn": "وقت تسجيل الدخول",
+    "CheckOut": "وقت تسجيل الخروج",
+    "TotalWorkingHours": "عدد ساعات العمل",
+    "TotalWorkingMinutes": "عدد دقائق العمل",
+    "TotalOnHours": "عدد ساعات التشغيل",
+    "TotalOffHours": "عدد ساعات التعطل",
+    "TotalOnMinutes": "عدد دقائق التشغيل",
+    "TotalOffMinutes": "عدد دقائق التعطل",
+    "Monitoring.TabletsAnalyzeUsage": "تحليل عمل الأجهزة اللّوحية",
+    "Menu:TabletsAnalyzeUsage": "تحليل عمل الأجهزة"
   }
 }
