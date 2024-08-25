@@ -339,6 +339,8 @@
     "Enum:TabletOperationStatus.1": "جيدة",
     "Enum:TabletOperationStatus.2": "حيادية",
     "Enum:TabletOperationStatus.3": "سيئة",
-    "TotalDistance": "إجمالي المسافة المقطوعة (كم)"
+    "TotalDistance": "إجمالي المسافة المقطوعة (كم)",
+    "CarShareAd:00028": "تاريخ البداية '{startDate}' لا يمكن أن يكون قبل تاريخ إنشاء الجهاز اللّوحي '{creationDate}'",
+    "CarShareAd:00029": "تاريخ النهاية '{endDate}' لا يمكن أن يكون أكبر من تاريخ اليوم الحالي '{currentDate}'"
   }
 }

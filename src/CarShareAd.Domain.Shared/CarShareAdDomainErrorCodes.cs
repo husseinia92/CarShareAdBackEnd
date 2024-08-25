@@ -29,4 +29,6 @@ public static class CarShareAdDomainErrorCodes
     public const string InvalidVehicleStatus = "CarShareAd:00025";
     public const string InvalidAdvertiserLogoImageMimeType = "CarShareAd:00026";
     public const string StartDateRequired = "CarShareAd:00027";
+    public const string StartDateMustNotBeforeCreationDate = "CarShareAd:00028";
+    public const string EndDateMustNotGreaterThanCurrentDate = "CarShareAd:00029";
 }

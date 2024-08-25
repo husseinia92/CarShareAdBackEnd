@@ -53,22 +53,38 @@ namespace CarShareAd.TabletsAnalyzeUsage
                 throw new InvalidTabletIdException();
             }
 
-            if (input.IsFilteringByEndDate && input.IsFilteringByStartDate)
+            var tablet = await (await Repository.GetQueryableAsync())
+                .FirstOrDefaultAsync(t => t.Id == tabletId)
+                ?? throw new InvalidTabletIdException();
+
+            if (input.IsFilteringByStartDate)
             {
-                if (input.StartDate > input.EndDate)
+                if (input.StartDate < tablet.CreationTime)
                 {
-                    throw new WrongEndDateException();
+                    throw new StartDateMustNotBeforeCreationDateException(tablet.CreationTime.ToShortDateString(),
+                        input.StartDate.Value.ToShortDateString());
+                }
+
+                if (input.IsFilteringByEndDate)
+                {
+                    if (input.StartDate > input.EndDate)
+                    {
+                        throw new WrongEndDateException();
+                    }
                 }
             }
-
-            if (input.IsFilteringByEndDate && !input.IsFilteringByStartDate)
+            else if (input.IsFilteringByEndDate)
             {
                 throw new StartDateRequiredException();
             }
 
-            var tablet = await (await Repository.GetQueryableAsync())
-                .FirstOrDefaultAsync(t => t.Id == tabletId)
-                ?? throw new InvalidTabletIdException();
+            if (input.IsFilteringByEndDate && input.EndDate > DateTime.Now.Date.AddDays(1).AddSeconds(-1))
+            {
+                throw new EndDateMustNotGreaterThanCurrentDateException(DateTime.Now.Date.ToShortDateString(),
+                    input.EndDate.Value.ToShortDateString());
+            }
+
+
             GeneralUtility utility = new();
             var usageSearchFilterDto = ObjectMapper.Map<TabletAnalyzeUsageSearchFilterDto, TabletUsageInputDto>(input);
             var result = await _vehicleGeolocationAppService.GetAnalyzeUsage(usageSearchFilterDto);

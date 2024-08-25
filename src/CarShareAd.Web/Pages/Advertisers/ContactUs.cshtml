@@ -9,7 +9,7 @@
 @inject IHtmlLocalizer<CarShareAdResource> L
 @inject IThemeManager ThemeManager
 @{
-    Layout = ThemeManager.CurrentTheme.GetAccountLayout();
+    Layout = ThemeManager.CurrentTheme.GetEmptyLayout();
 }
 @section styles {
     <abp-style src="/Pages/Advertisers/ContactUs.css" />

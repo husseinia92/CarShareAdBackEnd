@@ -6,7 +6,6 @@ namespace CarShareAd.AdvertisementLeads
     {
         public WrongEndDateException()
         : base(CarShareAdDomainErrorCodes.EndDateMustBeGreaterThanStartDate)
-        {
-        }
+        { }
     }
 }

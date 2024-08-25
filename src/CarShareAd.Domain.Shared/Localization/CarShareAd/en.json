@@ -339,6 +339,8 @@
     "Enum:TabletOperationStatus.1": "Good",
     "Enum:TabletOperationStatus.2": "Neutral",
     "Enum:TabletOperationStatus.3": "Bad",
-    "TotalDistance": "Total covered distance (KM)"
+    "TotalDistance": "Total covered distance (KM)",
+    "CarShareAd:00028": "Start date '{startDate}' cannot be earlier than '{creationDate}' (Tablet Creation Date)",
+    "CarShareAd:00029": "End date '{endDate}' cannot be greater than '{currentDate}' (Current Date)"
   }
 }
