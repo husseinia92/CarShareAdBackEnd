@@ -1,8 +1,12 @@
-﻿using CarShareAd.MongoDB.Contracts;
+﻿using CarShareAd.AdvertisementLeads;
+using CarShareAd.Enums;
+using CarShareAd.MongoDB.Contracts;
 using CarShareAd.Permissions;
 using CarShareAd.Tablets;
+using CarShareAd.Utilities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -24,15 +28,21 @@ namespace CarShareAd.TabletsAnalyzeUsage
         object>,
     ITabletAnalyzeUsage
     {
+        private readonly IConfiguration _configuration;
         private readonly IVehicleGeolocationAppService _vehicleGeolocationAppService;
+        private double _analyzeUsageGoodMinimumHours;
+        private double _analyzeUsageBadMinimumHours;
 
         public TabletAnalyzeUsageAppService(IRepository<Tablet, Guid> repository,
-            IVehicleGeolocationAppService vehicleGeolocationAppService) 
+            IVehicleGeolocationAppService vehicleGeolocationAppService,
+            IConfiguration configuration) 
             : base(repository) 
         {
             GetPolicyName = CarShareAdPermissions.TabletsAnalyzeUsage.Default;
             GetListPolicyName = CarShareAdPermissions.TabletsAnalyzeUsage.Default;
             _vehicleGeolocationAppService = vehicleGeolocationAppService;
+            _configuration = configuration;
+            LoadConfigurationValues().Wait();
         }
 
         [Authorize(CarShareAdPermissions.TabletsAnalyzeUsage.Default)]
@@ -43,9 +53,23 @@ namespace CarShareAd.TabletsAnalyzeUsage
                 throw new InvalidTabletIdException();
             }
 
+            if (input.IsFilteringByEndDate && input.IsFilteringByStartDate)
+            {
+                if (input.StartDate > input.EndDate)
+                {
+                    throw new WrongEndDateException();
+                }
+            }
+
+            if (input.IsFilteringByEndDate && !input.IsFilteringByStartDate)
+            {
+                throw new StartDateRequiredException();
+            }
+
             var tablet = await (await Repository.GetQueryableAsync())
                 .FirstOrDefaultAsync(t => t.Id == tabletId)
                 ?? throw new InvalidTabletIdException();
+            GeneralUtility utility = new();
             var usageSearchFilterDto = ObjectMapper.Map<TabletAnalyzeUsageSearchFilterDto, TabletUsageInputDto>(input);
             var result = await _vehicleGeolocationAppService.GetAnalyzeUsage(usageSearchFilterDto);
             var response = result.Select(report => new TabletAnalyzeUsageDto
@@ -56,7 +80,15 @@ namespace CarShareAd.TabletsAnalyzeUsage
                 TotalOffHours = report.TotalOffHours,
                 TotalOnHours = report.TotalOnHours,
                 TotalOffMinutes = report.TotalOffMinutes,
-                TotalOnMinutes = report.TotalOnMinutes
+                TotalOnMinutes = report.TotalOnMinutes,
+                TabletOperationStatus = GetTabletOperationStatus(report),
+                TotalDistance = report.TotalDistance,
+                Periods = report.Periods.Select(period => new UsagePeriodDto
+                {
+                    StartTime = period.StartTime,
+                    EndTime = period.EndTime,
+                    IsOn = period.IsOn                   
+                }).ToList()
             }).ToList();
             IReadOnlyList<TabletAnalyzeUsageDto> readonlyResponse = response.AsReadOnly();
             int pageIndex = input.SkipCount;
@@ -67,7 +99,28 @@ namespace CarShareAd.TabletsAnalyzeUsage
                 TotalCount = readonlyResponse.Count
             };
 
+            list.Items = await utility.OrderListAsync(list, input!.Sorting!);
+
             return list;
+        }
+
+        private TabletOperationStatus GetTabletOperationStatus(DailyUsageReport report)
+        {
+            if (report.TotalOnHours >= _analyzeUsageGoodMinimumHours)
+                return TabletOperationStatus.Good;
+            else if (report.TotalOnHours < _analyzeUsageBadMinimumHours)
+                return TabletOperationStatus.Bad;
+            else 
+                return TabletOperationStatus.Neutral;
+        }
+
+        private async Task LoadConfigurationValues()
+        {
+            if (!double.TryParse(_configuration["TabletAnalyzeUsage:GoodMinimumHours"], out _analyzeUsageGoodMinimumHours) ||
+                !double.TryParse(_configuration["TabletAnalyzeUsage:BadMinimumHours"], out _analyzeUsageBadMinimumHours))
+            {
+                throw new Exception("Failed to load tablets analyze usage configuration values");
+            }
         }
     }
 }

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CarShareAd.Enums;
+using System;
 using System.Collections.Generic;
 using Volo.Abp.Application.Dtos;
 
@@ -16,5 +17,7 @@ namespace CarShareAd.TabletsAnalyzeUsage
         public double TotalOnMinutes { get; set; }
         public double TotalOffMinutes { get; set; }
         public List<UsagePeriodDto> Periods { get; set; } = [];
+        public TabletOperationStatus TabletOperationStatus { get; set; }
+        public double TotalDistance { get; set; }
     }
 }

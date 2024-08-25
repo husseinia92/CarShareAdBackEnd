@@ -13,8 +13,8 @@
         abp.libs.datatables.normalizeConfiguration({
             serverSide: true,
             paging: true,
-            order: [[0, "desc"]],
-            searching: true,
+            order: [[0, "asc"]],
+            searching: false,
             scrollX: true,
             ajax: abp.libs.datatables.createAjax(carShareAd.tabletsAnalyzeUsage.tabletAnalyzeUsage.getList, getFilter),
             columnDefs: [
@@ -25,7 +25,12 @@
                             .DateTime
                             .fromISO(data, {
                                 locale: abp.localization.currentCulture.name
-                            }).toLocaleString(luxon.DateTime.DATETIME_SHORT);
+                            }).toLocaleString({
+                                weekday: 'long', 
+                                month: 'numeric',
+                                day: 'numeric',
+                                year: 'numeric'
+                            });
                     }
                 },
                 {
@@ -35,7 +40,10 @@
                             .DateTime
                             .fromISO(data, {
                                 locale: abp.localization.currentCulture.name
-                            }).toLocaleString(luxon.DateTime.DATETIME_SHORT);
+                            }).toLocaleString({
+                                hour: 'numeric',
+                                minute: 'numeric'
+                            });
                     }
                 },
                 {
@@ -45,7 +53,10 @@
                             .DateTime
                             .fromISO(data, {
                                 locale: abp.localization.currentCulture.name
-                            }).toLocaleString(luxon.DateTime.DATETIME_SHORT);
+                            }).toLocaleString({
+                                hour: 'numeric',
+                                minute: 'numeric'
+                            });
                     }
                 },
                 {
@@ -71,14 +82,38 @@
                 {
                     title: l('TotalOffMinutes'),
                     data: "totalOffMinutes"
+                },
+                {
+                    title: l('TabletOperationStatus'),
+                    data: "tabletOperationStatus",
+                    render: function (data) {
+                        var statusText = l('Enum:TabletOperationStatus.' + data);
+                        var statusStyle = '';
+                        var backgroundColor = '';
+                        switch (data) {
+                            case 1: // Good
+                                backgroundColor = 'green';
+                                break;
+                            case 2: // Neutral
+                                backgroundColor = 'orange';
+                                break;
+                            case 3: // Bad
+                                backgroundColor = 'red';
+                                break;
+                            default:
+                                break;
+                        }
+                        statusStyle = 'background-color: ' + backgroundColor + '; color: #fff; padding: 4px 8px; border-radius: 10px; display: inline-block; font-weight: bold;';
+                        return '<span style="' + statusStyle + '">' + statusText + '</span>';
+                    }
+                },
+                {
+                    title: l('TotalDistance'),
+                    data: "totalDistance"
                 }
             ]
         })
     );
-
-    document.getElementById("btn-ResetFilter").addEventListener("click", function () {
-        window.location.href = "/TabletsAnalyzeUsage";
-    });
 
     $("#StartDate").change(function () {
         dataTable.ajax.reload();

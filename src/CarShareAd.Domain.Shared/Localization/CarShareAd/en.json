@@ -323,8 +323,8 @@
     "TabletId": "Tablet",
     "Permission:TabletsAnalyzeUsage": "View tablets analyze usage",
     "Date": "Day date",
-    "CheckIn": "Check-In date",
-    "CheckOut": "Check-Out date",
+    "CheckIn": "Check-In time",
+    "CheckOut": "Check-Out time",
     "TotalWorkingHours": "Total working (hours)",
     "TotalWorkingMinutes": "Total working (minutes)",
     "TotalOnHours": "Total on (hours)",
@@ -332,6 +332,13 @@
     "TotalOnMinutes": "Total on (minutes)",
     "TotalOffMinutes": "Total off (minutes)",
     "Monitoring.TabletsAnalyzeUsage": "Tablets analyze usage",
-    "Menu:TabletsAnalyzeUsage": "Tablets analyze usage"
+    "Menu:TabletsAnalyzeUsage": "Tablets analyze usage",
+    "CarShareAd:00027": "Start date is required",
+    "TabletOperationStatus": "Operation status",
+    "Enum:TabletOperationStatus.0": "Unknown",
+    "Enum:TabletOperationStatus.1": "Good",
+    "Enum:TabletOperationStatus.2": "Neutral",
+    "Enum:TabletOperationStatus.3": "Bad",
+    "TotalDistance": "Total covered distance (KM)"
   }
 }

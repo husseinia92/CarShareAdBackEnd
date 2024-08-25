@@ -15,5 +15,6 @@ namespace CarShareAd.Tablets
         public double TotalOnMinutes { get; set; }
         public double TotalOffMinutes { get; set; }
         public List<UsagePeriod> Periods { get; set; } = [];
+        public double TotalDistance { get; set; }
     }
 }

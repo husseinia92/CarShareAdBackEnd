@@ -30,6 +30,9 @@ namespace CarShareAd.MongoDB.Services
                 startDayOffsetHours = 6;
             }
 
+            const double EarthRadiusKm = 6371.0;    
+            double totalDistance = 0.0;
+
             var list = await _vehicleLocationRepository.ListAsync(
                 new VehicleListGeolocationDto()
                 {
@@ -97,12 +100,25 @@ namespace CarShareAd.MongoDB.Services
                             totalOffHours += period.DurationHours;
                             totalOffMinutes += period.DurationMinutes;
                         }
+
+                        double latDiff = DegreesToRadians(double.Parse(nextLog.Latitude) - double.Parse(currentLog.Latitude));
+                        double lonDiff = DegreesToRadians(double.Parse(nextLog.Longitude) - double.Parse(currentLog.Longitude));
+
+                        double a = Math.Sin(latDiff / 2) * Math.Sin(latDiff / 2) +
+                                   Math.Cos(DegreesToRadians(double.Parse(currentLog.Latitude))) 
+                                   * Math.Cos(DegreesToRadians(double.Parse(nextLog.Latitude))) *
+                                   Math.Sin(lonDiff / 2) * Math.Sin(lonDiff / 2);
+                        double c = 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a));
+
+                        double distance = EarthRadiusKm * c;
+                        totalDistance += distance;
                     }
 
                     report.TotalOnHours = Math.Round(totalOnHours, 2);
                     report.TotalOffHours = Math.Round(totalOffHours, 2);
                     report.TotalOnMinutes = Math.Round(totalOnMinutes, 2);
                     report.TotalOffMinutes = Math.Round(totalOffMinutes, 2);
+                    report.TotalDistance = Math.Round(totalDistance, 2);
                 }
                 else
                 {
@@ -111,6 +127,7 @@ namespace CarShareAd.MongoDB.Services
                     report.TotalOffHours = 0;
                     report.TotalOnMinutes = 0;
                     report.TotalOffMinutes = 0;
+                    report.TotalDistance = 0;
                 }
 
                 reports.Add(report);
@@ -128,6 +145,11 @@ namespace CarShareAd.MongoDB.Services
         public async Task<List<VehicleGeolocationDto>> ListAsync(VehicleListGeolocationDto vehicleListGeolocationDto)
         {
             return await _vehicleLocationRepository.ListAsync(vehicleListGeolocationDto);
+        }
+
+        private static double DegreesToRadians(double degrees)
+        {
+            return degrees * Math.PI / 180.0;
         }
     }
 }

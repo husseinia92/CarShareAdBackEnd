@@ -5,7 +5,6 @@ namespace CarShareAd.TabletsAnalyzeUsage
 {
     public class TabletAnalyzeUsageSearchFilterDto : PagedAndSortedResultRequestDto
     {
-        public string? Filter { get; set; }
         public string TabletId { get; set; }
         public DateTime? StartDate { get; set; }
         public DateTime? EndDate { get; set; }

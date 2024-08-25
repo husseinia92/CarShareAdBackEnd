@@ -332,6 +332,13 @@
     "TotalOnMinutes": "عدد دقائق التشغيل",
     "TotalOffMinutes": "عدد دقائق التعطل",
     "Monitoring.TabletsAnalyzeUsage": "تحليل عمل الأجهزة اللّوحية",
-    "Menu:TabletsAnalyzeUsage": "تحليل عمل الأجهزة"
+    "Menu:TabletsAnalyzeUsage": "تحليل عمل الأجهزة",
+    "CarShareAd:00027": "تاريخ البداية مطلوب",
+    "TabletOperationStatus": "حالة التشغيل",
+    "Enum:TabletOperationStatus.0": "غير معروفة",
+    "Enum:TabletOperationStatus.1": "جيدة",
+    "Enum:TabletOperationStatus.2": "حيادية",
+    "Enum:TabletOperationStatus.3": "سيئة",
+    "TotalDistance": "إجمالي المسافة المقطوعة (كم)"
   }
 }
