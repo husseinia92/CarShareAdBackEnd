@@ -1,0 +1,82 @@
+﻿@page
+@model CarShareAd.Web.Pages.TabletsAnalyzeUsage.ShowTabletOffPeriodsModel
+@{
+}
+@using CarShareAd.Localization
+@using CarShareAd.Web.Pages.TabletsAnalyzeUsage
+@using Microsoft.Extensions.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Modal
+@using System.Globalization
+@inject IStringLocalizer<CarShareAdResource> L
+@{
+    Layout = null;
+}
+
+<abp-modal>
+    <abp-modal-header title="@L["TabletOffPeriods"].Value"></abp-modal-header>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 text-center">
+                <h6>@L["TabletsAnalyzeUsage_TabletUniqueNumber"].Value: @Model.TabletUniqueNumber</h6>
+                <h6>@L["TabletOffPeriodDate"].Value: @Model.Date.ToString("dddd dd/MM/yyyy")</h6>
+            </div>
+        </div>
+    </div>
+    <abp-modal-body>
+        @if (Model.HasData)
+        {
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12">
+                        <div class="table-container">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>@L["TabletOffPeriods_StartTime"].Value</th>
+                                        <th>@L["TabletOffPeriods_EndTime"].Value</th>
+                                        <th>@L["TabletOffPeriods_DurationHours"].Value</th>
+                                        <th>@L["TabletOffPeriods_DurationMinutes"].Value</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var period in Model.Periods)
+                                    {
+                                        <tr>
+                                            <td>@period.StartTime.ToString("HH:mm:ss")</td>
+                                            <td>@period.EndTime.ToString("HH:mm:ss")</td>
+                                            <td>@period.DurationHours</td>
+                                            <td>@period.DurationMinutes</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12 text-center">
+                        <h1>@L["TabletOffPeriods_NoDataFound"].Value</h1>
+                    </div>
+                </div>
+            </div>
+        }
+    </abp-modal-body>
+    <abp-modal-footer buttons="@(AbpModalButtons.Cancel)"></abp-modal-footer>
+</abp-modal>
+
+<style>
+    .table-container {
+        max-height: 400px; 
+        overflow-y: auto; 
+    }
+</style>
+
+
+
+
+

@@ -341,6 +341,16 @@
     "Enum:TabletOperationStatus.3": "Bad",
     "TotalDistance": "Total covered distance (KM)",
     "CarShareAd:00028": "Start date '{startDate}' cannot be earlier than '{creationDate}' (Tablet Creation Date)",
-    "CarShareAd:00029": "End date '{endDate}' cannot be greater than '{currentDate}' (Current Date)"
+    "CarShareAd:00029": "End date '{endDate}' cannot be greater than '{currentDate}' (Current Date)",
+    "ShowTabletOffPeriods": "Show tablet off periods",
+    "TabletOffPeriods": "Tablet off periods",
+    "TabletOffPeriodDate": "Date",
+    "TabletsAnalyzeUsage_TabletUniqueNumber": "Unique number",
+    "TabletOffPeriods_StartTime": "Start time",
+    "TabletOffPeriods_EndTime": "End time",
+    "TabletOffPeriods_DurationHours": "Duration (Hours)",
+    "TabletOffPeriods_DurationMinutes": "Duration (Minutes)",
+    "TabletOffPeriods_NoDataFound": "No data found"
+
   }
 }

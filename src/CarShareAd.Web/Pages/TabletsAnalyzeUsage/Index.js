@@ -1,5 +1,6 @@
 ﻿$(function () {
     var l = abp.localization.getResource('CarShareAd');
+    var showTabletOffPeriods = new abp.ModalManager(abp.appPath + 'TabletsAnalyzeUsage/ShowTabletOffPeriods');
     var getFilter = function () {
         return {
             filter: $("input[name='Search']").val(),
@@ -18,6 +19,10 @@
             scrollX: true,
             ajax: abp.libs.datatables.createAjax(carShareAd.tabletsAnalyzeUsage.tabletAnalyzeUsage.getList, getFilter),
             columnDefs: [
+                {
+                    title: l('TabletUniqueNumber'),
+                    data: "tabletUniqueNumber",
+                },
                 {
                     title: l('Date'), data: "date",
                     render: function (data) {
@@ -110,6 +115,25 @@
                 {
                     title: l('TotalDistance'),
                     data: "totalDistance"
+                },
+                {
+                    title: l('Actions'),
+                    rowAction: {
+                        items:
+                            [
+                                {
+                                    text: l('ShowTabletOffPeriods'),
+                                    visible: true,
+                                    action: function (data) {                                   
+                                        showTabletOffPeriods.open({
+                                            periods: JSON.stringify(data.record.periods),
+                                            tabletUniqueNumber: data.record.tabletUniqueNumber,
+                                            date: data.record.date
+                                        });
+                                    }
+                                }
+                            ]
+                    }
                 }
             ]
         })

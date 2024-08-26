@@ -7,6 +7,7 @@ namespace CarShareAd.TabletsAnalyzeUsage
 {
     public class TabletAnalyzeUsageDto : AuditedEntityDto<Guid>
     {
+        public int TabletUniqueNumber { get; set; }
         public DateTime Date { get; set; }
         public DateTime CheckIn { get; set; }
         public DateTime CheckOut { get; set; }

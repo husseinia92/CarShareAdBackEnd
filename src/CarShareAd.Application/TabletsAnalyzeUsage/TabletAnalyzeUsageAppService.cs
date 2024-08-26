@@ -90,6 +90,7 @@ namespace CarShareAd.TabletsAnalyzeUsage
             var result = await _vehicleGeolocationAppService.GetAnalyzeUsage(usageSearchFilterDto);
             var response = result.Select(report => new TabletAnalyzeUsageDto
             {
+                TabletUniqueNumber = tablet.UniqueNumber,
                 CheckIn = report.CheckIn,
                 CheckOut = report.CheckOut,
                 Date = report.Date,
