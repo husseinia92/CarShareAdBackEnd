@@ -152,6 +152,7 @@
                                     text: l('ShowAdvertisement'),
                                     visible: true,
                                     action: function (data) {
+                                        $('#loader').show();
                                         showAdvertisementModal.open({ id: data.record.id });
                                     }
                                 },
@@ -159,6 +160,7 @@
                                     text: l('ShowVoucher'),
                                     visible: true,
                                     action: function (data) {
+                                        $('#loader').show();
                                         showVoucherModal.open({ id: data.record.id });
                                     }
                                 }
@@ -195,5 +197,13 @@
 
     $("select[name='AdvertisementStatus']").change(function () {
         dataTable.ajax.reload();
+    });
+
+    showAdvertisementModal.onOpen(function () {
+        $('#loader').hide(); 
+    });
+
+    showVoucherModal.onOpen(function () {
+        $('#loader').hide(); 
     });
 });
