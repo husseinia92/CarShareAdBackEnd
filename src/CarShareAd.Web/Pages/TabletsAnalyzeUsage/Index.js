@@ -1,6 +1,7 @@
 ﻿$(function () {
     var l = abp.localization.getResource('CarShareAd');
     var showTabletOffPeriods = new abp.ModalManager(abp.appPath + 'TabletsAnalyzeUsage/ShowTabletOffPeriods');
+    var showTabletOnPeriods = new abp.ModalManager(abp.appPath + 'TabletsAnalyzeUsage/ShowTabletOnPeriods');
     var getFilter = function () {
         return {
             filter: $("input[name='Search']").val(),
@@ -122,9 +123,20 @@
                         items:
                             [
                                 {
+                                    text: l('ShowTabletOnPeriods'),
+                                    visible: true,
+                                    action: function (data) {
+                                        showTabletOnPeriods.open({
+                                            periods: JSON.stringify(data.record.periods),
+                                            tabletUniqueNumber: data.record.tabletUniqueNumber,
+                                            date: data.record.date
+                                        });
+                                    }
+                                },
+                                {
                                     text: l('ShowTabletOffPeriods'),
                                     visible: true,
-                                    action: function (data) {                                   
+                                    action: function (data) {
                                         showTabletOffPeriods.open({
                                             periods: JSON.stringify(data.record.periods),
                                             tabletUniqueNumber: data.record.tabletUniqueNumber,

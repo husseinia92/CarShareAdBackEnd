@@ -3,10 +3,8 @@
 @{
 }
 @using CarShareAd.Localization
-@using CarShareAd.Web.Pages.TabletsAnalyzeUsage
 @using Microsoft.Extensions.Localization
 @using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Modal
-@using System.Globalization
 @inject IStringLocalizer<CarShareAdResource> L
 @{
     Layout = null;
@@ -18,7 +16,7 @@
         <div class="row justify-content-center">
             <div class="col-12 text-center">
                 <h6>@L["TabletsAnalyzeUsage_TabletUniqueNumber"].Value: @Model.TabletUniqueNumber</h6>
-                <h6>@L["TabletOffPeriodDate"].Value: @Model.Date.ToString("dddd dd/MM/yyyy")</h6>
+                <h6>@L["TabletOnOffPeriodDate"].Value: @Model.Date.ToString("dddd dd/MM/yyyy")</h6>
             </div>
         </div>
     </div>
@@ -32,10 +30,10 @@
                             <table class="table table-bordered">
                                 <thead>
                                     <tr>
-                                        <th>@L["TabletOffPeriods_StartTime"].Value</th>
-                                        <th>@L["TabletOffPeriods_EndTime"].Value</th>
-                                        <th>@L["TabletOffPeriods_DurationHours"].Value</th>
-                                        <th>@L["TabletOffPeriods_DurationMinutes"].Value</th>
+                                        <th>@L["TabletOnOffPeriods_StartTime"].Value</th>
+                                        <th>@L["TabletOnOffPeriods_EndTime"].Value</th>
+                                        <th>@L["TabletOnOffPeriods_DurationHours"].Value</th>
+                                        <th>@L["TabletOnOffPeriods_DurationMinutes"].Value</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -60,7 +58,7 @@
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-12 text-center">
-                        <h1>@L["TabletOffPeriods_NoDataFound"].Value</h1>
+                        <h1>@L["TabletOnOffPeriods_NoDataFound"].Value</h1>
                     </div>
                 </div>
             </div>

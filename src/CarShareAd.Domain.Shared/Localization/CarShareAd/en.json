@@ -344,13 +344,14 @@
     "CarShareAd:00029": "End date '{endDate}' cannot be greater than '{currentDate}' (Current Date)",
     "ShowTabletOffPeriods": "Show tablet off periods",
     "TabletOffPeriods": "Tablet off periods",
-    "TabletOffPeriodDate": "Date",
+    "TabletOnOffPeriodDate": "Date",
     "TabletsAnalyzeUsage_TabletUniqueNumber": "Unique number",
-    "TabletOffPeriods_StartTime": "Start time",
-    "TabletOffPeriods_EndTime": "End time",
-    "TabletOffPeriods_DurationHours": "Duration (Hours)",
-    "TabletOffPeriods_DurationMinutes": "Duration (Minutes)",
-    "TabletOffPeriods_NoDataFound": "No data found"
-
+    "TabletOnOffPeriods_StartTime": "Start time",
+    "TabletOnOffPeriods_EndTime": "End time",
+    "TabletOnOffPeriods_DurationHours": "Duration (Hours)",
+    "TabletOnOffPeriods_DurationMinutes": "Duration (Minutes)",
+    "TabletOnOffPeriods_NoDataFound": "No data found",
+    "TabletOnPeriods": "Tablet on periods",
+    "ShowTabletOnPeriods": "Show tablet on periods"
   }
 }

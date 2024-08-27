@@ -342,14 +342,16 @@
     "TotalDistance": "إجمالي المسافة المقطوعة (كم)",
     "CarShareAd:00028": "تاريخ البداية '{startDate}' لا يمكن أن يكون قبل تاريخ إنشاء الجهاز اللّوحي '{creationDate}'",
     "CarShareAd:00029": "تاريخ النهاية '{endDate}' لا يمكن أن يكون أكبر من تاريخ اليوم الحالي '{currentDate}'",
-    "ShowTabletOffPeriods": "عرض فترات توقف الجهاز اللّوحي",
-    "TabletOffPeriods": "فترات توقف الجهاز اللّوحي",
-    "TabletOffPeriodDate": "التاريخ",
+    "ShowTabletOffPeriods": "عرض فترات تعطل الجهاز اللّوحي",
+    "TabletOffPeriods": "فترات تعطل الجهاز اللّوحي",
+    "TabletOnOffPeriodDate": "التاريخ",
     "TabletsAnalyzeUsage_TabletUniqueNumber": "رقم التعريف",
-    "TabletOffPeriods_StartTime": "وقت البداية",
-    "TabletOffPeriods_EndTime": "وقت النهاية",
-    "TabletOffPeriods_DurationHours": "المدة (بالساعات)",
-    "TabletOffPeriods_DurationMinutes": "المدة (بالدقائق)",
-    "TabletOffPeriods_NoDataFound": "لا يوجد بيانات"
+    "TabletOnOffPeriods_StartTime": "وقت البداية",
+    "TabletOnOffPeriods_EndTime": "وقت النهاية",
+    "TabletOnOffPeriods_DurationHours": "المدة (بالساعات)",
+    "TabletOnOffPeriods_DurationMinutes": "المدة (بالدقائق)",
+    "TabletOnOffPeriods_NoDataFound": "لا يوجد بيانات",
+    "TabletOnPeriods": "فترات تشغيل الجهاز اللّوحي",
+    "ShowTabletOnPeriods": "عرض فترات تشغيل الجهاز اللّوحي"
   }
 }
