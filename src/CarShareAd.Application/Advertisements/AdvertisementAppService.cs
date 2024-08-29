@@ -119,7 +119,7 @@ namespace CarShareAd.Advertisements
                     voucherBytes, "_voucher", input.VoucherFile.FileName);
             }
 
-            if (advertisement.AdvertisementStatus == AdvertisementStatus.Active) 
+            if (advertisement.AdvertisementStatus == AdvertisementStatus.Active)
             {
                 var notification = new EntityChangeNotification()
                 {
@@ -132,7 +132,7 @@ namespace CarShareAd.Advertisements
                     : _configuration.GetSection("Firebase:Topic").Value!;
                 await _firebaseCMService.SendNotificationByTopic(topic, notification);
             }
-           
+
             return advertisement;
         }
 
@@ -228,7 +228,7 @@ namespace CarShareAd.Advertisements
                           : _configuration.GetSection("Firebase:Topic").Value!;
                 await _firebaseCMService.SendNotificationByTopic(topic, notification);
             }
-          
+
             return updatedAdvertisement;
         }
 
@@ -293,7 +293,7 @@ namespace CarShareAd.Advertisements
                         .WhereIf(input.IsFilteringByAdvertiser, adv => adv.AdvertiserId == input.AdvertiserId)
                         .WhereIf(input.IsFilteringByTablet, adv => tabletAdvertisements.Contains(adv))
                         .WhereIf(input.AdvertisementNatureType == (int)AdvertisementNatureType.Demo,
-                        adv =>adv.IsDemo == true)
+                        adv => adv.IsDemo == true)
                         .WhereIf(input.AdvertisementNatureType == (int)AdvertisementNatureType.Real,
                         adv => adv.IsDemo == false)
                         .WhereIf((AdvertisementStatus)input.AdvertisementStatus == AdvertisementStatus.NotStarted,
@@ -530,6 +530,15 @@ namespace CarShareAd.Advertisements
             }
 
             return required;
+        }
+
+        [AllowAnonymous]
+        public async Task<List<AdvertisementDto>> GetDashboardAdvertisements(Guid? advertiserId)
+        {
+            var queryable = await _advertisementRepository.GetQueryableAsync();
+            var query = queryable.WhereIf(advertiserId != null, e => e.AdvertiserId == advertiserId);
+            var advertisements = await AsyncExecuter.ToListAsync(query);
+            return ObjectMapper.Map<List<Advertisement>, List<AdvertisementDto>>([.. advertisements.OrderByDescending(e => e.CreationTime)]);
         }
     }
 }

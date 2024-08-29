@@ -1,8 +1,7 @@
-﻿using Microsoft.CodeAnalysis;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using Microsoft.AspNetCore.SignalR;
-using Volo.Abp.AspNetCore.SignalR;
 using CarShareAd.Dashboard;
+using Volo.Abp.AspNetCore.SignalR;
 
 namespace CarShareAd.Web
 {
@@ -10,7 +9,7 @@ namespace CarShareAd.Web
     {
         public async Task SendMessage(LocationDto[] locations)
         {
-            await Clients.All.SendAsync("ReceiveMessage", locations);
+            await Clients.All.SendAsync("ReceiveLocations", locations);
         }
     }
 }

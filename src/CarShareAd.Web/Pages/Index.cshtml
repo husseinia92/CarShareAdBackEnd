@@ -10,6 +10,7 @@
 @{
     var isEnglish = System.Globalization.CultureInfo.CurrentUICulture.Name.StartsWith("en");
 }
+
 @if (isEnglish)
 {
     <link href="~/dashboard/LTR/bootstrap.min.css" rel="stylesheet" />
@@ -26,50 +27,25 @@ else
     <link href="~/dashboard/RTL/colors.min.css" rel="stylesheet" />
     <link href="~/icons/icomoon/styles.min.css" rel="stylesheet" />
 }
-<style>
-    #map {
-        height: 260px;
-        width: 500px;
-    }
-</style>
-<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
-
-@section styles {
-
-    <abp-style src="/Pages/Index.css" />
-}
 
 @if (!CurrentUser.IsAuthenticated)
 {
     <div class="container">
-
         <div class="p-5 text-center">
-
             <div class="d-inline-block bg-success text-white p-1 h5 rounded mb-4" role="alert">
                 <h5 class="m-1"> <i class="fas fa-rocket"></i> Congratulations, <strong>Advytech</strong> is successfully running!</h5>
             </div>
-
             <h1>Advytech</h1>
-
             <p class="lead px-lg-5 mx-lg-5">@L["LongWelcomeMessage"]</p>
-
             <a abp-button="Primary" href="~/Account/Login"><i class="fa fa-sign-in"></i> @L["Login"]</a>
-
         </div>
-
     </div>
 }
 else
 {
-    <!-- Page content -->
     <div class="page-content">
-
-        <!-- Main content -->
         <div class="content-wrapper" style="width:40%!important">
-
-            <!-- Content area -->
             <div class="content">
-
                 <div class="row">
                     <div class="col-sm-6 col-xl-4">
                         <div class="form-group">
@@ -97,7 +73,6 @@ else
                             <input id="from-date" type="text" class="form-control datepicker" />
                         </div>
                     </div>
-
                     <div class="col-sm-6 col-xl-4">
                         <div class="form-group">
                             <label class="form-label">
@@ -106,11 +81,8 @@ else
                             <input id="to-date" type="text" class="form-control datepicker" />
                         </div>
                     </div>
-
                 </div>
-
                 <div class="row">
-
                     <div class="col-sm-6 col-xl-4">
                         <div class="card card-body bg-danger-400 has-bg-image">
                             <div class="media">
@@ -118,115 +90,86 @@ else
                                     <h3 id="total-vehicles-showing-ad" class="mb-0">0</h3>
                                     <span class="text-uppercase font-size-xs">@L["TotalVehiclesShowingAd"]</span>
                                 </div>
-
                                 <div class="ml-3 align-self-center">
                                     <i class="icon-car2 icon-3x opacity-75"></i>
                                 </div>
                             </div>
                         </div>
                     </div>
-
                     <div class="col-sm-6 col-xl-4">
-
                         <div class="card card-body bg-indigo-400 has-bg-image">
                             <div class="media">
                                 <div class="media-body">
                                     <h3 id="total-faces-displayed" class="mb-0">0</h3>
                                     <span class="text-uppercase font-size-xs">@L["TotalFacesDisplayed"]</span>
                                 </div>
-
                                 <div class="ml-3 align-self-center">
                                     <i class="icon-video-camera icon-3x opacity-75"></i>
                                 </div>
                             </div>
                         </div>
-
                     </div>
-
                     <div class="col-sm-6 col-xl-4">
-
                         <div class="card card-body bg-orange-600 has-bg-image">
                             <div class="media">
                                 <div class="media-body">
                                     <h3 id="leads-count" class="mb-0">0</h3>
                                     <span class="text-uppercase font-size-xs">@L["LeadsCount"]</span>
                                 </div>
-
                                 <div class="ml-3 align-self-center">
                                     <i class="icon-users4 icon-3x opacity-75"></i>
                                 </div>
                             </div>
                         </div>
-
                     </div>
-
                 </div>
-
                 <div class="row">
-
                     <div class="col-sm-6 col-xl-4">
-
                         <div class="card card-body bg-blue-600 has-bg-image">
                             <div class="media">
                                 <div class="media-body">
                                     <h3 id="total-ad-time" class="mb-0">0</h3>
                                     <span class="text-uppercase font-size-xs">@L["TotalAdTimeInSeconds"]</span>
                                 </div>
-
                                 <div class="ml-3 align-self-center">
                                     <i class="icon-bubbles4 icon-3x opacity-75"></i>
                                 </div>
                             </div>
                         </div>
-
                     </div>
-
                     <div class="col-sm-6 col-xl-4">
-
                         <div class="card card-body bg-purple-400 has-bg-image">
                             <div class="media">
-
                                 <div class="media-body">
                                     <h3 id="total-voucher-scans" class="mb-0">0</h3>
                                     <span class="text-uppercase font-size-xs">@L["TotalVoucherScans"]</span>
                                 </div>
-
                                 <div class="mr-3 align-self-center">
                                     <i class="icon-qrcode icon-3x opacity-75"></i>
                                 </div>
-
                             </div>
                         </div>
-
                     </div>
-
                     <div class="col-sm-6 col-xl-4">
                         <div class="card card-body bg-success-400 has-bg-image">
                             <div class="media">
-
                                 <div class="media-body">
                                     <h3 id="total-voucher-downloads" class="mb-0">0</h3>
                                     <span class="text-uppercase font-size-xs">@L["TotalVoucherDownloads"]</span>
                                 </div>
-
                                 <div class="mr-3 align-self-center">
                                     <i class="icon-download4 icon-3x opacity-75"></i>
                                 </div>
-
                             </div>
                         </div>
                     </div>
-
                 </div>
-
                 <div class="row">
-
                     <div class="col-md-6">
                         <div class="card">
                             <div class="card-header header-elements-inline">
                                 <h5 class="card-title" style="color:#161616;font-size:1.25em;font-weight: 500;"> @L["TotalFacesDisplayedPerDay"]</h5>
                             </div>
-
                             <div class="card-body">
                                 <div class="chart-container text-center">
                                     <canvas id="daily-statistics-chart" class="chartjs-render-monitor"></canvas>
@@ -242,7 +185,6 @@ else
                                     @L["LiveLocations"]
                                 </h5>
                             </div>
-
                             <div class="card-body">
                                 <div class="chart-container text-center">
                                     <div id="map"></div>
@@ -250,26 +192,28 @@ else
                             </div>
                         </div>
                     </div>
-
                 </div>
-
             </div>
-            <!-- /content area -->
-
         </div>
-        <!-- /main content -->
-
     </div>
-    <!-- /page content -->
 }
 
+<style>
+    #map {
+        height: 260px;
+        width: 500px;
+    }
+</style>
 
+@section styles {
 
-
+    <abp-style src="/Pages/Index.css" />
+}
 
 @section Scripts {
     <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/3.1.18/signalr.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <abp-script src="/Pages/Index.js" />
-    <abp-script type="typeof(SignalRBrowserScriptContributor)" />
 }

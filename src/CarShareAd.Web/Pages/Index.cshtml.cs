@@ -1,12 +1,13 @@
 ﻿using CarShareAd.Advertisements;
 using CarShareAd.Advertisers;
 using CarShareAd.Dashboard;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Volo.Abp;
+using Volo.Abp.Data;
 using Volo.Abp.Domain.Repositories;
 using Volo.Abp.Identity;
 using Volo.Abp.Users;
@@ -19,6 +20,8 @@ public class IndexModel : CarShareAdPageModel
     private readonly IAdvertiserAppService _advertiserAppService;
     private readonly IDashboardAppService  _dashboardAppService;
     private readonly IdentityUserManager _identityUserManager;
+    private readonly ICurrentUser _currentUser;
+    private readonly IDataFilter _dataFilter;
 
     public List<AdvertisementDto> Advertisements { get; private set; }
 
@@ -26,12 +29,16 @@ public class IndexModel : CarShareAdPageModel
           IAdvertisementAppService advertisementAppService,
           IAdvertiserAppService advertiserAppService,
           IdentityUserManager identityUserManager,
-          IDashboardAppService dashboardAppService)
+          IDashboardAppService dashboardAppService,
+          ICurrentUser currentUser,
+          IDataFilter dataFilter)
     {
         _advertisementAppService = advertisementAppService;
         _advertiserAppService = advertiserAppService;
         _identityUserManager = identityUserManager;
         _dashboardAppService = dashboardAppService;
+        _currentUser = currentUser;
+        _dataFilter = dataFilter;
     }
 
     public async Task OnGetAsync()
@@ -39,17 +46,18 @@ public class IndexModel : CarShareAdPageModel
         var user = await _identityUserManager.GetUserAsync(User);
         if (user != null)
         {
-            if (user.ExtraProperties.TryGetValue("AdvertiserId", out var advertiserIdObj) && advertiserIdObj is Guid advertiserId)
+            if (_currentUser.IsInRole("admin"))
             {
-                var advertisementSearchFilterDto = new AdvertisementSearchFilterDto
-                {
-                    AdvertiserId = advertiserId,
-                    Sorting = "CreationTime"
-                };
-
-                var result = await _advertisementAppService.GetListAsync(advertisementSearchFilterDto);
-                Advertisements = result.Items.ToList();
+                Advertisements = await _advertisementAppService.GetDashboardAdvertisements(null);
             }
+            else
+            {
+                if (user.ExtraProperties.TryGetValue("AdvertiserId", out var advertiserIdObj)
+                              && advertiserIdObj is Guid advertiserId)
+                {
+                    Advertisements = await _advertisementAppService.GetDashboardAdvertisements(advertiserId);
+                }
+            }     
         }
     }
 
