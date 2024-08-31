@@ -18,6 +18,7 @@ namespace CarShareAd.Vehicles
         public int UniqueNumber { get; set; } 
         public string DriverName { get; set; } 
         public string DriverPhoneNumber { get; set; }
+        public string DriverCliQUserName { get; set; }
         public int TabletsCount { get; set; }
         public DriverStatus Status { get; set; }
         public string Make { get; set; }

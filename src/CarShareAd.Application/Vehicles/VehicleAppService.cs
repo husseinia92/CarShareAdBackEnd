@@ -89,6 +89,7 @@ namespace CarShareAd.Vehicles
             vehicle.DriverAppRating = input.DriverAppRating;
             vehicle.PlateNumber = input.PlateNumber;
             vehicle.DriverAppUserName = input.DriverAppUserName;
+            vehicle.DriverCliQUserName = input.DriverCliQUserName;
             vehicle.Make = input.Make;
             vehicle.Model = input.Model;
             vehicle.Year = input.Year;

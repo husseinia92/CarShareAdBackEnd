@@ -356,6 +356,7 @@
     "ResetTablet": "Reset tablet",
     "ResetTabletConfirmationMessage": "Are you sure to reset for '{0}' tablet with unique number '{1}' for driver '{2}'?",
     "TabletsSuccessfullyReseted": "Tablet successfully reseted",
-    "CarShareAd:00030": "Invalid FCM tablet registration"
+    "CarShareAd:00030": "Invalid FCM tablet registration",
+    "DriverCliQUserName": "Driver CliQ username"
   }
 }

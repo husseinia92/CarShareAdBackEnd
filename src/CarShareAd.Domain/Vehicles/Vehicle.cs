@@ -3,9 +3,6 @@ using CarShareAd.Tablets;
 using CarShareAd.VehicleGeolocations;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Volo.Abp.Domain.Entities.Auditing;
 
 namespace CarShareAd.Vehicles
@@ -29,5 +26,6 @@ namespace CarShareAd.Vehicles
         public string Make { get; set; }
         public string Model { get; set; }
         public int Year { get; set; }
+        public string DriverCliQUserName { get; set; }
     }
 }

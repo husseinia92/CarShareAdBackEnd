@@ -33,6 +33,9 @@ namespace CarShareAd.Vehicles
         [StringLength(100)]
         public string DriverAppUserName { get; set; }
         [Required]
+        [StringLength(50)]
+        public string DriverCliQUserName { get; set; }
+        [Required]
         [StringLength(100)]
         public string Make { get; set; }
         [Required]

@@ -883,6 +883,10 @@ namespace CarShareAd.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("DriverCliQUserName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("DriverName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
