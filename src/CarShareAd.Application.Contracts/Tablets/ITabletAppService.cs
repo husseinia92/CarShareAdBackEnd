@@ -11,7 +11,6 @@ namespace CarShareAd.Tablets
         TabletSearchFilterDto,
         CreateTabletDto, UpdateTabletDto>
     {
-        Task<List<TabletDto>> GetTabletsByVehicleIdAsync(Guid id);
         Task FlushTabletAdvertisementsAsync(Guid id);
         Task<List<TabletDto>> GetAllTabletsAsync();
         Task Reset(Guid id);

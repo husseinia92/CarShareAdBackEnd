@@ -43,13 +43,15 @@ namespace CarShareAd.Tablets
         private readonly IRepository<Vehicle> _vehicleRepository;
         private readonly IFirebaseCMService _firebaseCMService;
         private readonly IVehicleGeolocationAppService _vehicleGeolocationAppService;
+        private readonly ITabletSharedAppService _tabletSharedAppService;
 
         public TabletAppService(IRepository<Tablet, Guid> repository,
             IVehicleAppService vehicleAppService, IRepository<AdvertisementSetting> advertisementSettingRepository,
             IConfiguration configuration, IStringLocalizer<Localization.CarShareAdResource> stringLocalizer,
             IRepository<Vehicle> vehicleRepository,
             IFirebaseCMService firebaseCMService,
-            IVehicleGeolocationAppService vehicleGeolocationAppService)
+            IVehicleGeolocationAppService vehicleGeolocationAppService,
+            ITabletSharedAppService tabletSharedAppService)
             : base(repository)
         {
             GetPolicyName = CarShareAdPermissions.Tablets.Default;
@@ -64,6 +66,7 @@ namespace CarShareAd.Tablets
             _vehicleRepository = vehicleRepository;
             _firebaseCMService = firebaseCMService;
             _vehicleGeolocationAppService = vehicleGeolocationAppService;
+            _tabletSharedAppService = tabletSharedAppService;
             LoadConfigurationValues().Wait();
         }
 
@@ -265,7 +268,7 @@ namespace CarShareAd.Tablets
         private async Task HandleCurrentVehicleLogicAsync(Guid tabletId, UpdateTabletDto input,
             Tablet tablet, Vehicle currentVehicle)
         {
-            var vehicleTablets = await GetTabletsByVehicleIdAsync(currentVehicle.Id);
+            var vehicleTablets = await _tabletSharedAppService.GetTabletsByVehicleIdAsync(currentVehicle.Id);
 
             if (!vehicleTablets.Any(t => t.Status == TabletStatus.Active))
             {
@@ -318,35 +321,10 @@ namespace CarShareAd.Tablets
             await Repository.UpdateAsync(tablet, true);
         }
 
-
-        [Authorize(CarShareAdPermissions.Tablets.Default)]
-        public async Task<List<TabletDto>> GetTabletsByVehicleIdAsync(Guid id)
-        {
-            var tablets = await Repository.GetListAsync(e => e.VehicleId == id
-                && !e.IsDeleted, true);
-            return ObjectMapper.Map<List<Tablet>, List<TabletDto>>(tablets);
-        }
-
         [Authorize(CarShareAdPermissions.Tablets.Delete)]
         public override async Task DeleteAsync(Guid id)
         {
-            var tablet = await Repository.GetAsync(id, true);
-            var vehicleTablets = await GetTabletsByVehicleIdAsync(tablet.VehicleId);
-            if (!vehicleTablets.Any(t => t.Status == TabletStatus.Active && t.Id != id))
-            {
-                await _vehicleAppService.UpdateVehicleTabletsInfoAsync(
-                   new UpdateVehicleTabletsDto()
-                   {
-                       DriverStatus = DriverStatus.InActive,
-                       VehicleId = tablet.VehicleId
-                   });
-            }
-
-            await base.DeleteAsync(id);
-            string topic = tablet.IsDemo
-                             ? _configuration.GetSection("Firebase:DemoTopic").Value!
-                             : _configuration.GetSection("Firebase:Topic").Value!;
-            await _firebaseCMService.UnRegisterToTopic(tablet.FireBaseRegistrationToken, topic);
+            await _tabletSharedAppService.DeleteAsync(id);
         }
 
         [Authorize(CarShareAdPermissions.Tablets.Delete)]

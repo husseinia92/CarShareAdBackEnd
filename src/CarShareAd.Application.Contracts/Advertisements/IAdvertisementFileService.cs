@@ -1,7 +1,5 @@
 ﻿using CarShareAd.AdvertisementsFiles;
 using System;
-using System.Collections.Generic;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace CarShareAd.Advertisements

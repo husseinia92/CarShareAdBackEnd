@@ -20,20 +20,20 @@ namespace CarShareAd.Tablets
     {
         private readonly IRepository<Vehicle> _vehicleRepository;
         private readonly IFirebaseCMService _firebaseCMService;
-        private readonly ITabletAppService _tabletAppService;
+        private readonly ITabletSharedAppService _tabletSharedAppService;
         private readonly IRepository<Tablet> _tabletRepository;
         private readonly IStringLocalizer<Localization.CarShareAdResource> _stringLocalizer;
         private readonly IConfiguration _configuration;
 
         public TabletMobileAppService(IRepository<Vehicle> vehicleRepository,
-            IFirebaseCMService firebaseCMService, ITabletAppService tabletAppService,
+            IFirebaseCMService firebaseCMService, ITabletSharedAppService tabletSharedAppService,
             IRepository<Tablet> tabletRepository,
             IStringLocalizer<Localization.CarShareAdResource> stringLocalizer,
             IConfiguration configuration)
         {
             _vehicleRepository = vehicleRepository;
             _firebaseCMService = firebaseCMService;
-            _tabletAppService = tabletAppService;
+            _tabletSharedAppService = tabletSharedAppService;
             _tabletRepository = tabletRepository;
             _stringLocalizer = stringLocalizer;
             _configuration = configuration;
@@ -95,7 +95,7 @@ namespace CarShareAd.Tablets
 
         public async Task DeleteAsync(Guid id)
         {
-            await _tabletAppService.DeleteAsync(id);
+            await _tabletSharedAppService.DeleteAsync(id);
         }
 
         public async Task<IEnumerable<InstallationPlacementDto>> GetInstallationPlacementValues()

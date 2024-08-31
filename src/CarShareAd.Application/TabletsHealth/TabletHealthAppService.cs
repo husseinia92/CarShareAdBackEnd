@@ -42,10 +42,12 @@ namespace CarShareAd.TabletsHealth
         private int _healthBrightnessValueStatusNeutralMaximumInSeconds;
         private int _healthBrightnessValueStatusBadMinimumInSeconds;
         private readonly IDataFilter _dataFilter;
+        private readonly ITabletSharedAppService _tabletSharedAppService;
 
         public TabletHealthAppService(IRepository<TabletHealth, Guid> repository, ITabletAppService tabletAppService,
             IRepository<AdvertisementSetting> advertisementSettingRepository,
-            IConfiguration configuration, IDataFilter dataFilter)
+            IConfiguration configuration, IDataFilter dataFilter,
+            ITabletSharedAppService tabletSharedAppService)
             : base(repository)
         {
             GetPolicyName = CarShareAdPermissions.TabletsHealth.Default;
@@ -54,6 +56,7 @@ namespace CarShareAd.TabletsHealth
             _advertisementSettingRepository = advertisementSettingRepository;
             _configuration = configuration;
             _dataFilter = dataFilter;
+            _tabletSharedAppService = tabletSharedAppService;
             LoadConfigurationValues().Wait();
         }
 
@@ -72,7 +75,7 @@ namespace CarShareAd.TabletsHealth
 
             if (input.IsFilteringByVehicleId)
             {
-                var tablets = await _tabletAppService.GetTabletsByVehicleIdAsync(input.VehicleId!.Value);
+                var tablets = await _tabletSharedAppService.GetTabletsByVehicleIdAsync(input.VehicleId!.Value);
                 tabletsByVehicle = tablets.Select(e => e.Id).ToList();
             }
 
