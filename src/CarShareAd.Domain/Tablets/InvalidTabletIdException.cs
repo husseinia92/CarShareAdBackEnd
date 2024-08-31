@@ -5,7 +5,7 @@ namespace CarShareAd.Tablets
     public class InvalidTabletIdException : BusinessException
     {
         public InvalidTabletIdException()
-        : base(CarShareAdDomainErrorCodes.InvalidTabletId)
+            : base(CarShareAdDomainErrorCodes.InvalidTabletId)
         { }
     }
 }

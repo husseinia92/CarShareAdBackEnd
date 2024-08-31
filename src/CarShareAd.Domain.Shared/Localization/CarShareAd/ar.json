@@ -355,6 +355,7 @@
     "ShowTabletOnPeriods": "عرض فترات تشغيل الجهاز اللّوحي",
     "ResetTablet": "إعادة ضبط الجهاز اللّوحي",
     "ResetTabletConfirmationMessage": "هل أنت متأكد من إعادة ضبط الجهاز اللّوحي المثبت على '{0}' برقم تعريف '{1}' للسائق '{2}'؟",
-    "TabletsSuccessfullyReseted": "تم إعادة ضبط الجهاز اللّوحي بنجاح"
+    "TabletsSuccessfullyReseted": "تم إعادة ضبط الجهاز اللّوحي بنجاح",
+    "CarShareAd:00030": "تسجيل الجهاز اللّوحي غير صالح في FCM"
   }
 }

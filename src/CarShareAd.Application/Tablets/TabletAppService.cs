@@ -345,7 +345,7 @@ namespace CarShareAd.Tablets
             }
             catch (Exception)
             {
-                throw new InvalidTabletIdException();
+                throw new InvalidFCMTabletIdException();
             }
         }
 
@@ -375,7 +375,7 @@ namespace CarShareAd.Tablets
             }
             catch (Exception)
             {
-                throw new InvalidTabletIdException();
+                throw new InvalidFCMTabletIdException();
             }
         }
 
