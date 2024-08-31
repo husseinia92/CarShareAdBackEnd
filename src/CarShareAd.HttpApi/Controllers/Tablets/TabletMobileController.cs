@@ -1,6 +1,7 @@
 ﻿using CarShareAd.Tablets;
 using CarShareAd.TabletsLockMode;
 using Microsoft.AspNetCore.Mvc;
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -44,6 +45,13 @@ namespace CarShareAd.Controllers.Tablets
         public async Task<IActionResult> ValidateUnlockMode([FromBody] TabletsLockModeValidateDto input)
         {
             return Ok(await _tabletLockModeMobileAppService.ValidateUnlockModeAsync(input));
+        }
+
+        [HttpDelete]
+        [Route("Delete/{id}")]
+        public Task Delete(Guid id)
+        {
+            return _tabletMobileAppService.DeleteAsync(id);
         }
     }
 }

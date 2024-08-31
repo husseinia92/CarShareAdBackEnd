@@ -349,6 +349,58 @@ namespace CarShareAd.Tablets
             await _firebaseCMService.UnRegisterToTopic(tablet.FireBaseRegistrationToken, topic);
         }
 
+        [Authorize(CarShareAdPermissions.Tablets.Delete)]
+        public async Task FlushTabletAdvertisementsAsync(Guid id)
+        {
+            try
+            {
+                var tablet = await Repository.GetAsync(id) ?? throw new InvalidTabletIdException();
+                var notification = new EntityChangeNotification()
+                {
+                    Id = id,
+                    EntityType = NotificationEntityType.Tablet,
+                    NotificationType = NotificationType.Flush
+                };
+
+                await _firebaseCMService.SendNotificationByToken(tablet.FireBaseRegistrationToken,
+                    notification);
+            }
+            catch (Exception)
+            {
+                throw new InvalidTabletIdException();
+            }
+        }
+
+        [Authorize(CarShareAdPermissions.Tablets.Default)]
+        public async Task<List<TabletDto>> GetAllTabletsAsync()
+        {
+            var queryable = await Repository.GetQueryableAsync();
+            var tablets = await AsyncExecuter.ToListAsync(queryable);
+            return ObjectMapper.Map<List<Tablet>, List<TabletDto>>(tablets);
+        }
+
+        [Authorize(CarShareAdPermissions.Tablets.Delete)]
+        public async Task Reset(Guid id)
+        {
+            try
+            {
+                var tablet = await Repository.GetAsync(id) ?? throw new InvalidTabletIdException();
+                var notification = new EntityChangeNotification()
+                {
+                    Id = id,
+                    EntityType = NotificationEntityType.Tablet,
+                    NotificationType = NotificationType.Reset
+                };
+
+                await _firebaseCMService.SendNotificationByToken(tablet.FireBaseRegistrationToken,
+                    notification);
+            }
+            catch (Exception)
+            {
+                throw new InvalidTabletIdException();
+            }
+        }
+
         private async Task<AdvertisementsSyncInfoDto> GetAdvertisementsSyncInfoAsync(TabletDto tabletDto)
         {
             int secondsSyncRound = _cachedSettings.DurationBetweenAdvertisementsSyncInSeconds;
@@ -419,26 +471,6 @@ namespace CarShareAd.Tablets
                 }
             }
         }
-
-        public async Task FlushTabletAdvertisementsAsync(Guid id)
-        {
-            var tablet = await Repository.GetAsync(id) ?? throw new InvalidTabletIdException();
-            var notification = new EntityChangeNotification()
-            {
-                Id = id,
-                EntityType = NotificationEntityType.Tablet,
-                NotificationType = NotificationType.Flush
-            };
-
-            await _firebaseCMService.SendNotificationByToken(tablet.FireBaseRegistrationToken,
-                notification);    
-        }
-
-        public async Task<List<TabletDto>> GetAllTabletsAsync()
-        {
-            var queryable = await Repository.GetQueryableAsync();
-            var tablets = await AsyncExecuter.ToListAsync(queryable);
-            return ObjectMapper.Map<List<Tablet>, List<TabletDto>>(tablets);
-        }
     }
 }
+    

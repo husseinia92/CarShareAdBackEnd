@@ -14,5 +14,6 @@ namespace CarShareAd.Tablets
         Task<List<TabletDto>> GetTabletsByVehicleIdAsync(Guid id);
         Task FlushTabletAdvertisementsAsync(Guid id);
         Task<List<TabletDto>> GetAllTabletsAsync();
+        Task Reset(Guid id);
     }
 }

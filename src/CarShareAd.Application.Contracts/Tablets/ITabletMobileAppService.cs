@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace CarShareAd.Tablets
@@ -8,5 +9,6 @@ namespace CarShareAd.Tablets
         Task<TabletMobileDto> CreateAsync(CreateTabletDto input);
         Task<IEnumerable<InstallationPlacementDto>> GetInstallationPlacementValues();
         Task UpdateRegistrationToken(UpdateRegistrationTokenDto input);
+        Task DeleteAsync(Guid id);
     }
 }

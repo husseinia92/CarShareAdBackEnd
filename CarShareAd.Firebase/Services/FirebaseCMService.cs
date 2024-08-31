@@ -65,7 +65,6 @@ namespace CarShareAd.Firebase.Services
 
         public async Task SendNotificationByToken(string token, object data)
         {
-
             var dictionary = _flatDictionaryProvider.Execute(data);
             var message = new Message()
             {

@@ -10,6 +10,7 @@ namespace CarShareAd.Enums
         Create = 1,
         Update = 2,
         Delete = 3,
-        Flush = 4
+        Flush = 4,
+        Reset = 5
     }
 }

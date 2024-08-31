@@ -352,6 +352,9 @@
     "TabletOnOffPeriods_DurationMinutes": "Duration (Minutes)",
     "TabletOnOffPeriods_NoDataFound": "No data found",
     "TabletOnPeriods": "Tablet on periods",
-    "ShowTabletOnPeriods": "Show tablet on periods"
+    "ShowTabletOnPeriods": "Show tablet on periods",
+    "ResetTablet": "Reset tablet",
+    "ResetTabletConfirmationMessage": "Are you sure to reset for '{0}' tablet with unique number '{1}' for driver '{2}'?",
+    "TabletsSuccessfullyReseted": "Tablet successfully reseted"
   }
 }

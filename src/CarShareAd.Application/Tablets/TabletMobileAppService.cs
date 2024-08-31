@@ -93,6 +93,11 @@ namespace CarShareAd.Tablets
             return ObjectMapper.Map<Tablet, TabletMobileDto>(tablet);
         }
 
+        public async Task DeleteAsync(Guid id)
+        {
+            await _tabletAppService.DeleteAsync(id);
+        }
+
         public async Task<IEnumerable<InstallationPlacementDto>> GetInstallationPlacementValues()
         {
             var values = Enum.GetValues(typeof(InstallationPlacement))

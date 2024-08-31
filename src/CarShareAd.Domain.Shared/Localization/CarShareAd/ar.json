@@ -352,6 +352,9 @@
     "TabletOnOffPeriods_DurationMinutes": "المدة (بالدقائق)",
     "TabletOnOffPeriods_NoDataFound": "لا يوجد بيانات",
     "TabletOnPeriods": "فترات تشغيل الجهاز اللّوحي",
-    "ShowTabletOnPeriods": "عرض فترات تشغيل الجهاز اللّوحي"
+    "ShowTabletOnPeriods": "عرض فترات تشغيل الجهاز اللّوحي",
+    "ResetTablet": "إعادة ضبط الجهاز اللّوحي",
+    "ResetTabletConfirmationMessage": "هل أنت متأكد من إعادة ضبط الجهاز اللّوحي المثبت على '{0}' برقم تعريف '{1}' للسائق '{2}'؟",
+    "TabletsSuccessfullyReseted": "تم إعادة ضبط الجهاز اللّوحي بنجاح"
   }
 }

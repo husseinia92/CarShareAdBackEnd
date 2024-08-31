@@ -223,6 +223,24 @@
                                                 dataTable.ajax.reload();
                                             });
                                     }
+                                },
+                                {
+                                    text: l('ResetTablet'),
+                                    visible: abp.auth.isGranted('CarShareAd.Tablets.Delete'),
+                                    confirmMessage: function (data) {
+                                        return l('ResetTabletConfirmationMessage',
+                                            l('Enum:InstallationPlacement.' + data.record.installationPlacement),
+                                            data.record.uniqueNumber,
+                                            data.record.driverName);
+                                    },
+                                    action: function (data) {
+                                        carShareAd.tablets.tablet
+                                            .reset(data.record.id)
+                                            .then(function () {
+                                                abp.notify.success(l('TabletsSuccessfullyReseted'));
+                                                dataTable.ajax.reload();
+                                            });
+                                    }
                                 }
                             ]
                     }
