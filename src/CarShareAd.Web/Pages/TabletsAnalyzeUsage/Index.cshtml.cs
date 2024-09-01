@@ -43,7 +43,7 @@ namespace CarShareAd.Web.Pages.TabletsAnalyzeUsage
                 var item = new SelectListItem()
                 {
                     Value = Convert.ToString(tablet.Id),
-                    Text = Convert.ToString(tablet.UniqueNumber),
+                    Text = $"{tablet.UniqueNumber} - {tablet.DriverName} - {tablet.DriverPhoneNumber}",
                     Selected = tablet == recentTablet
                 };
                 TabletsDropdownItems.Add(item);

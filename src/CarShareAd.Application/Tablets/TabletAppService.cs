@@ -354,7 +354,26 @@ namespace CarShareAd.Tablets
         {
             var queryable = await Repository.GetQueryableAsync();
             var tablets = await AsyncExecuter.ToListAsync(queryable);
-            return ObjectMapper.Map<List<Tablet>, List<TabletDto>>(tablets);
+            var tabletsDto = ObjectMapper.Map<List<Tablet>, List<TabletDto>>(tablets);
+            var cts = new CancellationTokenSource();
+            ParallelOptions parallelOptions = new()
+            {
+                MaxDegreeOfParallelism = 1,
+                CancellationToken = cts.Token
+            };
+
+            await Parallel.ForEachAsync(tabletsDto, parallelOptions, async (tabletDto, ct) =>
+            {
+                var vehicle = await _vehicleAppService.GetAsync(tabletDto.VehicleId);
+                if (tabletDto != null)
+                {
+                    tabletDto.DriverName = vehicle.DriverName;
+                    tabletDto.DriverPhoneNumber = vehicle.DriverPhoneNumber;
+                    tabletDto.VehicleUniqueNumber = vehicle.UniqueNumber;
+                }
+            });
+
+            return tabletsDto;
         }
 
         [Authorize(CarShareAdPermissions.Tablets.Delete)]

@@ -25,7 +25,6 @@
   <ItemGroup>
     <Content Remove="Pages\AdvertisementsLeads\Info.cshtml" />
     <Content Remove="Pages\Advertisements\External.cshtml" />
-    <Content Remove="Pages\TabletsAnalyzeUsage\ShowTabletOffPeriods.cshtml" />
   </ItemGroup>
 
   <ItemGroup>
@@ -86,12 +85,17 @@
 
   <ItemGroup>
     <UpToDateCheckInput Remove="Pages\Advertisements\External.cshtml" />
-    <None Include="Pages\TabletsAnalyzeUsage\ShowTabletOffPeriods.cshtml" />
     <None Include="wwwroot\icons\icomoon\fonts\icomoone627.svg" />
   </ItemGroup>
 
   <ItemGroup>
     <UpToDateCheckInput Remove="Pages\TabletsAnalyzeUsage\ShowTabletOffPeriods.cshtml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="Pages\TabletsAnalyzeUsage\ShowTabletOffPeriods.cshtml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
 </Project>
