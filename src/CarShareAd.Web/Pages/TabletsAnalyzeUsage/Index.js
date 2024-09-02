@@ -22,7 +22,7 @@
             columnDefs: [
                 {
                     title: l('TabletUniqueNumber'),
-                    data: "tabletUniqueNumber",
+                    data: "tabletUniqueNumber"
                 },
                 {
                     title: l('Date'), data: "date",
@@ -40,13 +40,16 @@
                     }
                 },
                 {
-                    title: l('CheckIn'), data: "checkIn",
+                    title: l('CheckIn'),
+                    data: "checkIn",
                     render: function (data) {
                         return luxon
                             .DateTime
                             .fromISO(data, {
                                 locale: abp.localization.currentCulture.name
-                            }).toLocaleString({
+                            })
+                            .toUTC() 
+                            .toLocaleString({
                                 hour: 'numeric',
                                 minute: 'numeric'
                             });
@@ -59,7 +62,9 @@
                             .DateTime
                             .fromISO(data, {
                                 locale: abp.localization.currentCulture.name
-                            }).toLocaleString({
+                            })
+                            .toUTC()
+                            .toLocaleString({
                                 hour: 'numeric',
                                 minute: 'numeric'
                             });

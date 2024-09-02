@@ -2,15 +2,22 @@
 using CarShareAd.Tablets;
 using CarShareAd.VehicleGeolocations;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
+using MongoDB.Bson.IO;
+using System.Net.Http.Json;
+using System.Text.Json;
+using System.Xml;
 using Volo.Abp.DependencyInjection;
 
 namespace CarShareAd.MongoDB.Services
 {
     public class VehicleGeolocationAppService(IVehicleLocationRepository vehicleLocationRepository,
-        IConfiguration configuration) : IVehicleGeolocationAppService, ISingletonDependency
+        IConfiguration configuration, ILogger<VehicleGeolocationAppService> logger) 
+            : IVehicleGeolocationAppService, ISingletonDependency
     {
         private readonly IVehicleLocationRepository _vehicleLocationRepository = vehicleLocationRepository;
         private readonly IConfiguration _configuration = configuration;
+        private readonly ILogger<VehicleGeolocationAppService> _logger = logger;
 
         public async Task CreateAsync(VehicleGeolocationDto input)
         {
@@ -33,14 +40,27 @@ namespace CarShareAd.MongoDB.Services
             const double EarthRadiusKm = 6371.0;    
             double totalDistance = 0.0;
 
-            var list = await _vehicleLocationRepository.ListAsync(
-                new VehicleListGeolocationDto()
-                {
-                    TabletId = input.TabletId,
-                    StartDate = input.StartDate,
-                    EndDate = input.EndDate
-                });
+            //var list = await _vehicleLocationRepository.ListAsync(
+            //    new VehicleListGeolocationDto()
+            //    {
+            //        TabletId = input.TabletId,
+            //        StartDate = input.StartDate,
+            //        EndDate = input.EndDate
+            //    });
+
+            string filePath = @"C:\Work\Personal\data.txt";
+            string fileContent = File.ReadAllText(filePath);
+            var list = JsonSerializer.Deserialize<List<VehicleGeolocationDto>>(fileContent);
+
             list = [.. list.OrderBy(e => e.DateTime)];
+
+            //try
+            //{
+            //    string listAsJson = Newtonsoft.Json.JsonConvert.SerializeObject(list, Newtonsoft.Json.Formatting.Indented);
+            //    _logger.LogInformation($"Locations list: {listAsJson}");
+            //}
+            //catch (Exception)
+            //{ }
 
             var reports = new List<DailyUsageReport>();
             var currentDay = input.StartDate.Date;

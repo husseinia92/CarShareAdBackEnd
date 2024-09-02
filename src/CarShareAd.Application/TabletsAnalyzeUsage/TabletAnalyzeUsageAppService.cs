@@ -59,10 +59,10 @@ namespace CarShareAd.TabletsAnalyzeUsage
 
             if (input.IsFilteringByStartDate)
             {
-                if (input.StartDate < tablet.CreationTime)
+                if (input.StartDate!.Value.Date < tablet.CreationTime.Date)
                 {
-                    throw new StartDateMustNotBeforeCreationDateException(tablet.CreationTime.ToString(),
-                        input.StartDate.Value.ToString());
+                    throw new StartDateMustNotBeforeCreationDateException(tablet.CreationTime.ToShortDateString(),
+                        input.StartDate.Value.ToShortDateString());
                 }
 
                 if (input.IsFilteringByEndDate)
@@ -80,8 +80,8 @@ namespace CarShareAd.TabletsAnalyzeUsage
 
             if (input.IsFilteringByEndDate && input.EndDate > DateTime.Now.Date.AddDays(1).AddSeconds(-1))
             {
-                throw new EndDateMustNotGreaterThanCurrentDateException(DateTime.Now.Date.ToString(),
-                    input.EndDate.Value.ToString());
+                throw new EndDateMustNotGreaterThanCurrentDateException(DateTime.Now.Date.ToShortDateString(),
+                    input.EndDate.Value.ToShortDateString());
             }
 
 
