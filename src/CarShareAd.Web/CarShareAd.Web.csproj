@@ -94,7 +94,10 @@
 
   <ItemGroup>
     <Content Update="Pages\TabletsAnalyzeUsage\ShowTabletOffPeriods.cshtml">
-      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Update="Pages\TabletsAnalyzeUsage\ShowTabletOnPeriods.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
 

@@ -41,7 +41,7 @@ namespace CarShareAd.Web.Pages.TabletsAnalyzeUsage
                     Sorting = "CreationTime desc"
                 });
 
-            Periods = result.Items.FirstOrDefault()!.Periods.Where(e => e.IsOn == false).Where(e => e.IsOn == false).ToList();
+            Periods = result.Items.FirstOrDefault()!.Periods.Where(e => e.IsOn == false).ToList();
             TabletUniqueNumber = tabletUniqueNumber;
             Date = date;
             HasData = Periods.Count > 0;

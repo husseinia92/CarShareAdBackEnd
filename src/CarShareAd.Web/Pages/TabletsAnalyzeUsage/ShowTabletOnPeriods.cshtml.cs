@@ -39,13 +39,13 @@ namespace CarShareAd.Web.Pages.TabletsAnalyzeUsage
                     Sorting = "CreationTime desc"
                 });
 
-            var onPeriods = result.Items.FirstOrDefault()!.Periods.Where(e => e.IsOn == true).ToList();
+            var periods = result.Items.FirstOrDefault()!.Periods;
             var processedOnPeriods = new List<UsagePeriodDto>();
             DateTime? currentStart = null;
 
-            for (int i = 0; i < onPeriods.Count; i++)
+            for (int i = 0; i < periods.Count; i++)
             {
-                var period = onPeriods[i];
+                var period = periods[i];
 
                 if (period.IsOn)
                 {
@@ -54,7 +54,7 @@ namespace CarShareAd.Web.Pages.TabletsAnalyzeUsage
                         currentStart = period.StartTime;
                     }
 
-                    if (i == onPeriods.Count - 1)
+                    if (i == periods.Count - 1)
                     {
                         processedOnPeriods.Add(new UsagePeriodDto
                         {
