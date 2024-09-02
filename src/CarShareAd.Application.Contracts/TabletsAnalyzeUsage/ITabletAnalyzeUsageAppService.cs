@@ -3,7 +3,7 @@ using Volo.Abp.Application.Services;
 
 namespace CarShareAd.TabletsAnalyzeUsage
 {
-    public interface ITabletAnalyzeUsage : ICrudAppService<
+    public interface ITabletAnalyzeUsageAppService : ICrudAppService<
         TabletAnalyzeUsageDto,
         Guid,
         TabletAnalyzeUsageSearchFilterDto,

@@ -17,6 +17,8 @@
             <div class="col-12 text-center">
                 <h6>@L["TabletsAnalyzeUsage_TabletUniqueNumber"].Value: @Model.TabletUniqueNumber</h6>
                 <h6>@L["TabletOnOffPeriodDate"].Value: @Model.Date.ToString("dddd dd/MM/yyyy")</h6>
+                <h6>@L["TotalOffHours"].Value: @Model.TotalOffHours</h6>
+                <h6>@L["TotalOffMinutes"].Value: @Model.TotalOffMinutes</h6>
             </div>
         </div>
     </div>
@@ -40,8 +42,8 @@
                                     @foreach (var period in Model.Periods)
                                     {
                                         <tr>
-                                            <td>@period.StartTime.ToString("HH:mm:ss")</td>
-                                            <td>@period.EndTime.ToString("HH:mm:ss")</td>
+                                            <td>@period.StartTime.ToString("HH:mm")</td>
+                                            <td>@period.EndTime.ToString("HH:mm")</td>
                                             <td>@period.DurationHours</td>
                                             <td>@period.DurationMinutes</td>
                                         </tr>

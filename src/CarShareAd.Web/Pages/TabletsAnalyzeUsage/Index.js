@@ -132,7 +132,6 @@
                                     visible: true,
                                     action: function (data) {
                                         showTabletOnPeriods.open({
-                                            periods: JSON.stringify(data.record.periods),
                                             tabletUniqueNumber: data.record.tabletUniqueNumber,
                                             date: data.record.date
                                         });
@@ -143,7 +142,6 @@
                                     visible: true,
                                     action: function (data) {
                                         showTabletOffPeriods.open({
-                                            periods: JSON.stringify(data.record.periods),
                                             tabletUniqueNumber: data.record.tabletUniqueNumber,
                                             date: data.record.date
                                         });

@@ -40,17 +40,17 @@ namespace CarShareAd.MongoDB.Services
             const double EarthRadiusKm = 6371.0;    
             double totalDistance = 0.0;
 
-            //var list = await _vehicleLocationRepository.ListAsync(
-            //    new VehicleListGeolocationDto()
-            //    {
-            //        TabletId = input.TabletId,
-            //        StartDate = input.StartDate,
-            //        EndDate = input.EndDate
-            //    });
+            var list = await _vehicleLocationRepository.ListAsync(
+                new VehicleListGeolocationDto()
+                {
+                    TabletId = input.TabletId,
+                    StartDate = input.StartDate,
+                    EndDate = input.EndDate
+                });
 
-            string filePath = @"C:\Work\Personal\data.txt";
-            string fileContent = File.ReadAllText(filePath);
-            var list = JsonSerializer.Deserialize<List<VehicleGeolocationDto>>(fileContent);
+            //string filePath = @"C:\Work\Personal\data.txt";
+            //string fileContent = File.ReadAllText(filePath);
+            //var list = JsonSerializer.Deserialize<List<VehicleGeolocationDto>>(fileContent);
 
             list = [.. list.OrderBy(e => e.DateTime)];
 

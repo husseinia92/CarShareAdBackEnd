@@ -26,7 +26,7 @@ namespace CarShareAd.TabletsAnalyzeUsage
         Guid,
         TabletAnalyzeUsageSearchFilterDto,
         object>,
-    ITabletAnalyzeUsage
+    ITabletAnalyzeUsageAppService
     {
         private readonly IConfiguration _configuration;
         private readonly IVehicleGeolocationAppService _vehicleGeolocationAppService;
