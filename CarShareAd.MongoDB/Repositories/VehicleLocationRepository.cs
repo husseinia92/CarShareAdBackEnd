@@ -48,9 +48,11 @@ namespace CarShareAd.MongoDB.Repositories
 
         public async Task<List<VehicleGeolocationDto>> ListAsync(VehicleListGeolocationDto vehicleListGeolocationDto)
         {
+            var startDate = vehicleListGeolocationDto.StartDate.Date; 
+            var endDate = vehicleListGeolocationDto.EndDate.Date.AddDays(1).AddTicks(-1);
             var filter = Builders<VehicleHistoryGeolocation>.Filter.And(
-                Builders<VehicleHistoryGeolocation>.Filter.Gte(l => l.DateTime, vehicleListGeolocationDto.StartDate),
-                Builders<VehicleHistoryGeolocation>.Filter.Lte(l => l.DateTime, vehicleListGeolocationDto.EndDate),
+                Builders<VehicleHistoryGeolocation>.Filter.Gte(l => l.DateTime, startDate),
+                Builders<VehicleHistoryGeolocation>.Filter.Lte(l => l.DateTime, endDate),
                 Builders<VehicleHistoryGeolocation>.Filter.Eq(l => l.TabletId, vehicleListGeolocationDto.TabletId)
             );
 

@@ -77,10 +77,10 @@ namespace CarShareAd.MongoDB.Services
                     Date = currentDay
                 };
 
-                if (dailyLogs.Count != 0)
+                if (dailyLogs.Count > 1)
                 {
                     var startTime = currentDay.AddHours(startDayOffsetHours); 
-                    var endTime = currentDay.AddDays(1).AddSeconds(-1);
+                    var endTime = currentDay.AddDays(1).AddTicks(-1);
 
                     double totalOnHours = 0;
                     double totalOffHours = 0;
