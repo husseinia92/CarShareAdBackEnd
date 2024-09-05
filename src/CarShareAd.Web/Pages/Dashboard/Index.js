@@ -65,7 +65,7 @@ $('#AdvertisementId, #StartDate, #EndDate').change(function () {
         }
     } else {
         if (!isConnectionStarted) {
-            setupSignalRConnection();
+            setupSignalRConnection(adId);
         }
         fetchAndUpdateMap();
         fetchAndUpdateChart();
@@ -75,9 +75,10 @@ $('#AdvertisementId, #StartDate, #EndDate').change(function () {
     previousAdId = adId;
 });
 
-function setupSignalRConnection() {
+function setupSignalRConnection(adId) {
     connection = new signalR.HubConnectionBuilder()
-        .withUrl("/locationHub")
+        .withUrl(`/locationHub?advertisementId=${adId}`)
+        .withAutomaticReconnect() 
         .configureLogging(signalR.LogLevel.Information)
         .build();
 
@@ -88,11 +89,17 @@ function setupSignalRConnection() {
     });
 
     connection.on("ReceiveLocations", function (message) {
-        initializeMap(message[0].lat, message[0].lng, 6);
-        message.forEach(function (location) {
-            L.marker([location.lat, location.lng], { icon: vehicleIcon }).addTo(map);
-        });
+        if (message && message.length > 0) {
+            initializeMap(message[0].lat, message[0].lng, 6);
+
+            message.forEach(function (location) {
+                if (location.lat && location.lng) {
+                    L.marker([location.lat, location.lng], { icon: vehicleIcon }).addTo(map);
+                }
+            });
+        }
     });
+
 }
 
 function fetchAndUpdateTiles() {
@@ -144,7 +151,7 @@ function fetchAndUpdateMap() {
     var fromDate = $('#StartDate').val();
     var toDate = $('#EndDate').val();
     $.ajax({
-        url: '/Index?handler=VehiclesGeoLocations',
+        url: '/Dashboard/Index?handler=VehiclesGeoLocations',
         type: 'GET',
         data: {
             advertisementId: advertisementId,

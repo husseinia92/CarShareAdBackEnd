@@ -1,9 +1,8 @@
 ﻿using CarShareAd.Dashboard;
 using Microsoft.AspNetCore.SignalR;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using System;
-using System.Collections.Generic;
-using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -11,54 +10,46 @@ namespace CarShareAd.Web
 {
     public class LocationUpdateService : BackgroundService
     {
+        private readonly string _advertisementId;
         private readonly IHubContext<LocationHub> _hubContext;
-        private Random _random = new Random();
-        private LocationDto[] _baseLocations = new LocationDto[]
-        {
-        new LocationDto { Lat = 31.965921, Lng = 35.868933 },
-        new LocationDto { Lat = 31.972037, Lng = 35.823957 },
-        new LocationDto { Lat = 31.967860, Lng = 35.855252 },
-        new LocationDto { Lat = 31.997860, Lng = 35.859252 },
-        new LocationDto { Lat = 31.9817, Lng = 35.8434 },
-        new LocationDto { Lat = 32.0189, Lng = 35.8819 },
-        new LocationDto { Lat = 31.867860, Lng = 35.755252 },
-        new LocationDto { Lat = 31.9307, Lng = 35.9608 }
-        };
-        public LocationUpdateService(IHubContext<LocationHub> hubContext)
+        private readonly IDashboardAppService _dashboardAppService;
+        private IConfiguration _configuration; 
+
+        public LocationUpdateService(IHubContext<LocationHub> hubContext,
+            IDashboardAppService dashboardAppService, IConfiguration configuration)
         {
             _hubContext = hubContext;
+            _dashboardAppService = dashboardAppService;
+            _configuration = configuration;
         }
 
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
             while (!stoppingToken.IsCancellationRequested)
             {
+                var clientConnections = ClientManager.GetAllClients();
 
-                await _hubContext.Clients.All.SendAsync("ReceiveLocations", GetLocations());
-
-                await Task.Delay(10000, stoppingToken);
-            }
-        }
-
-        private Task<IEnumerable<LocationDto>> GetLocations()
-        {
-            var locations = new List<LocationDto>();
-
-            foreach (var baseLocation in _baseLocations)
-            {
-                var latOffset = (_random.NextDouble() * 0.002) - 0.001;
-                var lngOffset = (_random.NextDouble() * 0.002) - 0.001;
-
-                var location = new LocationDto
+                foreach (var client in clientConnections)
                 {
-                    Lat = baseLocation.Lat + latOffset,
-                    Lng = baseLocation.Lng + lngOffset
-                };
-                locations.Add(location);
-            }
+                    var connectionId = client.Key;
+                    var advertisementId = client.Value;
 
-            return Task.FromResult<IEnumerable<LocationDto>>(locations);
+                    if (Guid.TryParse(advertisementId, out Guid adId))
+                    {
+                        var locations = await _dashboardAppService.GetVehiclesGeoLocationAsync(adId, null, null);
+                        await _hubContext.Clients.Client(connectionId).SendAsync("ReceiveLocations", locations);
+                    }
+                }
+
+                if (!int.TryParse(_configuration["Dashboard:LocationHubSyncEveryInMinutes"],
+                    out int waitTime))
+                {
+                    waitTime = 2;
+                }
+                await Task.Delay(waitTime * 60 * 1000, stoppingToken);
+            }
         }
     }
 }
 
+    

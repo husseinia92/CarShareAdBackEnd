@@ -160,8 +160,17 @@ namespace CarShareAd.Web.Pages.Dashboard
 
         public async Task<JsonResult> OnGetVehiclesGeoLocationsAsync(Guid? advertisementId, DateTime? startDate, DateTime? endDate)
         {
-            startDate ??= new DateTime(1753, 1, 1);
-            endDate ??= DateTime.MaxValue;
+            if (endDate.HasValue)
+            {
+                endDate = endDate.Value.AddDays(1).AddTicks(-1);
+            }
+
+            if (startDate == null || endDate == null)
+            {
+                var advertisement = await _dashboardAppService.GetAdvertisement(AdvertisementId);
+                startDate ??= advertisement.StartDate;
+                endDate ??= advertisement.EndDate;
+            }
 
             var parameters = new
             {
