@@ -59,6 +59,10 @@
 </div>
 
 <style>
+    body {
+        background-color: rebeccapurple;
+    }
+
     img {
         display: block;
         margin: auto;
@@ -86,6 +90,12 @@
     a[href="/Account/Login"] {
         display: none;
     }
+
+    @@media (min-width: 992px) {
+    .container {
+        max-width: 75%; 
+    }
+}
 </style>
 
 @if (TempData["ErrorMessage"] != null)

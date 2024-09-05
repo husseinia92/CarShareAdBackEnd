@@ -98,18 +98,21 @@ namespace CarShareAd.Web.Pages.Dashboard
 
         public async Task<JsonResult> OnGetFilteredDataAsync(Guid? advertisementId, DateTime? fromDate, DateTime? toDate)
         {
-            var user = await _identityUserManager.GetUserAsync(User);
-            if (user == null || !user.ExtraProperties.TryGetValue("AdvertiserId", out var advertiserIdObj) || !(advertiserIdObj is Guid advertiserId))
+            if (toDate.HasValue)
             {
-                return new JsonResult(Unauthorized());
+                toDate = toDate.Value.AddDays(1).AddTicks(-1);
             }
 
-            fromDate ??= new DateTime(1753, 1, 1);
-            toDate ??= DateTime.MaxValue;
+            if (fromDate == null || toDate == null)
+            {
+                var advertisement = await _dashboardAppService.GetAdvertisement(AdvertisementId);
+                fromDate ??= advertisement.StartDate;
+                toDate ??= advertisement.EndDate;
+            }
 
             var parameters = new
             {
-                AdvertisementId = advertisementId ?? Guid.Empty,
+                AdvertisementId = advertisementId,
                 StartDate = fromDate.Value,
                 EndDate = toDate.Value
             };
@@ -124,9 +127,9 @@ namespace CarShareAd.Web.Pages.Dashboard
                 totalVehiclesShowingAd = result.TotalNumberOfVehicles,
                 totalFacesDisplayed = result.TotalAdDisplay,
                 leadsCount = result.LeadScanCountFiltered,
-                totalAdTime = result.TotalAdTimeInSeconds,
+                totalAdTime = FormatAdTime(result.TotalAdTimeInSeconds),
                 totalVoucherScans = result.VoucherScanCountFiltered,
-                totalVoucherDownloads = result.TotalVoucherDownloads
+                totalVoucherDownloads = result.VoucherDownloadsCountFiltered
             });
         }
 
@@ -151,7 +154,7 @@ namespace CarShareAd.Web.Pages.Dashboard
                 EndDate = endDate.Value
             };
 
-            var result = await _dashboardAppService.GetDailyStatisticsAsync(parameters.AdvertisementId, parameters.StartDate, parameters.EndDate);
+                var result = await _dashboardAppService.GetDailyStatisticsAsync(parameters.AdvertisementId, parameters.StartDate, parameters.EndDate);
             return new JsonResult(result);
         }
 
@@ -169,6 +172,28 @@ namespace CarShareAd.Web.Pages.Dashboard
 
             var result = await _dashboardAppService.GetVehiclesGeoLocationAsync(parameters.AdvertisementId, parameters.StartDate, parameters.EndDate);
             return new JsonResult(result);
+        }
+
+        public string FormatAdTime(double totalAdTimeInSeconds)
+        {
+            TimeSpan time = TimeSpan.FromSeconds(totalAdTimeInSeconds);
+
+            if (time.TotalSeconds < 60)
+            {
+                return $"{time.Seconds} {_stringLocalizer.GetString("AdTimeInSeconds")}";
+            }
+            else if (time.TotalMinutes < 60)
+            {
+                return $"{time.Minutes} {_stringLocalizer.GetString("AdTimeInMinutes")} - {time.Seconds} {_stringLocalizer.GetString("AdTimeInSeconds")}";
+            }
+            else if (time.TotalHours < 24)
+            {
+                return $"{(int)time.TotalHours} {_stringLocalizer.GetString("AdTimeInHours")} - {time.Minutes} {_stringLocalizer.GetString("AdTimeInMinutes")}";
+            }
+            else
+            {
+                return $"{(int)time.TotalDays} {_stringLocalizer.GetString("AdTimeInDays")} - {(int)time.TotalHours % 24} {_stringLocalizer.GetString("AdTimeInHours")}";
+            }
         }
     }
 }

@@ -8,6 +8,7 @@ let map;
 initializeMap(31.972037, 35.855252, 6);
 let connection;
 let isConnectionStarted = false;
+var previousAdId = "";
 
 var isRTL = document.documentElement.dir === 'rtl';
 var ctx = document.getElementById('daily-statistics-chart').getContext('2d');
@@ -48,34 +49,30 @@ var dailyStatisticsChart = new Chart(ctx, {
     }
 });
 
-$(document).ready(function () {
-    var previousAdId = "";
+$('#AdvertisementId, #StartDate, #EndDate').change(function () {
+    var adId = $('#AdvertisementId').val();
 
-    $('#AdvertisementId, #StartDate, #EndDate').change(function () {
-        var adId = $('#AdvertisementId').val();
-
-        if (adId === "" || adId === "00000000-0000-0000-0000-000000000000") {
-            if (isConnectionStarted) {
-                connection.stop().then(function () {
-                    isConnectionStarted = false;
-                }).catch(function (err) {
-                    console.error('Error stopping connection:', err.toString());
-                });
-            }
-            if (previousAdId !== "" && previousAdId !== "00000000-0000-0000-0000-000000000000") {
-                location.reload();
-            }
-        } else {
-            if (!isConnectionStarted) {
-                setupSignalRConnection();
-            }
-            fetchAndUpdateMap();
-            fetchAndUpdateChart();
-            fetchAndUpdateTiles();
+    if (adId === "" || adId === "00000000-0000-0000-0000-000000000000") {
+        if (isConnectionStarted) {
+            connection.stop().then(function () {
+                isConnectionStarted = false;
+            }).catch(function (err) {
+                console.error('Error stopping connection:', err.toString());
+            });
         }
+        if (previousAdId !== "" && previousAdId !== "00000000-0000-0000-0000-000000000000") {
+            location.reload();
+        }
+    } else {
+        if (!isConnectionStarted) {
+            setupSignalRConnection();
+        }
+        fetchAndUpdateMap();
+        fetchAndUpdateChart();
+        fetchAndUpdateTiles();
+    }
 
-        previousAdId = adId;
-    });
+    previousAdId = adId;
 });
 
 function setupSignalRConnection() {
@@ -99,12 +96,11 @@ function setupSignalRConnection() {
 }
 
 function fetchAndUpdateTiles() {
-
     var advertisementId = $('#AdvertisementId').val();
     var fromDate = $('#StartDate').val();
     var toDate = $('#EndDate').val();
 
-    fetch(`/Index?handler=FilteredData&advertisementId=${advertisementId}&fromDate=${fromDate}&toDate=${toDate}`)
+    fetch(`/Dashboard/Index?handler=FilteredData&advertisementId=${advertisementId}&fromDate=${fromDate}&toDate=${toDate}`)
         .then(response => response.json())
         .then(data => {
             if (data.error) {

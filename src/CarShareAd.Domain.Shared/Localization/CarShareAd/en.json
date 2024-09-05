@@ -311,9 +311,9 @@
     "FromDate": "From Date",
     "ToDate": "To Date",
     "TotalVehiclesShowingAd": "Total Vehicles Showing Ad.",
-    "TotalFacesDisplayed": "Total Faces Displayed",
-    "TotalAdTimeInSeconds": "Total Ad. Time In Hours",
-    "LeadsCount": "Interested Leads Count",
+    "TotalFacesDisplayed": "Total AD. Displayed",
+    "TotalAdTimeInSeconds": "Total Ad. Time",
+    "LeadsCount": "Total Leads Count",
     "TotalVoucherScans": "Total Voucher Scans",
     "TotalVoucherDownloads": "Total Voucher Downloads",
     "TotalFacesDisplayedPerDay": "Total Faces Displayed Per Day",
@@ -358,6 +358,10 @@
     "TabletsSuccessfullyReseted": "Tablet successfully reseted",
     "CarShareAd:00030": "Invalid FCM tablet registration",
     "DriverCliQUserName": "Driver CliQ username",
-    "SelectAdvertisement": "Select advertisement"
+    "SelectAdvertisement": "Select advertisement",
+    "AdTimeInSeconds": "second",
+    "AdTimeInMinutes": "minute",
+    "AdTimeInHours": "hour",
+    "AdTimeInDays": "day"
   }
 }

@@ -10,5 +10,8 @@
         public int LeadScanCountFiltered { get; set; }
         public int VoucherScanCountFiltered { get; set; }
         public int TotalVoucherDownloads { get; set; }
+        public int ExternalUrlScanCountFiltered { get; set; }
+        public int ExternalUrlScanCountOverall { get; set; }
+        public int VoucherDownloadsCountFiltered { get; set; }
     }
 }

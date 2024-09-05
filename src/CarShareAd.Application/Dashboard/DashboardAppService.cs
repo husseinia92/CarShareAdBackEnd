@@ -37,6 +37,7 @@ namespace CarShareAd.Dashboard
 
             return result;
         }
+
         public async Task<List<DailyStatisticsDto>> GetDailyStatisticsAsync(
             Guid? advertisementId,
             DateTime? startDate,
@@ -49,7 +50,7 @@ namespace CarShareAd.Dashboard
                 EndDate = endDate
             };
 
-            var result = await _dapperRepository.ExecuteIEnumerableStoredProcedureAsync<dynamic>("GetDailyStatistics2", parameters);
+            var result = await _dapperRepository.ExecuteIEnumerableStoredProcedureAsync<dynamic>("GetDailyStatistics", parameters);
 
             var dailyStatisticsList = new List<DailyStatisticsDto>();
 

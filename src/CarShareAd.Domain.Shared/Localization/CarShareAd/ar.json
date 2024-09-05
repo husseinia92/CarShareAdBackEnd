@@ -358,6 +358,10 @@
     "TabletsSuccessfullyReseted": "تم إعادة ضبط الجهاز اللّوحي بنجاح",
     "CarShareAd:00030": "تسجيل الجهاز اللّوحي غير صالح في FCM",
     "DriverCliQUserName": "اسم المستخدم للسائق في خدمة CliQ",
-    "SelectAdvertisement": "اختر من إعلاناتك"
+    "SelectAdvertisement": "اختر من إعلاناتك",
+    "AdTimeInSeconds": "ثانية",
+    "AdTimeInMinutes": "دقيقة",
+    "AdTimeInHours": "ساعة",
+    "AdTimeInDays": "يوم"
   }
 }

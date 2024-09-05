@@ -91,9 +91,9 @@ namespace CarShareAd.TabletsAnalyzeUsage
             var response = result.Select(report => new TabletAnalyzeUsageDto
             {
                 TabletUniqueNumber = tablet.UniqueNumber,
-                CheckIn = report.CheckIn,
-                CheckOut = report.CheckOut,
-                Date = report.Date,
+                CheckIn = report.CheckIn != DateTime.MinValue ? report.CheckIn.ToLocalTime() : DateTime.MinValue,
+                CheckOut = report.CheckOut != DateTime.MinValue ? report.CheckOut.ToLocalTime() : DateTime.MinValue,
+                Date = report.Date != DateTime.MinValue ? report.Date.ToLocalTime() : DateTime.MinValue,
                 TotalOffHours = report.TotalOffHours,
                 TotalOnHours = report.TotalOnHours,
                 TotalOffMinutes = report.TotalOffMinutes,
@@ -102,8 +102,8 @@ namespace CarShareAd.TabletsAnalyzeUsage
                 TotalDistance = report.TotalDistance,
                 Periods = report.Periods.Select(period => new UsagePeriodDto
                 {
-                    StartTime = period.StartTime,
-                    EndTime = period.EndTime,
+                    StartTime = period.StartTime != DateTime.MinValue ? period.StartTime.ToLocalTime() : DateTime.MinValue,
+                    EndTime = period.EndTime != DateTime.MinValue ? period.EndTime.ToLocalTime() : DateTime.MinValue,
                     IsOn = period.IsOn                   
                 }).ToList()
             }).ToList();
@@ -117,6 +117,14 @@ namespace CarShareAd.TabletsAnalyzeUsage
             };
 
             list.Items = await utility.OrderListAsync(list, input!.Sorting!);
+
+            if (list.Items.Count > 0)
+            {
+                if (list.Items.FirstOrDefault()!.Date == DateTime.MinValue)
+                {
+                    return new PagedResultDto<TabletAnalyzeUsageDto>();
+                }
+            }
 
             return list;
         }
