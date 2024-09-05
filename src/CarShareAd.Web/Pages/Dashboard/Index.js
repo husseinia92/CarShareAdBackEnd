@@ -6,6 +6,8 @@
 });
 let map;
 initializeMap(31.972037, 35.855252, 6);
+let connection;
+let isConnectionStarted = false;
 
 var isRTL = document.documentElement.dir === 'rtl';
 var ctx = document.getElementById('daily-statistics-chart').getContext('2d');
@@ -49,30 +51,40 @@ var dailyStatisticsChart = new Chart(ctx, {
 $('#AdvertisementId, #StartDate, #EndDate').change(function () {
     var adId = $('#AdvertisementId').val();
     if (adId && adId !== "00000000-0000-0000-0000-000000000000") {
-        setupSignalRConnection();
+        if (!isConnectionStarted) {
+            setupSignalRConnection();
+        }
         fetchAndUpdateMap();
         fetchAndUpdateChart();
         fetchAndUpdateTiles();
+    } else {
+        if (isConnectionStarted) {
+            connection.stop().then(function () {
+                isConnectionStarted = false;
+            }).catch(function (err) {
+                console.error('Error stopping connection:', err.toString());
+            });
+        }
     }
 });
 
 function setupSignalRConnection() {
-    var connection = new signalR.HubConnectionBuilder()
+    connection = new signalR.HubConnectionBuilder()
         .withUrl("/locationHub")
         .configureLogging(signalR.LogLevel.Information)
         .build();
+
+    connection.start().then(function () {
+        isConnectionStarted = true;
+    }).catch(function (err) {
+        console.error('Error starting connection:', err.toString());
+    });
 
     connection.on("ReceiveLocations", function (message) {
         initializeMap(message[0].lat, message[0].lng, 6);
         message.forEach(function (location) {
             L.marker([location.lat, location.lng], { icon: vehicleIcon }).addTo(map);
         });
-    });
-
-    connection.start().then(function () {
-        console.log("SignalR Connected");
-    }).catch(function (err) {
-        return console.error(err.toString());
     });
 }
 
