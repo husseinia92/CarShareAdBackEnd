@@ -24,6 +24,7 @@ using CarShareAd.Notification;
 using CarShareAd.Tablets;
 using CarShareAd.Vehicles;
 using Microsoft.EntityFrameworkCore;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace CarShareAd.Advertisements
 {
@@ -535,8 +536,10 @@ namespace CarShareAd.Advertisements
         [AllowAnonymous]
         public async Task<List<AdvertisementDto>> GetDashboardAdvertisements(Guid? advertiserId)
         {
+            var currentDate = DateTime.Now;
             var queryable = await _advertisementRepository.GetQueryableAsync();
-            var query = queryable.WhereIf(advertiserId != null, e => e.AdvertiserId == advertiserId);
+            var query = queryable.Where(adv => currentDate >= adv.StartDate && currentDate <= adv.EndDate)
+                .WhereIf(advertiserId != null, e => e.AdvertiserId == advertiserId);
             var advertisements = await AsyncExecuter.ToListAsync(query);
             return ObjectMapper.Map<List<Advertisement>, List<AdvertisementDto>>([.. advertisements.OrderByDescending(e => e.CreationTime)]);
         }

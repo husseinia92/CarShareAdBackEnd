@@ -313,7 +313,7 @@
     "TotalVehiclesShowingAd": "إجمالي المركبات التي تٌظهر الإعلان",
     "TotalFacesDisplayed": "إجمالي الإعلانات المعروضة",
     "TotalAdTimeInSeconds": "إجمالي وقت الإعلان بالثواني",
-    "LeadsCount": "عدد العملاء المتوقعين",
+    "LeadsCount": "عدد العملاء المهتمين بالخدمة",
     "TotalVoucherScans": "إجمالي القسائم الممسوحة",
     "TotalVoucherDownloads": "إجمالي القسائم المُحملة",
     "TotalFacesDisplayedPerDay": "إجمالي الإعلانات المعروضة يوميًا",
@@ -324,7 +324,7 @@
     "Permission:TabletsAnalyzeUsage": "عرض تحليل عمل الأجهزة اللّوحية",
     "Date": "تاريخ اليوم",
     "CheckIn": "وقت تسجيل الدخول",
-    "CheckOut": "وقت تسجيل الخروج",
+    "CheckOut": "اخر وقت للتحديث",
     "TotalWorkingHours": "عدد ساعات العمل",
     "TotalWorkingMinutes": "عدد دقائق العمل",
     "TotalOnHours": "عدد ساعات التشغيل",
@@ -357,6 +357,7 @@
     "ResetTabletConfirmationMessage": "هل أنت متأكد من إعادة ضبط الجهاز اللّوحي المثبت على '{0}' برقم تعريف '{1}' للسائق '{2}'؟",
     "TabletsSuccessfullyReseted": "تم إعادة ضبط الجهاز اللّوحي بنجاح",
     "CarShareAd:00030": "تسجيل الجهاز اللّوحي غير صالح في FCM",
-    "DriverCliQUserName": "اسم المستخدم للسائق في خدمة CliQ"
+    "DriverCliQUserName": "اسم المستخدم للسائق في خدمة CliQ",
+    "SelectAdvertisement": "اختر من إعلاناتك"
   }
 }

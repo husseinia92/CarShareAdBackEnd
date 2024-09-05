@@ -136,7 +136,7 @@
     "Notes": "Notes",
     "LeadAdditionTime": "Date and time",
     "NoDataFound": "No matching records found",
-    "AdvertisementId": "Choose from your advertisements",
+    "AdvertisementId": "Advertisement",
     "AllAdvertisementsSelectItem": "All advertisements",
     "CarShareAd:00005": "You are not authorized",
     "NoAdvertisementsSelectItem": "No advertisements yet",
@@ -323,8 +323,8 @@
     "TabletId": "Tablet",
     "Permission:TabletsAnalyzeUsage": "View tablets analyze usage",
     "Date": "Day date",
-    "CheckIn": "Check-In time",
-    "CheckOut": "Check-Out time",
+    "CheckIn": "Check In time",
+    "CheckOut": "Last update time",
     "TotalWorkingHours": "Total working (hours)",
     "TotalWorkingMinutes": "Total working (minutes)",
     "TotalOnHours": "Total on (hours)",
@@ -357,6 +357,7 @@
     "ResetTabletConfirmationMessage": "Are you sure to reset for '{0}' tablet with unique number '{1}' for driver '{2}'?",
     "TabletsSuccessfullyReseted": "Tablet successfully reseted",
     "CarShareAd:00030": "Invalid FCM tablet registration",
-    "DriverCliQUserName": "Driver CliQ username"
+    "DriverCliQUserName": "Driver CliQ username",
+    "SelectAdvertisement": "Select advertisement"
   }
 }

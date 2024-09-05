@@ -47,12 +47,7 @@
                             .DateTime
                             .fromISO(data, {
                                 locale: abp.localization.currentCulture.name
-                            })
-                            .toUTC() 
-                            .toLocaleString({
-                                hour: 'numeric',
-                                minute: 'numeric'
-                            });
+                            }).toLocaleString(luxon.DateTime.DATETIME_SHORT);
                     }
                 },
                 {
@@ -62,12 +57,7 @@
                             .DateTime
                             .fromISO(data, {
                                 locale: abp.localization.currentCulture.name
-                            })
-                            .toUTC()
-                            .toLocaleString({
-                                hour: 'numeric',
-                                minute: 'numeric'
-                            });
+                            }).toLocaleString(luxon.DateTime.DATETIME_SHORT);
                     }
                 },
                 {
