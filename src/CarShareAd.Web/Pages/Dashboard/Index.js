@@ -5,7 +5,8 @@
     popupAnchor: [0, -32]
 });
 let map;
-abp.log.debug('Index.js initialized!');
+// Initialize the map with default settings (Jordan)
+initializeMap(31.972037, 35.855252, 6);
 
 var connection = new signalR.HubConnectionBuilder()
     .withUrl("/locationHub")
@@ -24,10 +25,7 @@ connection.start().then(function () {
     return console.error(err.toString());
 });
 
-
-// Initialize the map with default settings (Jordan)
-initializeMap(31.972037, 35.855252, 6);
-
+var isRTL = document.documentElement.dir === 'rtl';
 var ctx = document.getElementById('daily-statistics-chart').getContext('2d');
 var dailyStatisticsChart = new Chart(ctx, {
     type: 'bar',
@@ -47,26 +45,27 @@ var dailyStatisticsChart = new Chart(ctx, {
                 beginAtZero: true,
                 ticks: {
                     stepSize: 0.1,
-                    min: 0,         
-                    max: 1,         
-                }
+                    min: 0,
+                    max: 1,
+                },
+                position: isRTL ? 'right' : 'left'  
             }
         },
-        responsive: true,  
+        responsive: true,
         maintainAspectRatio: false
     }
 });
 
-$('#advertisement-ddl, #from-date, #to-date').change(function () {
-    fetchAndUpdateMap()
+$('#AdvertisementId, #StartDate, #EndDate').change(function () {
+    fetchAndUpdateMap();
     fetchAndUpdateChart();
     fetchAndUpdateTiles();
 });
 function fetchAndUpdateTiles() {
 
-    var advertisementId = $('#advertisement-ddl').val();
-    var fromDate = $('#from-date').val();
-    var toDate = $('#to-date').val();
+    var advertisementId = $('#AdvertisementId').val();
+    var fromDate = $('#StartDate').val();
+    var toDate = $('#EndDate').val();
 
     fetch(`/Index?handler=FilteredData&advertisementId=${advertisementId}&fromDate=${fromDate}&toDate=${toDate}`)
         .then(response => response.json())
@@ -87,9 +86,9 @@ function fetchAndUpdateTiles() {
         .catch(error => console.error('Error fetching filtered data:', error));
 }
 function fetchAndUpdateChart(advertisementId, fromDate, toDate) {
-    var advertisementId = $('#advertisement-ddl').val();
-    var fromDate = $('#from-date').val();
-    var toDate = $('#to-date').val();
+    var advertisementId = $('#AdvertisementId').val();
+    var fromDate = $('#StartDate').val();
+    var toDate = $('#EndDate').val();
 
     $.ajax({
         url: '/Index?handler=DailyStatistics',
@@ -104,9 +103,9 @@ function fetchAndUpdateChart(advertisementId, fromDate, toDate) {
     });
 }
 function fetchAndUpdateMap() {
-    var advertisementId = $('#advertisement-ddl').val();
-    var fromDate = $('#from-date').val();
-    var toDate = $('#to-date').val();
+    var advertisementId = $('#AdvertisementId').val();
+    var fromDate = $('#StartDate').val();
+    var toDate = $('#EndDate').val();
     $.ajax({
         url: '/Index?handler=VehiclesGeoLocations',
         type: 'GET',
@@ -150,9 +149,17 @@ function initializeMap(lat, lng, zoomLevel) {
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19
     }).addTo(map);
+
+    hideMapFlag();
 }
 
 document.addEventListener('DOMContentLoaded', function () {
-    var attributionControl = document.querySelector('.leaflet-control-attribution.leaflet-control');
-    attributionControl.style.display = 'none';
+    hideMapFlag();
 });
+
+function hideMapFlag() {
+    var attributionControl = document.querySelector('.leaflet-control-attribution.leaflet-control');
+    if (attributionControl) {
+        attributionControl.style.display = 'none';
+    }
+}
