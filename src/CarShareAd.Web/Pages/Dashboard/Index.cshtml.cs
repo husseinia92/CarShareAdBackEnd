@@ -60,14 +60,14 @@ namespace CarShareAd.Web.Pages.Dashboard
             {
                 if (_currentUser.IsInRole("admin"))
                 {
-                    advertisements = await _advertisementAppService.GetDashboardAdvertisements(null);
+                    advertisements = await _dashboardAppService.GetAdvertisements(null);
                 }
                 else
                 {
                     if (user.ExtraProperties.TryGetValue("AdvertiserId", out var advertiserIdObj)
                                   && advertiserIdObj is Guid advertiserId)
                     {
-                        advertisements = await _advertisementAppService.GetDashboardAdvertisements(advertiserId);
+                        advertisements = await _dashboardAppService.GetAdvertisements(advertiserId);
                     }
                 }
 
@@ -132,8 +132,12 @@ namespace CarShareAd.Web.Pages.Dashboard
 
         public async Task<JsonResult> OnGetDailyStatisticsAsync(Guid? advertisementId, DateTime? startDate, DateTime? endDate)
         {
-            startDate ??= new DateTime(1753, 1, 1);
-            endDate ??= DateTime.MaxValue;
+            if (startDate == null || endDate == null)
+            {
+                var advertisement = await _dashboardAppService.GetAdvertisement(AdvertisementId);
+                startDate ??= advertisement.StartDate;
+                endDate ??= advertisement.EndDate;
+            }
 
             var parameters = new
             {

@@ -1,18 +1,24 @@
-﻿using CarShareAd.Repositories;
+﻿using CarShareAd.Advertisements;
+using CarShareAd.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
+using Volo.Abp.Domain.Repositories;
 
 namespace CarShareAd.Dashboard
 {
     public class DashboardAppService : CarShareAdAppService, IDashboardAppService
     {
         private readonly ICarShareAdDapperRepository _dapperRepository;
-        public DashboardAppService(ICarShareAdDapperRepository dapperRepository)
+        private readonly IRepository<Advertisement, Guid> _advertisementRepository;
+
+        public DashboardAppService(ICarShareAdDapperRepository dapperRepository,
+            IRepository<Advertisement, Guid> advertisementRepository)
         {
             _dapperRepository = dapperRepository;
+            _advertisementRepository = advertisementRepository;
         }
 
         public async Task<DashboardStatisticsDto?> GetAdvertisementStatisticsAsync(
@@ -88,6 +94,24 @@ namespace CarShareAd.Dashboard
                 }).ToList();
             }
             return geoLocationsList;
+        }
+
+        public async Task<List<AdvertisementDto>> GetAdvertisements(Guid? advertiserId)
+        {
+            var currentDate = DateTime.Now;
+            var queryable = await _advertisementRepository.GetQueryableAsync();
+            var query = queryable.Where(adv => currentDate >= adv.StartDate && currentDate <= adv.EndDate)
+                .WhereIf(advertiserId != null, e => e.AdvertiserId == advertiserId);
+            var advertisements = await AsyncExecuter.ToListAsync(query);
+            return ObjectMapper.Map<List<Advertisement>, List<AdvertisementDto>>([.. advertisements.OrderByDescending(e => e.CreationTime)]);
+        }
+
+        public async Task<AdvertisementDto> GetAdvertisement(Guid id)
+        {
+            var queryable = await _advertisementRepository.GetQueryableAsync();
+            var query = queryable.Where(adv => adv.Id == id);
+            var advertisement = await AsyncExecuter.FirstOrDefaultAsync(query);
+            return ObjectMapper.Map<Advertisement, AdvertisementDto>(advertisement!);
         }
     }
 }

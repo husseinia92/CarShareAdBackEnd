@@ -48,14 +48,14 @@ public class IndexModel : CarShareAdPageModel
         {
             if (_currentUser.IsInRole("admin"))
             {
-                Advertisements = await _advertisementAppService.GetDashboardAdvertisements(null);
+                Advertisements = await _dashboardAppService.GetAdvertisements(null);
             }
             else
             {
                 if (user.ExtraProperties.TryGetValue("AdvertiserId", out var advertiserIdObj)
                               && advertiserIdObj is Guid advertiserId)
                 {
-                    Advertisements = await _advertisementAppService.GetDashboardAdvertisements(advertiserId);
+                    Advertisements = await _dashboardAppService.GetAdvertisements(advertiserId);
                 }
             }     
         }

@@ -532,16 +532,5 @@ namespace CarShareAd.Advertisements
 
             return required;
         }
-
-        [AllowAnonymous]
-        public async Task<List<AdvertisementDto>> GetDashboardAdvertisements(Guid? advertiserId)
-        {
-            var currentDate = DateTime.Now;
-            var queryable = await _advertisementRepository.GetQueryableAsync();
-            var query = queryable.Where(adv => currentDate >= adv.StartDate && currentDate <= adv.EndDate)
-                .WhereIf(advertiserId != null, e => e.AdvertiserId == advertiserId);
-            var advertisements = await AsyncExecuter.ToListAsync(query);
-            return ObjectMapper.Map<List<Advertisement>, List<AdvertisementDto>>([.. advertisements.OrderByDescending(e => e.CreationTime)]);
-        }
     }
 }

@@ -14,6 +14,5 @@ namespace CarShareAd.Advertisements
         Task<DownloadResourceDto> DownloadResource(Guid id, string resourceType);
         Task<AdvertisementVisibilityFeaturesDto> CheckAdvertisementVisibilityFeatures(Guid id);
         Task<List<AdvertisementDto>> GetAllAdvertisementsIncludingDeletedAsync(Guid? advertiserId);
-        Task<List<AdvertisementDto>> GetDashboardAdvertisements(Guid? advertiserId);
     }
 }

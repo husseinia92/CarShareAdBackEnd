@@ -5,25 +5,7 @@
     popupAnchor: [0, -32]
 });
 let map;
-// Initialize the map with default settings (Jordan)
 initializeMap(31.972037, 35.855252, 6);
-
-var connection = new signalR.HubConnectionBuilder()
-    .withUrl("/locationHub")
-    .configureLogging(signalR.LogLevel.Information)
-    .build();
-connection.on("ReceiveLocations", function (message) {
-    initializeMap(message[0].lat, message[0].lng, 6);
-    message.forEach(function (location) {
-        L.marker([location.lat, location.lng], { icon: vehicleIcon }).addTo(map);
-    });
-});
-
-connection.start().then(function () {
-    console.log("SignalR Connected");
-}).catch(function (err) {
-    return console.error(err.toString());
-});
 
 var isRTL = document.documentElement.dir === 'rtl';
 var ctx = document.getElementById('daily-statistics-chart').getContext('2d');
@@ -48,19 +30,52 @@ var dailyStatisticsChart = new Chart(ctx, {
                     min: 0,
                     max: 1,
                 },
-                position: isRTL ? 'right' : 'left'  
+                position: isRTL ? 'right' : 'left'
             }
         },
         responsive: true,
-        maintainAspectRatio: false
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                display: false 
+            },
+            tooltip: {
+                enabled: true 
+            }
+        }
     }
 });
 
 $('#AdvertisementId, #StartDate, #EndDate').change(function () {
-    fetchAndUpdateMap();
-    fetchAndUpdateChart();
-    fetchAndUpdateTiles();
+    var adId = $('#AdvertisementId').val();
+    if (adId && adId !== "00000000-0000-0000-0000-000000000000") {
+        setupSignalRConnection();
+        fetchAndUpdateMap();
+        fetchAndUpdateChart();
+        fetchAndUpdateTiles();
+    }
 });
+
+function setupSignalRConnection() {
+    var connection = new signalR.HubConnectionBuilder()
+        .withUrl("/locationHub")
+        .configureLogging(signalR.LogLevel.Information)
+        .build();
+
+    connection.on("ReceiveLocations", function (message) {
+        initializeMap(message[0].lat, message[0].lng, 6);
+        message.forEach(function (location) {
+            L.marker([location.lat, location.lng], { icon: vehicleIcon }).addTo(map);
+        });
+    });
+
+    connection.start().then(function () {
+        console.log("SignalR Connected");
+    }).catch(function (err) {
+        return console.error(err.toString());
+    });
+}
+
 function fetchAndUpdateTiles() {
 
     var advertisementId = $('#AdvertisementId').val();
@@ -85,23 +100,27 @@ function fetchAndUpdateTiles() {
         })
         .catch(error => console.error('Error fetching filtered data:', error));
 }
+
 function fetchAndUpdateChart(advertisementId, fromDate, toDate) {
     var advertisementId = $('#AdvertisementId').val();
     var fromDate = $('#StartDate').val();
     var toDate = $('#EndDate').val();
 
     $.ajax({
-        url: '/Index?handler=DailyStatistics',
+        url: '/Dashboard/Index?handler=DailyStatistics',
         data: {
             advertisementId: advertisementId,
             startDate: fromDate,
             endDate: toDate
         },
         success: function (data) {
-            updateChart(data);
+            if (data) {
+                updateChart(data);
+            }
         }
     });
 }
+
 function fetchAndUpdateMap() {
     var advertisementId = $('#AdvertisementId').val();
     var fromDate = $('#StartDate').val();
@@ -127,19 +146,18 @@ function fetchAndUpdateMap() {
         },
     });
 }
+
 function updateChart(data) {
     if (data != null) {
-
         var labels = data.map(item => item.dayOfWeek);
         var values = data.map(item => item.totalFacesDisplayed);
-
         dailyStatisticsChart.data.labels = labels;
         dailyStatisticsChart.data.datasets[0].data = values;
         dailyStatisticsChart.update();
     }
 }
-function initializeMap(lat, lng, zoomLevel) {
 
+function initializeMap(lat, lng, zoomLevel) {
     if (map) {
         map.remove();
     }
@@ -153,13 +171,13 @@ function initializeMap(lat, lng, zoomLevel) {
     hideMapFlag();
 }
 
-document.addEventListener('DOMContentLoaded', function () {
-    hideMapFlag();
-});
-
 function hideMapFlag() {
     var attributionControl = document.querySelector('.leaflet-control-attribution.leaflet-control');
     if (attributionControl) {
         attributionControl.style.display = 'none';
     }
 }
+
+document.addEventListener('DOMContentLoaded', function () {
+    hideMapFlag();
+});
