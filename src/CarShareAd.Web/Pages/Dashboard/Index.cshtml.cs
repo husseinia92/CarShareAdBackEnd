@@ -132,6 +132,11 @@ namespace CarShareAd.Web.Pages.Dashboard
 
         public async Task<JsonResult> OnGetDailyStatisticsAsync(Guid? advertisementId, DateTime? startDate, DateTime? endDate)
         {
+            if (endDate.HasValue)
+            {
+                endDate = endDate.Value.AddDays(1).AddTicks(-1);
+            }
+
             if (startDate == null || endDate == null)
             {
                 var advertisement = await _dashboardAppService.GetAdvertisement(AdvertisementId);

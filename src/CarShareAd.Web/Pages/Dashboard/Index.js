@@ -48,24 +48,34 @@ var dailyStatisticsChart = new Chart(ctx, {
     }
 });
 
-$('#AdvertisementId, #StartDate, #EndDate').change(function () {
-    var adId = $('#AdvertisementId').val();
-    if (adId && adId !== "00000000-0000-0000-0000-000000000000") {
-        if (!isConnectionStarted) {
-            setupSignalRConnection();
+$(document).ready(function () {
+    var previousAdId = "";
+
+    $('#AdvertisementId, #StartDate, #EndDate').change(function () {
+        var adId = $('#AdvertisementId').val();
+
+        if (adId === "" || adId === "00000000-0000-0000-0000-000000000000") {
+            if (isConnectionStarted) {
+                connection.stop().then(function () {
+                    isConnectionStarted = false;
+                }).catch(function (err) {
+                    console.error('Error stopping connection:', err.toString());
+                });
+            }
+            if (previousAdId !== "" && previousAdId !== "00000000-0000-0000-0000-000000000000") {
+                location.reload();
+            }
+        } else {
+            if (!isConnectionStarted) {
+                setupSignalRConnection();
+            }
+            fetchAndUpdateMap();
+            fetchAndUpdateChart();
+            fetchAndUpdateTiles();
         }
-        fetchAndUpdateMap();
-        fetchAndUpdateChart();
-        fetchAndUpdateTiles();
-    } else {
-        if (isConnectionStarted) {
-            connection.stop().then(function () {
-                isConnectionStarted = false;
-            }).catch(function (err) {
-                console.error('Error stopping connection:', err.toString());
-            });
-        }
-    }
+
+        previousAdId = adId;
+    });
 });
 
 function setupSignalRConnection() {

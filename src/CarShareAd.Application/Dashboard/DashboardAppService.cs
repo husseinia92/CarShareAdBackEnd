@@ -49,7 +49,7 @@ namespace CarShareAd.Dashboard
                 EndDate = endDate
             };
 
-            var result = await _dapperRepository.ExecuteIEnumerableStoredProcedureAsync<dynamic>("GetDailyStatistics", parameters);
+            var result = await _dapperRepository.ExecuteIEnumerableStoredProcedureAsync<dynamic>("GetDailyStatistics2", parameters);
 
             var dailyStatisticsList = new List<DailyStatisticsDto>();
 
@@ -57,13 +57,17 @@ namespace CarShareAd.Dashboard
             {
                 dailyStatisticsList = result.Select(row =>
                 {
+                    var formattedDate = row.Date.ToString("M/d/yyyy"); 
+                    var shortDayOfWeek = row.Date.ToString("ddd");
+
                     return new DailyStatisticsDto
                     {
-                        DayOfWeek = row.DayOfWeek,
+                        DayOfWeek = $"{shortDayOfWeek} {formattedDate}",
                         TotalFacesDisplayed = Convert.ToInt32(row.TotalFacesDisplayed)
                     };
                 }).ToList();
             }
+
             return dailyStatisticsList;
         }
 
