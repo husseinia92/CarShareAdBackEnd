@@ -9,13 +9,6 @@ namespace CarShareAd.Web
 {
     public class LocationHub : AbpHub
     {
-        private static ConcurrentDictionary<string, string> ConnectionAdvertiseIds = new();
-
-        public async Task SendMessage(LocationDto[] locations)
-        {
-            await Clients.All.SendAsync("ReceiveLocations", locations);
-        }
-
         public override Task OnConnectedAsync()
         {
             var advertisementId = Context.GetHttpContext().Request.Query["advertisementId"].ToString();
@@ -30,11 +23,6 @@ namespace CarShareAd.Web
         {
             ClientManager.RemoveClient(Context.ConnectionId);
             return base.OnDisconnectedAsync(exception);
-        }
-
-        public string GetAdvertisementIdForConnection(string connectionId)
-        {
-            return ConnectionAdvertiseIds.TryGetValue(connectionId, out var advertisementId) ? advertisementId : null;
         }
     }   
 }

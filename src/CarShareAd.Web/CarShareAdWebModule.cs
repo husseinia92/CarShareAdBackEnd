@@ -36,7 +36,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using CarShareAd.Permissions;
 using Volo.Abp.BlobStoring;
 using Volo.Abp.AspNetCore.SignalR;
-using Microsoft.EntityFrameworkCore.Internal;
+using CarShareAd.EmailSending;
 
 namespace CarShareAd.Web;
 
@@ -113,6 +113,7 @@ public class CarShareAdWebModule : AbpModule
         ConfigurePages(configuration);
         context.Services.AddSignalR();
         context.Services.AddHostedService<LocationUpdateService>();
+        context.Services.AddScoped<IUtility, Utility>();
     }
 
     private void ConfigureAuthentication(ServiceConfigurationContext context)

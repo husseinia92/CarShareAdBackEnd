@@ -24,6 +24,7 @@ namespace CarShareAd.Web.Pages.Dashboard
         private readonly ICurrentUser _currentUser;
         private readonly IDataFilter _dataFilter;
         private readonly IStringLocalizer<Localization.CarShareAdResource> _stringLocalizer;
+        private readonly IUtility _utility;
 
         [HiddenInput]
         [BindProperty(SupportsGet = true)]
@@ -41,7 +42,8 @@ namespace CarShareAd.Web.Pages.Dashboard
           IDashboardAppService dashboardAppService,
           ICurrentUser currentUser,
           IDataFilter dataFilter,
-          IStringLocalizer<Localization.CarShareAdResource> stringLocalizer)
+          IStringLocalizer<Localization.CarShareAdResource> stringLocalizer,
+          IUtility utility)
         {
             _advertisementAppService = advertisementAppService;
             _advertiserAppService = advertiserAppService;
@@ -50,6 +52,7 @@ namespace CarShareAd.Web.Pages.Dashboard
             _currentUser = currentUser;
             _dataFilter = dataFilter;
             _stringLocalizer = stringLocalizer;
+            _utility = utility;
         }
 
         public async Task OnGetAsync()
@@ -127,7 +130,7 @@ namespace CarShareAd.Web.Pages.Dashboard
                 totalVehiclesShowingAd = result.TotalNumberOfVehicles,
                 totalFacesDisplayed = result.TotalAdDisplay,
                 leadsCount = result.LeadScanCountFiltered,
-                totalAdTime = FormatAdTime(result.TotalAdTimeInSeconds),
+                totalAdTime = _utility.FormatAdTime(result.TotalAdTimeInSeconds),
                 totalVoucherScans = result.VoucherScanCountFiltered,
                 totalVoucherDownloads = result.VoucherDownloadsCountFiltered
             });
@@ -181,28 +184,6 @@ namespace CarShareAd.Web.Pages.Dashboard
 
             var result = await _dashboardAppService.GetVehiclesGeoLocationAsync(parameters.AdvertisementId, parameters.StartDate, parameters.EndDate);
             return new JsonResult(result);
-        }
-
-        public string FormatAdTime(double totalAdTimeInSeconds)
-        {
-            TimeSpan time = TimeSpan.FromSeconds(totalAdTimeInSeconds);
-
-            if (time.TotalSeconds < 60)
-            {
-                return $"{time.Seconds} {_stringLocalizer.GetString("AdTimeInSeconds")}";
-            }
-            else if (time.TotalMinutes < 60)
-            {
-                return $"{time.Minutes} {_stringLocalizer.GetString("AdTimeInMinutes")} - {time.Seconds} {_stringLocalizer.GetString("AdTimeInSeconds")}";
-            }
-            else if (time.TotalHours < 24)
-            {
-                return $"{(int)time.TotalHours} {_stringLocalizer.GetString("AdTimeInHours")} - {time.Minutes} {_stringLocalizer.GetString("AdTimeInMinutes")}";
-            }
-            else
-            {
-                return $"{(int)time.TotalDays} {_stringLocalizer.GetString("AdTimeInDays")} - {(int)time.TotalHours % 24} {_stringLocalizer.GetString("AdTimeInHours")}";
-            }
         }
     }
 }

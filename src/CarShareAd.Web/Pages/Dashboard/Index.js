@@ -56,11 +56,7 @@ $('#AdvertisementId, #StartDate, #EndDate').change(function () {
 
     if (adId === "" || adId === "00000000-0000-0000-0000-000000000000") {
         if (isConnectionStarted) {
-            connection.stop().then(function () {
-                isConnectionStarted = false;
-            }).catch(function (err) {
-                console.error('Error stopping connection:', err.toString());
-            });
+            stopSignalRConnection();
         }
         if (previousAdId !== "" && previousAdId !== "00000000-0000-0000-0000-000000000000") {
             location.reload();
@@ -68,16 +64,14 @@ $('#AdvertisementId, #StartDate, #EndDate').change(function () {
     } else {
         if (startDate !== "" || endDate !== "") {
             if (isConnectionStarted) {
-                connection.stop().then(function () {
-                    isConnectionStarted = false;
-                }).catch(function (err) {
-                    console.error('Error stopping connection:', err.toString());
-                });
+                stopSignalRConnection();
             }
         } else {
-            if (!isConnectionStarted) {
-                setupSignalRConnection(adId);
+            if (isConnectionStarted) {
+                stopSignalRConnection();
             }
+
+            setupSignalRConnection(adId);
         }
 
         fetchAndUpdateMap();
@@ -113,6 +107,16 @@ function setupSignalRConnection(adId) {
         }
     });
 
+    connection.on("ReceiveTilesUpdate", function (message) {
+        if (message) {
+            $('#total-vehicles-showing-ad').text(message.totalNumberOfVehicles);
+            $('#total-faces-displayed').text(message.totalAdDisplay);
+            $('#leads-count').text(message.leadScanCountFiltered);
+            $('#total-ad-time').text(message.formattedTotalAdTime);
+            $('#total-voucher-scans').text(message.voucherScanCountFiltered);
+            $('#total-voucher-downloads').text(message.voucherDownloadsCountFiltered);
+        }
+    });
 }
 
 function fetchAndUpdateTiles() {
@@ -219,3 +223,15 @@ function hideMapFlag() {
 document.addEventListener('DOMContentLoaded', function () {
     hideMapFlag();
 });
+
+function stopSignalRConnection() {
+    return connection.stop()
+        .then(function () {
+            isConnectionStarted = false;
+            console.log('SignalR connection stopped.');
+        })
+        .catch(function (err) {
+            console.error('Error stopping connection:', err.toString());
+        });
+};
+

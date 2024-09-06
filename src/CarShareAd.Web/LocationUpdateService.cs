@@ -1,7 +1,9 @@
-﻿using CarShareAd.Dashboard;
+﻿using CarShareAd.Advertisements;
+using CarShareAd.Dashboard;
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Localization;
 using System;
 using System.Threading;
 using System.Threading.Tasks;
@@ -13,14 +15,19 @@ namespace CarShareAd.Web
         private readonly string _advertisementId;
         private readonly IHubContext<LocationHub> _hubContext;
         private readonly IDashboardAppService _dashboardAppService;
-        private IConfiguration _configuration; 
+        private readonly IConfiguration _configuration; 
+        private readonly IAdvertisementAppService _advertisementAppService;
+        private readonly IUtility _utility;
 
         public LocationUpdateService(IHubContext<LocationHub> hubContext,
-            IDashboardAppService dashboardAppService, IConfiguration configuration)
+            IDashboardAppService dashboardAppService, IConfiguration configuration,
+            IAdvertisementAppService advertisementAppService, IUtility utility)
         {
             _hubContext = hubContext;
             _dashboardAppService = dashboardAppService;
             _configuration = configuration;
+            _advertisementAppService = advertisementAppService;
+            _utility = utility;
         }
 
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
@@ -36,14 +43,19 @@ namespace CarShareAd.Web
 
                     if (Guid.TryParse(advertisementId, out Guid adId))
                     {
-                        if (!int.TryParse(_configuration["Dashboard:LiveLocationsInHours"],
-                            out int liveLocationInHours))
-                        {
-                            liveLocationInHours = 1;
-                        }
+                        var advertisement = await _advertisementAppService.GetAsync(adId);
+
                         var locations = await _dashboardAppService
-                            .GetVehiclesGeoLocationLiveAsync(adId, DateTime.Now.AddHours(-liveLocationInHours), DateTime.Now);
+                            .GetVehiclesGeoLocationLiveAsync(adId, advertisement.StartDate, DateTime.Now);
                         await _hubContext.Clients.Client(connectionId).SendAsync("ReceiveLocations", locations);
+
+                        var tilesData = await _dashboardAppService
+                            .GetAdvertisementStatisticsAsync(adId, advertisement.StartDate, DateTime.Now);
+                        if (tilesData != null)
+                        {
+                            tilesData.FormattedTotalAdTime = _utility.FormatAdTime(tilesData.TotalAdTimeInSeconds);
+                        }
+                        await _hubContext.Clients.Client(connectionId).SendAsync("ReceiveTilesUpdate", tilesData);
                     }
                 }
 

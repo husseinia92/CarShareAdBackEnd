@@ -13,5 +13,6 @@
         public int ExternalUrlScanCountFiltered { get; set; }
         public int ExternalUrlScanCountOverall { get; set; }
         public int VoucherDownloadsCountFiltered { get; set; }
+        public string FormattedTotalAdTime { get; set; }
     }
 }
