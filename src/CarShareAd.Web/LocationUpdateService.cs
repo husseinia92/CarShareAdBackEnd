@@ -36,7 +36,13 @@ namespace CarShareAd.Web
 
                     if (Guid.TryParse(advertisementId, out Guid adId))
                     {
-                        var locations = await _dashboardAppService.GetVehiclesGeoLocationAsync(adId, null, null);
+                        if (!int.TryParse(_configuration["Dashboard:LiveLocationsInHours"],
+                            out int liveLocationInHours))
+                        {
+                            liveLocationInHours = 1;
+                        }
+                        var locations = await _dashboardAppService
+                            .GetVehiclesGeoLocationLiveAsync(adId, DateTime.Now.AddHours(-liveLocationInHours), DateTime.Now);
                         await _hubContext.Clients.Client(connectionId).SendAsync("ReceiveLocations", locations);
                     }
                 }

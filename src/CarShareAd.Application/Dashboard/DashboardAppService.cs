@@ -118,5 +118,34 @@ namespace CarShareAd.Dashboard
             var advertisement = await AsyncExecuter.FirstOrDefaultAsync(query);
             return ObjectMapper.Map<Advertisement, AdvertisementDto>(advertisement!);
         }
+
+        public async Task<List<LocationDto>> GetVehiclesGeoLocationLiveAsync(
+           Guid? advertisementId,
+           DateTime? startDate,
+           DateTime? endDate)
+        {
+            var parameters = new
+            {
+                AdvertisementId = advertisementId,
+                StartDate = startDate,
+                EndDate = endDate
+            };
+
+
+            var result = await _dapperRepository.ExecuteIEnumerableStoredProcedureAsync<dynamic>("GetVehicleGeoLocationsLive", parameters);
+            var geoLocationsList = new List<LocationDto>();
+            if (result.Count() > 0)
+            {
+                geoLocationsList = result.Select(row =>
+                {
+                    return new LocationDto
+                    {
+                        Lat = Convert.ToDouble(row.Latitude),
+                        Lng = Convert.ToDouble(row.Longitude)
+                    };
+                }).ToList();
+            }
+            return geoLocationsList;
+        }
     }
 }

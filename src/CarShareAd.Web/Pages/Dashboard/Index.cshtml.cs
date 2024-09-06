@@ -107,7 +107,7 @@ namespace CarShareAd.Web.Pages.Dashboard
             {
                 var advertisement = await _dashboardAppService.GetAdvertisement(AdvertisementId);
                 fromDate ??= advertisement.StartDate;
-                toDate ??= advertisement.EndDate;
+                toDate ??= DateTime.Now;
             }
 
             var parameters = new
@@ -144,7 +144,7 @@ namespace CarShareAd.Web.Pages.Dashboard
             {
                 var advertisement = await _dashboardAppService.GetAdvertisement(AdvertisementId);
                 startDate ??= advertisement.StartDate;
-                endDate ??= advertisement.EndDate;
+                endDate ??= DateTime.Now;
             }
 
             var parameters = new
@@ -169,7 +169,7 @@ namespace CarShareAd.Web.Pages.Dashboard
             {
                 var advertisement = await _dashboardAppService.GetAdvertisement(AdvertisementId);
                 startDate ??= advertisement.StartDate;
-                endDate ??= advertisement.EndDate;
+                endDate ??= DateTime.Now;
             }
 
             var parameters = new

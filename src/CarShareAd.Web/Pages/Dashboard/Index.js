@@ -40,10 +40,10 @@ var dailyStatisticsChart = new Chart(ctx, {
         maintainAspectRatio: false,
         plugins: {
             legend: {
-                display: false 
+                display: false
             },
             tooltip: {
-                enabled: true 
+                enabled: true
             }
         }
     }
@@ -51,6 +51,8 @@ var dailyStatisticsChart = new Chart(ctx, {
 
 $('#AdvertisementId, #StartDate, #EndDate').change(function () {
     var adId = $('#AdvertisementId').val();
+    var startDate = $('#StartDate').val();
+    var endDate = $('#EndDate').val();
 
     if (adId === "" || adId === "00000000-0000-0000-0000-000000000000") {
         if (isConnectionStarted) {
@@ -64,9 +66,20 @@ $('#AdvertisementId, #StartDate, #EndDate').change(function () {
             location.reload();
         }
     } else {
-        if (!isConnectionStarted) {
-            setupSignalRConnection(adId);
+        if (startDate !== "" || endDate !== "") {
+            if (isConnectionStarted) {
+                connection.stop().then(function () {
+                    isConnectionStarted = false;
+                }).catch(function (err) {
+                    console.error('Error stopping connection:', err.toString());
+                });
+            }
+        } else {
+            if (!isConnectionStarted) {
+                setupSignalRConnection(adId);
+            }
         }
+
         fetchAndUpdateMap();
         fetchAndUpdateChart();
         fetchAndUpdateTiles();
@@ -78,7 +91,7 @@ $('#AdvertisementId, #StartDate, #EndDate').change(function () {
 function setupSignalRConnection(adId) {
     connection = new signalR.HubConnectionBuilder()
         .withUrl(`/locationHub?advertisementId=${adId}`)
-        .withAutomaticReconnect() 
+        .withAutomaticReconnect()
         .configureLogging(signalR.LogLevel.Information)
         .build();
 
