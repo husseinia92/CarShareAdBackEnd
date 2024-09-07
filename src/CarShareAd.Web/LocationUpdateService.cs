@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.SignalR;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Localization;
+using NUglify.Helpers;
 using System;
 using System.Threading;
 using System.Threading.Tasks;
@@ -39,28 +40,39 @@ namespace CarShareAd.Web
                 foreach (var client in clientConnections)
                 {
                     var connectionId = client.Key;
-                    var advertisementId = client.Value;
+                    var hubQueryData = client.Value;
 
-                    if (Guid.TryParse(advertisementId, out Guid adId))
+                    if (hubQueryData != null)
                     {
-                        var advertisement = await _advertisementAppService.GetAsync(adId);
-                        var currentDate = DateTime.Now;
-
-                        var locations = await _dashboardAppService
-                            .GetVehiclesGeoLocationAsync(adId, advertisement.StartDate, currentDate);
-                        await _hubContext.Clients.Client(connectionId).SendAsync("ReceiveLocations", locations);
-
-                        var tilesData = await _dashboardAppService
-                            .GetAdvertisementStatisticsAsync(adId, advertisement.StartDate, currentDate);
-                        if (tilesData != null)
+                        if (Guid.TryParse(hubQueryData.AdvertisementId, out Guid adId))
                         {
-                            tilesData.FormattedTotalAdTime = _utility.FormatAdTime(tilesData.TotalAdTimeInSeconds);
-                        }
-                        await _hubContext.Clients.Client(connectionId).SendAsync("ReceiveTilesUpdate", tilesData);
+                            var advertisement = await _advertisementAppService.GetAsync(adId);
+                            var currentDate = DateTime.Now;
 
-                        var chartData = await _dashboardAppService.GetDailyStatisticsAsync(adId,
-                            advertisement.StartDate, currentDate);
-                        await _hubContext.Clients.Client(connectionId).SendAsync("ReceiveChartUpdate", chartData);
+                            var locations = await _dashboardAppService
+                                .GetVehiclesGeoLocationAsync(adId, advertisement.StartDate, currentDate);
+                            await _hubContext.Clients.Client(connectionId).SendAsync("ReceiveLocations", locations);
+
+                            var tilesData = await _dashboardAppService
+                                .GetAdvertisementStatisticsAsync(adId, advertisement.StartDate, currentDate);
+                            if (tilesData != null)
+                            {
+                                tilesData.FormattedTotalAdTime = _utility.FormatAdTime(tilesData.TotalAdTimeInSeconds);
+                                if (!string.IsNullOrWhiteSpace(hubQueryData.Language) 
+                                    && hubQueryData.Language.ToUpper() == "AR")
+                                {
+                                    var localizedFormattedTotalAdTime = tilesData.FormattedTotalAdTime
+                                        .Replace("second", "ثانية").Replace("minute", "دقيقة")
+                                        .Replace("hour", "ساعة").Replace("day", "يوم");
+                                    tilesData.FormattedTotalAdTime = localizedFormattedTotalAdTime;
+                                }
+                            }
+                            await _hubContext.Clients.Client(connectionId).SendAsync("ReceiveTilesUpdate", tilesData);
+
+                            var chartData = await _dashboardAppService.GetDailyStatisticsAsync(adId,
+                                advertisement.StartDate, currentDate);
+                            await _hubContext.Clients.Client(connectionId).SendAsync("ReceiveChartUpdate", chartData);
+                        }
                     }
                 }
 

@@ -12,9 +12,15 @@ namespace CarShareAd.Web
         public override Task OnConnectedAsync()
         {
             var advertisementId = Context.GetHttpContext().Request.Query["advertisementId"].ToString();
+            var language = Context.GetHttpContext().Request.Query["lang"].ToString();
             if (!string.IsNullOrEmpty(advertisementId))
             {
-                ClientManager.AddClient(Context.ConnectionId, advertisementId);
+                ClientManager.AddClient(Context.ConnectionId,
+                    new HubQueryData()
+                    {
+                        AdvertisementId = advertisementId,
+                        Language = language ?? "EN"
+                    });
             }
             return base.OnConnectedAsync();
         }
@@ -24,5 +30,5 @@ namespace CarShareAd.Web
             ClientManager.RemoveClient(Context.ConnectionId);
             return base.OnDisconnectedAsync(exception);
         }
-    }   
+    }
 }

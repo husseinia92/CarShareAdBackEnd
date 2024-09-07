@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Localization;
 using System;
+using System.Globalization;
 
 namespace CarShareAd.Web
 {
