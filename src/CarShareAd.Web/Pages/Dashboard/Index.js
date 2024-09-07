@@ -83,8 +83,9 @@ $('#AdvertisementId, #StartDate, #EndDate').change(function () {
 });
 
 function setupSignalRConnection(adId) {
+    var language = document.documentElement.dir === 'rtl' ? 'AR' : 'EN';
     connection = new signalR.HubConnectionBuilder()
-        .withUrl(`/locationHub?advertisementId=${adId}`)
+        .withUrl(`/locationHub?advertisementId=${adId}&lang=${language}`)
         .withAutomaticReconnect()
         .configureLogging(signalR.LogLevel.Information)
         .build();
@@ -115,6 +116,12 @@ function setupSignalRConnection(adId) {
             $('#total-ad-time').text(message.formattedTotalAdTime);
             $('#total-voucher-scans').text(message.voucherScanCountFiltered);
             $('#total-voucher-downloads').text(message.voucherDownloadsCountFiltered);
+        }
+    });
+
+    connection.on("ReceiveChartUpdate", function (message) {
+        if (message) {
+            updateChart(message);
         }
     });
 }

@@ -44,27 +44,32 @@ namespace CarShareAd.Web
                     if (Guid.TryParse(advertisementId, out Guid adId))
                     {
                         var advertisement = await _advertisementAppService.GetAsync(adId);
+                        var currentDate = DateTime.Now;
 
                         var locations = await _dashboardAppService
-                            .GetVehiclesGeoLocationLiveAsync(adId, advertisement.StartDate, DateTime.Now);
+                            .GetVehiclesGeoLocationAsync(adId, advertisement.StartDate, currentDate);
                         await _hubContext.Clients.Client(connectionId).SendAsync("ReceiveLocations", locations);
 
                         var tilesData = await _dashboardAppService
-                            .GetAdvertisementStatisticsAsync(adId, advertisement.StartDate, DateTime.Now);
+                            .GetAdvertisementStatisticsAsync(adId, advertisement.StartDate, currentDate);
                         if (tilesData != null)
                         {
                             tilesData.FormattedTotalAdTime = _utility.FormatAdTime(tilesData.TotalAdTimeInSeconds);
                         }
                         await _hubContext.Clients.Client(connectionId).SendAsync("ReceiveTilesUpdate", tilesData);
+
+                        var chartData = await _dashboardAppService.GetDailyStatisticsAsync(adId,
+                            advertisement.StartDate, currentDate);
+                        await _hubContext.Clients.Client(connectionId).SendAsync("ReceiveChartUpdate", chartData);
                     }
                 }
 
-                if (!int.TryParse(_configuration["Dashboard:LocationHubSyncEveryInMinutes"],
+                if (!int.TryParse(_configuration["Dashboard:LocationHubSyncEveryInSeconds"],
                     out int waitTime))
                 {
-                    waitTime = 2;
+                    waitTime = 30;
                 }
-                await Task.Delay(waitTime * 60 * 1000, stoppingToken);
+                await Task.Delay(waitTime * 1000, stoppingToken);
             }
         }
     }
