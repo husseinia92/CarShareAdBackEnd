@@ -12,6 +12,7 @@ namespace CarShareAd.Web
         public override Task OnConnectedAsync()
         {
             var advertisementId = Context.GetHttpContext().Request.Query["advertisementId"].ToString();
+            var startDate = Context.GetHttpContext().Request.Query["startDate"].ToString();
             var language = Context.GetHttpContext().Request.Query["lang"].ToString();
             if (!string.IsNullOrEmpty(advertisementId))
             {
@@ -19,7 +20,8 @@ namespace CarShareAd.Web
                     new HubQueryData()
                     {
                         AdvertisementId = advertisementId,
-                        Language = language ?? "EN"
+                        Language = language ?? "EN",
+                        StartDate = startDate
                     });
             }
             return base.OnConnectedAsync();

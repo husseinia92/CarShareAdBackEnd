@@ -27,5 +27,6 @@ namespace CarShareAd.Web
     {
         public string AdvertisementId { get; set; }
         public string Language { get; set; }
+        public string StartDate { get; set; }
     }
 }

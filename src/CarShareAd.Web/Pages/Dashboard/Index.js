@@ -53,6 +53,7 @@ $('#AdvertisementId, #StartDate, #EndDate').change(function () {
     var adId = $('#AdvertisementId').val();
     var startDate = $('#StartDate').val();
     var endDate = $('#EndDate').val();
+    var language = document.documentElement.dir === 'rtl' ? 'AR' : 'EN';
 
     if (adId === "" || adId === "00000000-0000-0000-0000-000000000000") {
         if (isConnectionStarted) {
@@ -62,7 +63,7 @@ $('#AdvertisementId, #StartDate, #EndDate').change(function () {
             location.reload();
         }
     } else {
-        if (startDate !== "" || endDate !== "") {
+        if (endDate !== "") {
             if (isConnectionStarted) {
                 stopSignalRConnection();
             }
@@ -71,7 +72,7 @@ $('#AdvertisementId, #StartDate, #EndDate').change(function () {
                 stopSignalRConnection();
             }
 
-            setupSignalRConnection(adId);
+            setupSignalRConnection(adId, startDate, language);
         }
 
         fetchAndUpdateMap();
@@ -82,10 +83,9 @@ $('#AdvertisementId, #StartDate, #EndDate').change(function () {
     previousAdId = adId;
 });
 
-function setupSignalRConnection(adId) {
-    var language = document.documentElement.dir === 'rtl' ? 'AR' : 'EN';
+function setupSignalRConnection(adId, startDate, language) {
     connection = new signalR.HubConnectionBuilder()
-        .withUrl(`/locationHub?advertisementId=${adId}&lang=${language}`)
+        .withUrl(`/locationHub?advertisementId=${adId}&startDate=${startDate}&lang=${language}`)
         .withAutomaticReconnect()
         .configureLogging(signalR.LogLevel.Information)
         .build();

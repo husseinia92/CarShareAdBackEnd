@@ -6,6 +6,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Localization;
 using NUglify.Helpers;
 using System;
+using System.Globalization;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -48,13 +49,25 @@ namespace CarShareAd.Web
                         {
                             var advertisement = await _advertisementAppService.GetAsync(adId);
                             var currentDate = DateTime.Now;
+                            var filteredStartDate = advertisement.StartDate;
+
+                            if (!string.IsNullOrWhiteSpace(hubQueryData.StartDate))
+                            {
+                                try
+                                {
+                                    filteredStartDate = DateTime.ParseExact(hubQueryData.StartDate,
+                                        "yyyy/MM/dd HH:mm", CultureInfo.InvariantCulture);
+                                }
+                                catch (Exception)
+                                { }
+                            }
 
                             var locations = await _dashboardAppService
-                                .GetVehiclesGeoLocationAsync(adId, advertisement.StartDate, currentDate);
+                                .GetVehiclesGeoLocationAsync(adId, filteredStartDate, currentDate);
                             await _hubContext.Clients.Client(connectionId).SendAsync("ReceiveLocations", locations);
 
                             var tilesData = await _dashboardAppService
-                                .GetAdvertisementStatisticsAsync(adId, advertisement.StartDate, currentDate);
+                                .GetAdvertisementStatisticsAsync(adId, filteredStartDate, currentDate);
                             if (tilesData != null)
                             {
                                 tilesData.FormattedTotalAdTime = _utility.FormatAdTime(tilesData.TotalAdTimeInSeconds);
@@ -70,7 +83,7 @@ namespace CarShareAd.Web
                             await _hubContext.Clients.Client(connectionId).SendAsync("ReceiveTilesUpdate", tilesData);
 
                             var chartData = await _dashboardAppService.GetDailyStatisticsAsync(adId,
-                                advertisement.StartDate, currentDate);
+                                filteredStartDate, currentDate);
                             await _hubContext.Clients.Client(connectionId).SendAsync("ReceiveChartUpdate", chartData);
                         }
                     }
