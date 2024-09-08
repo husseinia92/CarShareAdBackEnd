@@ -42,6 +42,8 @@ namespace CarShareAd.Web.Pages.Dashboard
         public string HubUpdatesIn { get; set; }
         [BindProperty(SupportsGet = true)]
         public bool DisableHubUpdate { get; set; }
+        [BindProperty(SupportsGet = true)]
+        public bool EnableHubUpdate { get; set; }
 
         public IndexModel(
           IAdvertisementAppService advertisementAppService,

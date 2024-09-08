@@ -46,7 +46,12 @@ else
     <abp-input asp-for="@Model.HubUpdatesIn" />
     <div id="divHubInfo" style="display: none;">
         <p id="txtHubInfo"></p>
+    </div>
+    <div id="DivDisableHubUpdate" style="display: none;">
         <abp-input asp-for="@Model.DisableHubUpdate" />
+    </div>
+    <div id="DivEnableHubUpdate" style="display: none;">
+        <abp-input asp-for="@Model.EnableHubUpdate" />
     </div>
     @* <abp-card-title>
         <p id="txtHubInfo"></p>

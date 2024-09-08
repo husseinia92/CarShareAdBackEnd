@@ -87,10 +87,26 @@ $('#AdvertisementId, #StartDate, #EndDate').change(function () {
 
 $('#DisableHubUpdate').change(function () {
     if (this.checked) {
-        $('#txtHubInfo').hide();
+        $('#EnableHubUpdate').prop('checked', false);
+        $('#divHubInfo').hide();
         if (isConnectionStarted) {
             stopSignalRConnection();
-        }   
+        }
+        $('#DivDisableHubUpdate').hide();
+        $('#DivEnableHubUpdate').show();
+    }
+});
+
+$('#EnableHubUpdate').change(function () {
+    if (this.checked) {
+        $('#DisableHubUpdate').prop('checked', false);
+        $('#divHubInfo').show();
+        var adId = $('#AdvertisementId').val();
+        var startDate = $('#StartDate').val();
+        var language = document.documentElement.dir === 'rtl' ? 'AR' : 'EN';
+        setupSignalRConnection(adId, startDate, language);
+        $('#DivDisableHubUpdate').show();
+        $('#DivEnableHubUpdate').hide();
     }
 });
 
@@ -115,15 +131,17 @@ function setupSignalRConnection(adId, startDate, language) {
         var minutes = ('0' + currentDate.getMinutes()).slice(-2);
         hours = hours % 12;
         hours = hours ? hours : 12;
-        var formattedDate = currentDate.getFullYear() + '/' +
+        var formattedDateForEndDate = currentDate.getFullYear() + '/' +
             ('0' + (currentDate.getMonth() + 1)).slice(-2) + '/' +
             ('0' + currentDate.getDate()).slice(-2) + ' ' +
             ('0' + hours).slice(-2) + ':' + minutes;
-        $('#EndDate').val(formattedDate);
+        $('#EndDate').val(formattedDateForEndDate);
+        var seconds = ('0' + currentDate.getSeconds()).slice(-2);
+        var formattedDateForHubInfo = formattedDateForEndDate + ':' + seconds;
         var hubUpdatesIn = $('#HubUpdatesIn').val();
-        $('#txtHubInfo').text(l("HubUpdateInfoMessage", hubUpdatesIn, formattedDate));
+        $('#txtHubInfo').text(l("HubUpdateInfoMessage", hubUpdatesIn, formattedDateForHubInfo));
         $('#divHubInfo').show();
-        $('#DisableHubUpdate').show();
+        $('#DivDisableHubUpdate').show();
 
         if (message && message.length > 0) {
             initializeMap(message[0].lat, message[0].lng, 6);
