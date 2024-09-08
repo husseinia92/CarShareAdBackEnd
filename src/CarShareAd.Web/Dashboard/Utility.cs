@@ -1,8 +1,7 @@
 ﻿using Microsoft.Extensions.Localization;
 using System;
-using System.Globalization;
 
-namespace CarShareAd.Web
+namespace CarShareAd.Web.Dashboard
 {
     public class Utility : IUtility
     {
@@ -34,10 +33,5 @@ namespace CarShareAd.Web
                 return $"{(int)time.TotalDays} {_stringLocalizer.GetString("AdTimeInDays")} - {(int)time.TotalHours % 24} {_stringLocalizer.GetString("AdTimeInHours")}";
             }
         }
-    }
-
-    public interface IUtility
-    {
-        string FormatAdTime(int totalAdTimeInSeconds);
     }
 }

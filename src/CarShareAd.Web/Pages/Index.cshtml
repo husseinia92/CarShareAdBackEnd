@@ -5,7 +5,6 @@
 @using Volo.Abp.AspNetCore.Mvc.UI.Packages.SignalR
 @model CarShareAd.Web.Pages.IndexModel
 @inject IHtmlLocalizer<CarShareAdResource> L
-
 @inject ICurrentUser CurrentUser
 @{
     var isEnglish = System.Globalization.CultureInfo.CurrentUICulture.Name.StartsWith("en");
@@ -43,170 +42,169 @@ else
 }
 else
 {
+    <abp-input asp-for="@Model.HiddenStartDate" />
+    <abp-input asp-for="@Model.HubUpdatesIn" />
+    <div id="divHubInfo" style="display: none;">
+        <p id="txtHubInfo"></p>
+    </div>
+    <div id="DivDisableHubUpdate" style="display: none;">
+        <abp-input asp-for="@Model.DisableHubUpdate" />
+    </div>
+    <div id="DivEnableHubUpdate" style="display: none;">
+        <abp-input asp-for="@Model.EnableHubUpdate" />
+    </div>
+    @* <abp-card-title>
+        <p id="txtHubInfo"></p>
+        <abp-input asp-for="@Model.DisableHubUpdate" style="display: none;" />
+    </abp-card-title> *@
+    @*  <div id="divHubInfo" class="message-box" style="display: none;">
+        <p id="txtHubInfo"></p>
+        <abp-input asp-for="@Model.DisableHubUpdate" style="display: none;" />
+    </div> *@
     <div class="page-content">
         <div class="content-wrapper" style="width:40%!important">
             <div class="content">
-                <div class="row">
-                    <div class="col-sm-6 col-xl-4">
-                        <div class="form-group">
-                            <label class="form-label">
-                                @L["Advertisement"]
-                            </label>
-                            <select id="advertisement-ddl" class="form-control">
-                                <option value="">
-                                </option>
-                                @if (Model.Advertisements != null && Model.Advertisements.Count > 0)
-                                {
-                                    @foreach (var advertisement in Model.Advertisements)
-                                    {
-                                        <option value="@advertisement.Id">@advertisement.Name</option>
-                                    }
-                                }
-                            </select>
+                <abp-card-body style="padding-bottom: 0px;">
+                    <div class="row">
+                        <div class="col-md-4" id="AdvertisementsDLL">
+                            <abp-select asp-for="@Model.AdvertisementId" abp-id-name="AdvertisementId" asp-items="@Model.Advertisements" />
+                        </div>
+                        <div class="col-md-4" id="Search_Start_Date">
+                            <abp-date-picker id="StartDate" date-format="YYYY/MM/DD hh:mm" value="@Model.StartDate" asp-for="@Model.StartDate" label="@L["LeadStartDate"].Value" />
+                        </div>
+                        <div class="col-md-4" id="Search_End_Date">
+                            <abp-date-picker id="EndDate" date-format="YYYY/MM/DD hh:mm" value="@Model.EndDate" asp-for="@Model.EndDate" label="@L["LeadEndDate"].Value" />
                         </div>
                     </div>
-                    <div class="col-sm-6 col-xl-4">
-                        <div class="form-group">
-                            <label class="form-label">
-                                @L["FromDate"]
-                            </label>
-                            <input id="from-date" type="text" class="form-control datepicker" />
-                        </div>
-                    </div>
-                    <div class="col-sm-6 col-xl-4">
-                        <div class="form-group">
-                            <label class="form-label">
-                                @L["ToDate"]
-                            </label>
-                            <input id="to-date" type="text" class="form-control datepicker" />
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-6 col-xl-4">
-                        <div class="card card-body bg-danger-400 has-bg-image">
-                            <div class="media">
-                                <div class="media-body">
-                                    <h3 id="total-vehicles-showing-ad" class="mb-0">0</h3>
-                                    <span class="text-uppercase font-size-xs">@L["TotalVehiclesShowingAd"]</span>
-                                </div>
-                                <div class="ml-3 align-self-center">
-                                    <i class="icon-car2 icon-3x opacity-75"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-6 col-xl-4">
-                        <div class="card card-body bg-indigo-400 has-bg-image">
-                            <div class="media">
-                                <div class="media-body">
-                                    <h3 id="total-faces-displayed" class="mb-0">0</h3>
-                                    <span class="text-uppercase font-size-xs">@L["TotalFacesDisplayed"]</span>
-                                </div>
-                                <div class="ml-3 align-self-center">
-                                    <i class="icon-video-camera icon-3x opacity-75"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-6 col-xl-4">
-                        <div class="card card-body bg-orange-600 has-bg-image">
-                            <div class="media">
-                                <div class="media-body">
-                                    <h3 id="leads-count" class="mb-0">0</h3>
-                                    <span class="text-uppercase font-size-xs">@L["LeadsCount"]</span>
-                                </div>
-                                <div class="ml-3 align-self-center">
-                                    <i class="icon-users4 icon-3x opacity-75"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-6 col-xl-4">
-                        <div class="card card-body bg-blue-600 has-bg-image">
-                            <div class="media">
-                                <div class="media-body">
-                                    <h3 id="total-ad-time" class="mb-0">0</h3>
-                                    <span class="text-uppercase font-size-xs">@L["TotalAdTimeInSeconds"]</span>
-                                </div>
-                                <div class="ml-3 align-self-center">
-                                    <i class="icon-bubbles4 icon-3x opacity-75"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-6 col-xl-4">
-                        <div class="card card-body bg-purple-400 has-bg-image">
-                            <div class="media">
-                                <div class="media-body">
-                                    <h3 id="total-voucher-scans" class="mb-0">0</h3>
-                                    <span class="text-uppercase font-size-xs">@L["TotalVoucherScans"]</span>
-                                </div>
-                                <div class="mr-3 align-self-center">
-                                    <i class="icon-qrcode icon-3x opacity-75"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-sm-6 col-xl-4">
-                        <div class="card card-body bg-success-400 has-bg-image">
-                            <div class="media">
-                                <div class="media-body">
-                                    <h3 id="total-voucher-downloads" class="mb-0">0</h3>
-                                    <span class="text-uppercase font-size-xs">@L["TotalVoucherDownloads"]</span>
-                                </div>
-                                <div class="mr-3 align-self-center">
-                                    <i class="icon-download4 icon-3x opacity-75"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-6">
-                        <div class="card">
-                            <div class="card-header header-elements-inline">
-                                <h5 class="card-title" style="color:#161616;font-size:1.25em;font-weight: 500;"> @L["TotalFacesDisplayedPerDay"]</h5>
-                            </div>
-                            <div class="card-body">
-                                <div class="chart-container text-center">
-                                    <canvas id="daily-statistics-chart" class="chartjs-render-monitor"></canvas>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                </abp-card-body>
 
-                    <div class="col-md-6">
-                        <div class="card">
-                            <div class="card-header header-elements-inline">
-                                <h5 class="card-title" style="color:#161616;font-size:1.25em;font-weight: 500;">
-                                    @L["LiveLocations"]
-                                </h5>
+                <abp-card-title>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card card-body bg-danger-400 has-bg-image">
+                                <div class="media">
+                                    <div class="media-body">
+                                        <h3 id="total-vehicles-showing-ad" class="mb-0 text-white">0</h3>
+                                        <span class="text-uppercase font-size-xs text-white">@L["TotalVehiclesShowingAd"]</span>
+                                    </div>
+                                    <div class="ml-3 align-self-center">
+                                        <i class="icon-car2 icon-3x icon-white"></i>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="card-body">
-                                <div class="chart-container text-center">
-                                    <div id="map"></div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card card-body bg-indigo-400 has-bg-image">
+                                <div class="media">
+                                    <div class="media-body">
+                                        <h3 id="total-faces-displayed" class="mb-0 text-white">0</h3>
+                                        <span class="text-uppercase font-size-xs text-white">@L["TotalFacesDisplayed"]</span>
+                                    </div>
+                                    <div class="ml-3 align-self-center">
+                                        <i class="icon-video-camera icon-3x icon-white"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card card-body bg-blue-400 has-bg-image">
+                                <div class="media">
+                                    <div class="media-body">
+                                        <h3 id="total-ad-time" class="mb-0 text-white">0</h3>
+                                        <span class="text-uppercase font-size-xs text-white">@L["TotalAdTimeInSeconds"]</span>
+                                    </div>
+                                    <div class="ml-3 align-self-center">
+                                        <i class="icon-bubbles4 icon-3x icon-white"></i>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
+                </abp-card-title>
+
+                <abp-card-title>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card card-body bg-orange-400 has-bg-image">
+                                <div class="media">
+                                    <div class="media-body">
+                                        <h3 id="leads-count" class="mb-0 text-white">0</h3>
+                                        <span class="text-uppercase font-size-xs text-white">@L["LeadsCount"]</span>
+                                    </div>
+                                    <div class="ml-3 align-self-center">
+                                        <i class="icon-users4 icon-3x icon-white"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card card-body bg-purple-400 has-bg-image">
+                                <div class="media">
+                                    <div class="media-body">
+                                        <h3 id="total-voucher-scans" class="mb-0 text-white">0</h3>
+                                        <span class="text-uppercase font-size-xs text-white">@L["TotalVoucherScans"]</span>
+                                    </div>
+                                    <div class="ml-3 align-self-center">
+                                        <i class="icon-qrcode icon-3x icon-white"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card card-body bg-success-400 has-bg-image">
+                                <div class="media">
+                                    <div class="media-body">
+                                        <h3 id="total-voucher-downloads" class="mb-0 text-white">0</h3>
+                                        <span class="text-uppercase font-size-xs text-white">@L["TotalVoucherDownloads"]</span>
+                                    </div>
+                                    <div class="ml-3 align-self-center">
+                                        <i class="icon-download4 icon-3x icon-white"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </abp-card-title>
+
+                <abp-card-title>
+                    <div class="row">
+                        <div class="col-lg-6 col-md-12">
+                            <div class="card">
+                                <div class="card-header header-elements-inline">
+                                    <h5 class="card-title" style="color:#161616;font-size:1.25em;font-weight: 500;">
+                                        @L["TotalFacesDisplayedPerDay"]
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-container text-center">
+                                        <canvas id="daily-statistics-chart" class="chartjs-render-monitor"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6 col-md-12">
+                            <div class="card">
+                                <div class="card-header header-elements-inline">
+                                    <h5 class="card-title" style="color:#161616;font-size:1.25em;font-weight: 500;">
+                                        @L["LiveLocations"]
+                                    </h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="chart-container text-center">
+                                        <div id="map"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </abp-card-title>
             </div>
         </div>
     </div>
 }
 
-<style>
-    #map {
-        height: 260px;
-        width: 500px;
-    }
-</style>
-
 @section styles {
-
     <abp-style src="/Pages/Index.css" />
 }
 

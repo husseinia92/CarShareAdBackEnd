@@ -1,3 +1,66 @@
 body {
-    
+}
+
+.chart-container {
+    width: 100%;
+    height: 300px; /* Default height for larger screens */
+}
+
+@media screen and (max-width: 1024px) {
+    .chart-container {
+        height: 300px; /* Adjust height for tablets */
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .chart-container {
+        height: 200px; /* Adjust height for smaller screens */
+    }
+}
+
+#map {
+    width: 100%;
+    height: 100%; /* Default height for larger screens */
+    min-height: 50px; /* Minimum height to maintain structure */
+}
+
+@media screen and (max-width: 1024px) {
+    #map {
+        height: 300px; /* Adjust height for tablets */
+    }
+}
+
+@media screen and (max-width: 768px) {
+    #map {
+        height: 200px; /* Adjust height for smaller screens */
+    }
+}
+
+@media screen and (max-width: 480px) {
+    #map {
+        height: 70px; /* Adjust height for mobile screens */
+    }
+}
+
+.text-white {
+    color: white !important;
+}
+
+.icon-white {
+    color: #fff !important;
+    opacity: 1 !important;
+}
+
+.message-box {
+    background-color: #f9f9f9; /* Light grey background */
+    border: 1px solid #ddd; /* Subtle border */
+    padding: 15px; /* Padding inside the box */
+    border-radius: 5px; /* Rounded corners */
+    color: #333; /* Text color */
+    font-size: 16px; /* Font size */
+    font-family: Arial, sans-serif; /* Font style */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    text-align: center; /* Center text */
+    margin: 20px auto; /* Center the message on the page */
+    max-width: 600px; /* Restrict width */
 }

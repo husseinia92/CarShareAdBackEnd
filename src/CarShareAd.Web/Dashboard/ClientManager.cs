@@ -1,7 +1,7 @@
 ﻿using System.Collections.Concurrent;
 using System.Collections.Generic;
 
-namespace CarShareAd.Web
+namespace CarShareAd.Web.Dashboard
 {
     public static class ClientManager
     {
@@ -21,12 +21,5 @@ namespace CarShareAd.Web
         {
             return Connections;
         }
-    }
-
-    public class HubQueryData
-    {
-        public string AdvertisementId { get; set; }
-        public string Language { get; set; }
-        public string StartDate { get; set; }
     }
 }

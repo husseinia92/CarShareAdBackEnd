@@ -3,25 +3,23 @@ using CarShareAd.Dashboard;
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Localization;
-using NUglify.Helpers;
 using System;
 using System.Globalization;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace CarShareAd.Web
+namespace CarShareAd.Web.Dashboard
 {
-    public class LocationUpdateService : BackgroundService
+    public class BoardService : BackgroundService
     {
         private readonly string _advertisementId;
-        private readonly IHubContext<LocationHub> _hubContext;
+        private readonly IHubContext<BoardHub> _hubContext;
         private readonly IDashboardAppService _dashboardAppService;
-        private readonly IConfiguration _configuration; 
+        private readonly IConfiguration _configuration;
         private readonly IAdvertisementAppService _advertisementAppService;
         private readonly IUtility _utility;
 
-        public LocationUpdateService(IHubContext<LocationHub> hubContext,
+        public BoardService(IHubContext<BoardHub> hubContext,
             IDashboardAppService dashboardAppService, IConfiguration configuration,
             IAdvertisementAppService advertisementAppService, IUtility utility)
         {
@@ -71,7 +69,7 @@ namespace CarShareAd.Web
                             if (tilesData != null)
                             {
                                 tilesData.FormattedTotalAdTime = _utility.FormatAdTime(tilesData.TotalAdTimeInSeconds);
-                                if (!string.IsNullOrWhiteSpace(hubQueryData.Language) 
+                                if (!string.IsNullOrWhiteSpace(hubQueryData.Language)
                                     && hubQueryData.Language.ToUpper() == "AR")
                                 {
                                     var localizedFormattedTotalAdTime = tilesData.FormattedTotalAdTime
@@ -89,7 +87,7 @@ namespace CarShareAd.Web
                     }
                 }
 
-                if (!int.TryParse(_configuration["Dashboard:LocationHubSyncEveryInSeconds"],
+                if (!int.TryParse(_configuration["Dashboard:HubSyncEveryInSeconds"],
                     out int waitTime))
                 {
                     waitTime = 30;
@@ -99,5 +97,3 @@ namespace CarShareAd.Web
         }
     }
 }
-
-    

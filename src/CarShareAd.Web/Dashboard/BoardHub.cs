@@ -1,13 +1,11 @@
 ﻿using System.Threading.Tasks;
-using Microsoft.AspNetCore.SignalR;
-using CarShareAd.Dashboard;
-using System.Collections.Concurrent;
 using System;
 using Volo.Abp.AspNetCore.SignalR;
+using Microsoft.AspNetCore.SignalR;
 
-namespace CarShareAd.Web
+namespace CarShareAd.Web.Dashboard
 {
-    public class LocationHub : AbpHub
+    public class BoardHub : AbpHub
     {
         public override Task OnConnectedAsync()
         {

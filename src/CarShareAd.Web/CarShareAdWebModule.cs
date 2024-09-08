@@ -36,7 +36,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using CarShareAd.Permissions;
 using Volo.Abp.BlobStoring;
 using Volo.Abp.AspNetCore.SignalR;
-using CarShareAd.EmailSending;
+using CarShareAd.Web.Dashboard;
 
 namespace CarShareAd.Web;
 
@@ -112,7 +112,7 @@ public class CarShareAdWebModule : AbpModule
         ConfigureSwaggerServices(context.Services);
         ConfigurePages(configuration);
         context.Services.AddSignalR();
-        context.Services.AddHostedService<LocationUpdateService>();
+        context.Services.AddHostedService<BoardService>();
         context.Services.AddScoped<IUtility, Utility>();
     }
 
@@ -263,7 +263,7 @@ public class CarShareAdWebModule : AbpModule
         app.UseConfiguredEndpoints();
         app.UseEndpoints(endpoints =>
         {
-            endpoints.MapHub<LocationHub>("/locationHub");
+            endpoints.MapHub<BoardHub>("/boardHub");
         });
     }
 }
