@@ -1,4 +1,5 @@
-﻿const vehicleIcon = L.icon({
+﻿var l = abp.localization.getResource('CarShareAd');
+const vehicleIcon = L.icon({
     iconUrl: '/images/car.png',
     iconSize: [32, 32],
     iconAnchor: [16, 32],
@@ -8,7 +9,8 @@ let map;
 initializeMap(31.972037, 35.855252, 6);
 let connection;
 let isConnectionStarted = false;
-var previousAdId = "";
+var isFirstLoad = true;
+var previousAdId = ''; 
 
 var isRTL = document.documentElement.dir === 'rtl';
 var ctx = document.getElementById('daily-statistics-chart').getContext('2d');
@@ -49,38 +51,47 @@ var dailyStatisticsChart = new Chart(ctx, {
     }
 });
 
-$('#AdvertisementId, #StartDate, #EndDate').change(function () {
+$(document).ready(function () {
     var adId = $('#AdvertisementId').val();
     var startDate = $('#StartDate').val();
-    var endDate = $('#EndDate').val();
     var language = document.documentElement.dir === 'rtl' ? 'AR' : 'EN';
 
-    if (adId === "" || adId === "00000000-0000-0000-0000-000000000000") {
+    fetchAndUpdateMap();
+    fetchAndUpdateChart();
+    fetchAndUpdateTiles();
+    if (!$('#DisableHubUpdate').is(':checked')) {
+        setupSignalRConnection(adId, startDate, language);
+    }
+    isFirstLoad = false;
+});
+
+
+$('#AdvertisementId, #StartDate, #EndDate').change(function () {
+    if (!isFirstLoad) {
+        var adId = $('#AdvertisementId').val();
+        var startDate = $('#StartDate').val();
+        var language = document.documentElement.dir === 'rtl' ? 'AR' : 'EN';
+
         if (isConnectionStarted) {
             stopSignalRConnection();
-        }
-        if (previousAdId !== "" && previousAdId !== "00000000-0000-0000-0000-000000000000") {
-            location.reload();
-        }
-    } else {
-        if (endDate !== "") {
-            if (isConnectionStarted) {
-                stopSignalRConnection();
-            }
-        } else {
-            if (isConnectionStarted) {
-                stopSignalRConnection();
-            }
-
-            setupSignalRConnection(adId, startDate, language);
         }
 
         fetchAndUpdateMap();
         fetchAndUpdateChart();
         fetchAndUpdateTiles();
+        if (!$('#DisableHubUpdate').is(':checked')) {
+            setupSignalRConnection(adId, startDate, language);
+        }
     }
+});
 
-    previousAdId = adId;
+$('#DisableHubUpdate').change(function () {
+    if (this.checked) {
+        $('#txtHubInfo').hide();
+        if (isConnectionStarted) {
+            stopSignalRConnection();
+        }   
+    }
 });
 
 function setupSignalRConnection(adId, startDate, language) {
@@ -97,9 +108,25 @@ function setupSignalRConnection(adId, startDate, language) {
     });
 
     connection.on("ReceiveLocations", function (message) {
+        var hiddenStartDate = $('#HiddenStartDate').val();
+        $('#StartDate').val(hiddenStartDate);
+        var currentDate = new Date();
+        var hours = currentDate.getHours();
+        var minutes = ('0' + currentDate.getMinutes()).slice(-2);
+        hours = hours % 12;
+        hours = hours ? hours : 12;
+        var formattedDate = currentDate.getFullYear() + '/' +
+            ('0' + (currentDate.getMonth() + 1)).slice(-2) + '/' +
+            ('0' + currentDate.getDate()).slice(-2) + ' ' +
+            ('0' + hours).slice(-2) + ':' + minutes;
+        $('#EndDate').val(formattedDate);
+        var hubUpdatesIn = $('#HubUpdatesIn').val();
+        $('#txtHubInfo').text(l("HubUpdateInfoMessage", hubUpdatesIn, formattedDate));
+        $('#divHubInfo').show();
+        $('#DisableHubUpdate').show();
+
         if (message && message.length > 0) {
             initializeMap(message[0].lat, message[0].lng, 6);
-
             message.forEach(function (location) {
                 if (location.lat && location.lng) {
                     L.marker([location.lat, location.lng], { icon: vehicleIcon }).addTo(map);
@@ -139,13 +166,12 @@ function fetchAndUpdateTiles() {
                 return;
             }
 
-            // Update the tiles with the filtered data
-            $('#total-vehicles-showing-ad').text(data.totalVehiclesShowingAd);
-            $('#total-faces-displayed').text(data.totalFacesDisplayed);
-            $('#leads-count').text(data.leadsCount);
-            $('#total-ad-time').text(data.totalAdTime);
-            $('#total-voucher-scans').text(data.totalVoucherScans);
-            $('#total-voucher-downloads').text(data.totalVoucherDownloads);
+            $('#total-vehicles-showing-ad').text(data.totalNumberOfVehicles);
+            $('#total-faces-displayed').text(data.totalAdDisplay);
+            $('#leads-count').text(data.leadScanCountFiltered);
+            $('#total-ad-time').text(data.formattedTotalAdTime);
+            $('#total-voucher-scans').text(data.voucherScanCountFiltered);
+            $('#total-voucher-downloads').text(data.voucherDownloadsCountFiltered);
         })
         .catch(error => console.error('Error fetching filtered data:', error));
 }

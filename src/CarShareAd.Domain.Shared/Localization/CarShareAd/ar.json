@@ -362,6 +362,8 @@
     "AdTimeInSeconds": "ثانية",
     "AdTimeInMinutes": "دقيقة",
     "AdTimeInHours": "ساعة",
-    "AdTimeInDays": "يوم"
+    "AdTimeInDays": "يوم",
+    "HubUpdateInfoMessage": "يتم تحديث البيانات كل {0} ثانية. آخر تحديث كان في: {1}",
+    "DisableHubUpdate": "إيقاف تحديث البيانات التلقائي"
   }
 }

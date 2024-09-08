@@ -50,3 +50,17 @@
     color: #fff !important;
     opacity: 1 !important;
 }
+
+.message-box {
+    background-color: #f9f9f9; /* Light grey background */
+    border: 1px solid #ddd; /* Subtle border */
+    padding: 15px; /* Padding inside the box */
+    border-radius: 5px; /* Rounded corners */
+    color: #333; /* Text color */
+    font-size: 16px; /* Font size */
+    font-family: Arial, sans-serif; /* Font style */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    text-align: center; /* Center text */
+    margin: 20px auto; /* Center the message on the page */
+    max-width: 600px; /* Restrict width */
+}

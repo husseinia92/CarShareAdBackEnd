@@ -105,7 +105,7 @@ namespace CarShareAd.Dashboard
         {
             var currentDate = DateTime.Now;
             var queryable = await _advertisementRepository.GetQueryableAsync();
-            var query = queryable.Where(adv => currentDate >= adv.StartDate && currentDate <= adv.EndDate)
+            var query = queryable.Where(adv => currentDate >= adv.StartDate && currentDate <= adv.EndDate && adv.IsDeleted == false)
                 .WhereIf(advertiserId != null, e => e.AdvertiserId == advertiserId);
             var advertisements = await AsyncExecuter.ToListAsync(query);
             return ObjectMapper.Map<List<Advertisement>, List<AdvertisementDto>>([.. advertisements.OrderByDescending(e => e.CreationTime)]);
@@ -114,7 +114,7 @@ namespace CarShareAd.Dashboard
         public async Task<AdvertisementDto> GetAdvertisement(Guid id)
         {
             var queryable = await _advertisementRepository.GetQueryableAsync();
-            var query = queryable.Where(adv => adv.Id == id);
+            var query = queryable.Where(adv => adv.Id == id && adv.IsDeleted == false);
             var advertisement = await AsyncExecuter.FirstOrDefaultAsync(query);
             return ObjectMapper.Map<Advertisement, AdvertisementDto>(advertisement!);
         }

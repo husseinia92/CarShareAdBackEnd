@@ -362,6 +362,8 @@
     "AdTimeInSeconds": "second",
     "AdTimeInMinutes": "minute",
     "AdTimeInHours": "hour",
-    "AdTimeInDays": "day"
+    "AdTimeInDays": "day",
+    "HubUpdateInfoMessage": "Data updates every {0} seconds. Last updated: {1}",
+    "DisableHubUpdate": "Stop auto data updates"
   }
 }
