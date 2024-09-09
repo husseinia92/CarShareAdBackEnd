@@ -38,7 +38,7 @@ body {
 
 @media screen and (max-width: 480px) {
     #map {
-        height: 70px; /* Adjust height for mobile screens */
+        height: 190px; /* Adjust height for mobile screens */
     }
 }
 
@@ -63,4 +63,8 @@ body {
     text-align: center; /* Center text */
     margin: 20px auto; /* Center the message on the page */
     max-width: 600px; /* Restrict width */
+}
+
+tiles {
+    max-width: 30.33%
 }
