@@ -69,18 +69,68 @@ $(document).ready(function () {
 $('#AdvertisementId, #StartDate, #EndDate').change(function () {
     if (!isFirstLoad) {
         var adId = $('#AdvertisementId').val();
-        var startDate = $('#StartDate').val();
-        var language = document.documentElement.dir === 'rtl' ? 'AR' : 'EN';
 
-        if (isConnectionStarted) {
-            stopSignalRConnection();
-        }
+        if (adId && $(this).attr('id') === 'AdvertisementId') {
+            fetch(`/Index?handler=ChangeAdvertisement&advertisementId=${adId}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        console.error(data.error);
+                        return;
+                    }
 
-        fetchAndUpdateMap();
-        fetchAndUpdateChart();
-        fetchAndUpdateTiles();
-        if (!$('#DisableHubUpdate').is(':checked')) {
-            setupSignalRConnection(adId, startDate, language);
+                    $('#HiddenStartDate').val(data);
+                    $('#StartDate').val(data);
+
+                    var currentDate = new Date();
+                    var hours = currentDate.getHours();
+                    var minutes = ('0' + currentDate.getMinutes()).slice(-2);
+                    hours = hours % 12;
+                    hours = hours ? hours : 12;
+
+                    var formattedDateForEndDate = currentDate.getFullYear() + '/' +
+                        ('0' + (currentDate.getMonth() + 1)).slice(-2) + '/' +
+                        ('0' + currentDate.getDate()).slice(-2) + ' ' +
+                        ('0' + hours).slice(-2) + ':' + minutes;
+
+                    $('#EndDate').val(formattedDateForEndDate);
+
+                    var seconds = ('0' + currentDate.getSeconds()).slice(-2);
+                    var formattedDateForHubInfo = formattedDateForEndDate + ':' + seconds;
+                    var hubUpdatesIn = $('#HubUpdatesIn').val();
+                    $('#txtHubInfo').text(l("HubUpdateInfoMessage", hubUpdatesIn, formattedDateForHubInfo));
+
+                    if (isConnectionStarted) {
+                        stopSignalRConnection();
+                    }
+
+                    fetchAndUpdateMap();
+                    fetchAndUpdateChart();
+                    fetchAndUpdateTiles();
+
+                    if (!$('#DisableHubUpdate').is(':checked')) {
+                        var adId = $('#AdvertisementId').val();
+                        var startDate = $('#StartDate').val();
+                        var language = document.documentElement.dir === 'rtl' ? 'AR' : 'EN';
+                        setupSignalRConnection(adId, startDate, language);
+                    }
+                })
+                .catch(error => console.error('Error fetching filtered data:', error));
+        } else {
+            if (isConnectionStarted) {
+                stopSignalRConnection();
+            }
+
+            fetchAndUpdateMap();
+            fetchAndUpdateChart();
+            fetchAndUpdateTiles();
+
+            if (!$('#DisableHubUpdate').is(':checked')) {
+                var adId = $('#AdvertisementId').val();
+                var startDate = $('#StartDate').val();
+                var language = document.documentElement.dir === 'rtl' ? 'AR' : 'EN';
+                setupSignalRConnection(adId, startDate, language);
+            }
         }
     }
 });
