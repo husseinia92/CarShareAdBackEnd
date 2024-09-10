@@ -365,6 +365,10 @@
     "AdTimeInDays": "day",
     "HubUpdateInfoMessage": "Data updates every {0} seconds. Last updated: {1}",
     "DisableHubUpdate": "Stop auto data updates",
-    "EnableHubUpdate": "Start auto data updates"
+    "EnableHubUpdate": "Start auto data updates",
+    "Permission:MyAdvertisements": "View my advertisements",
+    "MyAdvertisements": "My advertisements",
+    "Menu:MyAdvertisements": "My advertisements",
+    "ViewDashboard": "View dashboard"
   }
 }

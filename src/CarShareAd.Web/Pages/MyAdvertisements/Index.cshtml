@@ -1,0 +1,44 @@
+﻿@page
+@using CarShareAd.Localization
+@using CarShareAd.Permissions
+@using Microsoft.Extensions.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Layout
+@using Microsoft.AspNetCore.Authorization
+@using CarShareAd.Web.Pages
+@model CarShareAd.Web.Pages.MyAdvertisements.IndexModel
+@inject IStringLocalizer<CarShareAdResource> L
+@inject IPageLayout PageLayout
+@{
+    PageLayout.Content.MenuItemName = "MyAdvertisements";
+    PageLayout.Content.Title = L["MyAdvertisements"].Value;
+}
+@inject IAuthorizationService AuthorizationService
+@section scripts
+{
+    <abp-script src="/Pages/MyAdvertisements/Index.js" />
+}
+@section styles {
+    <abp-style src="/Pages/Advertisements/Index.css" />
+}
+
+<div id="loader" style="display:none;">
+    <div class="spinner"></div>
+</div>
+<abp-input asp-for="@Model.AdvertiserId" />
+<abp-card>
+    <abp-card-header>
+        <div class="row">
+            <div class="col-12">
+                <h2>@L["MyAdvertisements"]</h2>
+            </div>
+        </div>
+    </abp-card-header>
+    <abp-card-body>
+        <div class="row">
+            <div class="col-md-12" id="AdvertisementsStatus_DDL">
+                <abp-select asp-for="@Model.AdvertisementStatus" abp-id-name="AdvertisementStatus" asp-items="@Model.AdvertisementStatuses" />
+            </div>
+        </div>
+        <abp-table striped-rows="true" id="MyAdvertisementsTable"></abp-table>
+    </abp-card-body>
+</abp-card>

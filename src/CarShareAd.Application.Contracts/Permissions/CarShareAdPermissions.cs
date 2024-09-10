@@ -73,4 +73,9 @@ public static class CarShareAdPermissions
     {
         public const string Default = GroupName + ".TabletsAnalyzeUsage";
     }
+
+    public static class MyAdvertisements
+    {
+        public const string Default = GroupName + ".MyAdvertisement";
+    }
 }

@@ -52,7 +52,6 @@ public class IndexModel : CarShareAdPageModel
       IdentityUserManager identityUserManager,
       IDashboardAppService dashboardAppService,
       ICurrentUser currentUser,
-      IDataFilter dataFilter,
       IStringLocalizer<Localization.CarShareAdResource> stringLocalizer,
       IUtility utility, IConfiguration configuration)
     {
@@ -61,7 +60,6 @@ public class IndexModel : CarShareAdPageModel
         _identityUserManager = identityUserManager;
         _dashboardAppService = dashboardAppService;
         _currentUser = currentUser;
-        _dataFilter = dataFilter;
         _stringLocalizer = stringLocalizer;
         _utility = utility;
         _configuration = configuration;

@@ -66,6 +66,21 @@ public class CarShareAdMenuContributor : IMenuContributor
           );
 
         context.Menu.AddItem(
+           new ApplicationMenuItem(
+           name: "MyAdvertisements",
+           displayName: l["Menu:MyAdvertisements"],
+           icon: "fas fa-image"
+               ).AddItem(
+               new ApplicationMenuItem(
+               "MyAdvertisement.MyAdvertisements",
+               l["Menu:MyAdvertisements"],
+               url: "/MyAdvertisements"
+                   )
+                     ).RequirePermissions(CarShareAdPermissions.MyAdvertisements.Default)
+
+         );
+
+        context.Menu.AddItem(
             new ApplicationMenuItem(
         "Vehicles",
         l["Menu:Vehicles"],
