@@ -2,6 +2,8 @@
     var l = abp.localization.getResource('CarShareAd');
     var showAdvertisementModal = new abp.ModalManager(abp.appPath + 'Advertisements/ShowAdvertisementModal');
     var showVoucherModal = new abp.ModalManager(abp.appPath + 'Advertisements/ShowVoucherModal');
+    var showStatisticsModal = new abp.ModalManager(abp.appPath + 'MyAdvertisements/ShowStatisticsModal');
+
     var getFilter = function () {
         return {
             filter: $("input[name='Search']").val(),
@@ -110,10 +112,13 @@
                                     }
                                 },
                                 {
-                                    text: l('ViewDashboard'),
+                                    text: l('ViewStatistics'),
                                     visible: true,
                                     action: function (data) {
-                                        window.location.href = "/Index?id=" + data.record.id;
+                                        showStatisticsModal.open({
+                                            id: data.record.id, name: data.record.name, status: data.record.advertisementStatus,
+                                            startDate: data.record.startDate, endDate: data.record.endDate
+                                        });
                                     }
                                 }
                             ]

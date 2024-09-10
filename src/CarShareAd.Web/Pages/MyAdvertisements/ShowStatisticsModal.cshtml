@@ -1,0 +1,18 @@
+﻿@page
+@model CarShareAd.Web.Pages.MyAdvertisements.ShowStatisticsModalModel
+@{
+}
+@using CarShareAd.Localization
+@using Microsoft.Extensions.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Modal
+@inject IStringLocalizer<CarShareAdResource> L
+@{
+    Layout = null;
+}
+
+@if (!string.IsNullOrEmpty(Model.DashboardUrl))
+{
+    <script>
+        window.location.href = '@Model.DashboardUrl';
+    </script>
+}

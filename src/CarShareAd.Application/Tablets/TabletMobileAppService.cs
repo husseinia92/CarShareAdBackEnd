@@ -110,7 +110,7 @@ namespace CarShareAd.Tablets
             return await Task.FromResult(placementDtos.ToList());
         }
 
-        public async Task UpdateRegistrationToken(UpdateRegistrationTokenDto input)
+        public async Task<bool> UpdateRegistrationToken(UpdateRegistrationTokenDto input)
         {
             var tablet = await _tabletRepository
                 .FirstOrDefaultAsync(e => e.Id == input.TabletId && !e.IsDeleted && e.Status == TabletStatus.Active)
@@ -123,6 +123,8 @@ namespace CarShareAd.Tablets
             await _firebaseCMService.UnRegisterToTopic(tablet.FireBaseRegistrationToken, topic);
             tablet.FireBaseRegistrationToken = input.FireBaseRegistrationToken;
             await _firebaseCMService.RegisterToTopic(input.FireBaseRegistrationToken, topic);
+
+            return true;
         }
     }
 }

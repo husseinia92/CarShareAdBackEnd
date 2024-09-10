@@ -369,6 +369,7 @@
     "Permission:MyAdvertisements": "عرض إعلاناتي",
     "MyAdvertisements": "إعلاناتي",
     "Menu:MyAdvertisements": "إعلاناتي",
-    "ViewDashboard": "عرض لوحة التحكم"
+    "ViewStatistics": "عرض الإحصائيات",
+    "NotStartedMessage": "إعلانك '{0}' لم يبدأ بعد. تاريخ البدء هو: {1}"
   }
 }

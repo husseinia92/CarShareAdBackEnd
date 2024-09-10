@@ -47,11 +47,18 @@ namespace CarShareAd.Controllers.Tablets
             return Ok(await _tabletLockModeMobileAppService.ValidateUnlockModeAsync(input));
         }
 
-        [HttpDelete]
+        [HttpDelete] // for reset tablet notification
         [Route("Delete/{id}")]
         public Task Delete(Guid id)
         {
             return _tabletMobileAppService.DeleteAsync(id);
+        }
+
+        [HttpPost]
+        [Route("UpdateRegistrationToken")]
+        public async Task<IActionResult> UpdateRegistrationToken([FromBody] UpdateRegistrationTokenDto input)
+        {
+            return Ok(await _tabletMobileAppService.UpdateRegistrationToken(input));
         }
     }
 }

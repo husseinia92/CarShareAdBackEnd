@@ -26,7 +26,7 @@ namespace CarShareAd.Controllers.Advertisements
             return _advertisementMobileAppService.GetAsync(id, tabletId);
         }
         [HttpDelete]
-        public Task Delete(Guid id, Guid tabletId)
+        public Task Delete(Guid id, Guid tabletId) // for delete notification, to remove ad & tablet binding
         {
             return _advertisementMobileAppService.DeleteAsync(id, tabletId);
         }
@@ -43,7 +43,7 @@ namespace CarShareAd.Controllers.Advertisements
             return await _advertisementMobileAppService.Download(id);            
         }
         [HttpDelete]
-        [Route("DeleteAll/{tabletId}")]
+        [Route("DeleteAll/{tabletId}")] // for flush notification, to remove all ads binding with tablet
         public Task DeleteAll(Guid tabletId)
         {
             return _advertisementMobileAppService.DeleteAllAsync(tabletId);

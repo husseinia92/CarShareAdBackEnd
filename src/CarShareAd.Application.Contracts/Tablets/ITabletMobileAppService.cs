@@ -8,7 +8,7 @@ namespace CarShareAd.Tablets
     {
         Task<TabletMobileDto> CreateAsync(CreateTabletDto input);
         Task<IEnumerable<InstallationPlacementDto>> GetInstallationPlacementValues();
-        Task UpdateRegistrationToken(UpdateRegistrationTokenDto input);
+        Task<bool> UpdateRegistrationToken(UpdateRegistrationTokenDto input);
         Task DeleteAsync(Guid id);
     }
 }
