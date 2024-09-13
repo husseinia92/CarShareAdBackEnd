@@ -51,10 +51,16 @@ namespace CarShareAd.Web.Dashboard
 
                             if (!string.IsNullOrWhiteSpace(hubQueryData.StartDate))
                             {
+                                string format = "M/d/yyyy h:mm:ss tt";
+                                if (hubQueryData.Language.ToUpper() == "AR") 
+                                {
+                                    format = "MM/dd/yyyy HH:mm:ss";
+                                }
+
                                 try
                                 {
                                     filteredStartDate = DateTime.ParseExact(hubQueryData.StartDate,
-                                        "M/d/yyyy h:mm:ss tt", CultureInfo.InvariantCulture);
+                                        format, CultureInfo.InvariantCulture);
                                 }
                                 catch (Exception)
                                 { }

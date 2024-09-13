@@ -10,8 +10,6 @@ initializeMap(31.972037, 35.855252, 6);
 let connection;
 let isConnectionStarted = false;
 var isFirstLoad = true;
-var previousAdId = '';
-
 var isRTL = document.documentElement.dir === 'rtl';
 var ctx = document.getElementById('daily-statistics-chart').getContext('2d');
 var dailyStatisticsChart = new Chart(ctx, {
@@ -57,7 +55,7 @@ $(document).ready(function () {
     var endDate = $('#HiddenEndDate').val();
     $('#StartDate').val(formatDate(startDate));
     $('#EndDate').val(formatDate(endDate));
-    var language = document.documentElement.dir === 'rtl' ? 'AR' : 'EN';
+    var language = isRTL ? 'AR' : 'EN';
 
     fetchAndUpdateMap();
     fetchAndUpdateChart();
@@ -73,17 +71,29 @@ function padNumber(num) {
 }
 
 function formatDate(dateString) {
-    var date = new Date(dateString);
-    var month = padNumber(date.getMonth() + 1); 
-    var day = padNumber(date.getDate());
-    var year = date.getFullYear();
-    var hours = date.getHours();
-    var minutes = ('0' + date.getMinutes()).slice(-2);
-    var seconds = ('0' + date.getSeconds()).slice(-2);
-    var ampm = hours >= 12 ? 'PM' : 'AM';
-    hours = hours % 12;
-    hours = hours ? hours : 12; 
-    return `${month}/${day}/${year} ${hours}:${minutes}:${seconds} ${ampm}`;
+    if (isRTL) {
+        var date = new Date(dateString);
+        var month = padNumber(date.getMonth() + 1);
+        var day = padNumber(date.getDate());
+        var year = date.getFullYear();
+        var hours = padNumber(date.getHours());
+        var minutes = padNumber(date.getMinutes());
+        var seconds = padNumber(date.getSeconds());
+        return `${month}/${day}/${year} ${hours}:${minutes}`;
+    }
+    else {
+        var date = new Date(dateString);
+        var month = padNumber(date.getMonth() + 1);
+        var day = padNumber(date.getDate());
+        var year = date.getFullYear();
+        var hours = date.getHours();
+        var minutes = ('0' + date.getMinutes()).slice(-2);
+        var seconds = ('0' + date.getSeconds()).slice(-2);
+        var ampm = hours >= 12 ? 'PM' : 'AM';
+        hours = hours % 12;
+        hours = hours ? hours : 12;
+        return `${month}/${day}/${year} ${hours}:${minutes}:${seconds} ${ampm}`;
+    }
 }
 
 $('#AdvertisementId, #StartDate, #EndDate').change(function () {
@@ -133,7 +143,7 @@ $('#AdvertisementId, #StartDate, #EndDate').change(function () {
                     if (!$('#DisableHubUpdate').is(':checked')) {
                         var adId = $('#AdvertisementId').val();
                         var startDate = $('#StartDate').val();
-                        var language = document.documentElement.dir === 'rtl' ? 'AR' : 'EN';
+                        var language = isRTL ? 'AR' : 'EN';
                         setupSignalRConnection(adId, startDate, language);
                     }
                 }
@@ -152,7 +162,7 @@ $('#AdvertisementId, #StartDate, #EndDate').change(function () {
             if (!$('#DisableHubUpdate').is(':checked')) {
                 var adId = $('#AdvertisementId').val();
                 var startDate = $('#StartDate').val();
-                var language = document.documentElement.dir === 'rtl' ? 'AR' : 'EN';
+                var language = isRTL ? 'AR' : 'EN';
                 setupSignalRConnection(adId, startDate, language);
             }
         }
@@ -177,7 +187,7 @@ $('#EnableHubUpdate').change(function () {
         $('#divHubInfo').show();
         var adId = $('#AdvertisementId').val();
         var startDate = $('#StartDate').val();
-        var language = document.documentElement.dir === 'rtl' ? 'AR' : 'EN';
+        var language = isRTL ? 'AR' : 'EN';
         setupSignalRConnection(adId, startDate, language);
         $('#DivDisableHubUpdate').show();
         $('#DivEnableHubUpdate').hide();
@@ -218,10 +228,8 @@ function setupSignalRConnection(adId, startDate, language) {
         $('#divHubInfo').show();
         $('#DivDisableHubUpdate').show();
 
-        if ($('#EndDate').val() === '') {
-            var hiddenEndDate = $('#HiddenEndDate').val();
-            $('#EndDate').val(formatDate(hiddenEndDate));
-        }
+        var hiddenEndDate = $('#HiddenEndDate').val();
+        $('#EndDate').val(formatDate(hiddenEndDate));
 
         if (message && message.length > 0) {
             initializeMap(message[0].lat, message[0].lng, 6);
