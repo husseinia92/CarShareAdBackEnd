@@ -50,15 +50,15 @@ namespace CarShareAd.Tablets
 
             if (!input.IsDemo)
             {
-                var sameplaceTablet = vehicle.Tablets.Where(e => e.Status == TabletStatus.Active 
+                var samePlaceTablet = vehicle.Tablets.Where(e => e.Status == TabletStatus.Active 
                     && !e.IsDeleted && e.InstallationPlacement == input.InstallationPlacement)
                     .FirstOrDefault();
 
-                if (sameplaceTablet != null)
+                if (samePlaceTablet != null)
                 {
-                    throw new WrongTabletInstallationPlacementException(sameplaceTablet.UniqueNumber,
+                    throw new WrongTabletInstallationPlacementException(samePlaceTablet.UniqueNumber,
                         _stringLocalizer.GetString($"Enum:InstallationPlacement" +
-                        $".{(int)sameplaceTablet.InstallationPlacement}"));
+                        $".{(int)samePlaceTablet.InstallationPlacement}"));
                 }
 
                 if (!Enum.IsDefined(typeof(InstallationPlacement), input.InstallationPlacement) 

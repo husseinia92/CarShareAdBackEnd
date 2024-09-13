@@ -78,12 +78,17 @@ namespace CarShareAd.TabletsAnalyzeUsage
                 throw new StartDateRequiredException();
             }
 
-            if (input.IsFilteringByEndDate && input.EndDate > DateTime.Now.Date.AddDays(1).AddSeconds(-1))
+            if (input.IsFilteringByEndDate && input.EndDate > DateTime.Now.Date.AddDays(1).AddTicks(-1))
             {
                 throw new EndDateMustNotGreaterThanCurrentDateException(DateTime.Now.Date.ToShortDateString(),
                     input.EndDate.Value.ToShortDateString());
             }
 
+            if (input.IsFilteringByStartDate && input.IsFilteringByEndDate 
+                && input.StartDate.GetValueOrDefault().Date == input.EndDate.GetValueOrDefault().Date) 
+            {
+                input.EndDate = input.EndDate.GetValueOrDefault().Date.AddDays(1).AddTicks(-1);
+            }
 
             GeneralUtility utility = new();
             var usageSearchFilterDto = ObjectMapper.Map<TabletAnalyzeUsageSearchFilterDto, TabletUsageInputDto>(input);

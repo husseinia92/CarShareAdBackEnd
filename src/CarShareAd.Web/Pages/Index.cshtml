@@ -43,6 +43,7 @@ else
 else
 {
     <abp-input asp-for="@Model.HiddenStartDate" />
+    <abp-input asp-for="@Model.HiddenEndDate" />
     <abp-input asp-for="@Model.HubUpdatesIn" />
     <div id="divHubInfo" style="display: none;">
         <p id="txtHubInfo"></p>
@@ -70,10 +71,10 @@ else
                             <abp-select asp-for="@Model.AdvertisementId" abp-id-name="AdvertisementId" asp-items="@Model.Advertisements" />
                         </div>
                         <div class="col-md-4" id="Search_Start_Date">
-                            <abp-date-picker id="StartDate" date-format="YYYY/MM/DD hh:mm" value="@Model.StartDate" asp-for="@Model.StartDate" label="@L["LeadStartDate"].Value" />
+                            <abp-date-picker id="StartDate" time-picker=true value="@Model.StartDate" asp-for="@Model.StartDate" label="@L["LeadStartDate"].Value" />
                         </div>
                         <div class="col-md-4" id="Search_End_Date">
-                            <abp-date-picker id="EndDate" date-format="YYYY/MM/DD hh:mm" value="@Model.EndDate" asp-for="@Model.EndDate" label="@L["LeadEndDate"].Value" />
+                            <abp-date-picker id="EndDate" time-picker=true value="@Model.EndDate" asp-for="@Model.EndDate" label="@L["LeadEndDate"].Value" />
                         </div>
                     </div>
                 </abp-card-body>

@@ -53,7 +53,10 @@ var dailyStatisticsChart = new Chart(ctx, {
 
 $(document).ready(function () {
     var adId = $('#AdvertisementId').val();
-    var startDate = $('#StartDate').val();
+    var startDate = $('#HiddenStartDate').val();
+    var endDate = $('#HiddenEndDate').val();
+    $('#StartDate').val(formatDate(startDate));
+    $('#EndDate').val(formatDate(endDate));
     var language = document.documentElement.dir === 'rtl' ? 'AR' : 'EN';
 
     fetchAndUpdateMap();
@@ -65,22 +68,44 @@ $(document).ready(function () {
     isFirstLoad = false;
 });
 
+function padNumber(num) {
+    return ('0' + num).slice(-2);
+}
+
+function formatDate(dateString) {
+    var date = new Date(dateString);
+    var month = padNumber(date.getMonth() + 1); 
+    var day = padNumber(date.getDate());
+    var year = date.getFullYear();
+    var hours = date.getHours();
+    var minutes = ('0' + date.getMinutes()).slice(-2);
+    var seconds = ('0' + date.getSeconds()).slice(-2);
+    var ampm = hours >= 12 ? 'PM' : 'AM';
+    hours = hours % 12;
+    hours = hours ? hours : 12; 
+    return `${month}/${day}/${year} ${hours}:${minutes}:${seconds} ${ampm}`;
+}
 
 $('#AdvertisementId, #StartDate, #EndDate').change(function () {
     if (!isFirstLoad) {
         var adId = $('#AdvertisementId').val();
-
-        if (adId && $(this).attr('id') === 'AdvertisementId') {
-            fetch(`/Index?handler=ChangeAdvertisement&advertisementId=${adId}`)
-                .then(response => response.json())
-                .then(data => {
-                    if (data.error) {
-                        console.error(data.error);
-                        return;
+        if (adId && $(this).attr('id') === 'AdvertisementId')
+        {
+            $.ajax({
+                url: `/Index?handler=ChangeAdvertisement&advertisementId=${adId}`,
+                type: 'GET',
+                data: {
+                    advertisementId: adId,
+                },
+                success: function (response) {
+                    if (response.hiddenStartDate) {
+                        var formattedStartDate = formatDate(response.hiddenStartDate);
+                        $('#StartDate').val(formattedStartDate);
                     }
-
-                    $('#HiddenStartDate').val(data);
-                    $('#StartDate').val(data);
+                    if (response.hiddenEndDate) {
+                        var formattedEndDate = formatDate(response.hiddenEndDate);
+                        $('#EndDate').val(formattedEndDate);
+                    }
 
                     var currentDate = new Date();
                     var hours = currentDate.getHours();
@@ -88,15 +113,12 @@ $('#AdvertisementId, #StartDate, #EndDate').change(function () {
                     hours = hours % 12;
                     hours = hours ? hours : 12;
 
-                    var formattedDateForEndDate = currentDate.getFullYear() + '/' +
+                    var formattedCurrentDate = currentDate.getFullYear() + '/' +
                         ('0' + (currentDate.getMonth() + 1)).slice(-2) + '/' +
                         ('0' + currentDate.getDate()).slice(-2) + ' ' +
                         ('0' + hours).slice(-2) + ':' + minutes;
-
-                    $('#EndDate').val(formattedDateForEndDate);
-
                     var seconds = ('0' + currentDate.getSeconds()).slice(-2);
-                    var formattedDateForHubInfo = formattedDateForEndDate + ':' + seconds;
+                    var formattedDateForHubInfo = formattedCurrentDate + ':' + seconds;
                     var hubUpdatesIn = $('#HubUpdatesIn').val();
                     $('#txtHubInfo').text(l("HubUpdateInfoMessage", hubUpdatesIn, formattedDateForHubInfo));
 
@@ -114,9 +136,11 @@ $('#AdvertisementId, #StartDate, #EndDate').change(function () {
                         var language = document.documentElement.dir === 'rtl' ? 'AR' : 'EN';
                         setupSignalRConnection(adId, startDate, language);
                     }
-                })
-                .catch(error => console.error('Error fetching filtered data:', error));
-        } else {
+                }
+            });  
+        }
+        else
+        {
             if (isConnectionStarted) {
                 stopSignalRConnection();
             }
@@ -174,24 +198,30 @@ function setupSignalRConnection(adId, startDate, language) {
     });
 
     connection.on("ReceiveLocations", function (message) {
-        var hiddenStartDate = $('#HiddenStartDate').val();
-        $('#StartDate').val(hiddenStartDate);
+        if ($('#StartDate').val() === '') {
+            var hiddenStartDate = $('#HiddenStartDate').val();
+            $('#StartDate').val(formatDate(hiddenStartDate));
+        }
         var currentDate = new Date();
         var hours = currentDate.getHours();
         var minutes = ('0' + currentDate.getMinutes()).slice(-2);
         hours = hours % 12;
         hours = hours ? hours : 12;
-        var formattedDateForEndDate = currentDate.getFullYear() + '/' +
+        var formattedCurrentDate = currentDate.getFullYear() + '/' +
             ('0' + (currentDate.getMonth() + 1)).slice(-2) + '/' +
             ('0' + currentDate.getDate()).slice(-2) + ' ' +
             ('0' + hours).slice(-2) + ':' + minutes;
-        $('#EndDate').val(formattedDateForEndDate);
         var seconds = ('0' + currentDate.getSeconds()).slice(-2);
-        var formattedDateForHubInfo = formattedDateForEndDate + ':' + seconds;
+        var formattedDateForHubInfo = formattedCurrentDate + ':' + seconds;
         var hubUpdatesIn = $('#HubUpdatesIn').val();
         $('#txtHubInfo').text(l("HubUpdateInfoMessage", hubUpdatesIn, formattedDateForHubInfo));
         $('#divHubInfo').show();
         $('#DivDisableHubUpdate').show();
+
+        if ($('#EndDate').val() === '') {
+            var hiddenEndDate = $('#HiddenEndDate').val();
+            $('#EndDate').val(formatDate(hiddenEndDate));
+        }
 
         if (message && message.length > 0) {
             initializeMap(message[0].lat, message[0].lng, 6);

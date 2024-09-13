@@ -1,4 +1,6 @@
-﻿namespace CarShareAd.Web.Dashboard
+﻿using System;
+
+namespace CarShareAd.Web.Dashboard
 {
     public class HubQueryData
     {

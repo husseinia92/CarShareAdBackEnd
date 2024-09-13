@@ -1,7 +1,12 @@
-﻿using CarShareAd.Permissions;
+﻿using CarShareAd.Advertisements;
+using CarShareAd.Enums;
+using CarShareAd.Firebase.Contracts;
+using CarShareAd.Notification;
+using CarShareAd.Permissions;
 using CarShareAd.Utilities;
 using CarShareAd.Vehicles;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.Extensions.Configuration;
 using System;
 using System.Linq;
 using System.Text;
@@ -23,9 +28,15 @@ namespace CarShareAd.AdvertisementsSettings
         CreateUpdateAdvertisementSettingDto>,
     IAdvertisementSettingAppService
     {
-        public AdvertisementSettingAppService(IRepository<AdvertisementSetting, Guid> repository) 
+        private readonly IFirebaseCMService _firebaseCMService;
+        private readonly IConfiguration _configuration;
+
+        public AdvertisementSettingAppService(IRepository<AdvertisementSetting, Guid> repository,
+            IFirebaseCMService firebaseCMService, IConfiguration configuration)
             : base(repository)
         {
+            _firebaseCMService = firebaseCMService;
+            _configuration = configuration;
         }
 
         public override async Task<AdvertisementSettingDto> UpdateAsync(Guid id,
@@ -55,6 +66,14 @@ namespace CarShareAd.AdvertisementsSettings
                 advertisementSetting.ExternalResourceUrl = input.ExternalResourceURL;
 
                 await Repository.UpdateAsync(advertisementSetting, autoSave: true);
+
+                var notification = new EntityChangeNotification()
+                {
+                    EntityType = NotificationEntityType.Settings,
+                    NotificationType = NotificationType.Update
+                };
+                string topic = _configuration.GetSection("Firebase:Topic").Value!;
+                await _firebaseCMService.SendNotificationByTopic(topic, notification);
             }
 
             return ObjectMapper.Map<AdvertisementSetting, AdvertisementSettingDto>(advertisementSetting);

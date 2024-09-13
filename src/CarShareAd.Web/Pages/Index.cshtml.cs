@@ -8,6 +8,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Localization;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -33,11 +34,14 @@ public class IndexModel : CarShareAdPageModel
     [BindProperty(SupportsGet = true)]
     public Guid AdvertisementId { get; set; }
     public List<SelectListItem> Advertisements { get; set; } = [];
-    public string StartDate { get; set; }
-    public string EndDate { get; set; }
+    public DateTime StartDate { get; set; }
+    public DateTime EndDate { get; set; }
     [HiddenInput]
     [BindProperty(SupportsGet = true)]
-    public string HiddenStartDate { get; set; }
+    public DateTime HiddenStartDate { get; set; }
+    [HiddenInput]
+    [BindProperty(SupportsGet = true)]
+    public DateTime HiddenEndDate { get; set; }
     [HiddenInput]
     [BindProperty(SupportsGet = true)]
     public string HubUpdatesIn { get; set; }
@@ -91,45 +95,42 @@ public class IndexModel : CarShareAdPageModel
                 CancellationToken = cts.Token
             };
 
-            var recentAdvertisement = advertisements.MaxBy(e => e.CreationTime);
-            var formattedStartDate = recentAdvertisement!.StartDate.Date.ToString("yyyy/MM/dd hh:mm");
-            StartDate = formattedStartDate;
-            EndDate = DateTime.Now.ToString("yyyy/MM/dd hh:mm");
-            HiddenStartDate = formattedStartDate;
-            if (!int.TryParse(_configuration["Dashboard:HubSyncEveryInSeconds"],
-                out int hubUpdatesIn))
+            if (advertisements.Count > 0) 
             {
-                hubUpdatesIn = 30;
-            }
-            HubUpdatesIn = Convert.ToString(hubUpdatesIn);
-
-            await Parallel.ForEachAsync(advertisements, parallelOptions, async (advertisement, ct) =>
-            {
-                var advertisementItem = new SelectListItem()
+                var recentAdvertisement = advertisements.MaxBy(e => e.CreationTime);
+                StartDate = recentAdvertisement!.StartDate;
+                HiddenStartDate = StartDate;
+                EndDate = DateTime.Now;
+                HiddenEndDate = EndDate;
+                if (!int.TryParse(_configuration["Dashboard:HubSyncEveryInSeconds"],
+                    out int hubUpdatesIn))
                 {
-                    Value = Convert.ToString(advertisement.Id),
-                    Text = advertisement.Name,
-                    Selected = advertisement == recentAdvertisement
-                };
-                Advertisements.Add(advertisementItem);
-            });
+                    hubUpdatesIn = 30;
+                }
+                HubUpdatesIn = Convert.ToString(hubUpdatesIn);
+
+                await Parallel.ForEachAsync(advertisements, parallelOptions, async (advertisement, ct) =>
+                {
+                    var advertisementItem = new SelectListItem()
+                    {
+                        Value = Convert.ToString(advertisement.Id),
+                        Text = advertisement.Name,
+                        Selected = advertisement == recentAdvertisement
+                    };
+                    Advertisements.Add(advertisementItem);
+                });
+            }
         }
     }
 
     public async Task<JsonResult> OnGetFilteredDataAsync(Guid? advertisementId, DateTime? fromDate, DateTime? toDate)
     {
+        EndDate = DateTime.Now;
+        HiddenEndDate = EndDate;
         DashboardStatisticsDto? result = new();
-
-        if (toDate.HasValue)
-        {
-            toDate = toDate.Value.AddDays(1).AddTicks(-1);
-        }
 
         if (fromDate == null || toDate == null)
         {
-            //var advertisement = await _dashboardAppService.GetAdvertisement(AdvertisementId);
-            //fromDate ??= advertisement.StartDate;
-            //toDate ??= DateTime.Now;
             result.FormattedTotalAdTime = _utility.FormatAdTime(result.TotalAdTimeInSeconds);
             return new JsonResult(result);
         }
@@ -155,22 +156,17 @@ public class IndexModel : CarShareAdPageModel
 
     public async Task<JsonResult> OnGetDailyStatisticsAsync(Guid? advertisementId, DateTime? startDate, DateTime? endDate)
     {
-        if (endDate.HasValue)
-        {
-            endDate = endDate.Value.AddDays(1).AddTicks(-1);
-        }
+        EndDate = DateTime.Now;
+        HiddenEndDate = EndDate;
 
         if (startDate == null || endDate == null)
         {
-            //var advertisement = await _dashboardAppService.GetAdvertisement(AdvertisementId);
-            //startDate ??= advertisement.StartDate;
-            //endDate ??= DateTime.Now;
             return new JsonResult(new List<DailyStatisticsDto>());
         }
 
         var parameters = new
         {
-            AdvertisementId = advertisementId ?? Guid.Empty,
+            AdvertisementId = advertisementId,
             StartDate = startDate.Value,
             EndDate = endDate.Value
         };
@@ -181,22 +177,17 @@ public class IndexModel : CarShareAdPageModel
 
     public async Task<JsonResult> OnGetVehiclesGeoLocationsAsync(Guid? advertisementId, DateTime? startDate, DateTime? endDate)
     {
-        if (endDate.HasValue)
-        {
-            endDate = endDate.Value.AddDays(1).AddTicks(-1);
-        }
+        EndDate = DateTime.Now;
+        HiddenEndDate = EndDate;
 
         if (startDate == null || endDate == null)
         {
-            //var advertisement = await _dashboardAppService.GetAdvertisement(AdvertisementId);
-            //startDate ??= advertisement.StartDate;
-            //endDate ??= DateTime.Now;
             return new JsonResult(new List<LocationDto>());
         }
 
         var parameters = new
         {
-            AdvertisementId = advertisementId ?? Guid.Empty,
+            AdvertisementId = advertisementId,
             StartDate = startDate.Value,
             EndDate = endDate.Value
         };
@@ -211,13 +202,14 @@ public class IndexModel : CarShareAdPageModel
 
         if (advertisement != null)
         {
-            var formattedStartDate = advertisement!.StartDate.Date.ToString("yyyy/MM/dd hh:mm");
-            StartDate = formattedStartDate;
-            EndDate = DateTime.Now.ToString("yyyy/MM/dd hh:mm");
-            HiddenStartDate = formattedStartDate;
-            return new JsonResult(StartDate);
+            StartDate = advertisement!.StartDate;
+            HiddenStartDate = StartDate;
+            EndDate = DateTime.Now;
+            HiddenEndDate = EndDate;
+
+            return new JsonResult(new { HiddenStartDate = HiddenStartDate.ToString("o"), HiddenEndDate = HiddenEndDate.ToString("o") });
         }
 
-        return new JsonResult(null);
+        return new JsonResult(null); ;
     }
 }

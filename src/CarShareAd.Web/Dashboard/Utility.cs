@@ -22,15 +22,11 @@ namespace CarShareAd.Web.Dashboard
             }
             else if (time.TotalMinutes < 60)
             {
-                return $"{time.Minutes} {_stringLocalizer.GetString("AdTimeInMinutes")} - {time.Seconds} {_stringLocalizer.GetString("AdTimeInSeconds")}";
-            }
-            else if (time.TotalHours < 24)
-            {
-                return $"{(int)time.TotalHours} {_stringLocalizer.GetString("AdTimeInHours")} - {time.Minutes} {_stringLocalizer.GetString("AdTimeInMinutes")}";
+                return $"{time.Minutes} {_stringLocalizer.GetString("AdTimeInMinutes")}";
             }
             else
             {
-                return $"{(int)time.TotalDays} {_stringLocalizer.GetString("AdTimeInDays")} - {(int)time.TotalHours % 24} {_stringLocalizer.GetString("AdTimeInHours")}";
+                return $"{(int)time.TotalHours} {_stringLocalizer.GetString("AdTimeInHours")}";
             }
         }
     }

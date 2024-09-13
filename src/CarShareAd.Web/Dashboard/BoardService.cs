@@ -54,7 +54,7 @@ namespace CarShareAd.Web.Dashboard
                                 try
                                 {
                                     filteredStartDate = DateTime.ParseExact(hubQueryData.StartDate,
-                                        "yyyy/MM/dd hh:mm", CultureInfo.InvariantCulture);
+                                        "M/d/yyyy h:mm:ss tt", CultureInfo.InvariantCulture);
                                 }
                                 catch (Exception)
                                 { }
