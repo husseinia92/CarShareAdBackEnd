@@ -68,3 +68,34 @@ body {
 tiles {
     max-width: 30.33%
 }
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 15px;
+    border: 2px solid #007bff; /* Border color */
+    background-color: transparent;
+    color: #007bff; /* Text color */
+    border-radius: 5px;
+    font-size: 18px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s, color 0.3s;
+    font-family: Arial, sans-serif; /* Font style */
+}
+
+    .back-button:hover {
+        background-color: #007bff; /* Hover background color */
+        color: white; /* Hover text color */
+    }
+
+/* For RTL layout */
+.rtl #icon-Arrow {
+    margin-left: 8px; /* Adjust the space as needed */
+}
+
+/* For LTR layout */
+.ltr #icon-Arrow {
+    margin-right: 8px; /* Adjust the space as needed */
+}
+

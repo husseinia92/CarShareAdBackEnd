@@ -50,7 +50,17 @@ var dailyStatisticsChart = new Chart(ctx, {
 });
 
 $(document).ready(function () {
-    var adId = $('#AdvertisementId').val();
+    var adId = "00000000-0000-0000-0000-000000000000"
+    var hasQueryString = window.location.search !== '';
+    if (hasQueryString) {
+        var urlParams = new URLSearchParams(window.location.search);
+        adId = urlParams.get('id');
+    }
+    else {
+        adId = $('#AdvertisementId').val();
+        $('#btn-Back').hide();
+    }
+
     var startDate = $('#HiddenStartDate').val();
     var endDate = $('#HiddenEndDate').val();
     $('#StartDate').val(formatDate(startDate));
@@ -99,8 +109,7 @@ function formatDate(dateString) {
 $('#AdvertisementId, #StartDate, #EndDate').change(function () {
     if (!isFirstLoad) {
         var adId = $('#AdvertisementId').val();
-        if (adId && $(this).attr('id') === 'AdvertisementId')
-        {
+        if (adId && $(this).attr('id') === 'AdvertisementId') {
             $.ajax({
                 url: `/Index?handler=ChangeAdvertisement&advertisementId=${adId}`,
                 type: 'GET',
@@ -147,10 +156,9 @@ $('#AdvertisementId, #StartDate, #EndDate').change(function () {
                         setupSignalRConnection(adId, startDate, language);
                     }
                 }
-            });  
+            });
         }
-        else
-        {
+        else {
             if (isConnectionStarted) {
                 stopSignalRConnection();
             }
@@ -373,4 +381,25 @@ function stopSignalRConnection() {
             console.error('Error stopping connection:', err.toString());
         });
 };
+
+document.addEventListener('DOMContentLoaded', function () {
+    const backButton = document.getElementById('btn-Back');
+    backButton.addEventListener('click', function (event) {
+        event.preventDefault(); 
+        window.location.href = '/MyAdvertisements'; 
+    });
+});
+
+document.addEventListener('DOMContentLoaded', function () {
+    const iconElement = document.getElementById('icon-Arrow');
+    if (isRTL) {
+        document.body.classList.add('rtl');
+        document.body.classList.remove('ltr');
+        iconElement.classList.add('fa-arrow-right');    
+    } else {
+        document.body.classList.add('ltr');
+        document.body.classList.remove('rtl');
+        iconElement.classList.add('fa-arrow-left');
+    }
+});
 

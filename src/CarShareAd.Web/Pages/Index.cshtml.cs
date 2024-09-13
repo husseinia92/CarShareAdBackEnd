@@ -49,6 +49,8 @@ public class IndexModel : CarShareAdPageModel
     public bool DisableHubUpdate { get; set; }
     [BindProperty(SupportsGet = true)]
     public bool EnableHubUpdate { get; set; }
+    [BindProperty(SupportsGet = true)]
+    public bool IsSelectDisabled { get; set; }
 
     public IndexModel(
       IAdvertisementAppService advertisementAppService,
@@ -69,7 +71,7 @@ public class IndexModel : CarShareAdPageModel
         _configuration = configuration;
     }
 
-    public async Task OnGetAsync()
+    public async Task OnGetAsync(Guid? id)
     {
         List<AdvertisementDto> advertisements = [];
         var user = await _identityUserManager.GetUserAsync(User);
@@ -97,8 +99,17 @@ public class IndexModel : CarShareAdPageModel
 
             if (advertisements.Count > 0) 
             {
-                var recentAdvertisement = advertisements.MaxBy(e => e.CreationTime);
-                StartDate = recentAdvertisement!.StartDate;
+                var selected = new AdvertisementDto();
+                if (id.HasValue)
+                {
+                    selected = advertisements.Where(e => e.Id == id.Value).FirstOrDefault();
+                    IsSelectDisabled = true;
+                }
+                else
+                {
+                    selected = advertisements.MaxBy(e => e.CreationTime);
+                }
+                StartDate = selected!.StartDate;
                 HiddenStartDate = StartDate;
                 EndDate = DateTime.Now;
                 HiddenEndDate = EndDate;
@@ -109,16 +120,27 @@ public class IndexModel : CarShareAdPageModel
                 }
                 HubUpdatesIn = Convert.ToString(hubUpdatesIn);
 
-                await Parallel.ForEachAsync(advertisements, parallelOptions, async (advertisement, ct) =>
+                if (id.HasValue)
                 {
-                    var advertisementItem = new SelectListItem()
+                    Advertisements.Add(new SelectListItem() { 
+                        Selected = true,
+                        Text = selected.Name,
+                        Value = Convert.ToString(selected.Id)
+                    });
+                }
+                else
+                {
+                    await Parallel.ForEachAsync(advertisements, parallelOptions, async (advertisement, ct) =>
                     {
-                        Value = Convert.ToString(advertisement.Id),
-                        Text = advertisement.Name,
-                        Selected = advertisement == recentAdvertisement
-                    };
-                    Advertisements.Add(advertisementItem);
-                });
+                        var advertisementItem = new SelectListItem()
+                        {
+                            Value = Convert.ToString(advertisement.Id),
+                            Text = advertisement.Name,
+                            Selected = advertisement == selected
+                        };
+                        Advertisements.Add(advertisementItem);
+                    });
+                }    
             }
         }
     }

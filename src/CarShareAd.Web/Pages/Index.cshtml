@@ -54,21 +54,20 @@ else
     <div id="DivEnableHubUpdate" style="display: none;">
         <abp-input asp-for="@Model.EnableHubUpdate" />
     </div>
-    @* <abp-card-title>
-        <p id="txtHubInfo"></p>
-        <abp-input asp-for="@Model.DisableHubUpdate" style="display: none;" />
-    </abp-card-title> *@
-    @*  <div id="divHubInfo" class="message-box" style="display: none;">
-        <p id="txtHubInfo"></p>
-        <abp-input asp-for="@Model.DisableHubUpdate" style="display: none;" />
-    </div> *@
+
     <div class="page-content">
         <div class="content-wrapper" style="width:40%!important">
             <div class="content">
+                <div class="col-12">
+                    <a href="#" id="btn-Back" class="back-button">
+                        <i id="icon-Arrow" class="fas"></i> @L["BackToMyAdvertisements"].Value
+                    </a>
+                </div>
+
                 <abp-card-body style="padding-bottom: 0px;">
                     <div class="row">
                         <div class="col-md-4" id="AdvertisementsDLL">
-                            <abp-select asp-for="@Model.AdvertisementId" abp-id-name="AdvertisementId" asp-items="@Model.Advertisements" />
+                            <abp-select asp-for="@Model.AdvertisementId" abp-id-name="AdvertisementId" asp-items="@Model.Advertisements" disabled="@Model.IsSelectDisabled" />
                         </div>
                         <div class="col-md-4" id="Search_Start_Date">
                             <abp-date-picker id="StartDate" time-picker=true value="@Model.StartDate" asp-for="@Model.StartDate" label="@L["LeadStartDate"].Value" />
@@ -215,4 +214,5 @@ else
     <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/3.1.18/signalr.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <abp-script src="/Pages/Index.js" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 }

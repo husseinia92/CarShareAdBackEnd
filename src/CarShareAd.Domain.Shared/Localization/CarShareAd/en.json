@@ -370,6 +370,7 @@
     "MyAdvertisements": "My advertisements",
     "Menu:MyAdvertisements": "My advertisements",
     "ViewStatistics": "View statistics",
-    "NotStartedMessage": "Your advertisement '{0}' has not started yet. The starting date is: {1}"
+    "NotStartedMessage": "Your advertisement '{0}' has not started yet. The starting date is: {1}",
+    "BackToMyAdvertisements": "Back to my advertisements"
   }
 }

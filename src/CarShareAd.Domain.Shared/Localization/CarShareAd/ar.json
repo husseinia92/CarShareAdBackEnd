@@ -370,6 +370,7 @@
     "MyAdvertisements": "إعلاناتي",
     "Menu:MyAdvertisements": "إعلاناتي",
     "ViewStatistics": "عرض الإحصائيات",
-    "NotStartedMessage": "إعلانك '{0}' لم يبدأ بعد. تاريخ البدء هو: {1}"
+    "NotStartedMessage": "إعلانك '{0}' لم يبدأ بعد. تاريخ البدء هو: {1}",
+    "BackToMyAdvertisements": "العودة إلى إعلاناتي"
   }
 }

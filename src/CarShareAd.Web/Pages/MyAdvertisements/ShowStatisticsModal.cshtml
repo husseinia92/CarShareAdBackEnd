@@ -16,7 +16,16 @@
         window.location.href = '@Model.DashboardUrl';
     </script>
 }
-else if (!string.IsNullOrWhiteSpace(Model.NotStartedMessage))
-{
-    <h3>@Model.NotStartedMessage</h3>
-}
+
+<abp-modal>
+    <abp-modal-header title="@L["ViewStatistics"].Value"></abp-modal-header>
+    <abp-modal-body>
+        @if (!string.IsNullOrWhiteSpace(Model.NotStartedMessage))
+        {
+            <h3>@Model.NotStartedMessage</h3>
+        }
+    </abp-modal-body>
+    <abp-modal-footer buttons="@(AbpModalButtons.Cancel)"></abp-modal-footer>
+</abp-modal>
+
+
