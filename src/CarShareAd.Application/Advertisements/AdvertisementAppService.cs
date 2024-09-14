@@ -252,6 +252,8 @@ namespace CarShareAd.Advertisements
                 adv => adv.IsDemo == true)
                 .WhereIf(input.AdvertisementNatureType == (int)AdvertisementNatureType.Real,
                 adv => adv.IsDemo == false)
+                .WhereIf(input.IsFilteringByStartDate, adv => adv.StartDate >= input.StartDate)
+                .WhereIf(input.IsFilteringByEndDate, adv => adv.EndDate <= input.EndDate)
                 .ToList();
             }
 
@@ -262,17 +264,19 @@ namespace CarShareAd.Advertisements
                 .WhereIf(input.IsFilteringByAdvertiser, adv => adv.AdvertiserId == input.AdvertiserId)
                 .WhereIf(input.IsFilteringByTablet, adv => tabletAdvertisements.Contains(adv))
                 .WhereIf(input.AdvertisementNatureType == (int)AdvertisementNatureType.Demo,
-                 adv => string.IsNullOrWhiteSpace(input.Filter) ? adv.IsDemo == true :
-                 adv.IsDemo == true && adv.Name.ToLower().Contains(input.Filter!.Trim().ToLower()))
+                adv => string.IsNullOrWhiteSpace(input.Filter) ? adv.IsDemo == true :
+                adv.IsDemo == true && adv.Name.ToLower().Contains(input.Filter!.Trim().ToLower()))
                 .WhereIf(input.AdvertisementNatureType == (int)AdvertisementNatureType.Real,
                 adv => string.IsNullOrWhiteSpace(input.Filter) ? adv.IsDemo == false :
                 adv.IsDemo == false && adv.Name.ToLower().Contains(input.Filter!.Trim().ToLower()))
                 .WhereIf((AdvertisementStatus)input.AdvertisementStatus == AdvertisementStatus.NotStarted,
-                 adv => DateTime.Now < adv.StartDate)
+                adv => DateTime.Now < adv.StartDate)
                 .WhereIf((AdvertisementStatus)input.AdvertisementStatus == AdvertisementStatus.Expired,
-                 adv => DateTime.Now > adv.EndDate)
+                adv => DateTime.Now > adv.EndDate)
                 .WhereIf((AdvertisementStatus)input.AdvertisementStatus == AdvertisementStatus.Active,
-                 adv => DateTime.Now >= adv.StartDate && DateTime.Now <= adv.EndDate)
+                adv => DateTime.Now >= adv.StartDate && DateTime.Now <= adv.EndDate)
+                .WhereIf(input.IsFilteringByStartDate, adv => adv.StartDate >= input.StartDate)
+                .WhereIf(input.IsFilteringByEndDate, adv => adv.EndDate <= input.EndDate)
                 .OrderBy(adv => input.Sorting ?? nameof(Advertisement.CreationTime).ToLower());
 
             var advertisements = await AsyncExecuter.ToListAsync(query.PageBy(input));
@@ -302,7 +306,9 @@ namespace CarShareAd.Advertisements
                         .WhereIf((AdvertisementStatus)input.AdvertisementStatus == AdvertisementStatus.Expired,
                         adv => DateTime.Now > adv.EndDate)
                         .WhereIf((AdvertisementStatus)input.AdvertisementStatus == AdvertisementStatus.Active,
-                        adv => DateTime.Now >= adv.StartDate && DateTime.Now <= adv.EndDate);
+                        adv => DateTime.Now >= adv.StartDate && DateTime.Now <= adv.EndDate)
+                        .WhereIf(input.IsFilteringByStartDate, adv => adv.StartDate >= input.StartDate)
+                        .WhereIf(input.IsFilteringByEndDate, adv => adv.EndDate <= input.EndDate);
                     var advertiserAds = await AsyncExecuter.ToListAsync(queryAdvertiser);
                     foreach (var advertiserAd in advertiserAds)
                     {

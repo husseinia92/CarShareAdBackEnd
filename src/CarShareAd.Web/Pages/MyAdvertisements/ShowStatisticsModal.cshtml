@@ -16,16 +16,39 @@
         window.location.href = '@Model.DashboardUrl';
     </script>
 }
+else
+{
+    <abp-modal>
+        <abp-modal-header title="@L["ViewStatistics"].Value"></abp-modal-header>
+        <abp-modal-body>
+            @if (!string.IsNullOrWhiteSpace(Model.NotStartedMessage))
+            {
+                <h3>@Model.NotStartedMessage</h3>
+            }
+            else if (Model.DashboardStatistics != null)
+            {
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-12">
+                            <h4>@L["AdvertismentName"].Value: @Model.Name</h4>
+                            <h4>@L["StartDate"].Value: @Model.StartDate</h4>
+                            <h4>@L["EndDate"].Value: @Model.EndDate</h4>
+                            <h6>@L["TotalVehiclesDisplayedAd"].Value: @Model.DashboardStatistics.TotalNumberOfVehicles</h6>
+                            <h6>@L["TotalFacesDisplayed"].Value: @Model.DashboardStatistics.TotalAdDisplay</h6>
+                            <h6>@L["TotalAdTimeInSeconds"].Value: @Model.DashboardStatistics.FormattedTotalAdTime</h6>
+                            <h6>@L["LeadsCount"].Value: @Model.DashboardStatistics.LeadScanCountOverall</h6>
+                            <h6>@L["TotalVoucherScans"].Value: @Model.DashboardStatistics.VoucherScanCountOverall</h6>
+                            <h6>@L["TotalVoucherDownloads"].Value: @Model.DashboardStatistics.TotalVoucherDownloads</h6>
+                            <h6>@L["ExternalResourceURLScanCount"].Value: @Model.DashboardStatistics.ExternalUrlScanCountOverall</h6>
+                        </div>
+                    </div>
+                </div>
+            }
+        </abp-modal-body>
+        <abp-modal-footer buttons="@(AbpModalButtons.Cancel)"></abp-modal-footer>
+    </abp-modal>
+}
 
-<abp-modal>
-    <abp-modal-header title="@L["ViewStatistics"].Value"></abp-modal-header>
-    <abp-modal-body>
-        @if (!string.IsNullOrWhiteSpace(Model.NotStartedMessage))
-        {
-            <h3>@Model.NotStartedMessage</h3>
-        }
-    </abp-modal-body>
-    <abp-modal-footer buttons="@(AbpModalButtons.Cancel)"></abp-modal-footer>
-</abp-modal>
+
 
 

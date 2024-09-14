@@ -56,6 +56,8 @@ namespace CarShareAd.Advertisements
                  adv => DateTime.Now > adv.EndDate)
                 .WhereIf((AdvertisementStatus)input.AdvertisementStatus == AdvertisementStatus.Active,
                  adv => DateTime.Now >= adv.StartDate && DateTime.Now <= adv.EndDate)
+                .WhereIf(input.IsFilteringByStartDate, adv => adv.StartDate >= input.StartDate)
+                .WhereIf(input.IsFilteringByEndDate, adv => adv.EndDate <= input.EndDate)
                 .OrderBy(adv => input.Sorting ?? nameof(Advertisement.CreationTime).ToLower());
 
             var advertisements = await AsyncExecuter.ToListAsync(query.PageBy(input));

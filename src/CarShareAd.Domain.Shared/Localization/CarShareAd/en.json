@@ -371,6 +371,8 @@
     "Menu:MyAdvertisements": "My advertisements",
     "ViewStatistics": "View statistics",
     "NotStartedMessage": "Your advertisement '{0}' has not started yet. The starting date is: {1}",
-    "BackToMyAdvertisements": "Back to my advertisements"
+    "BackToMyAdvertisements": "Back to my advertisements",
+    "TotalVehiclesDisplayedAd": "Total number of vehicles that displayed the advertisement",
+    "ExternalResourceURLScanCount": "Total external resource Url scan count"
   }
 }

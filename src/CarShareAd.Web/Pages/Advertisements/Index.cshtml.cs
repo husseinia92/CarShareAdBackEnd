@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Localization;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -14,6 +15,10 @@ namespace CarShareAd.Web.Pages.Advertisements
         public int AdvertisementStatus { get; set; }
         public List<SelectListItem> AdvertisementStatuses { get; set; } = [];
         public List<SelectListItem> AdvertisementNatureTypes { get; set; } = [];
+        [DataType(DataType.DateTime)]
+        public DateTime StartDate { get; set; }
+        [DataType(DataType.DateTime)]
+        public DateTime EndDate { get; set; }
         private readonly IStringLocalizer<Localization.CarShareAdResource> _stringLocalizer;
 
         public IndexModel(IStringLocalizer<Localization.CarShareAdResource> stringLocalizer)

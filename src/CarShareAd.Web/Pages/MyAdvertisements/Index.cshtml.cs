@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Localization;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Threading.Tasks;
 using Volo.Abp.Identity;
@@ -16,6 +17,10 @@ namespace CarShareAd.Web.Pages.MyAdvertisements
         [BindProperty(SupportsGet = true)]
         public Guid AdvertiserId { get; set; }
         public int AdvertisementStatus { get; set; }
+        [DataType(DataType.DateTime)]
+        public DateTime StartDate { get; set; }
+        [DataType(DataType.DateTime)]
+        public DateTime EndDate { get; set; }
         public List<SelectListItem> AdvertisementStatuses { get; set; } = [];
         private readonly IStringLocalizer<Localization.CarShareAdResource> _stringLocalizer;
         private readonly IdentityUserManager _identityUserManager;

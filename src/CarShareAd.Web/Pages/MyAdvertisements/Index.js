@@ -9,6 +9,8 @@
             filter: $("input[name='Search']").val(),
             advertiserId: $("#AdvertiserId").val(),
             advertisementStatus: $("#AdvertisementStatus").val(),
+            startDate: $("#StartDate").val(),
+            endDate: $("#EndDate").val()
         };
     };
 
@@ -129,6 +131,14 @@
     );
 
     $("select[name='AdvertisementStatus']").change(function () {
+        dataTable.ajax.reload();
+    });
+
+    $("#StartDate").change(function () {
+        dataTable.ajax.reload();
+    });
+
+    $("#EndDate").change(function () {
         dataTable.ajax.reload();
     });
 

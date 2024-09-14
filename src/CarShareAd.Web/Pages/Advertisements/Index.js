@@ -23,7 +23,9 @@
             advertiserId: advertiserIdVal,
             tabletId: tabletIdVal,
             advertisementStatus: $("#AdvertisementStatus").val(),
-            advertisementNatureType: $("#AdvertisementNatureType").val()
+            advertisementNatureType: $("#AdvertisementNatureType").val(),
+            startDate: $("#StartDate").val(),
+            endDate: $("#EndDate").val()
         };
     };
 
@@ -196,6 +198,14 @@
     });
 
     $("select[name='AdvertisementStatus']").change(function () {
+        dataTable.ajax.reload();
+    });
+
+    $("#StartDate").change(function () {
+        dataTable.ajax.reload();
+    });
+
+    $("#EndDate").change(function () {
         dataTable.ajax.reload();
     });
 
