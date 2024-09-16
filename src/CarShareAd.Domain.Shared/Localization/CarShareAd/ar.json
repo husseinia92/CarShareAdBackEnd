@@ -364,8 +364,8 @@
     "AdTimeInHours": "ساعة",
     "AdTimeInDays": "يوم",
     "HubUpdateInfoMessage": "يتم تحديث البيانات كل {0} ثانية. آخر تحديث كان في: {1}",
-    "DisableHubUpdate": "إيقاف تحديث البيانات التلقائي",
-    "EnableHubUpdate": "تفعيل تحديث البيانات التلقائي",
+    "DisableHubUpdate": "إيقاف التحديثات المباشرة",
+    "EnableHubUpdate": "تفعيل التحديثات المباشرة",
     "Permission:MyAdvertisements": "عرض إعلاناتي",
     "MyAdvertisements": "إعلاناتي",
     "Menu:MyAdvertisements": "إعلاناتي",
@@ -373,6 +373,7 @@
     "NotStartedMessage": "إعلانك '{0}' لم يبدأ بعد. تاريخ البدء هو: {1}",
     "BackToMyAdvertisements": "العودة إلى إعلاناتي",
     "TotalVehiclesDisplayedAd": "إجمالي المركبات التي أظهرت الإعلان",
-    "ExternalResourceURLScanCount": "إجمالي عدد عمليات المسح لروابط الموارد الخارجية"
+    "ExternalResourceURLScanCount": "إجمالي عدد عمليات المسح لروابط الموارد الخارجية",
+    "LIVE": "مباشر"
   }
 }

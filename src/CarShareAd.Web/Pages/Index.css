@@ -99,3 +99,29 @@ tiles {
     margin-right: 8px; /* Adjust the space as needed */
 }
 
+.live-indicator {
+    display: inline-flex; /* Use inline-flex to size the container based on its content */
+    align-items: center;
+    background-color: red;
+    color: white;
+    padding: 3px 6px; /* Padding around the content */
+    border-radius: 3px; /* Rounded corners */
+    font-size: 12px; /* Font size for text */
+    font-weight: bold;
+    white-space: nowrap; /* Prevents text from wrapping */
+}
+
+.dot {
+    display: inline-block;
+    width: 8px; /* Dot size */
+    height: 8px; /* Dot size */
+    background-color: white;
+    border-radius: 50%;
+    margin-right: 4px; /* Space between dot and text */
+}
+
+.text {
+    margin-left: 4px; /* Space between dot and text */
+    margin-right: 4px; /* Optional: Space after text */
+}
+

@@ -45,15 +45,21 @@ else
     <abp-input asp-for="@Model.HiddenStartDate" />
     <abp-input asp-for="@Model.HiddenEndDate" />
     <abp-input asp-for="@Model.HubUpdatesIn" />
-    <div id="divHubInfo" style="display: none;">
+    @*  <div id="divHubInfo" style="display: none;">
         <p id="txtHubInfo"></p>
-    </div>
-    <div id="DivDisableHubUpdate" style="display: none;">
-        <abp-input asp-for="@Model.DisableHubUpdate" />
-    </div>
-    <div id="DivEnableHubUpdate" style="display: none;">
-        <abp-input asp-for="@Model.EnableHubUpdate" />
-    </div>
+    </div> *@
+    <abp-card-title>
+        <div id="divHubInfo" style="display: none" class="live-indicator">
+            <span class="dot"></span>
+            <span class="text">@L["LIVE"].Value</span>
+        </div>
+        <div id="DivDisableHubUpdate" style="display: none;">
+            <abp-input asp-for="@Model.DisableHubUpdate" />
+        </div>
+        <div id="DivEnableHubUpdate" style="display: none;">
+            <abp-input asp-for="@Model.EnableHubUpdate" />
+        </div>
+    </abp-card-title>
 
     <div class="page-content">
         <div class="content-wrapper" style="width:40%!important">
