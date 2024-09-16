@@ -1,5 +1,6 @@
 ﻿using CarShareAd.Advertisements;
 using CarShareAd.Repositories;
+using MongoDB.Driver.Linq;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -13,6 +14,7 @@ namespace CarShareAd.Dashboard
     {
         private readonly ICarShareAdDapperRepository _dapperRepository;
         private readonly IRepository<Advertisement, Guid> _advertisementRepository;
+        private readonly string format = "yyyy-MM-dd HH:mm:ss";
 
         public DashboardAppService(ICarShareAdDapperRepository dapperRepository,
             IRepository<Advertisement, Guid> advertisementRepository)
@@ -29,8 +31,8 @@ namespace CarShareAd.Dashboard
             var parameters = new
             {
                 AdvertisementId = advertisementId,
-                StartDate = startDate,
-                EndDate = endDate
+                StartDate = startDate.GetValueOrDefault().ToString(format),
+                EndDate = endDate.GetValueOrDefault().AddDays(1).ToString(format)
             };
 
             var result = await _dapperRepository.ExecuteStoredProcedureAsync<DashboardStatisticsDto>("GetAdvertisementStatistics", parameters);
@@ -46,25 +48,25 @@ namespace CarShareAd.Dashboard
             var parameters = new
             {
                 AdvertisementId = advertisementId,
-                StartDate = startDate,
-                EndDate = endDate
+                StartDate = startDate.GetValueOrDefault().ToString(format),
+                EndDate = endDate.GetValueOrDefault().ToString(format)
             };
 
-            var result = await _dapperRepository.ExecuteIEnumerableStoredProcedureAsync<dynamic>("GetDailyStatistics", parameters);
+            var result = await _dapperRepository.ExecuteIEnumerableStoredProcedureAsync<DapperDailyStatistics>("GetDailyStatistics", parameters);
 
             var dailyStatisticsList = new List<DailyStatisticsDto>();
 
-            if (result.Count() > 0)
+            if (result.Any())
             {
                 dailyStatisticsList = result.Select(row =>
                 {
-                    var formattedDate = row.Date.ToString("M/d/yyyy"); 
-                    var shortDayOfWeek = row.Date.ToString("ddd");
+                    var formattedDate = row.TrackingDate.ToString("M/d/yyyy");
+                    var shortDayOfWeek = row.TrackingDate.ToString("ddd");
 
                     return new DailyStatisticsDto
                     {
                         DayOfWeek = $"{shortDayOfWeek} {formattedDate}",
-                        TotalFacesDisplayed = Convert.ToInt32(row.TotalFacesDisplayed)
+                        TotalFacesDisplayed = Convert.ToInt32(row.TotalCount)
                     };
                 }).ToList();
             }
@@ -80,14 +82,15 @@ namespace CarShareAd.Dashboard
             var parameters = new
             {
                 AdvertisementId = advertisementId,
-                StartDate = startDate,
-                EndDate = endDate
+                StartDate = startDate.GetValueOrDefault().ToString(format),
+                EndDate = endDate.GetValueOrDefault().AddDays(1).ToString(format)
             };
 
 
-            var result = await _dapperRepository.ExecuteIEnumerableStoredProcedureAsync<dynamic>("GetVehicleGeoLocations", parameters);
+            var result = await _dapperRepository.ExecuteIEnumerableStoredProcedureAsync<DapperLocation>("GetVehicleGeoLocations", parameters);
             var geoLocationsList = new List<LocationDto>();
-            if (result.Count() > 0)
+
+            if (result.Any())
             {
                 geoLocationsList = result.Select(row =>
                 {
@@ -98,6 +101,7 @@ namespace CarShareAd.Dashboard
                     };
                 }).ToList();
             }
+
             return geoLocationsList;
         }
 

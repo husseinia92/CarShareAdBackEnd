@@ -7,4 +7,10 @@ namespace CarShareAd.Dashboard
         public string DayOfWeek { get; set; }
         public int TotalFacesDisplayed { get; set; }
     }
+
+    public class DapperDailyStatistics
+    {
+        public DateTime TrackingDate { get; set; }
+        public int TotalCount { get; set; }
+    }
 }
