@@ -99,18 +99,6 @@ tiles {
     margin-right: 8px; /* Adjust the space as needed */
 }
 
-.live-indicator {
-    display: inline-flex; /* Use inline-flex to size the container based on its content */
-    align-items: center;
-    background-color: red;
-    color: white;
-    padding: 3px 6px; /* Padding around the content */
-    border-radius: 3px; /* Rounded corners */
-    font-size: 12px; /* Font size for text */
-    font-weight: bold;
-    white-space: nowrap; /* Prevents text from wrapping */
-}
-
 .dot {
     display: inline-block;
     width: 8px; /* Dot size */
@@ -124,4 +112,62 @@ tiles {
     margin-left: 4px; /* Space between dot and text */
     margin-right: 4px; /* Optional: Space after text */
 }
+
+.live-indicator {
+    display: inline-flex; /* Adjust to fit content */
+    align-items: center;
+    background-color: red;
+    color: white;
+    padding: 3px 6px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: bold;
+    position: relative; /* Required for tooltip positioning */
+    cursor: pointer; /* Indicate interactivity */
+}
+
+    /* Tooltip styling */
+    .live-indicator::after {
+        content: attr(data-tooltip); /* Display tooltip text */
+        position: absolute;
+        top: 50%; /* Center vertically */
+        left: 100%; /* Default position to the right */
+        transform: translateX(10px) translateY(-50%); /* Adjust for positioning */
+        background-color: #333;
+        color: #fff;
+        padding: 5px;
+        border-radius: 3px;
+        white-space: nowrap;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s, visibility 0.3s;
+    }
+
+/* RTL adjustments */
+html[dir="rtl"] .live-indicator::after {
+    left: auto;
+    right: 100%; /* Position to the left in RTL */
+    transform: translateX(-10px) translateY(-50%); /* Adjust for RTL positioning */
+}
+
+.live-indicator:hover::after {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Styles for "not live" state */
+.live-indicator.not-live {
+    background-color: gray;
+    color: white;
+}
+
+    .live-indicator.not-live .dot {
+        background-color: white; /* Adjust dot color if needed */
+    }
+
+    .live-indicator.not-live .text {
+        color: white; /* Adjust text color if needed */
+    }
+
+
 

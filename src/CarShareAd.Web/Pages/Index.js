@@ -10,6 +10,7 @@ initializeMap(31.972037, 35.855252, 6);
 let connection;
 let isConnectionStarted = false;
 var isFirstLoad = true;
+let isLive = true;
 var isRTL = document.documentElement.dir === 'rtl';
 var ctx = document.getElementById('daily-statistics-chart').getContext('2d');
 var dailyStatisticsChart = new Chart(ctx, {
@@ -49,6 +50,40 @@ var dailyStatisticsChart = new Chart(ctx, {
     }
 });
 
+document.addEventListener('DOMContentLoaded', () => {
+    const divHubInfo = document.getElementById('divHubInfo');
+    function toggleLive() {
+        isLive = !isLive;
+        if (isLive) {
+            var adId = $('#AdvertisementId').val();
+            var startDate = $('#StartDate').val();
+            var language = isRTL ? 'AR' : 'EN';
+            setupSignalRConnection(adId, startDate, language);
+
+            divHubInfo.classList.add('active');
+            divHubInfo.setAttribute('data-tooltip', l('DisableHubUpdate'));
+
+            divHubInfo.style.backgroundColor = 'red';
+            divHubInfo.querySelector('.text').textContent = l('LIVE');
+        } else {
+            if (isConnectionStarted) {
+                stopSignalRConnection();
+            }
+
+            divHubInfo.classList.remove('active');
+            divHubInfo.setAttribute('data-tooltip', l('EnableHubUpdate'));
+
+            divHubInfo.style.backgroundColor = 'gray';
+            divHubInfo.querySelector('.text').textContent = l('NotLive');
+        }
+    }
+
+    divHubInfo.addEventListener('click', toggleLive);
+
+    divHubInfo.setAttribute('data-tooltip', l('DisableHubUpdate'));
+});
+
+
 $(document).ready(function () {
     var adId = "00000000-0000-0000-0000-000000000000"
     var hasQueryString = window.location.search !== '';
@@ -70,7 +105,7 @@ $(document).ready(function () {
     fetchAndUpdateMap();
     fetchAndUpdateChart();
     fetchAndUpdateTiles();
-    if (!$('#DisableHubUpdate').is(':checked')) {
+    if (isLive) {
         setupSignalRConnection(adId, startDate, language);
     }
     isFirstLoad = false;
@@ -126,21 +161,6 @@ $('#AdvertisementId, #StartDate, #EndDate').change(function () {
                         $('#EndDate').val(formattedEndDate);
                     }
 
-                    var currentDate = new Date();
-                    var hours = currentDate.getHours();
-                    var minutes = ('0' + currentDate.getMinutes()).slice(-2);
-                    hours = hours % 12;
-                    hours = hours ? hours : 12;
-
-                    var formattedCurrentDate = currentDate.getFullYear() + '/' +
-                        ('0' + (currentDate.getMonth() + 1)).slice(-2) + '/' +
-                        ('0' + currentDate.getDate()).slice(-2) + ' ' +
-                        ('0' + hours).slice(-2) + ':' + minutes;
-                    var seconds = ('0' + currentDate.getSeconds()).slice(-2);
-                    var formattedDateForHubInfo = formattedCurrentDate + ':' + seconds;
-                    var hubUpdatesIn = $('#HubUpdatesIn').val();
-                    $('#txtHubInfo').text(l("HubUpdateInfoMessage", hubUpdatesIn, formattedDateForHubInfo));
-
                     if (isConnectionStarted) {
                         stopSignalRConnection();
                     }
@@ -149,7 +169,7 @@ $('#AdvertisementId, #StartDate, #EndDate').change(function () {
                     fetchAndUpdateChart();
                     fetchAndUpdateTiles();
 
-                    if (!$('#DisableHubUpdate').is(':checked')) {
+                    if (isLive) {
                         var adId = $('#AdvertisementId').val();
                         var startDate = $('#StartDate').val();
                         var language = isRTL ? 'AR' : 'EN';
@@ -167,38 +187,13 @@ $('#AdvertisementId, #StartDate, #EndDate').change(function () {
             fetchAndUpdateChart();
             fetchAndUpdateTiles();
 
-            if (!$('#DisableHubUpdate').is(':checked')) {
+            if (isLive) {
                 var adId = $('#AdvertisementId').val();
                 var startDate = $('#StartDate').val();
                 var language = isRTL ? 'AR' : 'EN';
                 setupSignalRConnection(adId, startDate, language);
             }
         }
-    }
-});
-
-$('#DisableHubUpdate').change(function () {
-    if (this.checked) {
-        $('#EnableHubUpdate').prop('checked', false);
-        $('#divHubInfo').hide();
-        if (isConnectionStarted) {
-            stopSignalRConnection();
-        }
-        $('#DivDisableHubUpdate').hide();
-        $('#DivEnableHubUpdate').show();
-    }
-});
-
-$('#EnableHubUpdate').change(function () {
-    if (this.checked) {
-        $('#DisableHubUpdate').prop('checked', false);
-        $('#divHubInfo').show();
-        var adId = $('#AdvertisementId').val();
-        var startDate = $('#StartDate').val();
-        var language = isRTL ? 'AR' : 'EN';
-        setupSignalRConnection(adId, startDate, language);
-        $('#DivDisableHubUpdate').show();
-        $('#DivEnableHubUpdate').hide();
     }
 });
 
@@ -220,21 +215,6 @@ function setupSignalRConnection(adId, startDate, language) {
             var hiddenStartDate = $('#HiddenStartDate').val();
             $('#StartDate').val(formatDate(hiddenStartDate));
         }
-        var currentDate = new Date();
-        var hours = currentDate.getHours();
-        var minutes = ('0' + currentDate.getMinutes()).slice(-2);
-        hours = hours % 12;
-        hours = hours ? hours : 12;
-        var formattedCurrentDate = currentDate.getFullYear() + '/' +
-            ('0' + (currentDate.getMonth() + 1)).slice(-2) + '/' +
-            ('0' + currentDate.getDate()).slice(-2) + ' ' +
-            ('0' + hours).slice(-2) + ':' + minutes;
-        var seconds = ('0' + currentDate.getSeconds()).slice(-2);
-        var formattedDateForHubInfo = formattedCurrentDate + ':' + seconds;
-        var hubUpdatesIn = $('#HubUpdatesIn').val();
-        $('#txtHubInfo').text(l("HubUpdateInfoMessage", hubUpdatesIn, formattedDateForHubInfo));
-        $('#divHubInfo').show();
-        $('#DivDisableHubUpdate').show();
 
         var hiddenEndDate = $('#HiddenEndDate').val();
         $('#EndDate').val(formatDate(hiddenEndDate));

@@ -48,7 +48,7 @@ else
     @*  <div id="divHubInfo" style="display: none;">
         <p id="txtHubInfo"></p>
     </div> *@
-    <abp-card-title>
+   @*  <abp-card-title>
         <div id="divHubInfo" style="display: none" class="live-indicator">
             <span class="dot"></span>
             <span class="text">@L["LIVE"].Value</span>
@@ -59,7 +59,12 @@ else
         <div id="DivEnableHubUpdate" style="display: none;">
             <abp-input asp-for="@Model.EnableHubUpdate" />
         </div>
-    </abp-card-title>
+    </abp-card-title> *@
+
+    <div id="divHubInfo" class="live-indicator">
+        <span class="dot"></span>
+        <span class="text">@L["LIVE"].Value</span>
+    </div>
 
     <div class="page-content">
         <div class="content-wrapper" style="width:40%!important">

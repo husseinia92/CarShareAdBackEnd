@@ -364,8 +364,8 @@
     "AdTimeInHours": "hour",
     "AdTimeInDays": "day",
     "HubUpdateInfoMessage": "Data updates every {0} seconds. Last updated: {1}",
-    "DisableHubUpdate": "Stop live updates",
-    "EnableHubUpdate": "Start live updates",
+    "DisableHubUpdate": "Stop Live Updates",
+    "EnableHubUpdate": "Start Live Updates",
     "Permission:MyAdvertisements": "View my advertisements",
     "MyAdvertisements": "My advertisements",
     "Menu:MyAdvertisements": "My advertisements",
@@ -374,6 +374,7 @@
     "BackToMyAdvertisements": "Back to my advertisements",
     "TotalVehiclesDisplayedAd": "Total number of vehicles that displayed the advertisement",
     "ExternalResourceURLScanCount": "Total external resource Url scan count",
-    "LIVE": "LIVE"
+    "LIVE": "LIVE",
+    "NotLive": "NOT LIVE"
   }
 }
