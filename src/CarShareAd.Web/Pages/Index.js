@@ -1,7 +1,7 @@
 var l = abp.localization.getResource('CarShareAd');
 const vehicleIcon = L.icon({
     iconUrl: '/images/car.png',
-    iconSize: [32, 32],
+    iconSize: [16, 16],
     iconAnchor: [16, 32],
     popupAnchor: [0, -32]
 });
@@ -121,23 +121,25 @@ function formatDate(dateString) {
         var month = padNumber(date.getMonth() + 1);
         var day = padNumber(date.getDate());
         var year = date.getFullYear();
-        var hours = padNumber(date.getHours());
-        var minutes = padNumber(date.getMinutes());
-        var seconds = padNumber(date.getSeconds());
-        return `${month}/${day}/${year} ${hours}:${minutes}`;
+        //var hours = padNumber(date.getHours());
+        //var minutes = padNumber(date.getMinutes());
+        //var seconds = padNumber(date.getSeconds());
+        /*return `${month}/${day}/${year} ${hours}:${minutes}`;*/
+        return `${month}/${day}/${year}`;
     }
     else {
         var date = new Date(dateString);
         var month = padNumber(date.getMonth() + 1);
         var day = padNumber(date.getDate());
         var year = date.getFullYear();
-        var hours = date.getHours();
-        var minutes = ('0' + date.getMinutes()).slice(-2);
-        var seconds = ('0' + date.getSeconds()).slice(-2);
-        var ampm = hours >= 12 ? 'PM' : 'AM';
-        hours = hours % 12;
-        hours = hours ? hours : 12;
-        return `${month}/${day}/${year} ${hours}:${minutes}:${seconds} ${ampm}`;
+        //var hours = date.getHours();
+        //var minutes = ('0' + date.getMinutes()).slice(-2);
+        //var seconds = ('0' + date.getSeconds()).slice(-2);
+        //var ampm = hours >= 12 ? 'PM' : 'AM';
+        //hours = hours % 12;
+        //hours = hours ? hours : 12;
+        //return `${month}/${day}/${year} ${hours}:${minutes}:${seconds} ${ampm}`;
+        return `${month}/${day}/${year}`;
     }
 }
 

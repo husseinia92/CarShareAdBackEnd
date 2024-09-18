@@ -31,10 +31,10 @@
                 <abp-select asp-for="@Model.TabletId" abp-id-name="TabletId" asp-items="@Model.TabletsDropdownItems" />
             </div>
             <div class="col-md-4" id="Search_Start_Date">
-                <abp-date-picker id="StartDate" time-picker=false asp-for="@Model.StartDate" label="@L["StartDate"].Value" />
+                <abp-date-picker id="StartDate" date-format="MM/DD/YYYY" time-picker=false asp-for="@Model.StartDate" label="@L["StartDate"].Value" />
             </div>
             <div class="col-md-4" id="Search_End_Date">
-                <abp-date-picker id="EndDate" time-picker=false asp-for="@Model.EndDate" label="@L["EndDate"].Value" />
+                <abp-date-picker id="EndDate" date-format="MM/DD/YYYY" time-picker=false asp-for="@Model.EndDate" label="@L["EndDate"].Value" />
             </div>
         </div>
         <abp-table striped-rows="true" id="TabletsAnalyzeUsageTable"></abp-table>

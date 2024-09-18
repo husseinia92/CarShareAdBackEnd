@@ -19,7 +19,8 @@ namespace CarShareAd.Web.Dashboard
                     {
                         AdvertisementId = advertisementId,
                         Language = language ?? "EN",
-                        StartDate = startDate
+                        StartDate = !string.IsNullOrEmpty(startDate) ? DateTime.Parse(startDate) 
+                        : DateTime.MinValue
                     });
             }
             return base.OnConnectedAsync();

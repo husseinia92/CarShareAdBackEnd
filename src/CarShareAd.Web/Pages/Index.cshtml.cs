@@ -109,10 +109,10 @@ public class IndexModel : CarShareAdPageModel
                 {
                     selected = advertisements.MaxBy(e => e.CreationTime);
                 }
-                StartDate = selected!.StartDate;
-                HiddenStartDate = StartDate;
-                EndDate = DateTime.Now;
-                HiddenEndDate = EndDate;
+                StartDate = selected!.StartDate.Date;
+                HiddenStartDate = StartDate.Date;
+                EndDate = DateTime.Now.Date;
+                HiddenEndDate = EndDate.Date;
                 if (!int.TryParse(_configuration["Dashboard:HubSyncEveryInSeconds"],
                     out int hubUpdatesIn))
                 {
@@ -224,12 +224,12 @@ public class IndexModel : CarShareAdPageModel
 
         if (advertisement != null)
         {
-            StartDate = advertisement!.StartDate;
-            HiddenStartDate = StartDate;
-            EndDate = DateTime.Now;
-            HiddenEndDate = EndDate;
+            StartDate = advertisement!.StartDate.Date;
+            HiddenStartDate = StartDate.Date;
+            EndDate = DateTime.Now.Date;
+            HiddenEndDate = EndDate.Date;
 
-            return new JsonResult(new { HiddenStartDate = HiddenStartDate.ToString("o"), HiddenEndDate = HiddenEndDate.ToString("o") });
+            return new JsonResult(new { HiddenStartDate, HiddenEndDate });
         }
 
         return new JsonResult(null); ;

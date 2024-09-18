@@ -14,7 +14,6 @@ namespace CarShareAd.Dashboard
     {
         private readonly ICarShareAdDapperRepository _dapperRepository;
         private readonly IRepository<Advertisement, Guid> _advertisementRepository;
-        private readonly string format = "yyyy-MM-dd HH:mm:ss";
 
         public DashboardAppService(ICarShareAdDapperRepository dapperRepository,
             IRepository<Advertisement, Guid> advertisementRepository)
@@ -31,8 +30,8 @@ namespace CarShareAd.Dashboard
             var parameters = new
             {
                 AdvertisementId = advertisementId,
-                StartDate = startDate.GetValueOrDefault().ToString(format),
-                EndDate = endDate.GetValueOrDefault().AddDays(1).ToString(format)
+                StartDate = startDate.GetValueOrDefault(),
+                EndDate = endDate.GetValueOrDefault().Date.AddDays(1).AddTicks(-1)
             };
 
             var result = await _dapperRepository.ExecuteStoredProcedureAsync<DashboardStatisticsDto>("GetAdvertisementStatistics", parameters);
@@ -48,8 +47,8 @@ namespace CarShareAd.Dashboard
             var parameters = new
             {
                 AdvertisementId = advertisementId,
-                StartDate = startDate.GetValueOrDefault().ToString(format),
-                EndDate = endDate.GetValueOrDefault().ToString(format)
+                StartDate = startDate.GetValueOrDefault(),
+                EndDate = endDate.GetValueOrDefault().Date.AddDays(1).AddTicks(-1)
             };
 
             var result = await _dapperRepository.ExecuteIEnumerableStoredProcedureAsync<DapperDailyStatistics>("GetDailyStatistics", parameters);
@@ -82,8 +81,8 @@ namespace CarShareAd.Dashboard
             var parameters = new
             {
                 AdvertisementId = advertisementId,
-                StartDate = startDate.GetValueOrDefault().ToString(format),
-                EndDate = endDate.GetValueOrDefault().AddDays(1).ToString(format)
+                StartDate = startDate.GetValueOrDefault(),
+                EndDate = endDate.GetValueOrDefault().Date.AddDays(1).AddTicks(-1)
             };
 
 

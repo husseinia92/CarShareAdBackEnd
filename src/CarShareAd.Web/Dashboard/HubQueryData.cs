@@ -6,6 +6,6 @@ namespace CarShareAd.Web.Dashboard
     {
         public string AdvertisementId { get; set; }
         public string Language { get; set; }
-        public string StartDate { get; set; }
+        public DateTime StartDate { get; set; }
     }
 }

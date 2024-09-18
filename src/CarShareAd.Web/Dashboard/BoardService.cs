@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.SignalR;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using System;
-using System.Globalization;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -16,17 +15,15 @@ namespace CarShareAd.Web.Dashboard
         private readonly IHubContext<BoardHub> _hubContext;
         private readonly IDashboardAppService _dashboardAppService;
         private readonly IConfiguration _configuration;
-        private readonly IAdvertisementAppService _advertisementAppService;
         private readonly IUtility _utility;
 
         public BoardService(IHubContext<BoardHub> hubContext,
             IDashboardAppService dashboardAppService, IConfiguration configuration,
-            IAdvertisementAppService advertisementAppService, IUtility utility)
+            IUtility utility)
         {
             _hubContext = hubContext;
             _dashboardAppService = dashboardAppService;
             _configuration = configuration;
-            _advertisementAppService = advertisementAppService;
             _utility = utility;
         }
 
@@ -45,25 +42,13 @@ namespace CarShareAd.Web.Dashboard
                     {
                         if (Guid.TryParse(hubQueryData.AdvertisementId, out Guid adId))
                         {
-                            var advertisement = await _advertisementAppService.GetAsync(adId);
                             var currentDate = DateTime.Now;
-                            var filteredStartDate = advertisement.StartDate;
+                            var filteredStartDate = hubQueryData.StartDate;
 
-                            if (!string.IsNullOrWhiteSpace(hubQueryData.StartDate))
+                            if (filteredStartDate == DateTime.MinValue) 
                             {
-                                string format = "M/d/yyyy h:mm:ss tt";
-                                if (hubQueryData.Language.ToUpper() == "AR") 
-                                {
-                                    format = "MM/dd/yyyy HH:mm:ss";
-                                }
-
-                                try
-                                {
-                                    filteredStartDate = DateTime.ParseExact(hubQueryData.StartDate,
-                                        format, CultureInfo.InvariantCulture);
-                                }
-                                catch (Exception)
-                                { }
+                                var advertisement = await _dashboardAppService.GetAdvertisement(adId);
+                                filteredStartDate = advertisement.StartDate;
                             }
 
                             var locations = await _dashboardAppService
