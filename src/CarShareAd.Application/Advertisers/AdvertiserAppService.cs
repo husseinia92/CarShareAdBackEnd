@@ -22,9 +22,8 @@ using Volo.Abp.Data;
 using Volo.Abp.Domain.Repositories;
 using Volo.Abp.Emailing;
 using Volo.Abp.Identity;
-using Volo.Abp.ObjectExtending;
-using Volo.Abp.ObjectMapping;
 using Volo.Abp.TextTemplating;
+using IdentityUser = Volo.Abp.Identity.IdentityUser;
 
 namespace CarShareAd.Advertisers
 {
@@ -131,14 +130,14 @@ namespace CarShareAd.Advertisers
             }
             var model = new
             {
+                title = "Welcome onboard",
                 name = input.Name,
                 portal = $"{_configuration["App:SelfUrl"]!}",
                 email = input.Email,
-                password = password
+                password
             };
             var text = await _templateRenderer.RenderAsync(EmailTemplates.NewAdvertiser, model);
-            await _emailSender.SendAsync(user.Email,
-                _stringLocalizer.GetString("WelcomeEmailSubject"), text);
+            await _emailSender.SendAsync(user.Email, "Welcome to Advytech", text);
 
             return createDto;
         }

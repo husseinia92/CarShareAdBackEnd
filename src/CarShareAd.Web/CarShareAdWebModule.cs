@@ -37,6 +37,9 @@ using CarShareAd.Permissions;
 using Volo.Abp.BlobStoring;
 using Volo.Abp.AspNetCore.SignalR;
 using CarShareAd.Web.Dashboard;
+using Autofac.Core;
+using Hangfire;
+using CarShareAd.BackgroundJobs;
 
 namespace CarShareAd.Web;
 
@@ -114,6 +117,11 @@ public class CarShareAdWebModule : AbpModule
         context.Services.AddSignalR();
         context.Services.AddHostedService<BoardService>();
         context.Services.AddScoped<IUtility, Utility>();
+        context.Services.AddHangfire(config =>
+        {
+            config.UseSqlServerStorage(configuration.GetConnectionString("Default"));
+        });
+        context.Services.AddHangfireServer();
     }
 
     private void ConfigureAuthentication(ServiceConfigurationContext context)
@@ -239,7 +247,7 @@ public class CarShareAdWebModule : AbpModule
         app.UseCorrelationId();
         app.UseStaticFiles();
         app.UseRouting();
-       
+
         app.UseAuthentication();
         app.UseAbpOpenIddictValidation();
 
@@ -265,5 +273,12 @@ public class CarShareAdWebModule : AbpModule
         {
             endpoints.MapHub<BoardHub>("/boardHub");
         });
+        app.UseHangfireDashboard();
+        app.UseHangfireServer();
+        RecurringJob.AddOrUpdate<EmailSendingJob>(
+        recurringJobId: "SubscriptionsEmailJob",
+            job => job.Execute(new { }),
+        Cron.Daily(10, 0) 
+            );
     }
 }

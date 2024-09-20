@@ -36,5 +36,7 @@ namespace CarShareAd.Advertisements
         public string? ExternalResourceURL { get; set; }
         public int ExternalResourceScanCount { get; set; }
         public bool IsDemo {  get; set; }
+        public bool NotifyStart { get; set; }
+        public bool NotifyEnd { get; set; }
     }
 }

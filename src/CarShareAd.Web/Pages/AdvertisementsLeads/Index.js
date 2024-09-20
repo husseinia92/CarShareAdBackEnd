@@ -2,7 +2,7 @@
     var l = abp.localization.getResource('CarShareAd');
 
     var getFilter = function () {
-        var idVal = "00000000-0000-0000-0000-000000000000"
+        var idVal = "00000000-0000-0000-0000-000000000000";
         var hasQueryString = window.location.search !== '';
         if (hasQueryString) {
             var urlParams = new URLSearchParams(window.location.search);

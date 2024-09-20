@@ -375,6 +375,7 @@
     "TotalVehiclesDisplayedAd": "Total number of vehicles that displayed the advertisement",
     "ExternalResourceURLScanCount": "Total external resource Url scan count",
     "LIVE": "LIVE",
-    "NotLive": "NOT LIVE"
+    "NotLive": "NOT LIVE",
+    "ShowAllAdsBtn": "Show all advertisements"
   }
 }

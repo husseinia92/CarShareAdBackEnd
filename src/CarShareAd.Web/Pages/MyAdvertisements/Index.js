@@ -5,12 +5,23 @@
     var showStatisticsModal = new abp.ModalManager(abp.appPath + 'MyAdvertisements/ShowStatisticsModal');
 
     var getFilter = function () {
+        var idVal = "00000000-0000-0000-0000-000000000000";
+        var hasQueryString = window.location.search !== '';
+        if (hasQueryString) {
+            var urlParams = new URLSearchParams(window.location.search);
+            idVal = urlParams.get('id');
+        }
+        else {
+            $('#btn-showAll').hide();
+        }
+
         return {
             filter: $("input[name='Search']").val(),
             advertiserId: $("#AdvertiserId").val(),
             advertisementStatus: $("#AdvertisementStatus").val(),
             startDate: $("#StartDate").val(),
-            endDate: $("#EndDate").val()
+            endDate: $("#EndDate").val(),
+            id: idVal
         };
     };
 
@@ -148,5 +159,9 @@
 
     showVoucherModal.onOpen(function () {
         $('#loader').hide();
+    });
+
+    document.getElementById("btn-showAll").addEventListener("click", function () {
+        window.location.href = "/MyAdvertisements";
     });
 });

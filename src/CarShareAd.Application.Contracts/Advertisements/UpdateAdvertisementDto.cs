@@ -37,5 +37,6 @@ namespace CarShareAd.Advertisements
         public int Duration { get; set; }
         [Required]
         public bool IsDemoAdvertisement { get; set; }
+        public bool NotifyEnd { get; set; }
     }
 }

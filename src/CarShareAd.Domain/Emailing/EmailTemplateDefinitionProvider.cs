@@ -80,6 +80,26 @@ namespace CarShareAd.Emailing
                isInlineLocalized: true
            )
        );
+
+            context.Add(
+          new TemplateDefinition(
+              EmailTemplates.SubscriptionStart,
+              layout: EmailTemplates.Layout
+          ).WithVirtualFilePath(
+              "/Emailing/Templates/SubscriptionStart.tpl",
+              isInlineLocalized: true
+          )
+      );
+
+            context.Add(
+       new TemplateDefinition(
+           EmailTemplates.SubscriptionExpired,
+           layout: EmailTemplates.Layout
+       ).WithVirtualFilePath(
+           "/Emailing/Templates/SubscriptionExpired.tpl",
+           isInlineLocalized: true
+       )
+   );
         }
     }
 }

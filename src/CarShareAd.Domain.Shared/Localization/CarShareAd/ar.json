@@ -171,7 +171,7 @@
     "Permission:Advertisements.Create": "إضافة إعلان",
     "Permission:Advertisements.Edit": "تعديل إعلان",
     "Permission:Advertisements.Delete": "حذف إعلان",
-    "WelcomeEmailSubject": "أهلا بك في كارشير اّد",
+    "WelcomeEmailSubject": "أهلا بك في ادفي تك",
     "VideoVolumePerAdvertisement": "حجم صوت الفيديو",
     "Voucher": "كوبون الخصم",
     "DownloadVoucher": "تحميل كوبون الخصم",
@@ -375,6 +375,7 @@
     "TotalVehiclesDisplayedAd": "إجمالي المركبات التي أظهرت الإعلان",
     "ExternalResourceURLScanCount": "إجمالي عدد عمليات المسح لروابط الموارد الخارجية",
     "LIVE": "مباشر",
-    "NotLive": "غير مباشر"
+    "NotLive": "غير مباشر",
+    "ShowAllAdsBtn": "إظهار جميع الإعلانات"
   }
 }

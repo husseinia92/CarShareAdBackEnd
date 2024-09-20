@@ -24,7 +24,9 @@ using CarShareAd.Notification;
 using CarShareAd.Tablets;
 using CarShareAd.Vehicles;
 using Microsoft.EntityFrameworkCore;
-using static System.Runtime.InteropServices.JavaScript.JSType;
+using CarShareAd.Emailing;
+using Volo.Abp.TextTemplating;
+using Volo.Abp.Emailing;
 
 namespace CarShareAd.Advertisements
 {
@@ -50,6 +52,8 @@ namespace CarShareAd.Advertisements
         private readonly IDataFilter _dataFilter;
         private readonly IRepository<Tablet, Guid> _tabletRepository;
         private readonly IRepository<Vehicle, Guid> _vehicleRepository;
+        private readonly IEmailSender _emailSender;
+        private readonly ITemplateRenderer _templateRenderer;
 
         public AdvertisementAppService(IRepository<Advertisement, Guid> advertisementRepository,
             IBlobContainer<AdvertisementContainer> blobAdvertisementContainer,
@@ -62,7 +66,9 @@ namespace CarShareAd.Advertisements
             IAdvertisementFileService advertisementFileService,
             IDataFilter dataFilter,
             IRepository<Tablet, Guid> tabletRepository,
-            IRepository<Vehicle, Guid> vehicleRepository)
+            IRepository<Vehicle, Guid> vehicleRepository,
+            IEmailSender emailSender,
+            ITemplateRenderer templateRenderer)
             : base(advertisementRepository)
         {
             _blobAdvertisementContainer = blobAdvertisementContainer;
@@ -77,6 +83,8 @@ namespace CarShareAd.Advertisements
             _dataFilter = dataFilter;
             _tabletRepository = tabletRepository;
             _vehicleRepository = vehicleRepository;
+            _emailSender = emailSender;
+            _templateRenderer = templateRenderer;
         }
 
         [Authorize(CarShareAdPermissions.Advertisements.Create)]
@@ -132,6 +140,26 @@ namespace CarShareAd.Advertisements
                     ? _configuration.GetSection("Firebase:DemoTopic").Value!
                     : _configuration.GetSection("Firebase:Topic").Value!;
                 await _firebaseCMService.SendNotificationByTopic(topic, notification);
+
+                if (!advertisement.IsDemo)
+                {
+                    var ad = await _advertisementRepository.GetAsync(advertisement.Id);
+                    var advertiser = await _advertiserRepository.GetAsync(e => e.Id == ad.AdvertiserId);
+
+                    var model = new
+                    {
+                        title = "Subscription Started",
+                        name = advertiser.Name,
+                        adname = advertisement.Name,
+                        adstartdate = advertisement.StartDate.ToLongDateString(),
+                        adurl = $"{_configuration["App:SelfUrl"]!}" +
+                        $"/Redirects/Redirect?ReturnUrl=/index?id={advertisement.Id}"
+                    };
+                    var text = _templateRenderer.RenderAsync(EmailTemplates.SubscriptionStart, model).Result;
+                    await _emailSender.SendAsync(advertiser.Email, model.title, text);
+                    ad.NotifyStart = true;
+                    var updateNotifyStart = await _advertisementRepository.UpdateAsync(ad, true);
+                }
             }
 
             return advertisement;
@@ -145,12 +173,14 @@ namespace CarShareAd.Advertisements
             {
                 ValidateVoucherFile(input.VoucherFile);
             }
+
+            var currentAdvertisement = await Repository.GetAsync(id);
+
             // Maintain last VoucherFileName
             if (input.EnableVoucher == false)
             {
                 if (string.IsNullOrWhiteSpace(input.VoucherFileName))
                 {
-                    var currentAdvertisement = await Repository.GetAsync(id);
                     input.VoucherFileName = currentAdvertisement.VoucherFileName;
                 }
             }
@@ -163,6 +193,11 @@ namespace CarShareAd.Advertisements
             if (input.EnableExternalResourceURL == false)
             {
                 input.ExternalResourceURL = "";
+            }
+            // Extend expiry and already sent subscription canceled email
+            if (input.EndDate > currentAdvertisement.EndDate && currentAdvertisement.NotifyEnd)
+            {
+                input.NotifyEnd = false;
             }
 
             bool isVoucherEnabled = false;

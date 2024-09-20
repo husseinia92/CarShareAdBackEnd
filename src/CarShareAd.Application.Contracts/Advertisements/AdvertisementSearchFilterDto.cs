@@ -14,6 +14,7 @@ namespace CarShareAd.Advertisements
         public int AdvertisementNatureType { get; set; }
         public DateTime? StartDate { get; set; }
         public DateTime? EndDate { get; set; }
+        public Guid Id { get; set; }
 
         public bool IsAnyFilterApplied
         {
@@ -23,7 +24,8 @@ namespace CarShareAd.Advertisements
                     || IsFilteringByTablet || IsFilteringByAdvertisementStatus
                     || IsFilteringByAdvertisementNatureType
                     || IsFilteringByStartDate
-                    || IsFilteringByEndDate;
+                    || IsFilteringByEndDate
+                    || IsFilteringByAdvertisementId;
             }
         }
 
@@ -72,6 +74,14 @@ namespace CarShareAd.Advertisements
             get
             {
                 return EndDate != null && EndDate != DateTime.MinValue && EndDate != DateTime.MaxValue;
+            }
+        }
+
+        public bool IsFilteringByAdvertisementId
+        {
+            get
+            {
+                return Id != Guid.Empty;
             }
         }
     }

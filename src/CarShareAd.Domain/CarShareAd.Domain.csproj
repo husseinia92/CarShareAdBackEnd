@@ -16,6 +16,8 @@
     <None Remove="Emailing\Templates\NotifyFailedUnlockTablet.tpl" />
     <None Remove="Emailing\Templates\NotifySuccessUnlockTablet.tpl" />
     <None Remove="Emailing\Templates\NotifyUnlockTabletModeBlock.tpl" />
+    <None Remove="Emailing\Templates\SubscriptionExpired.tpl" />
+    <None Remove="Emailing\Templates\SubscriptionStart.tpl" />
     <None Remove="Emailing\Templates\TabletHealthIssue.tpl" />
   </ItemGroup>
 
@@ -33,6 +35,12 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
     <EmbeddedResource Include="Emailing\Templates\NotifySuccessUnlockTablet.tpl">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Emailing\Templates\SubscriptionExpired.tpl">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Emailing\Templates\SubscriptionStart.tpl">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
     <EmbeddedResource Include="Emailing\Templates\TabletHealthIssue.tpl">

@@ -82,10 +82,11 @@ namespace CarShareAd.AdvertisementsLeads
                 return false;
   
             string portalUrl = $"{_configuration["App:SelfUrl"]!}" +
-                $"/AdvertisementsLeads/Lead?ReturnUrl=/AdvertisementsLeads?id={insertedLead.Id}";
+                $"/Redirects/Redirect?ReturnUrl=/AdvertisementsLeads?id={insertedLead.Id}";
 
             var model = new
             {
+                title = "New Lead",
                 advertiser = advertiser.Name,
                 name = input.LeadName,
                 email = input.LeadEmailAddress,
@@ -94,7 +95,7 @@ namespace CarShareAd.AdvertisementsLeads
                 portal = portalUrl
             };
             bool isEmailSent = true;
-            string subject = _stringLocalizer.GetString("LeadEmailSubject");
+            string subject = "New Advertisement Interest";
             var body = await _templateRenderer.RenderAsync(EmailTemplates.NewLead, model);
 
             //string sender = _configuration["Smtp:From"]!;
