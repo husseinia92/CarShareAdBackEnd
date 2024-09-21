@@ -7,11 +7,7 @@ using Volo.Abp.Domain.Repositories;
 using CarShareAd.Advertisers;
 using Microsoft.Extensions.Configuration;
 using CarShareAd.Emailing;
-using CarShareAd.Tablets;
-using Microsoft.EntityFrameworkCore;
-using System.Linq.Dynamic.Core;
 using CarShareAd.Dashboard;
-using Microsoft.IdentityModel.Tokens;
 
 namespace CarShareAd.BackgroundJobs
 {

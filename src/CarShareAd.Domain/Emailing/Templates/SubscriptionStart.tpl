@@ -9,5 +9,5 @@
 	Your advertisement {{model.adname}} is displaying now. Started date: {{model.adstartdate}}.
 </p>
 <p style="font-size: 18px; font-family: Arial, sans-serif;  color: #666; margin-top: 20px; margin-bottom: 20px;">
-	You can check LIVE updates through our dashboard at {{model.adurl}}.
+	You can check LIVE updates through our dashboard at {{model.adurl}}
 </p>

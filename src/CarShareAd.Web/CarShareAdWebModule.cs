@@ -37,7 +37,6 @@ using CarShareAd.Permissions;
 using Volo.Abp.BlobStoring;
 using Volo.Abp.AspNetCore.SignalR;
 using CarShareAd.Web.Dashboard;
-using Autofac.Core;
 using Hangfire;
 using CarShareAd.BackgroundJobs;
 
@@ -278,7 +277,7 @@ public class CarShareAdWebModule : AbpModule
         RecurringJob.AddOrUpdate<EmailSendingJob>(
         recurringJobId: "SubscriptionsEmailJob",
             job => job.Execute(new { }),
-        Cron.Daily(10, 0) 
+        Cron.Daily(8, 0) 
             );
     }
 }
