@@ -169,5 +169,71 @@ html[dir="rtl"] .live-indicator::after {
         color: white; /* Adjust text color if needed */
     }
 
+.text-uppercase.font-size-xs.text-white {
+    font-size: 1.2rem; /* Default size */
+}
+
+@media (max-width: 1200px) {
+    .text-uppercase.font-size-xs.text-white {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .text-uppercase.font-size-xs.text-white {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .text-uppercase.font-size-xs.text-white {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .text-uppercase.font-size-xs.text-white {
+        font-size: 0.7rem;
+    }
+}
+
+/* Default for small to medium screens */
+.media-body.tiles {
+    display: flex;
+    flex-direction: column;
+    height: 100px; /* Default height for smaller screens */
+    width: 100%; /* Full width of the parent */
+}
+
+/* For large screens (e.g., desktops) */
+@media (min-width: 1200px) {
+    .media-body.tiles {
+        height: 80px; /* Reduced height for larger screens */
+    }
+}
+
+/* For extra-large screens (very wide desktop screens) */
+@media (min-width: 1600px) {
+    .media-body.tiles {
+        height: 60px; /* Further reduce height */
+    }
+}
+
+/* For medium screens (tablets) */
+@media (max-width: 992px) {
+    .media-body.tiles {
+        height: 110px; /* Increase height for medium screens */
+    }
+}
+
+/* For small screens (mobile phones) */
+@media (max-width: 768px) {
+    .media-body.tiles {
+        height: 60px; /* Increase height even more */
+    }
+}
+
+
+
 
 
