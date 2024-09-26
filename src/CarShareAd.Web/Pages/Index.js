@@ -6,7 +6,7 @@ const vehicleIcon = L.icon({
     popupAnchor: [0, -32]
 });
 let map;
-initializeMap(31.972037, 35.855252, 6);
+initializeMap(31.980935, 35.869328, 12);
 let connection;
 let isConnectionStarted = false;
 var isFirstLoad = true;
@@ -222,7 +222,6 @@ function setupSignalRConnection(adId, startDate, language) {
         $('#EndDate').val(formatDate(hiddenEndDate));
 
         if (message && message.length > 0) {
-            initializeMap(message[0].lat, message[0].lng, 6);
             message.forEach(function (location) {
                 if (location.lat && location.lng) {
                     L.marker([location.lat, location.lng], { icon: vehicleIcon }).addTo(map);
@@ -306,13 +305,9 @@ function fetchAndUpdateMap() {
         },
         success: function (data) {
             if (data != null && data.length > 0) {
-                initializeMap(data[0].lat, data[0].lng, 6);
                 data.forEach(function (location) {
                     L.marker([location.lat, location.lng], { icon: vehicleIcon }).addTo(map);
                 });
-            } else {
-                // Reinitialize map with default view if no locations are returned
-                initializeMap(31.972037, 35.855252, 6);
             }
         },
     });
