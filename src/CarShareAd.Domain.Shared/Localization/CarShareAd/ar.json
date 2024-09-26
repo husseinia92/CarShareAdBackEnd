@@ -376,6 +376,7 @@
     "ExternalResourceURLScanCount": "إجمالي عدد عمليات المسح لروابط الموارد الخارجية",
     "LIVE": "مباشر",
     "NotLive": "غير مباشر",
-    "ShowAllAdsBtn": "إظهار جميع الإعلانات"
+    "ShowAllAdsBtn": "إظهار جميع الإعلانات",
+    "MapMaximize": "تكبير"
   }
 }

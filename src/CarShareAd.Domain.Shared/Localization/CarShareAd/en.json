@@ -376,6 +376,7 @@
     "ExternalResourceURLScanCount": "Total external resource Url scan count",
     "LIVE": "LIVE",
     "NotLive": "NOT LIVE",
-    "ShowAllAdsBtn": "Show all advertisements"
+    "ShowAllAdsBtn": "Show all advertisements",
+    "MapMaximize": "Maximize"
   }
 }
