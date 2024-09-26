@@ -232,6 +232,13 @@ html[dir="rtl"] .live-indicator::after {
     }
 }
 
+#fullscreenButton {
+    position: absolute;
+    top: 77px;
+    right: 30px;
+    z-index: 1000; /* Ensure it’s on top */
+}
+
 
 
 

@@ -380,3 +380,14 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 
+// Fullscreen toggle logic
+document.getElementById('fullscreenButton').addEventListener('click', function () {
+    const mapContainer = document.getElementById('map');
+
+    if (!document.fullscreenElement) {
+        // Request fullscreen
+        mapContainer.requestFullscreen();
+    } 
+});
+
+
