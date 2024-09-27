@@ -6,6 +6,7 @@ const vehicleIcon = L.icon({
     popupAnchor: [0, -32]
 });
 let map;
+let markers = [];
 initializeMap(31.980935, 35.869328, 12);
 let connection;
 let isConnectionStarted = false;
@@ -220,14 +221,7 @@ function setupSignalRConnection(adId, startDate, language) {
 
         var hiddenEndDate = $('#HiddenEndDate').val();
         $('#EndDate').val(formatDate(hiddenEndDate));
-
-        if (message && message.length > 0) {
-            message.forEach(function (location) {
-                if (location.lat && location.lng) {
-                    L.marker([location.lat, location.lng], { icon: vehicleIcon }).addTo(map);
-                }
-            });
-        }
+        updateLocations(message);
     });
 
     connection.on("ReceiveTilesUpdate", function (message) {
@@ -304,11 +298,7 @@ function fetchAndUpdateMap() {
             endDate: toDate
         },
         success: function (data) {
-            if (data != null && data.length > 0) {
-                data.forEach(function (location) {
-                    L.marker([location.lat, location.lng], { icon: vehicleIcon }).addTo(map);
-                });
-            }
+            updateLocations(data);
         },
     });
 }
@@ -362,8 +352,8 @@ function stopSignalRConnection() {
 document.addEventListener('DOMContentLoaded', function () {
     const backButton = document.getElementById('btn-Back');
     backButton.addEventListener('click', function (event) {
-        event.preventDefault(); 
-        window.location.href = '/MyAdvertisements'; 
+        event.preventDefault();
+        window.location.href = '/MyAdvertisements';
     });
 });
 
@@ -372,7 +362,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (isRTL) {
         document.body.classList.add('rtl');
         document.body.classList.remove('ltr');
-        iconElement.classList.add('fa-arrow-right');    
+        iconElement.classList.add('fa-arrow-right');
     } else {
         document.body.classList.add('ltr');
         document.body.classList.remove('rtl');
@@ -385,7 +375,7 @@ document.getElementById('fullscreenButton').addEventListener('click', function (
 
     if (!document.fullscreenElement) {
         mapContainer.requestFullscreen();
-    } 
+    }
 });
 
 const fullscreenButton = document.getElementById('fullscreenButton');
@@ -393,4 +383,18 @@ fullscreenButton.addEventListener('mouseover', function () {
     fullscreenButton.setAttribute('data-tooltip', l('MapMaximize'));
 });
 
+function updateLocations(message) {
+    if (message && message.length > 0) {
+        markers.forEach(function (marker) {
+            map.removeLayer(marker);
+        });
+        markers = [];
+        message.forEach(function (location) {
+            if (location.lat && location.lng) {
+                const marker = L.marker([location.lat, location.lng], { icon: vehicleIcon }).addTo(map);
+                markers.push(marker);
+            }
+        });
+    }
+}
 
