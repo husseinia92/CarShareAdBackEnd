@@ -383,6 +383,19 @@ fullscreenButton.addEventListener('mouseover', function () {
     fullscreenButton.setAttribute('data-tooltip', l('MapMaximize'));
 });
 
+document.getElementById('fullscreenButtonChart').addEventListener('click', function () {
+    const chartContainer = document.getElementById('daily-statistics-chart');
+
+    if (!document.fullscreenElement) {
+        chartContainer.requestFullscreen();
+    }
+});
+
+const fullscreenButtonChart = document.getElementById('fullscreenButtonChart');
+fullscreenButtonChart.addEventListener('mouseover', function () {
+    fullscreenButtonChart.setAttribute('data-tooltip', l('MapMaximize'));
+});
+
 function updateLocations(message) {
     if (message && message.length > 0) {
         markers.forEach(function (marker) {

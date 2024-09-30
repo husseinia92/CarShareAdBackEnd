@@ -277,7 +277,7 @@ public class CarShareAdWebModule : AbpModule
         RecurringJob.AddOrUpdate<EmailSendingJob>(
         recurringJobId: "SubscriptionsEmailJob",
             job => job.Execute(new { }),
-        Cron.Daily(8, 0) 
+        Cron.Daily(7, 0) 
             );
     }
 }

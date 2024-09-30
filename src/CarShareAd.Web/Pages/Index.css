@@ -207,7 +207,7 @@ html[dir="rtl"] .live-indicator::after {
 /* For large screens (e.g., desktops) */
 @media (min-width: 1200px) {
     .media-body.tiles {
-        height: 80px; /* Reduced height for larger screens */
+        height: 60px; /* Reduced height for larger screens */
     }
 }
 
@@ -233,11 +233,8 @@ html[dir="rtl"] .live-indicator::after {
 }
 
 #fullscreenButton {
-    position: absolute;
-    top: 77px;
-    right: 30px; /* Keep the button on the right side */
-    z-index: 1000; /* Ensure it’s on top */
-    cursor: pointer; /* Add this line to change the cursor on hover */
+    cursor: pointer; /* Change cursor on hover */
+    position: relative; /* Establish positioning context for tooltip */
 }
 
     #fullscreenButton::after {
@@ -254,12 +251,39 @@ html[dir="rtl"] .live-indicator::after {
         left: 50%; /* Center it horizontally */
         transform: translateX(-50%); /* Adjust to center */
         text-transform: none; /* Explicitly set to prevent uppercase */
+        bottom: calc(100% + 5px); /* Adds a 5px gap between the tooltip and the button */
     }
-
 
     #fullscreenButton:hover::after {
         display: block; /* Show tooltip on hover */
     }
+
+#fullscreenButtonChart {
+    cursor: pointer; /* Change cursor on hover */
+    position: relative; /* Establish positioning context for tooltip */
+}
+
+    #fullscreenButtonChart::after {
+        content: attr(data-tooltip); /* Get tooltip text from data attribute */
+        display: none; /* Initially hidden */
+        position: absolute;
+        background-color: black;
+        color: white;
+        padding: 4px;
+        border-radius: 4px;
+        z-index: 1000;
+        font-size: 10px; /* Tooltip font size */
+        bottom: 100%; /* Position it above the icon */
+        left: 50%; /* Center it horizontally */
+        transform: translateX(-50%); /* Adjust to center */
+        text-transform: none; /* Explicitly set to prevent uppercase */
+        bottom: calc(100% + 5px); /* Adds a 5px gap between the tooltip and the button */
+    }
+
+    #fullscreenButtonChart:hover::after {
+        display: block; /* Show tooltip on hover */
+    }
+
 
 
 

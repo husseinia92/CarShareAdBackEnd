@@ -12,8 +12,11 @@
 	Thank you for using our services, looking forward to see you again.
 </p>
 <p style="font-size: 18px; font-family: Arial, sans-serif;  color: #666; margin-top: 20px; margin-bottom: 20px;">
-	You can check your advertisement statistics through our portal at {{model.portalurl}}, and down is the summary.
+	You can check your advertisement statistics through our portal at {{model.portalurl}}
 </p>
+<h2>
+	Advertisement statistics summary:
+</h2>
  <div class="container">
                     <div class="row justify-content-center">
                         <div class="col-12">
