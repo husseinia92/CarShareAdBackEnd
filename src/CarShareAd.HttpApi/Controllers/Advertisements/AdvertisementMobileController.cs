@@ -13,7 +13,7 @@ namespace CarShareAd.Controllers.Advertisements
     [Route("api/app/advertisement-mobile")]
     public class AdvertisementMobileController : CarShareAdController
     {
-        protected readonly IAdvertisementMobileAppService _advertisementMobileAppService;
+        private readonly IAdvertisementMobileAppService _advertisementMobileAppService;
         private readonly FileExtensionContentTypeProvider _contentTypeProvider;
         public AdvertisementMobileController(IAdvertisementMobileAppService advertisementMobileAppService)
         {
@@ -40,7 +40,7 @@ namespace CarShareAd.Controllers.Advertisements
         [Route("download/{id}")]
         public async Task<DownloadResourceMobileDto> Download(Guid id)
         {
-            return await _advertisementMobileAppService.Download(id);            
+            return await _advertisementMobileAppService.Download(id, true);            
         }
         [HttpDelete]
         [Route("DeleteAll/{tabletId}")] // for flush notification, to remove all ads binding with tablet

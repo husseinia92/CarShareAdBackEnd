@@ -377,6 +377,7 @@
     "LIVE": "LIVE",
     "NotLive": "NOT LIVE",
     "ShowAllAdsBtn": "Show all advertisements",
-    "MapMaximize": "Maximize"
+    "MapMaximize": "Maximize",
+    "DefaultAdvertisementFile": "Default advertisement"
   }
 }

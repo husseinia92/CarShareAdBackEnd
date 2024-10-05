@@ -3,18 +3,16 @@ using CarShareAd.Enums;
 using CarShareAd.Firebase.Contracts;
 using CarShareAd.Notification;
 using CarShareAd.Permissions;
-using CarShareAd.Utilities;
-using CarShareAd.Vehicles;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Configuration;
 using System;
+using System.IO;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
+using Volo.Abp.BlobStoring;
 using Volo.Abp.Domain.Repositories;
-using Volo.Abp.ObjectMapping;
 
 namespace CarShareAd.AdvertisementsSettings
 {
@@ -30,17 +28,19 @@ namespace CarShareAd.AdvertisementsSettings
     {
         private readonly IFirebaseCMService _firebaseCMService;
         private readonly IConfiguration _configuration;
+        private readonly IBlobContainer<DefaultAdvertisementContainer> _blobContainer;
 
         public AdvertisementSettingAppService(IRepository<AdvertisementSetting, Guid> repository,
-            IFirebaseCMService firebaseCMService, IConfiguration configuration)
+            IFirebaseCMService firebaseCMService, IConfiguration configuration,
+            IBlobContainer<DefaultAdvertisementContainer> blobContainer)
             : base(repository)
         {
             _firebaseCMService = firebaseCMService;
             _configuration = configuration;
+            _blobContainer = blobContainer;
         }
 
-        public override async Task<AdvertisementSettingDto> UpdateAsync(Guid id,
-            CreateUpdateAdvertisementSettingDto input)
+        public override async Task<AdvertisementSettingDto> UpdateAsync(Guid id, CreateUpdateAdvertisementSettingDto input)
         {
             var advertisementSetting = await Repository.FirstOrDefaultAsync(e => e.Id == id);
 
@@ -64,8 +64,25 @@ namespace CarShareAd.AdvertisementsSettings
                 advertisementSetting.LeadUrl = input.LeadUrl;
                 advertisementSetting.VoucherUrl = input.VoucherUrl;
                 advertisementSetting.ExternalResourceUrl = input.ExternalResourceURL;
+                advertisementSetting.LastModificationTime = DateTime.Now;
+                if (input.HasDefaultAdvertisementFile)
+                {
+                    advertisementSetting.DefaultAdvertisementFileName = input.DefaultAdvertisementFile!.FileName;
+                    advertisementSetting.DefaultAdvertisementFileType = input.DefaultAdvertisementFile.ContentType.ToLower();
+                }
 
                 await Repository.UpdateAsync(advertisementSetting, autoSave: true);
+
+                if (input.HasDefaultAdvertisementFile)
+                {
+                    using var defaultAdvertisementStream = new MemoryStream();
+                    input.DefaultAdvertisementFile!.CopyTo(defaultAdvertisementStream);
+                    var bytes = defaultAdvertisementStream.ToArray();
+                    var blobName = string.Concat(advertisementSetting.Id!, "_default",
+                        advertisementSetting.LastModificationTime.GetValueOrDefault().Ticks, "AD",
+                        Path.GetExtension(input.DefaultAdvertisementFile.FileName)).ToString();
+                    await _blobContainer.SaveAsync(blobName, bytes, true);
+                }
 
                 var notification = new EntityChangeNotification()
                 {
@@ -76,7 +93,7 @@ namespace CarShareAd.AdvertisementsSettings
                 await _firebaseCMService.SendNotificationByTopic(topic, notification);
             }
 
-            return ObjectMapper.Map<AdvertisementSetting, AdvertisementSettingDto>(advertisementSetting);
+            return ObjectMapper.Map<AdvertisementSetting, AdvertisementSettingDto>(advertisementSetting!);
         }
 
         public override async Task<AdvertisementSettingDto> CreateAsync(CreateUpdateAdvertisementSettingDto input)
@@ -101,8 +118,24 @@ namespace CarShareAd.AdvertisementsSettings
                 VoucherUrl = input.VoucherUrl,
                 ExternalResourceUrl = input.ExternalResourceURL
             };
+            if (input.HasDefaultAdvertisementFile)
+            {
+                advertisementSetting.DefaultAdvertisementFileName = input.DefaultAdvertisementFile!.FileName;
+                advertisementSetting.DefaultAdvertisementFileType = input.DefaultAdvertisementFile.ContentType.ToLower();
+            }
 
             await Repository.InsertAsync(advertisementSetting, autoSave: true);
+
+            if (input.HasDefaultAdvertisementFile)
+            {
+                using var defaultAdvertisementStream = new MemoryStream();
+                input.DefaultAdvertisementFile!.CopyTo(defaultAdvertisementStream);
+                var bytes = defaultAdvertisementStream.ToArray();
+                var blobName = string.Concat(advertisementSetting.Id!, "_default",
+                    advertisementSetting.CreationTime.Ticks, "AD",
+                    Path.GetExtension(input.DefaultAdvertisementFile.FileName)).ToString();
+                await _blobContainer.SaveAsync(blobName, bytes, true);
+            }
 
             return ObjectMapper.Map<AdvertisementSetting, AdvertisementSettingDto>(advertisementSetting);
         }

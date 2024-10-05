@@ -13,8 +13,6 @@ using CarShareAd.TabletsLockMode;
 using CarShareAd.VehicleGeolocations;
 using CarShareAd.Vehicles;
 using System;
-using System.Collections.Generic;
-using Volo.Abp.Application.Dtos;
 using Volo.Abp.AutoMapper;
 
 namespace CarShareAd;
@@ -59,7 +57,8 @@ public class CarShareAdApplicationAutoMapperProfile : Profile
         CreateMap<AdvertisementSetting, AdvertisementSettingMobileDto>()
             .Ignore(e => e.NewsFeedUrls)
             .Ignore(e => e.WeatherUrls)
-            .Ignore(e => e.EntertainmentUrls);
+            .Ignore(e => e.EntertainmentUrls)
+            .ForMember(e => e.DefaultAdvertisementId, opt => opt.MapFrom(s => s.Id));
         CreateMap<TabletsHealthCreateDto, TabletHealth>();
         CreateMap<AddLeadDto, AdvertisementLead>()
            .ForMember(d => d.EmailAddress,

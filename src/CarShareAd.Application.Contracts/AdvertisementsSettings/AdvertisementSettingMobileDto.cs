@@ -1,12 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Text;
 
 namespace CarShareAd.AdvertisementsSettings
 {
     public class AdvertisementSettingMobileDto
     {
+        public Guid DefaultAdvertisementId { get; set; }
         public int? DurationBetweenAdvertisementsInSeconds { get; set; }
         public int? DurationBetweenAdvertisementsSyncInSeconds { get; set; }
         public int? DurationBetweenGeolocationUpdateInSeconds { get; set; }

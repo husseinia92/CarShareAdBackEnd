@@ -13,7 +13,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Linq.Dynamic.Core;
-using System.Text;
 using System.Threading.Tasks;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
@@ -87,8 +86,7 @@ namespace CarShareAd.Advertisers
 
             if (input.Logo != null && input.Logo.Length > 0)
             {
-                var blobName = string.Concat(createDto.Id, "_logo",
-                    Path.GetExtension(input.Logo.FileName)).ToString();
+                var blobName = string.Concat(createDto.Id, "_logo", Path.GetExtension(input.Logo.FileName)).ToString();
                 using var stream = new MemoryStream();
                 input.Logo.CopyTo(stream);
                 var bytes = stream.ToArray();

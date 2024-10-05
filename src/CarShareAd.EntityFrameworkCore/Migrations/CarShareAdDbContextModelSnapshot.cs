@@ -329,6 +329,12 @@ namespace CarShareAd.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("CreatorId");
 
+                    b.Property<string>("DefaultAdvertisementFileName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DefaultAdvertisementFileType")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("DefaultDurationUpdateSyncInSeconds")
                         .HasColumnType("int");
 

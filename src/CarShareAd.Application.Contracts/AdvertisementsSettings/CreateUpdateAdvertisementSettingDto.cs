@@ -1,7 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using Microsoft.AspNetCore.Http;
+using System;
 using System.ComponentModel.DataAnnotations;
-using System.Text;
 
 namespace CarShareAd.AdvertisementsSettings
 {
@@ -69,5 +68,14 @@ namespace CarShareAd.AdvertisementsSettings
         [Required]
         [DataType(DataType.Url)]
         public string? ExternalResourceURL { get; set; }
+        public IFormFile? DefaultAdvertisementFile { get; set; }
+
+        public bool HasDefaultAdvertisementFile
+        {
+            get
+            {
+                return DefaultAdvertisementFile != null && DefaultAdvertisementFile.Length > 0;
+            }
+        }
     }
 }

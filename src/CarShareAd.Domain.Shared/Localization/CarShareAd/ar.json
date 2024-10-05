@@ -377,6 +377,7 @@
     "LIVE": "مباشر",
     "NotLive": "غير مباشر",
     "ShowAllAdsBtn": "إظهار جميع الإعلانات",
-    "MapMaximize": "تكبير"
+    "MapMaximize": "تكبير",
+    "DefaultAdvertisementFile": "الإعلان الافتراضي"
   }
 }

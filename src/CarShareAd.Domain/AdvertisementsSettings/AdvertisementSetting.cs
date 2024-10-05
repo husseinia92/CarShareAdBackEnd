@@ -1,9 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Volo.Abp.Domain.Entities.Auditing;
 
 namespace CarShareAd.AdvertisementsSettings
@@ -27,5 +22,7 @@ namespace CarShareAd.AdvertisementsSettings
         public string? VoucherUrl { get; set; }
         public string? LeadUrl { get; set; }
         public string? ExternalResourceUrl { get; set;}
+        public string? DefaultAdvertisementFileName { get; set; }
+        public string? DefaultAdvertisementFileType { get; set; }
     }
 }
