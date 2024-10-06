@@ -25,10 +25,11 @@ namespace CarShareAd.Weather
             _httpClient = httpClient;
         }
 
-        public async Task<string> Current(string location)
+        public async Task<ResultDto> Current(string location)
         {
             WeatherResponse weatherData = new();
-            string weatherImage = string.Empty;
+            ResultDto resultDto = new();
+
             string url = $"http://api.weatherapi.com/v1/current.json?q={location}&lang=en&key={_configuration["WeatherAPI:Key"]}";
             var response = await _httpClient.GetAsync(url);
             if (response.IsSuccessStatusCode) 
@@ -40,12 +41,13 @@ namespace CarShareAd.Weather
 
                     if (weatherData.current != null)
                     {
-                        weatherImage = CreateWeatherImage(weatherData);
+                        resultDto.base64Image = CreateWeatherImage(weatherData);
+                        resultDto.displayTime = Convert.ToInt32(_configuration["WeatherAPI:DisplayTime"]);
                     }
                 }
             }  
             
-            return weatherImage;
+            return resultDto;
         }
 
         private string CreateWeatherImage(WeatherResponse weatherData)
@@ -82,7 +84,7 @@ namespace CarShareAd.Weather
                         {
                             using (var iconImage = Image.FromStream(iconStream))
                             {
-                                graphics.DrawImage(iconImage, new Rectangle(190, 85, 64, 64));  
+                                graphics.DrawImage(iconImage, new Rectangle(175, 89, 64, 64));  
                             }
                         }
                     }

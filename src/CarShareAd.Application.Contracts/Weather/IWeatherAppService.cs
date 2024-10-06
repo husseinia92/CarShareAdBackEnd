@@ -1,10 +1,11 @@
 ﻿using System.Threading.Tasks;
 using Volo.Abp.Application.Services;
+using static CarShareAd.Weather.WeatherDto;
 
 namespace CarShareAd.Weather
 {
     public interface IWeatherAppService : IApplicationService
     {
-        Task<string> Current(string location);
+        Task<ResultDto> Current(string location);
     }
 }

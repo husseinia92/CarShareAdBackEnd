@@ -59,5 +59,11 @@
             public string icon { get; set; }
             public int code { get; set; }
         }
+
+        public class ResultDto
+        {
+            public string base64Image { get; set; }
+            public int displayTime { get; set; }
+        }
     }
 }
