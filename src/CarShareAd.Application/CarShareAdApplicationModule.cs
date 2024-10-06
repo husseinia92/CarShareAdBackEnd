@@ -3,6 +3,7 @@ using CarShareAd.EmailSending;
 using CarShareAd.Firebase;
 using CarShareAd.Repositories;
 using CarShareAd.Utilities;
+using CarShareAd.Weather;
 using Microsoft.Extensions.DependencyInjection;
 using Volo.Abp.Account;
 using Volo.Abp.AutoMapper;
@@ -47,7 +48,7 @@ public class CarShareAdApplicationModule : AbpModule
                 container.IsMultiTenant = false;
                 container.UseFileSystem(fileSystem =>
                 {
-                    fileSystem.BasePath = configuration["BlobStorage:BasePath"]; ;
+                    fileSystem.BasePath = configuration["BlobStorage:BasePath"]!; ;
                 });
             });
         });
@@ -55,6 +56,7 @@ public class CarShareAdApplicationModule : AbpModule
         context.Services.AddScoped<IEmailSender, EmailSender>();
         context.Services.AddScoped<IGoogleCaptchaService, GoogleCaptchaService>();
         context.Services.AddScoped<IAdvertisementFileService, AdvertisementFileService>();
+        context.Services.AddHttpClient<WeatherAppService>();
         //#if DEBUG
         //        context.Services.Replace(ServiceDescriptor.Singleton<IEmailSender, NullEmailSender>());
         //#endif

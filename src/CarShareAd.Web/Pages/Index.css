@@ -207,7 +207,7 @@ html[dir="rtl"] .live-indicator::after {
 /* For large screens (e.g., desktops) */
 @media (min-width: 1200px) {
     .media-body.tiles {
-        height: 60px; /* Reduced height for larger screens */
+        height: 80px; /* Reduced height for larger screens */
     }
 }
 
