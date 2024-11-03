@@ -18,12 +18,6 @@
 {
     <abp-script src="/Pages/Advertisements/Index.js" />
 }
-@section content_toolbar {
-    @if (await AuthorizationService.IsGrantedAsync(CarShareAdPermissions.Advertisements.Create))
-    {
-        <abp-button id="NewAdvertisementButton" text="@L["NewAdvertisement"].Value" icon="plus" size="Small" button-type="Primary" />
-    }
-}
 
 @section styles {
     <abp-style src="/Pages/Advertisements/Index.css" />
@@ -34,14 +28,23 @@
 </div>
 <abp-card>
     <abp-card-header>
-        <div class="row">
-            <div class="col-12">
-                <h2>@L["Advertisements"]</h2>
-            </div>
-            <div class="col-12">
+        <abp-row>
+            <abp-column size-md="_6">
+                <abp-card-title>@L["Advertisements"]</abp-card-title>
+            </abp-column>
+            <abp-column size-md="_6" class="text-end">
+                @if (await AuthorizationService.IsGrantedAsync(CarShareAdPermissions.Advertisements.Create))
+                {
+                    <abp-button id="NewAdvertisementButton"
+                                text="@L["NewAdvertisement"].Value"
+                                icon="plus"
+                                button-type="Primary" />
+                }
+            </abp-column>
+            <abp-column size-md="_6">
                 <abp-button id="btn-showAll" style="font-size:x-large" button-type="Outline_Secondary" text="@L["ShowAllAdvertisementsBtn"].Value" type="button"></abp-button>
-            </div>
-        </div>
+            </abp-column>
+        </abp-row>
     </abp-card-header>
     <abp-card-body>
         <div class="row">

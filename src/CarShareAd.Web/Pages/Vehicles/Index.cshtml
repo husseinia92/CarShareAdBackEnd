@@ -2,7 +2,7 @@
 @using CarShareAd.Localization
 @using Microsoft.Extensions.Localization
 @using Volo.Abp.AspNetCore.Mvc.UI.Layout
-@using Microsoft.AspNetCore.Authorization 
+@using Microsoft.AspNetCore.Authorization
 @using CarShareAd.Permissions
 @model CarShareAd.Web.Pages.Vehicles.IndexModel
 @inject IStringLocalizer<CarShareAdResource> L
@@ -11,21 +11,28 @@
     PageLayout.Content.MenuItemName = "Vehicles";
     PageLayout.Content.Title = L["Vehicles"].Value;
 }
-@inject IAuthorizationService AuthorizationService 
+@inject IAuthorizationService AuthorizationService
 @section scripts
 {
     <abp-script src="/Pages/Vehicles/Index.js" />
 }
-@section content_toolbar {
-    @if (await AuthorizationService.IsGrantedAsync(CarShareAdPermissions.Vehicles.Create))
-    {
-        <abp-button id="NewVehicleButton" text="@L["NewVehicle"].Value" icon="plus" size="Small" button-type="Primary" />
-    }
-}
 
 <abp-card>
     <abp-card-header>
-        <h2>@L["Vehicles"]</h2>
+        <abp-row>
+            <abp-column size-md="_6">
+                <abp-card-title>@L["Vehicles"]</abp-card-title>
+            </abp-column>
+            <abp-column size-md="_6" class="text-end">
+                @if (await AuthorizationService.IsGrantedAsync(CarShareAdPermissions.Vehicles.Create))
+                {
+                    <abp-button id="NewVehicleButton"
+                                text="@L["NewVehicle"].Value"
+                                icon="plus"
+                                button-type="Primary" />
+                }
+            </abp-column>
+        </abp-row>
     </abp-card-header>
     <abp-card-body>
         <abp-table striped-rows="true" id="VehiclesTable"></abp-table>

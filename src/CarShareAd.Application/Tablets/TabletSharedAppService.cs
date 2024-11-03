@@ -1,5 +1,4 @@
-﻿using AutoMapper.Internal.Mappers;
-using CarShareAd.Enums;
+﻿using CarShareAd.Enums;
 using CarShareAd.Firebase.Contracts;
 using CarShareAd.Vehicles;
 using Microsoft.Extensions.Configuration;
