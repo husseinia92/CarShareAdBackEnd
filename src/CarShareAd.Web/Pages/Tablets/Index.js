@@ -203,7 +203,7 @@
                                     visible: abp.auth.isGranted('CarShareAd.Advertisements'),
                                     action: function (data) {
                                         window.location.href = "Advertisements?tabletId="
-                                            + data.record.id;
+                                            + data.record.id + "&advertisementStatus=2";
                                     }
                                 },
                                 {

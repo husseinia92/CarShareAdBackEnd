@@ -283,6 +283,8 @@ namespace CarShareAd.Advertisements
                     ?? throw new InvalidTabletIdException();
 
                 tabletAdvertisements = tablet.Advertisements
+                .WhereIf(input.AdvertisementStatus == (int)AdvertisementStatus.Active,
+                adv => DateTime.Now >= adv.StartDate && DateTime.Now <= adv.EndDate)
                 .WhereIf(input.AdvertisementNatureType == (int)AdvertisementNatureType.Demo,
                 adv => adv.IsDemo == true)
                 .WhereIf(input.AdvertisementNatureType == (int)AdvertisementNatureType.Real,
