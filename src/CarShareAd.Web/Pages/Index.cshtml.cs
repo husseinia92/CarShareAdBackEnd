@@ -51,6 +51,8 @@ public class IndexModel : CarShareAdPageModel
     public bool EnableHubUpdate { get; set; }
     [BindProperty(SupportsGet = true)]
     public bool IsSelectDisabled { get; set; }
+    [BindProperty(SupportsGet = true)]
+    public string Logo { get; set; }
 
     public IndexModel(
       IAdvertisementAppService advertisementAppService,
@@ -73,6 +75,7 @@ public class IndexModel : CarShareAdPageModel
 
     public async Task OnGetAsync(Guid? id)
     {
+        Logo = _configuration.GetSection("DefaultLogoPath").Value!;
         List<AdvertisementDto> advertisements = [];
         var user = await _identityUserManager.GetUserAsync(User);
         if (user != null)
