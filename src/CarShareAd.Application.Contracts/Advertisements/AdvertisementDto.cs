@@ -20,7 +20,7 @@ namespace CarShareAd.Advertisements
         public string? EnableLeadFormEmail { get; set; }
         public bool EnableVoucher { get; set; }
         public string Name { get; set; }
-        public string FileName { get; set; }
+        public string VoucherFileName { get; set; }
         public int VideoVolumePerAdvertisement { get; set; }
         public DateTime CreationTime { get; set; }
         public AdvertisementStatus AdvertisementStatus { get; set; }

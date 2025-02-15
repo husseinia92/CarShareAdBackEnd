@@ -169,32 +169,25 @@ namespace CarShareAd.Advertisements
         public override async Task<AdvertisementDto> UpdateAsync(Guid id, UpdateAdvertisementDto input)
         {
             ValidateAdvertisementDates(input.StartDate, input.EndDate);
-            if (input.EnableVoucher)
+            if (input.EnableVoucher && input.VoucherFile != null)
             {
                 ValidateVoucherFile(input.VoucherFile);
             }
 
             var currentAdvertisement = await Repository.GetAsync(id);
 
-            // Maintain last VoucherFileName
-            if (input.EnableVoucher == false)
-            {
-                if (string.IsNullOrWhiteSpace(input.VoucherFileName))
-                {
-                    input.VoucherFileName = currentAdvertisement.VoucherFileName;
-                }
-            }
             // Erase lead form email if the feature is disabled
-            if (input.EnableLeadForm == false)
-            {
-                input.EnableLeadFormEmail = "";
-            }
+            //if (input.EnableLeadForm == false)
+            //{
+            //    input.EnableLeadFormEmail = "";
+            //}
             // Erase external resource URL if the feature is disabled
-            if (input.EnableExternalResourceURL == false)
-            {
-                input.ExternalResourceURL = "";
-            }
-            // Extend expiry and already sent subscription canceled email
+            //if (input.EnableExternalResourceURL == false)
+            //{
+            //    input.ExternalResourceURL = "";
+            //}
+
+            // Extend expiry and mark subscription canceled email as not sent
             if (input.EndDate > currentAdvertisement.EndDate && currentAdvertisement.NotifyEnd)
             {
                 input.NotifyEnd = false;
@@ -396,12 +389,12 @@ namespace CarShareAd.Advertisements
             switch (resourceType)
             {
                 case "_voucher":
-                    fileName = advertisement.VoucherFileName;
+                    fileName = advertisement.VoucherFileName!;
                     identifier = advertisement.Id.ToString();
                     break;
                 case "_logo":
                     var advertiser = await _advertiserRepository.GetAsync(advertisement.AdvertiserId);
-                    fileName = advertiser.LogoFileName;
+                    fileName = advertiser.LogoFileName!;
                     identifier = advertiser.Id.ToString();
                     break;
                 case "_advertisement":

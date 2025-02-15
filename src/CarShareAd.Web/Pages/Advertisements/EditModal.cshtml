@@ -57,6 +57,7 @@
         <abp-modal-header title="@L["UpdateAdvertisement"].Value"></abp-modal-header>
         <abp-modal-body>
             <abp-input asp-for="Id" type="hidden" value="@Model.Id" />
+            <abp-input asp-for="Advertisement.VoucherFileName" type="hidden" value="@Model.Advertisement.VoucherFileName" />
             <abp-input asp-for="Advertisement.AdvertismentType" type="hidden" value="@Model.Advertisement.AdvertismentType" label="@L["AdvertisementType"].Value" />
             <abp-input asp-for="Advertisement.Name" label="@L["AdvertismentName"].Value" />
             <abp-date-picker time-picker=true asp-for="@Model.Advertisement.StartDate" label="@L["StartDate"].Value" />
