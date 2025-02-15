@@ -78,9 +78,9 @@ namespace CarShareAd.AdvertisementsSettings
                     using var defaultAdvertisementStream = new MemoryStream();
                     input.DefaultAdvertisementFile!.CopyTo(defaultAdvertisementStream);
                     var bytes = defaultAdvertisementStream.ToArray();
-                    var blobName = string.Concat(advertisementSetting.Id!, "_default",
-                        advertisementSetting.LastModificationTime.GetValueOrDefault().Ticks, "AD",
-                        Path.GetExtension(input.DefaultAdvertisementFile.FileName)).ToString();
+                    var blobName = string.Concat(advertisementSetting.Id!, "_DefaultAD",
+                    Path.GetExtension(input.DefaultAdvertisementFile.FileName)).ToString();
+                    await _blobContainer.DeleteAsync(blobName);
                     await _blobContainer.SaveAsync(blobName, bytes, true);
                 }
 
@@ -131,9 +131,9 @@ namespace CarShareAd.AdvertisementsSettings
                 using var defaultAdvertisementStream = new MemoryStream();
                 input.DefaultAdvertisementFile!.CopyTo(defaultAdvertisementStream);
                 var bytes = defaultAdvertisementStream.ToArray();
-                var blobName = string.Concat(advertisementSetting.Id!, "_default",
-                    advertisementSetting.CreationTime.Ticks, "AD",
+                var blobName = string.Concat(advertisementSetting.Id!, "_DefaultAD",
                     Path.GetExtension(input.DefaultAdvertisementFile.FileName)).ToString();
+                await _blobContainer.DeleteAsync(blobName);
                 await _blobContainer.SaveAsync(blobName, bytes, true);
             }
 

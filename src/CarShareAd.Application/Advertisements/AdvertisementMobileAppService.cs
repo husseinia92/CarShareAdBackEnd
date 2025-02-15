@@ -112,9 +112,8 @@ namespace CarShareAd.Advertisements
             else
             {
                 var settings = await _settingsRepository.GetAsync(id);
-                var timeFactor = settings.LastModificationTime.HasValue ? settings.LastModificationTime.Value : settings.CreationTime;
-                var blobName = string.Concat(settings.Id, "_default", timeFactor.Ticks, "AD",
-                    Path.GetExtension(settings.DefaultAdvertisementFileName)).ToString();
+                var blobName = string.Concat(settings.Id!, "_DefaultAD",
+                   Path.GetExtension(settings.DefaultAdvertisementFileName)).ToString();
                 var stream = await _blobDefaultContainer.GetAsync(blobName);
                 var ad = new DownloadResourceMobileDto()
                 {

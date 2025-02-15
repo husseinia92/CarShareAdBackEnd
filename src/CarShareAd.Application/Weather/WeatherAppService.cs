@@ -52,7 +52,7 @@ namespace CarShareAd.Weather
 
         private string CreateWeatherImage(WeatherResponse weatherData)
         {
-            int width = 750;
+            int width = 850;
             int height = 230;
 
             using (var bitmap = new Bitmap(width, height))
