@@ -1,5 +1,6 @@
 using CarShareAd.Advertisements;
 using CarShareAd.ScanCounts;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.CodeAnalysis;
 using System;
@@ -53,7 +54,13 @@ namespace CarShareAd.Web.Pages.Advertisements
 
                 if (string.IsNullOrEmpty(isRefresh))
                 {
-                    Response.Cookies.Append("isRefresh", "true");
+                    Response.Cookies.Append("isRefresh", "true", new CookieOptions
+                    {
+                        Expires = DateTime.UtcNow.AddMinutes(10),
+                        HttpOnly = true,
+                        Secure = true,
+                        SameSite = SameSiteMode.Strict
+                    });
                     advertisement.ExternalResourceScanCount++;
                     await _scanCountRepository.InsertAsync(new ScanCount()
                     {

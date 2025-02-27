@@ -131,7 +131,13 @@ namespace CarShareAd.Web.Pages.Voucher
 
                 if (string.IsNullOrEmpty(isRefresh))
                 {
-                    Response.Cookies.Append("isRefresh", "true");
+                    Response.Cookies.Append("isRefresh", "true", new CookieOptions
+                    {
+                        Expires = DateTime.UtcNow.AddMinutes(10),
+                        HttpOnly = true,
+                        Secure = true,
+                        SameSite = SameSiteMode.Strict
+                    });
                     var advertisement = await _repository.GetAsync(Id);
                     advertisement.VoucherScanCount++;
                     await _scanCountRepository.InsertAsync(new ScanCount()

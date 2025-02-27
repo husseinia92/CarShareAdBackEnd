@@ -12,6 +12,7 @@ using Volo.Abp.Domain.Repositories;
 using CarShareAd.AdvertisementsLeads;
 using CarShareAd.Utilities;
 using Microsoft.Extensions.Configuration;
+using Microsoft.AspNetCore.Http;
 
 namespace CarShareAd.Web.Pages.Advertisers
 {
@@ -124,7 +125,13 @@ namespace CarShareAd.Web.Pages.Advertisers
 
                 if (string.IsNullOrEmpty(isRefresh))
                 {
-                    Response.Cookies.Append("isRefresh", "true");
+                    Response.Cookies.Append("isRefresh", "true", new CookieOptions
+                    {
+                        Expires = DateTime.UtcNow.AddMinutes(10),
+                        HttpOnly = true,
+                        Secure = true,
+                        SameSite = SameSiteMode.Strict
+                    });
                     var advertisement = await _repository.GetAsync(Id);
                     advertisement.LeadScanCount++;
 
@@ -247,6 +254,18 @@ namespace CarShareAd.Web.Pages.Advertisers
                     Longitude = !string.IsNullOrWhiteSpace(Longitude) ? Longitude : "",
                     Latitude = !string.IsNullOrWhiteSpace(Latitude) ? Latitude : ""
                 }, AdvertisementId, LeadContactUsDto.Notes);
+
+                var advertisement = await _repository.GetAsync(AdvertisementId);
+                advertisement.LeadScanCount++;
+
+                await _scanCountRepository.InsertAsync(new ScanCount()
+                {
+                    Date = DateTime.Now,
+                    AdvertisementId = AdvertisementId,
+                    ScanType = Enums.ScanType.Lead,
+                    Longitude = !string.IsNullOrWhiteSpace(Longitude) ? Longitude : "",
+                    Latitude = !string.IsNullOrWhiteSpace(Latitude) ? Latitude : ""
+                });
 
                 Response.Cookies.Append("showSuccessMsg", "true");
                 return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}&location={Longitude},{Latitude}");

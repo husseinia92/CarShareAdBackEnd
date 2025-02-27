@@ -4,6 +4,7 @@ using CarShareAd.AdvertisementsSettings;
 using CarShareAd.Advertisers;
 using CarShareAd.ScanCounts;
 using CarShareAd.Utilities;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
 using System;
@@ -81,14 +82,20 @@ namespace CarShareAd.Web.Pages.AdvertisementsLeads
 
             if (string.IsNullOrEmpty(isRefresh))
             {
-                Response.Cookies.Append("isRefresh", "true");
+                Response.Cookies.Append("isRefresh", "true", new CookieOptions
+                {
+                    Expires = DateTime.UtcNow.AddMinutes(10),
+                    HttpOnly = true,
+                    Secure = true,
+                    SameSite = SameSiteMode.Strict
+                });
                 var advertisement = await _repository.GetAsync(Id);
                 advertisement.LeadScanCount++;
                 await _scanCountRepository.InsertAsync(new ScanCount()
                 {
                     Date = DateTime.Now,
                     AdvertisementId = Id,
-                    ScanType = Enums.ScanType.Lead,
+                    ScanType = Enums.ScanType.Lead
                 });
             }
 

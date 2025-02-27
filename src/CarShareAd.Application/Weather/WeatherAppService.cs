@@ -52,29 +52,29 @@ namespace CarShareAd.Weather
 
         private string CreateWeatherImage(WeatherResponse weatherData)
         {
-            int width = 850;
-            int height = 230;
+            int width = 875;
+            int height = 275;
 
             using (var bitmap = new Bitmap(width, height))
             {
-                bitmap.SetResolution(100f, 100f);
+                bitmap.SetResolution(200f, 200f);
 
                 using (Graphics graphics = Graphics.FromImage(bitmap))
                 {
-                    graphics.Clear(Color.Purple);
+                    graphics.Clear(Color.OrangeRed);
 
                     DateTime dateTime = DateTime.Parse(weatherData.location.localtime);
-                    graphics.DrawString($"Local Date & Time: {dateTime:dddd, MMMM d, yyyy hh:mm tt}", new Font("Arial", 20), Brushes.White, new PointF(20, 20));
+                    graphics.DrawString($"Date: {dateTime:dddd, MMMM d, yyyy}", new Font("Arial", 18), Brushes.White, new PointF(20, 20));
 
-                    graphics.DrawString($"Country: {weatherData.location.country}", new Font("Arial", 16), Brushes.White, new PointF(20, 60));
+                    //graphics.DrawString($"Country: {weatherData.location.country}", new Font("Arial", 18), Brushes.White, new PointF(20, 80));
 
-                    graphics.DrawString($"City: {weatherData.location.name}", new Font("Arial", 16), Brushes.White, new PointF(20, 100));
+                    //graphics.DrawString($"City: {weatherData.location.name}", new Font("Arial", 18), Brushes.White, new PointF(20, 100));
 
                     string weatherCondition = weatherData.current.condition.text;
-                    graphics.DrawString($"Condition: {char.ToUpper(weatherCondition[0]) + weatherCondition[1..]}", new Font("Arial", 16), Brushes.White, new PointF(20, 140));
+                    graphics.DrawString($"Condition: {char.ToUpper(weatherCondition[0]) + weatherCondition[1..]}", new Font("Arial", 18), Brushes.White, new PointF(20, 100));
 
                     string temperature = $"{weatherData.current.temp_c} °C";
-                    graphics.DrawString($"Temperature: {temperature}", new Font("Arial", 16), Brushes.White, new PointF(20, 180));
+                    graphics.DrawString($"Temperature: {temperature}", new Font("Arial", 18), Brushes.White, new PointF(20, 180));
 
                     string iconUrl = "https:" + weatherData.current.condition.icon;
                     using (WebClient webClient = new WebClient())
@@ -84,7 +84,7 @@ namespace CarShareAd.Weather
                         {
                             using (var iconImage = Image.FromStream(iconStream))
                             {
-                                graphics.DrawImage(iconImage, new Rectangle(350, 120, 64, 64));  
+                                graphics.DrawImage(iconImage, new Rectangle(625, 105, 75, 75));  
                             }
                         }
                     }

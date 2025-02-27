@@ -105,6 +105,9 @@
     <Content Update="Pages\TabletsAnalyzeUsage\ShowTabletOnPeriods.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Update="wwwroot\favicon.svg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
 </Project>
