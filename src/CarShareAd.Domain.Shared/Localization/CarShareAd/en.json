@@ -313,7 +313,7 @@
     "TotalVehiclesShowingAd": "Total Vehicles Displaying AD",
     "TotalFacesDisplayed": "Total AD Displayed",
     "TotalAdTimeInSeconds": "Total AD Time",
-    "LeadsCount": "Total Leads Count",
+    "LeadsCount": "Total AD Leads",
     "TotalVoucherScans": "Total Voucher Scans",
     "TotalVoucherDownloads": "Total Voucher Downloads",
     "TotalFacesDisplayedPerDay": "Total AD Displayed Per Day",
@@ -378,6 +378,11 @@
     "NotLive": "NOT LIVE",
     "ShowAllAdsBtn": "Show all advertisements",
     "MapMaximize": "Maximize",
-    "DefaultAdvertisementFile": "Default advertisement"
+    "DefaultAdvertisementFile": "Default advertisement",
+    "FeatureDisabled": "Service disabled",
+    "TotalVoucherScansAndDownloads": "Total AD vouchers",
+    "ScannedVouchers": "Scans:",
+    "DownloadedVouchers": "Downloads:",
+    "TotalAdvertisementRedirects": "Total AD Redirects"
   }
 }

@@ -103,9 +103,9 @@ $(document).ready(function () {
     $('#EndDate').val(formatDate(endDate));
     var language = isRTL ? 'AR' : 'EN';
 
+    fetchAndUpdateTiles();
     fetchAndUpdateMap();
     fetchAndUpdateChart();
-    fetchAndUpdateTiles();
     if (isLive) {
         setupSignalRConnection(adId, startDate, language);
     }
@@ -168,9 +168,9 @@ $('#AdvertisementId, #StartDate, #EndDate').change(function () {
                         stopSignalRConnection();
                     }
 
+                    fetchAndUpdateTiles();
                     fetchAndUpdateMap();
                     fetchAndUpdateChart();
-                    fetchAndUpdateTiles();
 
                     if (isLive) {
                         var adId = $('#AdvertisementId').val();
@@ -186,9 +186,9 @@ $('#AdvertisementId, #StartDate, #EndDate').change(function () {
                 stopSignalRConnection();
             }
 
+            fetchAndUpdateTiles();
             fetchAndUpdateMap();
             fetchAndUpdateChart();
-            fetchAndUpdateTiles();
 
             if (isLive) {
                 var adId = $('#AdvertisementId').val();
@@ -230,8 +230,20 @@ function setupSignalRConnection(adId, startDate, language) {
             $('#total-faces-displayed').text(message.totalAdDisplay);
             $('#leads-count').text(message.leadScanCountFiltered);
             $('#total-ad-time').text(message.formattedTotalAdTime);
-            $('#total-voucher-scans').text(message.voucherScanCountFiltered);
-            $('#total-voucher-downloads').text(message.voucherDownloadsCountFiltered);
+            $('#total-advertisement-redirects').text(message.externalUrlScanCountFiltered);
+            $('#total-vouchers').text(`${l('ScannedVouchers')} ${message.voucherScanCountFiltered} - ${l('DownloadedVouchers')} ${message.voucherDownloadsCountFiltered}`);
+            if (message.isLeadFeatureDisabled && message.leadScanCountFiltered === 0) {
+                $('#leads-count').html('<i class="icon-lock icon-1x icon-white" data-bs-toggle="tooltip" data-bs-placement="top" title="Service disabled"></i>');
+                $('.icon-lock').attr('title', l('FeatureDisabled'));
+            }
+            if (message.isVoucherFeatureDisabled && message.voucherScanCountFiltered === 0 && message.voucherDownloadsCountFiltered === 0) {
+                $('#total-vouchers').html('<i class="icon-lock icon-1x icon-white" data-bs-toggle="tooltip" data-bs-placement="top" title="Service disabled"></i>');
+                $('.icon-lock').attr('title', l('FeatureDisabled'));
+            }
+            if (message.isExternalResourceURLFeatureDisabled && message.externalUrlScanCountFiltered === 0) {
+                $('#total-advertisement-redirects').html('<i class="icon-lock icon-1x icon-white" data-bs-toggle="tooltip" data-bs-placement="top" title="Service disabled"></i>');
+                $('.icon-lock').attr('title', l('FeatureDisabled'));
+            }
         }
     });
 
@@ -259,8 +271,20 @@ function fetchAndUpdateTiles() {
             $('#total-faces-displayed').text(data.totalAdDisplay);
             $('#leads-count').text(data.leadScanCountFiltered);
             $('#total-ad-time').text(data.formattedTotalAdTime);
-            $('#total-voucher-scans').text(data.voucherScanCountFiltered);
-            $('#total-voucher-downloads').text(data.voucherDownloadsCountFiltered);
+            $('#total-advertisement-redirects').text(data.externalUrlScanCountFiltered);
+            $('#total-vouchers').text(`${l('ScannedVouchers')} ${data.voucherScanCountFiltered} - ${l('DownloadedVouchers')} ${data.voucherDownloadsCountFiltered}`);
+            if (data.isLeadFeatureDisabled && data.leadScanCountFiltered === 0) {
+                $('#leads-count').html('<i class="icon-lock icon-1x icon-white" data-bs-toggle="tooltip" data-bs-placement="top" title="Service disabled"></i>');
+                $('.icon-lock').attr('title', l('FeatureDisabled'));
+            }
+            if (data.isVoucherFeatureDisabled && data.voucherScanCountFiltered === 0 && data.voucherDownloadsCountFiltered === 0) {
+                $('#total-vouchers').html('<i class="icon-lock icon-1x icon-white" data-bs-toggle="tooltip" data-bs-placement="top" title="Service disabled"></i>');
+                $('.icon-lock').attr('title', l('FeatureDisabled'));
+            }
+            if (data.isExternalResourceURLFeatureDisabled && data.externalUrlScanCountFiltered === 0) {
+                $('#total-advertisement-redirects').html('<i class="icon-lock icon-1x icon-white" data-bs-toggle="tooltip" data-bs-placement="top" title="Service disabled"></i>');
+                $('.icon-lock').attr('title', l('FeatureDisabled'));
+            }
         })
         .catch(error => console.error('Error fetching filtered data:', error));
 }
@@ -410,4 +434,5 @@ function updateLocations(message) {
         });
     }
 }
+
 

@@ -14,5 +14,8 @@
         public int ExternalUrlScanCountOverall { get; set; }
         public int VoucherDownloadsCountFiltered { get; set; }
         public string FormattedTotalAdTime { get; set; }
+        public bool IsLeadFeatureDisabled { get; set; }
+        public bool IsVoucherFeatureDisabled { get; set; }
+        public bool IsExternalResourceURLFeatureDisabled { get; set; }
     }
 }

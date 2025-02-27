@@ -1,10 +1,10 @@
 @font-face {
   font-family: 'icomoon';
-  src:  url('fonts/icomoon.eot?cl732v');
-  src:  url('fonts/icomoon.eot?cl732v#iefix') format('embedded-opentype'),
-    url('fonts/icomoon.ttf?cl732v') format('truetype'),
-    url('fonts/icomoon.woff?cl732v') format('woff'),
-    url('fonts/icomoon.svg?cl732v#icomoon') format('svg');
+  src:  url('fonts/icomoon.eot?r1pcck');
+  src:  url('fonts/icomoon.eot?r1pcck#iefix') format('embedded-opentype'),
+    url('fonts/icomoon.ttf?r1pcck') format('truetype'),
+    url('fonts/icomoon.woff?r1pcck') format('woff'),
+    url('fonts/icomoon.svg?r1pcck#icomoon') format('svg');
   font-weight: normal;
   font-style: normal;
   font-display: block;
@@ -37,9 +37,21 @@
 .icon-display:before {
   content: "\e956";
 }
+.icon-lock:before {
+  content: "\e98f";
+}
+.icon-unlocked:before {
+  content: "\e990";
+}
+.icon-link:before {
+  content: "\e9cb";
+}
 .icon-eye:before {
   content: "\e9ce";
 }
 .icon-eye-plus:before {
   content: "\e9cf";
+}
+.icon-tab:before {
+  content: "\ea45";
 }
