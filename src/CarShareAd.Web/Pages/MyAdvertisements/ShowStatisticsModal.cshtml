@@ -23,23 +23,24 @@ else
         <abp-modal-body>
             @if (!string.IsNullOrWhiteSpace(Model.NotStartedMessage))
             {
-                <h3>@Model.NotStartedMessage</h3>
+                <h6>@Model.NotStartedMessage</h6>
             }
             else if (Model.DashboardStatistics != null)
             {
                 <div class="container">
                     <div class="row justify-content-center">
                         <div class="col-12">
-                            <h4>@L["AdvertismentName"].Value: @Model.Name</h4>
-                            <h4>@L["StartDate"].Value: @Model.StartDate</h4>
-                            <h4>@L["EndDate"].Value: @Model.EndDate</h4>
+                            <h5>@L["AdvertismentName"].Value: @Model.Name</h5>
+                            <h5>@L["StartDate"].Value: @Model.StartDate.ToString("MMMM d, yyyy")</h5>
+                            <h5>@L["EndDate"].Value: @Model.EndDate.ToString("MMMM d, yyyy")</h5>
+                            <div style="border-top: 1px solid #ccc; margin: 10px 0;"></div>
                             <h6>@L["TotalVehiclesDisplayedAd"].Value: @Model.DashboardStatistics.TotalNumberOfVehicles</h6>
                             <h6>@L["TotalFacesDisplayed"].Value: @Model.DashboardStatistics.TotalAdDisplay</h6>
                             <h6>@L["TotalAdTimeInSeconds"].Value: @Model.DashboardStatistics.FormattedTotalAdTime</h6>
-                            <h6>@L["LeadsCount"].Value: @Model.DashboardStatistics.LeadScanCountOverall</h6>
-                            <h6>@L["TotalVoucherScans"].Value: @Model.DashboardStatistics.VoucherScanCountOverall</h6>
-                            <h6>@L["TotalVoucherDownloads"].Value: @Model.DashboardStatistics.TotalVoucherDownloads</h6>
-                            <h6>@L["ExternalResourceURLScanCount"].Value: @Model.DashboardStatistics.ExternalUrlScanCountOverall</h6>
+                            <h6>@L["LeadsCount"].Value: @if(Model.DashboardStatistics.IsLeadFeatureDisabled && Model.DashboardStatistics.LeadScanCountOverall == 0) @L["FeatureDisabled"].Value else @Model.DashboardStatistics.LeadScanCountOverall</h6>
+                            <h6>@L["TotalVoucherScans"].Value: @if(Model.DashboardStatistics.IsVoucherFeatureDisabled && Model.DashboardStatistics.VoucherScanCountOverall == 0) @L["FeatureDisabled"].Value else @Model.DashboardStatistics.VoucherScanCountOverall</h6>
+                            <h6>@L["TotalVoucherDownloads"].Value: @if(Model.DashboardStatistics.IsVoucherFeatureDisabled && Model.DashboardStatistics.TotalVoucherDownloads == 0) @L["FeatureDisabled"].Value else @Model.DashboardStatistics.TotalVoucherDownloads</h6>
+                            <h6>@L["TotalAdvertisementRedirects"].Value: @if(Model.DashboardStatistics.IsExternalResourceURLFeatureDisabled && Model.DashboardStatistics.ExternalUrlScanCountOverall == 0) @L["FeatureDisabled"].Value else @Model.DashboardStatistics.ExternalUrlScanCountOverall</h6>
                         </div>
                     </div>
                 </div>

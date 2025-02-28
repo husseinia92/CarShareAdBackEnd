@@ -5,7 +5,6 @@ using CarShareAd.Enums;
 using Microsoft.Extensions.Localization;
 using CarShareAd.Dashboard;
 using CarShareAd.Web.Dashboard;
-using CarShareAd.Advertisements;
 
 namespace CarShareAd.Web.Pages.MyAdvertisements
 {
@@ -37,7 +36,7 @@ namespace CarShareAd.Web.Pages.MyAdvertisements
             }
             else if (status == AdvertisementStatus.NotStarted)
             {
-                NotStartedMessage = _stringLocalizer.GetString("NotStartedMessage", name , startDate.ToString("dddd dd/MM/yyyy hh:mm"));
+                NotStartedMessage = _stringLocalizer.GetString("NotStartedMessage", name , startDate.ToString("MMMM d, yyyy"));
             }
             else if (status == AdvertisementStatus.Expired)
             {

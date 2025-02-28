@@ -29,7 +29,7 @@
                             <h6>Total Leads Count: {{model.totalleadscount}}</h6>
                             <h6>Total Voucher Scans: {{model.totalvoucherscans}}</h6>
                             <h6>Total Voucher Downloads: {{model.totalvoucherdownloads}}</h6>
-                            <h6>Total External Resource Url Scan Count: {{model.totalurlscan}}</h6>
+                            <h6>Total Advertisement Redirects: {{model.totalurlscan}}</h6>
                         </div>
                     </div>
                 </div>

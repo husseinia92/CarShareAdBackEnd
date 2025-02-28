@@ -50,7 +50,7 @@ namespace CarShareAd.BackgroundJobs
                     title = "Subscription Started",
                     name = advertiser.Name,
                     adname = ad.Name,
-                    adstartdate = ad.StartDate.ToLongDateString(),
+                    adstartdate = ad.StartDate.ToString("MMMM d, yyyy"),
                     adurl = $"{_configuration["App:SelfUrl"]!}" +
                         $"/Redirects/Redirect?ReturnUrl=/index?id={ad.Id}"
                 };
@@ -80,17 +80,17 @@ namespace CarShareAd.BackgroundJobs
                     title = "Subscription Expired",
                     name = advertiser.Name,
                     adname = ad.Name,
-                    adstartdate = ad.StartDate.ToLongDateString(),
-                    adenddate = ad.EndDate.ToLongDateString(),
+                    adstartdate = ad.StartDate.ToString("MMMM d, yyyy"),
+                    adenddate = ad.EndDate.ToString("MMMM d, yyyy"),
                     portalurl = $"{_configuration["App:SelfUrl"]!}" +
                         $"/Redirects/Redirect?ReturnUrl=/myadvertisements?id={ad.Id}",
                     totalvehicles = statistics!.TotalNumberOfVehicles,
                     totaladcount = statistics.TotalAdDisplay,
                     totaladtime = statistics.FormattedTotalAdTime,
-                    totalleadscount = statistics.LeadScanCountOverall,
-                    totalvoucherscans = statistics.VoucherScanCountOverall,
-                    totalvoucherdownloads = statistics.TotalVoucherDownloads,
-                    totalurlscan = statistics.LeadScanCountOverall
+                    totalleadscount = statistics.IsLeadFeatureDisabled && statistics.LeadScanCountOverall == 0 ? "Service disabled" : Convert.ToString(statistics.LeadScanCountOverall),
+                    totalvoucherscans = statistics.IsVoucherFeatureDisabled && statistics.VoucherScanCountOverall == 0 ? "Service disabled" : Convert.ToString(statistics.VoucherScanCountOverall),
+                    totalvoucherdownloads = statistics.IsVoucherFeatureDisabled && statistics.TotalVoucherDownloads == 0 ? "Service disabled" : Convert.ToString(statistics.TotalVoucherDownloads),
+                    totalurlscan = statistics.IsExternalResourceURLFeatureDisabled && statistics.ExternalUrlScanCountOverall == 0 ? "Service disabled" : Convert.ToString(statistics.ExternalUrlScanCountOverall)
                 };
                 var text = _templateRenderer.RenderAsync(EmailTemplates.SubscriptionExpired, model).Result;
                 _emailSender.SendAsync(advertiser.Email, model.title, text);
