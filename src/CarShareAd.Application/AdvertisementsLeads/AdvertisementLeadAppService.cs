@@ -86,16 +86,18 @@ namespace CarShareAd.AdvertisementsLeads
 
             var model = new
             {
-                title = "New Lead",
+                adname = advertisement.Name,
                 advertiser = advertiser.Name,
                 name = input.LeadName,
                 email = input.LeadEmailAddress,
                 phone = input.LeadPhoneNumber,
                 notes,
-                portal = portalUrl
+                portal = portalUrl,
+                currentyear = Convert.ToString(DateTime.Now.Year),
+                advylogo = $"{_configuration["App:SelfUrl"]}{_configuration.GetSection("DefaultLogoPath").Value!}"
             };
             bool isEmailSent = true;
-            string subject = "New Advertisement Interest";
+            string subject = $"New advertisement ({advertisement.Name}) lead";
             var body = await _templateRenderer.RenderAsync(EmailTemplates.NewLead, model);
 
             //string sender = _configuration["Smtp:From"]!;

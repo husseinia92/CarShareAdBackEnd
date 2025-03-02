@@ -148,12 +148,14 @@ namespace CarShareAd.Advertisements
 
                     var model = new
                     {
-                        title = "Subscription Started",
+                        title = $"Advertisement ({ad.Name}) is starting now",
                         name = advertiser.Name,
                         adname = advertisement.Name,
                         adstartdate = advertisement.StartDate.ToLongDateString(),
                         adurl = $"{_configuration["App:SelfUrl"]!}" +
-                        $"/Redirects/Redirect?ReturnUrl=/index?id={advertisement.Id}"
+                        $"/Redirects/Redirect?ReturnUrl=/index?id={advertisement.Id}",
+                        currentyear = Convert.ToString(DateTime.Now.Year),
+                        advylogo = $"{_configuration["App:SelfUrl"]}{_configuration.GetSection("DefaultLogoPath").Value!}"
                     };
                     var text = _templateRenderer.RenderAsync(EmailTemplates.SubscriptionStart, model).Result;
                     await _emailSender.SendAsync(advertiser.Email, model.title, text);

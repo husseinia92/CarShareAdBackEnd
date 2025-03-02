@@ -77,7 +77,7 @@ namespace CarShareAd.BackgroundJobs
 
                 var model = new
                 {
-                    title = "Subscription Expired",
+                    title = $"Advertisement ({ad.Name}) has been expired",
                     name = advertiser.Name,
                     adname = ad.Name,
                     adstartdate = ad.StartDate.ToString("MMMM d, yyyy"),
@@ -90,7 +90,9 @@ namespace CarShareAd.BackgroundJobs
                     totalleadscount = statistics.IsLeadFeatureDisabled && statistics.LeadScanCountOverall == 0 ? "Service disabled" : Convert.ToString(statistics.LeadScanCountOverall),
                     totalvoucherscans = statistics.IsVoucherFeatureDisabled && statistics.VoucherScanCountOverall == 0 ? "Service disabled" : Convert.ToString(statistics.VoucherScanCountOverall),
                     totalvoucherdownloads = statistics.IsVoucherFeatureDisabled && statistics.TotalVoucherDownloads == 0 ? "Service disabled" : Convert.ToString(statistics.TotalVoucherDownloads),
-                    totalurlscan = statistics.IsExternalResourceURLFeatureDisabled && statistics.ExternalUrlScanCountOverall == 0 ? "Service disabled" : Convert.ToString(statistics.ExternalUrlScanCountOverall)
+                    totalurlscan = statistics.IsExternalResourceURLFeatureDisabled && statistics.ExternalUrlScanCountOverall == 0 ? "Service disabled" : Convert.ToString(statistics.ExternalUrlScanCountOverall),
+                    currentyear = Convert.ToString(DateTime.Now.Year),
+                    advylogo = $"{_configuration["App:SelfUrl"]}{_configuration.GetSection("DefaultLogoPath").Value!}"
                 };
                 var text = _templateRenderer.RenderAsync(EmailTemplates.SubscriptionExpired, model).Result;
                 _emailSender.SendAsync(advertiser.Email, model.title, text);

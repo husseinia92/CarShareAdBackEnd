@@ -59,7 +59,7 @@ namespace CarShareAd.Dashboard
             {
                 dailyStatisticsList = result.Select(row =>
                 {
-                    var formattedDate = row.TrackingDate.ToString("M/d/yyyy");
+                    var formattedDate = row.TrackingDate.ToString("M/d");
                     var shortDayOfWeek = row.TrackingDate.ToString("ddd");
 
                     return new DailyStatisticsDto

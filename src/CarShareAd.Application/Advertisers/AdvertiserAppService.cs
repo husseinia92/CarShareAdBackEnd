@@ -128,14 +128,16 @@ namespace CarShareAd.Advertisers
             }
             var model = new
             {
-                title = "Welcome onboard",
+                title = $"Welcome to Advytech",
                 name = input.Name,
                 portal = $"{_configuration["App:SelfUrl"]!}",
                 email = input.Email,
-                password
+                password,
+                currentyear = Convert.ToString(DateTime.Now.Year),
+                advylogo = $"{_configuration["App:SelfUrl"]}{_configuration.GetSection("DefaultLogoPath").Value!}"
             };
             var text = await _templateRenderer.RenderAsync(EmailTemplates.NewAdvertiser, model);
-            await _emailSender.SendAsync(user.Email, "Welcome to Advytech", text);
+            await _emailSender.SendAsync(user.Email, model.title, text);
 
             return createDto;
         }
