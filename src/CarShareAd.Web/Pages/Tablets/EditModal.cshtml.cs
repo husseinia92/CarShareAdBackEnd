@@ -54,7 +54,7 @@ namespace CarShareAd.Web.Pages.Tablets
                 var vehicleItem = new SelectListItem()
                 {
                     Value = Convert.ToString(vehicle.UniqueNumber),
-                    Text = $"{vehicle.DriverName} - {vehicle.DriverPhoneNumber} - {vehicle.UniqueNumber}",
+                    Text = $"{vehicle.DriverName}-{vehicle.DriverPhoneNumber}-{vehicle.UniqueNumber}",
                     Selected = vehicle.UniqueNumber == tabletDto.VehicleUniqueNumber
                 };
                 VehicleDropdownItems.Add(vehicleItem);

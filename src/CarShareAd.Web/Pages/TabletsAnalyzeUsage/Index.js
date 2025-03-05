@@ -163,4 +163,15 @@
     $("#Tablet_DDL").change(function () {
         dataTable.ajax.reload();
     });
+
+    $('#TabletId').select2({
+        language: {
+            noResults: function () {
+                return l('Select2NoResultsFoundMessage');
+            }
+        },
+        escapeMarkup: function (markup) {
+            return markup;
+        }
+    });
 });

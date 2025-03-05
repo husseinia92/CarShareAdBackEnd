@@ -384,8 +384,10 @@
     "ScannedVouchers": "مسح:",
     "DownloadedVouchers": "تحميل:",
     "TotalAdvertisementRedirects": "إجمالي عدد عمليات إعادة التوجيه",
-    "ChooseAdvertiser": "إختر المعلن",
+    "ChooseAdvertiser": "البحث حسب الاسم أو مجال العمل",
     "AdvertiserId": "إسم المعلن",
-    "Select2NoResultsFoundMessage": "لم يتم العثور على نتائج"
+    "Select2NoResultsFoundMessage": "لم يتم العثور على نتائج",
+    "Vehicle_EditModal": "المركبة (إسم السائق-رقم الهاتف-رقم تعريف المركبة)",
+    "ChooseTablet": "إسم-رقم السائق-رقم تعريف الجهاز اللّوحي-المركبة"
   }
 }

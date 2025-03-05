@@ -12,6 +12,11 @@
     PageLayout.Content.Title = L["TabletsAnalyzeUsage"].Value;
 }
 @inject IAuthorizationService AuthorizationService
+
+<link href="~/libs/select2/css/select2.min.css" rel="stylesheet" />
+<script src="~/libs/select2/js/select2.min.js"></script>
+<link href="~/select2customstyle.css" rel="stylesheet" />
+
 @section scripts
 {
     <abp-script src="/Pages/TabletsAnalyzeUsage/Index.js" />
@@ -26,18 +31,19 @@
         </abp-row>
     </abp-card-header>
     <abp-card-body>
-        <div class="row">
-            <div class="col-md-4" id="Tablet_DDL">
-                <abp-select asp-for="@Model.TabletId" abp-id-name="TabletId" asp-items="@Model.TabletsDropdownItems" />
-            </div>
-            <div class="col-md-4" id="Search_Start_Date">
+        <abp-row>    
+            <abp-column id="Search_Start_Date" size-md="_4">
                 <abp-date-picker id="StartDate" date-format="MM/DD/YYYY" time-picker=false asp-for="@Model.StartDate" label="@L["StartDate"].Value" />
-            </div>
-            <div class="col-md-4" id="Search_End_Date">
+            </abp-column>
+            <abp-column id="Search_End_Date" size-md="_4">
                 <abp-date-picker id="EndDate" date-format="MM/DD/YYYY" time-picker=false asp-for="@Model.EndDate" label="@L["EndDate"].Value" />
-            </div>
-        </div>
+            </abp-column>
+            <abp-column id="Tablet_DDL" size-md="_4">
+                <abp-select id="TabletId" asp-for="@Model.TabletId" class="form-control" style="width: 100%;" asp-items="@Model.TabletsDropdownItems" label="@L["ChooseTablet"].Value" />
+            </abp-column>
+        </abp-row>
         <abp-table striped-rows="true" id="TabletsAnalyzeUsageTable"></abp-table>
     </abp-card-body>
 </abp-card>
+
 

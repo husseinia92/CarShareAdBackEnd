@@ -384,8 +384,10 @@
     "ScannedVouchers": "Scans:",
     "DownloadedVouchers": "Downloads:",
     "TotalAdvertisementRedirects": "Total AD Redirects",
-    "ChooseAdvertiser": "Choose advertiser",
+    "ChooseAdvertiser": "Search by name or line of business",
     "AdvertiserId": "Advertiser name",
-    "Select2NoResultsFoundMessage": "No results found"
+    "Select2NoResultsFoundMessage": "No results found",
+    "Vehicle_EditModal": "Vehicle (Driver name-phone-vehicle unique number)",
+    "ChooseTablet": "Driver name-phone-tablet-vehicle (unique numbers)"
   }
 }

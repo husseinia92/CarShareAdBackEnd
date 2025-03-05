@@ -44,7 +44,7 @@ namespace CarShareAd.Web.Pages.Advertisements
             var advertisers = await _advertiserAppService.GetAllActiveAsync();
 
             return advertisers
-                .Select(advertiser => new SelectListItem(advertiser.Name, advertiser.Id.ToString()))
+                .Select(advertiser => new SelectListItem($"{advertiser.Name}-{advertiser.LineOfBusiness}", advertiser.Id.ToString()))
                 .ToList()
                 .Prepend(new SelectListItem
                 {

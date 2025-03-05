@@ -1,10 +1,7 @@
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.ComponentModel.DataAnnotations;
 using System;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Collections.Generic;
-using CarShareAd.Vehicles;
 using System.Threading.Tasks;
 using System.Threading;
 using Microsoft.Extensions.Localization;
@@ -43,7 +40,7 @@ namespace CarShareAd.Web.Pages.TabletsAnalyzeUsage
                 var item = new SelectListItem()
                 {
                     Value = Convert.ToString(tablet.Id),
-                    Text = $"{tablet.UniqueNumber} - {tablet.DriverName} - {tablet.DriverPhoneNumber}",
+                    Text = $"{tablet.DriverName}-{tablet.DriverPhoneNumber}-{tablet.UniqueNumber}-{tablet.VehicleUniqueNumber}",
                     Selected = tablet == recentTablet
                 };
                 TabletsDropdownItems.Add(item);
