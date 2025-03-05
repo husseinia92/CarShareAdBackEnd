@@ -9,6 +9,9 @@
     Layout = null;
 }
 
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
 <script>
     function toggleEnableVideoVolumeVisibility(advertisementType) {
         if (advertisementType == "2") {
@@ -49,15 +52,27 @@
 
         document.getElementById("Advertisement_VoucherFile").required = enableVoucherCheckbox.checked;
     }
+
+    $('#advertiserSelect').select2({
+        dropdownParent: $('#createModalID'),
+        language: {
+            noResults: function () {
+                return "@L["Select2NoResultsFoundMessage"].Value";
+            }
+        },
+        escapeMarkup: function (markup) {
+            return markup;
+        }
+    });
 </script>
 
 <form asp-page="/Advertisements/CreateModal" enctype="multipart/form-data">
     <abp-modal>
         <abp-modal-header title="@L["NewAdvertisement"].Value"></abp-modal-header>
-        <abp-modal-body>
+        <abp-modal-body id="createModalID">
             <abp-select asp-for="Advertisement.AdvertismentType" label="@L["AdvertisementType"].Value" onclick="toggleEnableVideoVolumeVisibility(this.value)" />
-            <abp-input asp-for="Advertisement.Name" label="@L["AdvertismentName"].Value" />
-            <abp-select asp-for="Advertisement.AdvertiserId" asp-items="Model.AdvertisersList" label="@L["AdvertiserName"].Value" />
+            <abp-input asp-for="Advertisement.Name" label="@L["AdvertismentName"].Value" />           
+            <abp-select id="advertiserSelect" asp-for="Advertisement.AdvertiserId" asp-items="Model.AdvertisersList" class="form-control" style="width: 100%;" label="@L["AdvertiserName"].Value" />
             <abp-date-picker time-picker=true asp-for="Advertisement.StartDate" label="@L["StartDate"].Value" />
             <abp-date-picker time-picker=true asp-for="Advertisement.EndDate" label="@L["EndDate"].Value" />
             <abp-input asp-for="Advertisement.Duration" label="@L["Duration"].Value" />

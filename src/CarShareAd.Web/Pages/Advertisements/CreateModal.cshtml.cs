@@ -1,14 +1,12 @@
 using CarShareAd.Advertisements;
 using CarShareAd.Advertisers;
-using CarShareAd.Enums;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.Extensions.Localization;
 using System;
 using System.Collections.Generic;
-using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
-using Volo.Abp.BlobStoring;
-using Volo.Abp.Users;
 
 namespace CarShareAd.Web.Pages.Advertisements
 {
@@ -19,15 +17,19 @@ namespace CarShareAd.Web.Pages.Advertisements
         private readonly IAdvertisementAppService _advertisementAppService;
         private readonly IAdvertiserAppService _advertiserAppService;
         private readonly IAdvertisementFileService _advertisementFileService;
+        private readonly IStringLocalizer<Localization.CarShareAdResource> _stringLocalizer;
+
         public List<SelectListItem> AdvertisersList { get; set; }
 
         public CreateModalModel(IAdvertisementAppService advertisementAppService,
             IAdvertiserAppService advertiserAppService,
-            IAdvertisementFileService advertisementFileService)
+            IAdvertisementFileService advertisementFileService,
+            IStringLocalizer<Localization.CarShareAdResource> stringLocalizer)
         {
             _advertisementAppService = advertisementAppService;
             _advertiserAppService = advertiserAppService;
             _advertisementFileService = advertisementFileService;
+            _stringLocalizer = stringLocalizer;
         }
 
         public async Task<IActionResult> OnGetAsync()
@@ -41,15 +43,17 @@ namespace CarShareAd.Web.Pages.Advertisements
         {
             var advertisers = await _advertiserAppService.GetAllActiveAsync();
 
-            var selectList = new List<SelectListItem>();
-
-            foreach (var advertiser in advertisers)
-            {
-                selectList.Add(new SelectListItem(advertiser.Name,
-                    advertiser.Id.ToString()));
-            }
-
-            return selectList;
+            return advertisers
+                .Select(advertiser => new SelectListItem(advertiser.Name, advertiser.Id.ToString()))
+                .ToList()
+                .Prepend(new SelectListItem
+                {
+                    Value = Guid.Empty.ToString(),
+                    Selected = true,
+                    Disabled = true,
+                    Text = _stringLocalizer.GetString("ChooseAdvertiser")
+                })
+                .ToList();
         }
 
         public async Task<IActionResult> OnPostAsync()

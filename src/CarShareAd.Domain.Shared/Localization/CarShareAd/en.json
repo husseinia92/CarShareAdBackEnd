@@ -383,6 +383,9 @@
     "TotalVoucherScansAndDownloads": "Total AD vouchers",
     "ScannedVouchers": "Scans:",
     "DownloadedVouchers": "Downloads:",
-    "TotalAdvertisementRedirects": "Total AD Redirects"
+    "TotalAdvertisementRedirects": "Total AD Redirects",
+    "ChooseAdvertiser": "Choose advertiser",
+    "AdvertiserId": "Advertiser name",
+    "Select2NoResultsFoundMessage": "No results found"
   }
 }

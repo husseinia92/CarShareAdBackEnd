@@ -211,13 +211,13 @@ namespace CarShareAd.Advertisers
         public async Task<List<AdvertiserDto>> GetAllActiveAsync()
         {
             var queryable = await Repository.GetQueryableAsync();
-            var activeAdvertisers = queryable.Where(s => !s.IsDeleted).ToList();
+            var activeAdvertisers = queryable.Where(s => !s.IsDeleted).OrderByDescending(e => e.CreationTime).ToList();
             var activeAdvertisersDto = ObjectMapper.Map<List<Advertiser>, List<AdvertiserDto>>(activeAdvertisers);
             return activeAdvertisersDto;
         }
 
         [AllowAnonymous]
-        public async Task<string> GetAdvertiserNameByIdByAdvertisementId(Guid id)
+        public async Task<string> GetAdvertiserNameById(Guid id)
         {
             var advertisement = await _advertisementRepository.FirstOrDefaultAsync(e => e.Id == id);
             if (advertisement == null) return "";

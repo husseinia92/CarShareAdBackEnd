@@ -383,6 +383,9 @@
     "TotalVoucherScansAndDownloads": "إجمالي عدد القسائم",
     "ScannedVouchers": "مسح:",
     "DownloadedVouchers": "تحميل:",
-    "TotalAdvertisementRedirects": "إجمالي عدد عمليات إعادة التوجيه"
+    "TotalAdvertisementRedirects": "إجمالي عدد عمليات إعادة التوجيه",
+    "ChooseAdvertiser": "إختر المعلن",
+    "AdvertiserId": "إسم المعلن",
+    "Select2NoResultsFoundMessage": "لم يتم العثور على نتائج"
   }
 }

@@ -86,7 +86,7 @@ namespace CarShareAd.Web.Pages.Voucher
                 { }
                 AdvertisementId = Id;
                 AdvertiserName = await _advertiserAppService
-                   .GetAdvertiserNameByIdByAdvertisementId(AdvertisementId);
+                   .GetAdvertiserNameById(AdvertisementId);
                 var isRefresh = Request.Cookies["isRefresh"];
                 DownloadResource = await _advertisementAppService.DownloadResource(Id, "_voucher");
                 if (DownloadResource != null && DownloadResource.Success)
