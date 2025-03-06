@@ -43,8 +43,6 @@ namespace CarShareAd.Advertisements
                 throw new NotAuthorizedException();
             }
 
-            GeneralUtility utility = new();
-
             var queryable = await _advertisementsRepository.WithDetailsAsync(s => s.Advertiser);
             var query = queryable
                 .WhereIf(!string.IsNullOrWhiteSpace(input.Filter),
@@ -67,7 +65,7 @@ namespace CarShareAd.Advertisements
                 Items = ObjectMapper.Map<List<Advertisement>, List<AdvertisementDto>>(advertisements),
                 TotalCount = await AsyncExecuter.CountAsync(input.IsAnyFilterApplied ? query : queryable)
             };
-            advertisementsDto.Items = await utility.OrderListAsync(advertisementsDto, input!.Sorting!);
+            advertisementsDto.Items = GeneralUtility.OrderList(advertisementsDto, input!.Sorting!);
 
             return advertisementsDto;
         }

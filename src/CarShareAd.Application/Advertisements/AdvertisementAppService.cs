@@ -266,7 +266,6 @@ namespace CarShareAd.Advertisements
         [Authorize(CarShareAdPermissions.Advertisements.Default)]
         public override async Task<PagedResultDto<AdvertisementDto>> GetListAsync(AdvertisementSearchFilterDto input)
         {
-            GeneralUtility utility = new();
             List<Advertisement> tabletAdvertisements = [];
 
             if (input.IsFilteringByTablet)
@@ -309,7 +308,7 @@ namespace CarShareAd.Advertisements
                 adv => DateTime.Now >= adv.StartDate && DateTime.Now <= adv.EndDate)
                 .WhereIf(input.IsFilteringByStartDate, adv => adv.StartDate >= input.StartDate)
                 .WhereIf(input.IsFilteringByEndDate, adv => adv.EndDate <= input.EndDate)
-                .OrderBy(adv => input.Sorting ?? nameof(Advertisement.CreationTime).ToLower());
+                .OrderBy(input.Sorting!);
 
             var advertisements = await AsyncExecuter.ToListAsync(query.PageBy(input));
             var advertisementsDto = new PagedResultDto<AdvertisementDto>
@@ -356,7 +355,7 @@ namespace CarShareAd.Advertisements
                 advertisementsDto.Items = advertisementsDto.Items.Concat(advertisementsByAdvertiserFilter.AsEnumerable()).ToList();
                 advertisementsDto.TotalCount += advertisementsByAdvertiserFilter.Count;
             }
-            advertisementsDto.Items = await utility.OrderListAsync(advertisementsDto, input!.Sorting!);
+            advertisementsDto.Items = GeneralUtility.OrderList(advertisementsDto, input!.Sorting!);
 
             return advertisementsDto;
         }

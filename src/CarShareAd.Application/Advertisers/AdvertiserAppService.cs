@@ -177,8 +177,7 @@ namespace CarShareAd.Advertisers
             var result = ObjectMapper.Map<List<Advertiser>, List<AdvertiserDto>>(advertisers);
             var advertisersDto = new PagedResultDto<AdvertiserDto> { Items = result, TotalCount = count };
             List<AdvertiserDto> orderedAdvertisers = [];
-            GeneralUtility utility = new();
-            orderedAdvertisers = await utility.OrderListAsync(advertisersDto, input.Sorting);
+            orderedAdvertisers = GeneralUtility.OrderList(advertisersDto, input.Sorting);
             advertisersDto.Items = orderedAdvertisers;
 
             return advertisersDto;

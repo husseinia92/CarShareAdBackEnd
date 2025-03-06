@@ -59,8 +59,7 @@ namespace CarShareAd.Vehicles
                 TotalCount = count
             };
             List<VehicleDto> orderedVehicles = [];
-            GeneralUtility utility = new();
-            orderedVehicles = await utility.OrderListAsync(vehiclesDto, input.Sorting!);
+            orderedVehicles = GeneralUtility.OrderList(vehiclesDto, input.Sorting!);
             vehiclesDto.Items = orderedVehicles;
 
             return vehiclesDto;

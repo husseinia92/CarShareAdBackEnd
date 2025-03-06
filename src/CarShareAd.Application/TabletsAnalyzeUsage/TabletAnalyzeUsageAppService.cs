@@ -90,7 +90,6 @@ namespace CarShareAd.TabletsAnalyzeUsage
                 input.EndDate = input.EndDate.GetValueOrDefault().Date.AddDays(1).AddTicks(-1);
             }
 
-            GeneralUtility utility = new();
             var usageSearchFilterDto = ObjectMapper.Map<TabletAnalyzeUsageSearchFilterDto, TabletUsageInputDto>(input);
             var result = await _vehicleGeolocationAppService.GetAnalyzeUsage(usageSearchFilterDto);
             var response = result.Select(report => new TabletAnalyzeUsageDto
@@ -121,7 +120,7 @@ namespace CarShareAd.TabletsAnalyzeUsage
                 TotalCount = readonlyResponse.Count
             };
 
-            list.Items = await utility.OrderListAsync(list, input!.Sorting!);
+            list.Items = GeneralUtility.OrderList(list, input!.Sorting!);
 
             if (list.Items.Count > 0)
             {

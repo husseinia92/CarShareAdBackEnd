@@ -193,8 +193,7 @@ namespace CarShareAd.Tablets
             });
 
             List<TabletDto> orderedTablets = [];
-            GeneralUtility utility = new();
-            tabletsDto.Items = await utility.OrderListAsync(tabletsDto, input!.Sorting!);
+            tabletsDto.Items = GeneralUtility.OrderList(tabletsDto, input!.Sorting!);
 
             return tabletsDto;
         }

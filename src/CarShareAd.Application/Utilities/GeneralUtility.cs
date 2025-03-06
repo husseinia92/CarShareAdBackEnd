@@ -1,15 +1,16 @@
-﻿using System;
+﻿using CarShareAd.Advertisements;
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Reflection;
-using System.Threading.Tasks;
 using Volo.Abp.Application.Dtos;
 
 namespace CarShareAd.Utilities
 {
-    public class GeneralUtility
+    public static class GeneralUtility
     {
-        public async Task<List<T>> OrderListAsync<T>(ListResultDto<T> items, string sorting)
+        public static List<T> OrderList<T>(ListResultDto<T> items, string sorting)
         {
             var parts = sorting.Split(' ');
             string propertyName = parts[0];
@@ -19,12 +20,44 @@ namespace CarShareAd.Utilities
                 ?? throw new ArgumentException($"Property {propertyName} not found in type {typeof(T).Name}");
             if (isDescending)
             {
-                return await Task.FromResult(items.Items.OrderByDescending(t => propertyInfo.GetValue(t, null)).ToList());
+                return items.Items.OrderByDescending(t => propertyInfo.GetValue(t, null)).ToList();
             }
             else
             {
-                return await Task.FromResult(items.Items.OrderBy(t => propertyInfo.GetValue(t, null)).ToList());
+                return items.Items.OrderBy(t => propertyInfo.GetValue(t, null)).ToList();
             }
+        }
+
+        public static IQueryable<T> OrderBy<T>(this IQueryable<T> source, string sorting)
+        {
+            string sortProperty = sorting?.Split(' ')[0] ?? "CreationTime desc";
+            bool isDescending = sorting?.EndsWith(" desc") ?? false;
+            var entityType = typeof(T);
+            var property = entityType.GetProperty(CapitalizeFirstLetter(sortProperty));
+
+            if (property == null)
+            {
+                return source.OrderBy(e => sorting ?? nameof(Advertisement.CreationTime).ToLower());
+            }
+
+            var parameter = Expression.Parameter(entityType, "p");
+            var propertyAccess = Expression.MakeMemberAccess(parameter, property);
+            var orderByExpression = Expression.Lambda(propertyAccess, parameter);
+            var methodName = isDescending ? "OrderByDescending" : "OrderBy";
+            var resultExpression = Expression.Call(typeof(Queryable), methodName,
+                new Type[] { entityType, property.PropertyType }, source.Expression,
+                Expression.Quote(orderByExpression));
+            return source.Provider.CreateQuery<T>(resultExpression);
+        }
+
+        private static string CapitalizeFirstLetter(string input)
+        {
+            if (string.IsNullOrEmpty(input))
+            {
+                throw new ArgumentException("Input cannot be null or empty.", nameof(input));
+            }
+
+            return char.ToUpper(input[0]) + input.Substring(1);
         }
     }
 }

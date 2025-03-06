@@ -115,8 +115,7 @@ namespace CarShareAd.TabletsLockMode
                 }
             });
 
-            GeneralUtility utility = new();
-            blockedTabletsDtos.Items = await utility.OrderListAsync(blockedTabletsDtos, input!.Sorting!);
+            blockedTabletsDtos.Items = GeneralUtility.OrderList(blockedTabletsDtos, input!.Sorting!);
 
             return blockedTabletsDtos;
         }

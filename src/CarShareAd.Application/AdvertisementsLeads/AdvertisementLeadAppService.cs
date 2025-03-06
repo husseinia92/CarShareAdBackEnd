@@ -208,8 +208,7 @@ namespace CarShareAd.AdvertisementsLeads
             leadsDto.TotalCount = count;
 
             List<AdvertisementLeadDto> orderedLeads = [];
-            GeneralUtility utility = new();
-            orderedLeads = await utility.OrderListAsync(leadsDto, input.Sorting!);
+            orderedLeads = GeneralUtility.OrderList(leadsDto, input.Sorting!);
             leadsDto.Items = orderedLeads;
 
             return leadsDto;

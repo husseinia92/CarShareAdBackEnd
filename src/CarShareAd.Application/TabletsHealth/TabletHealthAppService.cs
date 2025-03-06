@@ -124,8 +124,7 @@ namespace CarShareAd.TabletsHealth
                 }
             }
 
-            GeneralUtility utility = new();
-            healthDtos.Items = await utility.OrderListAsync(healthDtos, input!.Sorting!);
+            healthDtos.Items = GeneralUtility.OrderList(healthDtos, input!.Sorting!);
 
             return healthDtos;
         }
