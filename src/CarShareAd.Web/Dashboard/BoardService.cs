@@ -48,32 +48,35 @@ namespace CarShareAd.Web.Dashboard
                             if (filteredStartDate == DateTime.MinValue) 
                             {
                                 var advertisement = await _dashboardAppService.GetAdvertisement(adId);
-                                filteredStartDate = advertisement.StartDate;
+                                filteredStartDate = advertisement != null ? advertisement.StartDate : DateTime.MinValue;
                             }
 
-                            var locations = await _dashboardAppService
-                                .GetVehiclesGeoLocationAsync(adId, filteredStartDate, currentDate);
-                            await _hubContext.Clients.Client(connectionId).SendAsync("ReceiveLocations", locations);
-
-                            var tilesData = await _dashboardAppService
-                                .GetAdvertisementStatisticsAsync(adId, filteredStartDate, currentDate);
-                            if (tilesData != null)
+                            if (adId != Guid.Empty)
                             {
-                                tilesData.FormattedTotalAdTime = _utility.FormatAdTime(tilesData.TotalAdTimeInSeconds);
-                                if (!string.IsNullOrWhiteSpace(hubQueryData.Language)
-                                    && hubQueryData.Language.ToUpper() == "AR")
-                                {
-                                    var localizedFormattedTotalAdTime = tilesData.FormattedTotalAdTime
-                                        .Replace("second", "ثانية").Replace("minute", "دقيقة")
-                                        .Replace("hour", "ساعة").Replace("day", "يوم");
-                                    tilesData.FormattedTotalAdTime = localizedFormattedTotalAdTime;
-                                }
-                            }
-                            await _hubContext.Clients.Client(connectionId).SendAsync("ReceiveTilesUpdate", tilesData);
+                                var locations = await _dashboardAppService
+                                .GetVehiclesGeoLocationAsync(adId, filteredStartDate, currentDate);
+                                await _hubContext.Clients.Client(connectionId).SendAsync("ReceiveLocations", locations);
 
-                            var chartData = await _dashboardAppService.GetDailyStatisticsAsync(adId,
-                                filteredStartDate, currentDate);
-                            await _hubContext.Clients.Client(connectionId).SendAsync("ReceiveChartUpdate", chartData);
+                                var tilesData = await _dashboardAppService
+                                    .GetAdvertisementStatisticsAsync(adId, filteredStartDate, currentDate);
+                                if (tilesData != null)
+                                {
+                                    tilesData.FormattedTotalAdTime = _utility.FormatAdTime(tilesData.TotalAdTimeInSeconds);
+                                    if (!string.IsNullOrWhiteSpace(hubQueryData.Language)
+                                        && hubQueryData.Language.ToUpper() == "AR")
+                                    {
+                                        var localizedFormattedTotalAdTime = tilesData.FormattedTotalAdTime
+                                            .Replace("second", "ثانية").Replace("minute", "دقيقة")
+                                            .Replace("hour", "ساعة").Replace("day", "يوم");
+                                        tilesData.FormattedTotalAdTime = localizedFormattedTotalAdTime;
+                                    }
+                                }
+                                await _hubContext.Clients.Client(connectionId).SendAsync("ReceiveTilesUpdate", tilesData);
+
+                                var chartData = await _dashboardAppService.GetDailyStatisticsAsync(adId,
+                                    filteredStartDate, currentDate);
+                                await _hubContext.Clients.Client(connectionId).SendAsync("ReceiveChartUpdate", chartData);
+                            }
                         }
                     }
                 }

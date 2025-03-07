@@ -145,6 +145,15 @@ public class IndexModel : CarShareAdPageModel
                     });
                 }    
             }
+            else
+            {
+                Advertisements.Add(new SelectListItem()
+                {
+                    Value = "-1",
+                    Selected = true,
+                    Text =  _stringLocalizer.GetString("NoAdvertisementsSelectItem")
+                });
+            }
         }
     }
 

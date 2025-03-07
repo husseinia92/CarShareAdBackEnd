@@ -447,9 +447,7 @@ $('#AdvertisementId').select2({
 });
 
 $('#AdvertisementId').on('select2:select', function () {
-    setTimeout(() => {
-        $(this).next('.select2-container').find('.select2-selection--single').css('background-color', '#FFFFFF');
-    }, 100); // Small delay to ensure it takes effect after the selection
+    $(this).next('.select2-container').find('.select2-selection--single').css('background-color', '#FFFFFF');
 });
 
 

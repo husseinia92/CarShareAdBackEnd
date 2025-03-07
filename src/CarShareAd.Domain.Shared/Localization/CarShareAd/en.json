@@ -145,7 +145,7 @@
     "LeadEndDate": "Search end date",
     "EnableLeadForm": "Enable Lead Form",
     "LeadFormEmail": "Lead Form Email",
-    "AdvertisementFile": "Advertisement File",
+    "AdvertisementFile": "Advertisement file",
     "EnableVoucher": "Enable Voucher",
     "VoucherFile": "Voucher File",
     "Enum:AdvertisementType.1": "Image",
