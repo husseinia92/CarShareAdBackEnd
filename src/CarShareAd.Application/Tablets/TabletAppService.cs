@@ -94,7 +94,7 @@ namespace CarShareAd.Tablets
             string.IsNullOrWhiteSpace(input.Filter) ? t.IsDemo == false :
             t.IsDemo == false && (t.UniqueNumber == filter
             || t.BrandName.ToLower().Contains(input.Filter!.Trim().ToLower())))
-            .OrderBy(tablet => input.Sorting ?? nameof(Tablet.UniqueNumber).ToLower());
+            .OrderBy(input.Sorting!);
 
             var count = await AsyncExecuter.CountAsync(input.IsAnyFilterApplied ? query : queryable);
             var tablets = await AsyncExecuter.ToListAsync(query.PageBy(input));

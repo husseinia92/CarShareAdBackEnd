@@ -86,7 +86,7 @@ namespace CarShareAd.TabletsHealth
                 .WhereIf(input.IsFilteringByEndDate, e => (e.LastModificationTime.HasValue ? e.LastModificationTime : e.CreationTime) <= input.EndDate.GetValueOrDefault())
                 .WhereIf(input.IsFilteringByTabletId, e => e.TabletId == input.TabletId)
                 .WhereIf(input.IsFilteringByVehicleId, e => tabletsByVehicle.Contains(e.TabletId))
-                .OrderBy(health => input.Sorting ?? nameof(TabletHealth.CreationTime).ToLower());
+                .OrderBy(input.Sorting!);
 
             var count = await AsyncExecuter.CountAsync(input.IsAnyFilterApplied ? query : queryable);
             var healthList = await AsyncExecuter.ToListAsync(query.PageBy(input));

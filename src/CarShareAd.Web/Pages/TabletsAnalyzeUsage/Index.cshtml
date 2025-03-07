@@ -2,7 +2,6 @@
 @using CarShareAd.Localization
 @using Microsoft.Extensions.Localization
 @using Volo.Abp.AspNetCore.Mvc.UI.Layout
-@using Microsoft.AspNetCore.Authorization
 @using CarShareAd.Permissions
 @model CarShareAd.Web.Pages.TabletsAnalyzeUsage.IndexModel
 @inject IStringLocalizer<CarShareAdResource> L
@@ -11,10 +10,10 @@
     PageLayout.Content.MenuItemName = "TabletsAnalyzeUsage";
     PageLayout.Content.Title = L["TabletsAnalyzeUsage"].Value;
 }
-@inject IAuthorizationService AuthorizationService
 
-<link href="~/libs/select2/css/select2.min.css" rel="stylesheet" />
+<script src="~/libs/jquery/jquery.js"></script>
 <script src="~/libs/select2/js/select2.min.js"></script>
+<link href="~/libs/select2/css/select2.min.css" rel="stylesheet" />
 <link href="~/select2customstyle.css" rel="stylesheet" />
 
 @section scripts
@@ -31,15 +30,15 @@
         </abp-row>
     </abp-card-header>
     <abp-card-body>
-        <abp-row>    
+        <abp-row>
+            <abp-column id="Tablet_DDL" size-md="_4">
+                <abp-select id="TabletId" asp-for="@Model.TabletId" class="form-control" style="width: 100%;" asp-items="@Model.TabletsDropdownItems" label="@L["ChooseTablet"].Value" />
+            </abp-column>
             <abp-column id="Search_Start_Date" size-md="_4">
                 <abp-date-picker id="StartDate" date-format="MM/DD/YYYY" time-picker=false asp-for="@Model.StartDate" label="@L["StartDate"].Value" />
             </abp-column>
             <abp-column id="Search_End_Date" size-md="_4">
                 <abp-date-picker id="EndDate" date-format="MM/DD/YYYY" time-picker=false asp-for="@Model.EndDate" label="@L["EndDate"].Value" />
-            </abp-column>
-            <abp-column id="Tablet_DDL" size-md="_4">
-                <abp-select id="TabletId" asp-for="@Model.TabletId" class="form-control" style="width: 100%;" asp-items="@Model.TabletsDropdownItems" label="@L["ChooseTablet"].Value" />
             </abp-column>
         </abp-row>
         <abp-table striped-rows="true" id="TabletsAnalyzeUsageTable"></abp-table>

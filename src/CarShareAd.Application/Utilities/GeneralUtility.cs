@@ -1,5 +1,4 @@
-﻿using CarShareAd.Advertisements;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
@@ -37,7 +36,7 @@ namespace CarShareAd.Utilities
 
             if (property == null)
             {
-                return source.OrderBy(e => sorting ?? nameof(Advertisement.CreationTime).ToLower());
+                return source.OrderBy(e => sorting);
             }
 
             var parameter = Expression.Parameter(entityType, "p");

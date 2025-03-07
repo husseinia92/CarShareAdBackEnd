@@ -29,9 +29,10 @@
             abp.libs.datatables.normalizeConfiguration({
                 serverSide: true,
                 paging: true,
-                order: [[0, "desc"]],
+                order: [[4, "asc"]],
                 searching: true,
                 scrollX: true,
+                stateSave: true,
                 ajax: abp.libs.datatables.createAjax(carShareAd.tabletsHealth.tabletHealth.getList, getFilter),
                 columnDefs: [
                     {

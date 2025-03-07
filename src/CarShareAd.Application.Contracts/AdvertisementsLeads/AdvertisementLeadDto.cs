@@ -10,7 +10,7 @@ namespace CarShareAd.AdvertisementsLeads
         public string LeadName { get; set; }
         public string EmailAddress { get; set; }
         public string PhoneNumber { get; set; }
-        public DateTime LeadAdditionTime { get; set; }
+        public DateTime CreationTime { get; set; }
         public string? Notes { get; set; }
     }
 }

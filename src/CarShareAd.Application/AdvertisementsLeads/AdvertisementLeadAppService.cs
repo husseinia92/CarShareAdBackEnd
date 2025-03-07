@@ -200,8 +200,8 @@ namespace CarShareAd.AdvertisementsLeads
                 .WhereIf(input.IsFilteringByStartDate, lead => lead.CreationTime >=  input.StartDate)
                 .WhereIf(input.IsFilteringByEndDate, lead => lead.CreationTime <= input.EndDate)
                 .WhereIf(input.IsFilteringByLeadId, lead => lead.Id == input.Id)
-                .OrderBy(tablet => input.Sorting ?? nameof(AdvertisementLead.CreationTime).ToLower());
-
+                .OrderBy(input.Sorting!);
+                
             var count = await AsyncExecuter.CountAsync(input.IsAnyFilterApplied ? query : queryable);
             var leadsList = await AsyncExecuter.ToListAsync(query.PageBy(input));
             leadsDto.Items = ObjectMapper.Map<List<AdvertisementLead>, List<AdvertisementLeadDto>>(leadsList);

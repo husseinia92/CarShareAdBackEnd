@@ -63,7 +63,8 @@ namespace CarShareAd.TabletsLockMode
                 .WhereIf(input.IsFilteringByStartDate, e => e.CreationTime >= input.StartDate.GetValueOrDefault())
                 .WhereIf(input.IsFilteringByEndDate, e => e.CreationTime <= input.EndDate.GetValueOrDefault())
                 .Where(e => e.CreationTime >= DateTime.Now.AddDays(-periodToCheckForFailedTrialsInDays))
-                .OrderBy(e => input.Sorting ?? nameof(LockModeFailedTrial.CreationTime).ToLower());
+                .OrderBy(input.Sorting!);
+
             var queryResult = query.ToList();
             var blockedTabletsQuery = queryResult
                 .GroupBy(e => e.TabletId)

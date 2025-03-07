@@ -47,7 +47,7 @@ namespace CarShareAd.Vehicles
            vehicle => vehicle.DriverName.ToLower().Contains(input.Filter!.Trim().ToLower())
            || vehicle.DriverPhoneNumber.ToLower().Contains(input.Filter.Trim().ToLower())
            || vehicle.UniqueNumber == filter)
-           .OrderBy(vehicle => input.Sorting ?? nameof(Vehicle.UniqueNumber).ToLower())
+           .OrderBy(input.Sorting!)
            .PageBy(input);
 
             var count = await AsyncExecuter.CountAsync(string.IsNullOrWhiteSpace(input.Filter) ? queryable : query);

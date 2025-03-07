@@ -297,12 +297,22 @@ html[dir="rtl"] .live-indicator::after {
     display: none !important; /* Hides the arrow */
 }
 
+:dir(ltr) .select2-container--default .select2-selection--single,
+:dir(rtl) .select2-container--default .select2-selection--single {
+    background-color: #FFFFFF;
+    height: calc(1.5385em + .875rem + 2px); /* Adjust the height as needed */
+    border-radius: .1875rem; /* Adjust this value for desired roundness */
+    width: 100%; /* Adjust the width as needed */
+    display: flex;
+    align-items: center; /* Vertically center the text */
+}
 
+:dir(ltr) .select2-container--default .select2-results__option--highlighted,
+:dir(rtl) .select2-container--default .select2-results__option--highlighted {
+    background-color: #4169E1;
+}
 
-
-
-
-
-
-
+:dir(ltr) .select2-container--default .select2-selection--single:focus {
+    background-color: #F5F5F7; /* Desired background color on focus */
+}
 

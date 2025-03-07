@@ -34,9 +34,10 @@
             abp.libs.datatables.normalizeConfiguration({
                 serverSide: true,
                 paging: true,
-                order: [[0, "desc"]],
+                order: [[4, "desc"]],
                 searching: true,
                 scrollX: true,
+                stateSave: true,
                 ajax: abp.libs.datatables.createAjax(carShareAd.advertisementsLeads.advertisementLead.getList, getFilter),
                 columnDefs: [
                     {
@@ -56,7 +57,7 @@
                         data: "notes"
                     },
                     {
-                        title: l('LeadAdditionTime'), data: "leadAdditionTime",
+                        title: l('LeadAdditionTime'), data: "creationTime",
                         render: function (data) {
                             return luxon
                                 .DateTime
@@ -94,6 +95,17 @@
 
     document.getElementById("btn-showAll").addEventListener("click", function () {
         window.location.href = "/AdvertisementsLeads";
+    });
+
+    $('#AdvertisementId').select2({
+        language: {
+            noResults: function () {
+                return l('Select2NoResultsFoundMessage');
+            }
+        },
+        escapeMarkup: function (markup) {
+            return markup;
+        }
     });
 });
 

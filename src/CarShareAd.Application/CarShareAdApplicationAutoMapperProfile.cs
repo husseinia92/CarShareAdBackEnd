@@ -51,9 +51,7 @@ public class CarShareAdApplicationAutoMapperProfile : Profile
         CreateMap<UpdateTabletDto, Tablet>().Ignore(x => x.Advertisements);
         CreateMap<TabletSearchFilterDto, VehicleSearchFilterDto>();
         CreateMap<AdvertisementSetting, AdvertisementSettingDto>();
-        CreateMap<AdvertisementLead, AdvertisementLeadDto>()
-            .ForMember(d => d.LeadAdditionTime,
-            opt => opt.MapFrom(s => s.CreationTime));
+        CreateMap<AdvertisementLead, AdvertisementLeadDto>();
         CreateMap<AdvertisementSetting, AdvertisementSettingMobileDto>()
             .Ignore(e => e.NewsFeedUrls)
             .Ignore(e => e.WeatherUrls)

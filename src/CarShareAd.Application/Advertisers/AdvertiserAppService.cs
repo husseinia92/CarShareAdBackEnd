@@ -169,7 +169,7 @@ namespace CarShareAd.Advertisers
            || e.Email.ToLower().Contains(input.Filter.Trim().ToLower())
            || e.Name.ToLower().Contains(input.Filter.Trim().ToLower())
            || e.PhoneNumber.ToLower().Contains(input.Filter.Trim().ToLower()))
-           .OrderBy(e => input.Sorting ?? nameof(e.CreationTime))
+           .OrderBy(input.Sorting!)
            .PageBy(input);
 
             var count = await AsyncExecuter.CountAsync(string.IsNullOrWhiteSpace(input.Filter) ? queryable : query);
@@ -177,7 +177,7 @@ namespace CarShareAd.Advertisers
             var result = ObjectMapper.Map<List<Advertiser>, List<AdvertiserDto>>(advertisers);
             var advertisersDto = new PagedResultDto<AdvertiserDto> { Items = result, TotalCount = count };
             List<AdvertiserDto> orderedAdvertisers = [];
-            orderedAdvertisers = GeneralUtility.OrderList(advertisersDto, input.Sorting);
+            orderedAdvertisers = GeneralUtility.OrderList(advertisersDto, input.Sorting!);
             advertisersDto.Items = orderedAdvertisers;
 
             return advertisersDto;
