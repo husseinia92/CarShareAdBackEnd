@@ -312,10 +312,6 @@ html[dir="rtl"] .live-indicator::after {
     background-color: #4169E1;
 }
 
-:dir(ltr) .select2-container--default .select2-selection--single:focus {
-    background-color: #F5F5F7; /* Desired background color on focus */
-}
-
 :dir(ltr) .select2-container--default.select2-container--disabled .select2-selection--single,
 :dir(rtl) .select2-container--default.select2-container--disabled .select2-selection--single {
     background-color: #f5f5f7 !important; /* Override for disabled */

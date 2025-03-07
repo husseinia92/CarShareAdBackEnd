@@ -446,9 +446,16 @@ $('#AdvertisementId').select2({
     }
 });
 
-$('#AdvertisementId').on('select2:select', function () {
+if (!isRTL) {
+    $('#AdvertisementId').on('select2:open', function () {
+        $(this).next('.select2-container').find('.select2-selection--single').css('background-color', '#F5F5F7');
+    });
+}
+
+$('#AdvertisementId').on('select2:close', function () {
     $(this).next('.select2-container').find('.select2-selection--single').css('background-color', '#FFFFFF');
 });
 
-
-
+$('#AdvertisementId').on('select2:select', function () {
+    $(this).next('.select2-container').find('.select2-selection--single').css('background-color', '#FFFFFF');
+});
