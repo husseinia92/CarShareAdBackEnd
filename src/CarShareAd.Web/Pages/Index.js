@@ -459,3 +459,10 @@ $('#AdvertisementId').on('select2:close', function () {
 $('#AdvertisementId').on('select2:select', function () {
     $(this).next('.select2-container').find('.select2-selection--single').css('background-color', '#FFFFFF');
 });
+
+$('#AdvertisementId').on('select2:open', function () {
+    let searchField = document.querySelector('.select2-container--open .select2-search__field');
+    if (searchField) {
+        searchField.focus();
+    }
+});

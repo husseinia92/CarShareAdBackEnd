@@ -25,6 +25,13 @@
             return markup;
         }
     });
+
+    $('#vehicleSelect').on('select2:open', function () {
+        let searchField = document.querySelector('.select2-container--open .select2-search__field');
+        if (searchField) {
+            searchField.focus();
+        }
+    });
 </script>
 
 <form asp-page="/Tablets/EditModal" enctype="multipart/form-data">

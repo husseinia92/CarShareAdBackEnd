@@ -174,4 +174,11 @@
             return markup;
         }
     });
+
+    $('#TabletId').on('select2:open', function () {
+        let searchField = document.querySelector('.select2-container--open .select2-search__field');
+        if (searchField) {
+            searchField.focus();
+        }
+    });
 });
