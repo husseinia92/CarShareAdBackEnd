@@ -72,7 +72,7 @@ namespace CarShareAd.Web.Pages.AdvertisementsLeads
             Description = _stringLocalizer.GetString("LeadPageDescription");
             DescriptionHighlighted = _stringLocalizer.GetString("LeadPageDescriptionHighlighted");
             AdvertiserName = await _advertiseiserAppService
-                .GetAdvertiserNameById(AdvertisementId);
+                .GetAdvertiserNameByAdvertisementId(AdvertisementId);
             var downloadLogo = await _advertisementAppService.DownloadResource(Id, "_logo");
             using (var memoryStream = new MemoryStream())
             {

@@ -97,7 +97,7 @@ namespace CarShareAd.Web.Pages.Advertisers
                 { }
                 AdvertisementId = Id;
                 AdvertiserName = await _advertiseiserAppService
-                    .GetAdvertiserNameById(AdvertisementId);
+                    .GetAdvertiserNameByAdvertisementId(AdvertisementId);
                 var downloadLogo = await _advertisementAppService.DownloadResource(Id, "_logo");
                 if (downloadLogo != null && downloadLogo.Success)
                 {

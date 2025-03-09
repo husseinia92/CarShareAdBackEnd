@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
 using System.Threading.Tasks;
-using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
 
 namespace CarShareAd.Advertisers
@@ -15,6 +13,6 @@ namespace CarShareAd.Advertisers
     {
         Task<List<AdvertiserDto>> GetAllActiveAsync();
         AdvertiserDto? GetAdvertisorByUserId(Guid id);
-        Task<string> GetAdvertiserNameById(Guid id);
+        Task<string> GetAdvertiserNameByAdvertisementId(Guid id);
     }
 }

@@ -216,7 +216,7 @@ namespace CarShareAd.Advertisers
         }
 
         [AllowAnonymous]
-        public async Task<string> GetAdvertiserNameById(Guid id)
+        public async Task<string> GetAdvertiserNameByAdvertisementId(Guid id)
         {
             var advertisement = await _advertisementRepository.FirstOrDefaultAsync(e => e.Id == id);
             if (advertisement == null) return "";
@@ -231,7 +231,8 @@ namespace CarShareAd.Advertisers
         [Authorize(CarShareAdPermissions.Advertisers.Delete)]
         public override async Task DeleteAsync(Guid id)
         {
-            var advertisements = await _advertisementRepository.GetListAsync(e => e.AdvertiserId == id);
+            var advertisements = await _advertisementRepository.GetListAsync(e => e.AdvertiserId == id 
+                && e.EndDate > DateTime.Now);
             if (advertisements.Count > 0)
             {
                 string advertisementNames = string.Join(",", advertisements.Select(ad => ad.Name));
