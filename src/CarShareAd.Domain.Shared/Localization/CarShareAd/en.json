@@ -195,7 +195,7 @@
     "UpdateAdvertisement": "Update advertisement",
     "UpdateAdvertiser": "Update advertiser",
     "ViewAdvertisements": "View advertisements",
-    "CarShareAd:00008": "Advertiser has associated advertisements '{advertisements}'",
+    "CarShareAd:00008": "Advertiser has associated advertisements",
     "ShowAdvertisement": "View advertisement",
     "FailedToDownloadAdvertisement": "Failed to view advertisement",
     "ShowVoucher": "View voucher",
@@ -388,6 +388,8 @@
     "AdvertiserId": "Advertiser name",
     "Select2NoResultsFoundMessage": "No results found",
     "Vehicle_EditModal": "Vehicle",
-    "ChooseTablet": "Choose tablet"
+    "ChooseTablet": "Choose tablet",
+    "ScannedLeads": "Scans:",
+    "AddedLeads": "Leads:"
   }
 }

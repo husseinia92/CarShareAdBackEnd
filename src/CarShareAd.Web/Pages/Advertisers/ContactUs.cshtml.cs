@@ -255,17 +255,17 @@ namespace CarShareAd.Web.Pages.Advertisers
                     Latitude = !string.IsNullOrWhiteSpace(Latitude) ? Latitude : ""
                 }, AdvertisementId, LeadContactUsDto.Notes);
 
-                var advertisement = await _repository.GetAsync(AdvertisementId);
-                advertisement.LeadScanCount++;
+                //var advertisement = await _repository.GetAsync(AdvertisementId);
+                //advertisement.LeadScanCount++;
 
-                await _scanCountRepository.InsertAsync(new ScanCount()
-                {
-                    Date = DateTime.Now,
-                    AdvertisementId = AdvertisementId,
-                    ScanType = Enums.ScanType.Lead,
-                    Longitude = !string.IsNullOrWhiteSpace(Longitude) ? Longitude : "",
-                    Latitude = !string.IsNullOrWhiteSpace(Latitude) ? Latitude : ""
-                });
+                //await _scanCountRepository.InsertAsync(new ScanCount()
+                //{
+                //    Date = DateTime.Now,
+                //    AdvertisementId = AdvertisementId,
+                //    ScanType = Enums.ScanType.Lead,
+                //    Longitude = !string.IsNullOrWhiteSpace(Longitude) ? Longitude : "",
+                //    Latitude = !string.IsNullOrWhiteSpace(Latitude) ? Latitude : ""
+                //});
 
                 Response.Cookies.Append("showSuccessMsg", "true");
                 return Redirect(HttpContext.Request.Path + $"?id={AdvertisementId}&location={Longitude},{Latitude}");

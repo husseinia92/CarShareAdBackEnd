@@ -195,7 +195,7 @@
     "UpdateAdvertisement": "تعديل الإعلان",
     "UpdateAdvertiser": "تعديل بيانات المعلن",
     "ViewAdvertisements": "عرض الإعلانات",
-    "CarShareAd:00008": "المعلن لديه إعلانات مرتبطة '{advertisements}'",
+    "CarShareAd:00008": "المعلن لديه إعلانات مرتبطة به",
     "ShowAdvertisement": "مشاهدة الإعلان",
     "FailedToDownloadAdvertisement": "فشل في عرض الإعلان",
     "ShowVoucher": "عرض كوبون الخصم",
@@ -388,6 +388,8 @@
     "AdvertiserId": "إسم المعلن",
     "Select2NoResultsFoundMessage": "لم يتم العثور على نتائج",
     "Vehicle_EditModal": "المركبة",
-    "ChooseTablet": "اختر الجهاز اللّوحي"
+    "ChooseTablet": "اختر الجهاز اللّوحي",
+    "ScannedLeads": "مسح:",
+    "AddedLeads": "العملاء:"
   }
 }

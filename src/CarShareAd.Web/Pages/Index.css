@@ -221,15 +221,23 @@ html[dir="rtl"] .live-indicator::after {
 /* For medium screens (tablets) */
 @media (max-width: 992px) {
     .media-body.tiles {
-        height: 110px; /* Increase height for medium screens */
+        height: 120px; /* Increase height for medium screens */
     }
+
+        .custom-icon i {
+            font-size: 1.5rem; /* Decrease icon size */
+        }
 }
 
 /* For small screens (mobile phones) */
 @media (max-width: 768px) {
     .media-body.tiles {
-        height: 100px; /* Increase height even more */
+        height: 110px; /* Increase height even more */
     }
+
+        .custom-icon i {
+            font-size: 2.5rem; /* Make icon even smaller */
+        }
 }
 
 #fullscreenButton {

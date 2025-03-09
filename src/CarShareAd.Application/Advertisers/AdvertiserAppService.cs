@@ -231,12 +231,10 @@ namespace CarShareAd.Advertisers
         [Authorize(CarShareAdPermissions.Advertisers.Delete)]
         public override async Task DeleteAsync(Guid id)
         {
-            var advertisements = await _advertisementRepository.GetListAsync(e => e.AdvertiserId == id 
-                && e.EndDate > DateTime.Now);
-            if (advertisements.Count > 0)
+            var hasAd = await _advertisementRepository.AnyAsync(e => e.AdvertiserId == id && !e.IsDeleted);
+            if (hasAd)
             {
-                string advertisementNames = string.Join(",", advertisements.Select(ad => ad.Name));
-                throw new AdvertiserHasActiveAdvertisementException(advertisementNames);
+                throw new AdvertiserHasActiveAdvertisementException();
             }
             await base.DeleteAsync(id);
         }
