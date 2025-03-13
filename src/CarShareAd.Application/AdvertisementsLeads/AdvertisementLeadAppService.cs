@@ -115,7 +115,11 @@ namespace CarShareAd.AdvertisementsLeads
 
             try
             {
-                await _emailSender.SendAsync(advertisement.EnableLeadFormEmail!, subject, body);
+                await _emailSender.SendAsync(advertisement.EnableLeadFormEmail!, subject, body, true,
+                    new AdditionalEmailSendingArgs()
+                    {
+                        CC = [.. _configuration.GetSection("AdminNotificationEmails").Value!.Split(',')]
+                    });
             }
             catch (Exception)
             {

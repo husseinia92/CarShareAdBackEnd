@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Linq.Dynamic.Core;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
@@ -74,13 +75,7 @@ namespace CarShareAd.Advertisers
         [Authorize(CarShareAdPermissions.Advertisers.Create)]
         public override async Task<AdvertiserDto> CreateAsync(CreateUpdateAdvertiserDto input)
         {
-            if (input.Logo != null && input.Logo.Length > 0)
-            {
-                if (input.Logo.ContentType.ToLower().Contains("video"))
-                {
-                    throw new InvalidAdvertiserLogoImageMimeTypeException();
-                }
-            }
+            ValidateInput(input);
 
             var createDto = await base.CreateAsync(input);
 
@@ -103,7 +98,7 @@ namespace CarShareAd.Advertisers
             );
 
             user.SetProperty("AdvertiserId", createDto.Id);
-            var pwd = new Password(12).IncludeLowercase().IncludeUppercase().IncludeSpecial().IncludeNumeric();
+            var pwd = new Password(6).IncludeLowercase().IncludeUppercase().IncludeSpecial().IncludeNumeric();
             var password = pwd.Next();
             (await _identityUserManager.CreateAsync(user, password)).CheckErrors();
             await UpdateUserByInput(user, new IdentityUserCreateDto()
@@ -128,16 +123,22 @@ namespace CarShareAd.Advertisers
             }
             var model = new
             {
-                title = $"Welcome to Advytech",
+                title = "Advytech – Your Access Details",
                 name = input.Name,
                 portal = $"{_configuration["App:SelfUrl"]!}",
                 email = input.Email,
                 password,
                 currentyear = Convert.ToString(DateTime.Now.Year),
-                advylogo = $"{_configuration["App:SelfUrl"]}{_configuration.GetSection("DefaultLogoPath").Value!}"
+                advylogo = $"{_configuration["App:SelfUrl"]}{_configuration.GetSection("DefaultLogoPath").Value!}",
+                changepassword = $"{_configuration["App:SelfUrl"]!}/Account/Manage"
             };
+
             var text = await _templateRenderer.RenderAsync(EmailTemplates.NewAdvertiser, model);
-            await _emailSender.SendAsync(user.Email, model.title, text);
+            await _emailSender.SendAsync(user.Email, model.title, text, true,
+                new AdditionalEmailSendingArgs()
+                {
+                    CC = [.. _configuration.GetSection("AdminNotificationEmails").Value!.Split(',')]
+                });
 
             return createDto;
         }
@@ -253,6 +254,22 @@ namespace CarShareAd.Advertisers
             }
             else
                 return null;
+        }
+
+        private void ValidateInput(CreateUpdateAdvertiserDto input)
+        {
+            if (input.Logo != null && input.Logo.Length > 0)
+            {
+                if (input.Logo.ContentType.ToLower().Contains("video"))
+                {
+                    throw new InvalidAdvertiserLogoImageMimeTypeException();
+                }
+            }
+
+            if (!Regex.IsMatch(input.PhoneNumber, @"^\d+$"))
+            {
+                throw new InvalidAdvertiserPhoneNumberFormatException();
+            }
         }
     }
 }

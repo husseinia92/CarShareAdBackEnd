@@ -95,7 +95,7 @@ namespace CarShareAd.TabletsLockMode
                 tablet.LockUnlockModeDate = currentDate;
                 tablet.Status = TabletStatus.InActive;
                 var text = await _templateRenderer.RenderAsync(EmailTemplates.NotifySuccessUnlockTablet, model);
-                foreach ( var adminEmail in adminEmails )
+                foreach (var adminEmail in adminEmails)
                 {
                     await _emailSender.SendAsync(adminEmail, "Important - Tablet Unlocked Successfully", text);
                 }

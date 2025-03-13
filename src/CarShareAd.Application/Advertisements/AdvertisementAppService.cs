@@ -158,7 +158,11 @@ namespace CarShareAd.Advertisements
                         advylogo = $"{_configuration["App:SelfUrl"]}{_configuration.GetSection("DefaultLogoPath").Value!}"
                     };
                     var text = _templateRenderer.RenderAsync(EmailTemplates.SubscriptionStart, model).Result;
-                    await _emailSender.SendAsync(advertiser.Email, model.title, text);
+                    await _emailSender.SendAsync(advertiser.Email, model.title, text, true,
+                    new AdditionalEmailSendingArgs()
+                        {
+                            CC = [.. _configuration.GetSection("AdminNotificationEmails").Value!.Split(',')]
+                        });
                     ad.NotifyStart = true;
                     var updateNotifyStart = await _advertisementRepository.UpdateAsync(ad, true);
                 }

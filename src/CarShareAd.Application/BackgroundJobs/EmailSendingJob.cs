@@ -55,7 +55,11 @@ namespace CarShareAd.BackgroundJobs
                         $"/Redirects/Redirect?ReturnUrl=/index?id={ad.Id}"
                 };
                 var text = _templateRenderer.RenderAsync(EmailTemplates.SubscriptionStart, model).Result;
-                _emailSender.SendAsync(advertiser.Email, model.title, text);
+                _emailSender.SendAsync(advertiser.Email, model.title, text, true,
+                 new AdditionalEmailSendingArgs()
+                {
+                     CC = [.. _configuration.GetSection("AdminNotificationEmails").Value!.Split(',')]
+                });
 
                 ad.NotifyStart = true;
                 ad.LastModificationTime = DateTime.Now;
@@ -95,7 +99,11 @@ namespace CarShareAd.BackgroundJobs
                     advylogo = $"{_configuration["App:SelfUrl"]}{_configuration.GetSection("DefaultLogoPath").Value!}"
                 };
                 var text = _templateRenderer.RenderAsync(EmailTemplates.SubscriptionExpired, model).Result;
-                _emailSender.SendAsync(advertiser.Email, model.title, text);
+                _emailSender.SendAsync(advertiser.Email, model.title, text, true,
+                new AdditionalEmailSendingArgs()
+                {
+                    CC = [.. _configuration.GetSection("AdminNotificationEmails").Value!.Split(',')]
+                });
 
                 ad.NotifyEnd = true;
                 ad.LastModificationTime = DateTime.Now;
