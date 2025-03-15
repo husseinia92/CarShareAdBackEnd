@@ -40,13 +40,15 @@ namespace CarShareAd.AdvertisementsLeads
         private readonly IConfiguration _configuration;
         private readonly IRepository<AdvertisementLead> _advertisementLeadRepository;
         private readonly IAdvertisementAppService _advertisementAppService;
+        private readonly IRepository<Volo.Abp.Identity.IdentityUser, Guid> _identityUserRepository;
 
         public AdvertisementLeadAppService(IRepository<AdvertisementLead, Guid> repository,
             IRepository<Advertisement> advertisementRepository, ICurrentUser currentUser,
             IRepository<Advertiser> advertiserRepository, ITemplateRenderer templateRenderer,
             IEmailSender emailSender, IStringLocalizer<Localization.CarShareAdResource> stringLocalizer,
             IConfiguration configuration, IRepository<AdvertisementLead> advertisementLeadRepository,
-            IAdvertisementAppService advertisementAppService) 
+            IAdvertisementAppService advertisementAppService,
+            IRepository<Volo.Abp.Identity.IdentityUser, Guid> identityUserRepository) 
             : base(repository)
         {
             GetPolicyName = CarShareAdPermissions.AdvertisementsLeads.Default;
@@ -63,6 +65,7 @@ namespace CarShareAd.AdvertisementsLeads
             _configuration = configuration;
             _advertisementLeadRepository = advertisementLeadRepository;
             _advertisementAppService = advertisementAppService;
+            _identityUserRepository = identityUserRepository;
         }
 
         [AllowAnonymous]
@@ -136,7 +139,7 @@ namespace CarShareAd.AdvertisementsLeads
         {
             PagedResultDto<AdvertisementLeadDto> leadsDto = new();
             List<Guid> adsIds = [];
-            bool isAdmin = false;
+            bool isAdmin = _currentUser.IsInRole("admin");
 
             if (input.IsFilteringByEndDate && input.IsFilteringByStartDate)
             {
@@ -146,18 +149,27 @@ namespace CarShareAd.AdvertisementsLeads
                 }
             }
 
-            if (!_currentUser.IsInRole("admin"))
+            if (!isAdmin)
             {
-                var advertiser = await _advertiserRepository
-                    .GetAsync(e => e.Email.ToLower() == _currentUser.UserName!.ToLower());
+                var user = await _identityUserRepository.GetAsync(_currentUser.Id.GetValueOrDefault());
+
+                if (user?.ExtraProperties is not { Count: > 0 })
+                {
+                    throw new NotAuthorizedException();
+                }
+
+                if (!user.ExtraProperties.TryGetValue("AdvertiserId", out var advIdObj) ||
+                    !Guid.TryParse(advIdObj?.ToString(), out var advertiserId))
+                {
+                    throw new NotAuthorizedException();
+                }
+
+                var advertiser = await _advertiserRepository.FirstOrDefaultAsync(e => e.Id == advertiserId);
+
                 if (advertiser == null || advertiser.Id != input.AdvertiserId)
                 {
                     throw new NotAuthorizedException();
                 }
-            }
-            else
-            {
-                isAdmin = true;
             }
 
             var allAds = await _advertisementAppService.GetAllAdvertisementsIncludingDeletedAsync(isAdmin ? null : input.AdvertiserId);

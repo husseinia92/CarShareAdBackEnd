@@ -1,0 +1,79 @@
+﻿@page
+@model CarShareAd.Web.Pages.Advertisers.UsersModalModel
+@{
+}
+@using CarShareAd.Localization
+@using Microsoft.Extensions.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Modal
+@inject IStringLocalizer<CarShareAdResource> L
+@{
+    Layout = null;
+}
+
+<abp-modal>
+    <abp-modal-header title="@L["AdvertiserUsers"].Value"></abp-modal-header>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 text-center">
+                <h6>@L["AdvertiserName"].Value: @Model.Advertiser.Name</h6>
+                <h6>@L["LineOfBusiness"].Value: @Model.Advertiser.LineOfBusiness</h6>
+                <h6>@L["CommercialNumber"].Value: @Model.Advertiser.CommercialNumber</h6>
+            </div>
+        </div>
+    </div>
+    <abp-modal-body>
+        @if (Model.AdvertiserUsers.Any())
+        {
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12">
+                        <div class="table-container">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>@L["AdvertiserUserName"].Value</th>
+                                        <th>@L["Email"].Value</th>
+                                        <th>@L["PhoneNumber"].Value</th>
+                                        <th>@L["CreationTime"].Value</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var user in Model.AdvertiserUsers)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <span style="color:@(user.Active ? "green" : "red"); font-size: 1.2em;">●</span>
+                                                @user.Name
+                                            </td>
+                                            <td>@user.Email</td>
+                                            <td>@user.PhoneNumber</td>
+                                            <td>@user.CreationTime.ToString("dddd dd/MM/yyyy")</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12 text-center">
+                        <h1>@L["AdvertiserUsers_NoDataFound"].Value</h1>
+                    </div>
+                </div>
+            </div>
+        }
+    </abp-modal-body>
+    <abp-modal-footer buttons="@(AbpModalButtons.Cancel)"></abp-modal-footer>
+</abp-modal>
+
+<style>
+    .table-container {
+        max-height: 400px;
+        overflow-y: auto;
+    }
+</style>

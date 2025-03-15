@@ -33,4 +33,6 @@ public static class CarShareAdDomainErrorCodes
     public const string EndDateMustNotGreaterThanCurrentDate = "CarShareAd:00029";
     public const string InvalidFCMTabletId = "CarShareAd:00030";
     public const string InvalidAdvertiserPhoneNumberFormat = "CarShareAd:00031";
+    public const string AdvertiserEmailAlreadyUsed = "CarShareAd:00032";
+    public const string ChooseUser = "CarShareAd:00033";
 }

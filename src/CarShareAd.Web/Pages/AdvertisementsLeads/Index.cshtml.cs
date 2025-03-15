@@ -1,11 +1,14 @@
+using CarShareAd.AdvertisementLeads;
 using CarShareAd.Advertisements;
 using CarShareAd.Advertisers;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Localization;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Volo.Abp.Domain.Repositories;
@@ -30,15 +33,18 @@ namespace CarShareAd.Web.Pages.AdvertisementsLeads
         private readonly IAdvertisementAppService _advertisementAppService;
         private readonly IStringLocalizer<Localization.CarShareAdResource> _stringLocalizer;
         public List<SelectListItem> Advertisements { get; set; } = [];
+        private readonly IRepository<Volo.Abp.Identity.IdentityUser, Guid> _identityUserRepository;
 
         public IndexModel(ICurrentUser currentUser, IRepository<Advertiser> advertiserRepository,
             IAdvertisementAppService advertisementAppService,
-            IStringLocalizer<Localization.CarShareAdResource> stringLocalizer)
+            IStringLocalizer<Localization.CarShareAdResource> stringLocalizer,
+            IRepository<Volo.Abp.Identity.IdentityUser, Guid> identityUserRepository)
         {
             _currentUser = currentUser;
             _advertiserRepository = advertiserRepository;
             _advertisementAppService = advertisementAppService;
             _stringLocalizer = stringLocalizer;
+            _identityUserRepository = identityUserRepository;
         }
 
         public async Task OnGetAsync()
@@ -50,12 +56,20 @@ namespace CarShareAd.Web.Pages.AdvertisementsLeads
             }
             else
             {
-                if (!string.IsNullOrEmpty(_currentUser.UserName)) 
+                var user = await _identityUserRepository.GetAsync(_currentUser.Id.GetValueOrDefault());
+
+                if (user != null && user?.ExtraProperties is { Count: > 0 } &&
+                    user.ExtraProperties.TryGetValue("AdvertiserId", out var advIdObj) &&
+                    Guid.TryParse(advIdObj?.ToString(), out var advertiserId))
                 {
-                    var advertiser = await _advertiserRepository.GetAsync(e => e.Email.ToLower() == _currentUser.UserName.ToLower());
-                    AdvertiserId = advertiser.Id;
-                    advertisements = await _advertisementAppService.GetAllAdvertisementsIncludingDeletedAsync(advertiser.Id);
-                }    
+                    var advertiser = await _advertiserRepository.FirstOrDefaultAsync(e => e.Id == advertiserId);
+
+                    if (advertiser != null)
+                    {
+                        AdvertiserId = advertiser.Id;
+                        advertisements = await _advertisementAppService.GetAllAdvertisementsIncludingDeletedAsync(advertiser.Id);
+                    }
+                }
             }
 
             var cts = new CancellationTokenSource();

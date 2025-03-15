@@ -36,16 +36,18 @@ namespace CarShareAd.Advertisers
             AdvertiserSearchFilterDto,
             CreateUpdateAdvertiserDto>,
         IAdvertiserAppService
-
     {
         private readonly IEmailSender _emailSender;
         private readonly IdentityUserManager _identityUserManager;
-        protected IOptions<IdentityOptions> IdentityOptions { get; }
+        protected IOptions<IdentityOptions> _identityOptions { get; }
         private readonly ITemplateRenderer _templateRenderer;
         private readonly IConfiguration _configuration;
         private readonly IBlobContainer<AdvertiserContainer> _blobContainer;
         private readonly IStringLocalizer<Localization.CarShareAdResource> _stringLocalizer;
         private readonly IRepository<Advertisement> _advertisementRepository;
+        private readonly IRepository<IdentityUser, Guid> _identityRepository;
+        private readonly IRepository<Volo.Abp.Identity.IdentityRole, Guid> _roleRepository;
+
         public AdvertiserAppService(IRepository<Advertiser, Guid> repository,
                                     IEmailSender emailSender,
                                     IdentityUserManager identityUserManager,
@@ -54,7 +56,9 @@ namespace CarShareAd.Advertisers
                                     IConfiguration configuration,
                                     IBlobContainer<AdvertiserContainer> blobContainer,
                                     IStringLocalizer<Localization.CarShareAdResource> stringLocalizer,
-                                    IRepository<Advertisement> advertisementRepository)
+                                    IRepository<Advertisement> advertisementRepository,
+                                    IRepository<IdentityUser, Guid> identityRepository,
+                                    IRepository<Volo.Abp.Identity.IdentityRole, Guid> roleRepository)
             : base(repository)
         {
             GetPolicyName = CarShareAdPermissions.Advertisers.Default;
@@ -64,12 +68,14 @@ namespace CarShareAd.Advertisers
             DeletePolicyName = CarShareAdPermissions.Advertisers.Delete;
             _emailSender = emailSender;
             _identityUserManager = identityUserManager;
-            IdentityOptions = identityOptions;
+            _identityOptions = identityOptions;
             _templateRenderer = templateRenderer;
             _configuration = configuration;
             _blobContainer = blobContainer;
             _stringLocalizer = stringLocalizer;
             _advertisementRepository = advertisementRepository;
+            _identityRepository = identityRepository;
+            _roleRepository = roleRepository;
         }
 
         [Authorize(CarShareAdPermissions.Advertisers.Create)]
@@ -88,7 +94,7 @@ namespace CarShareAd.Advertisers
                 await _blobContainer.SaveAsync(blobName, bytes, true);
             }
 
-            await IdentityOptions.SetAsync();
+            await _identityOptions.SetAsync();
 
             var user = new IdentityUser(
                 GuidGenerator.Create(),
@@ -146,6 +152,11 @@ namespace CarShareAd.Advertisers
         [Authorize(CarShareAdPermissions.Advertisers.Edit)]
         public override async Task<AdvertiserDto> UpdateAsync(Guid id, CreateUpdateAdvertiserDto input)
         {
+            if (await Repository.AnyAsync(e => e.Email == input.Email && e.Id != id))
+            {
+                throw new AdvertiserEmailAlreadyUsedException();
+            }
+
             if (input.Logo != null && input.Logo.Length > 0)
             {
                 var blobName = string.Concat(id, "_logo", Path.GetExtension(input.Logo.FileName)).ToString();
@@ -165,13 +176,13 @@ namespace CarShareAd.Advertisers
         {
             var queryable = await base.Repository.GetQueryableAsync();
             var query = queryable
-           .WhereIf(!string.IsNullOrWhiteSpace(input.Filter),
-           e => e.CommercialNumber.ToLower().Contains(input.Filter.Trim().ToLower())
-           || e.Email.ToLower().Contains(input.Filter.Trim().ToLower())
-           || e.Name.ToLower().Contains(input.Filter.Trim().ToLower())
-           || e.PhoneNumber.ToLower().Contains(input.Filter.Trim().ToLower()))
-           .OrderBy(input.Sorting!)
-           .PageBy(input);
+            .WhereIf(!string.IsNullOrWhiteSpace(input.Filter),
+            e => e.CommercialNumber.ToLower().Contains(input.Filter.Trim().ToLower())
+            || e.Email.ToLower().Contains(input.Filter.Trim().ToLower())
+            || e.Name.ToLower().Contains(input.Filter.Trim().ToLower())
+            || e.PhoneNumber.ToLower().Contains(input.Filter.Trim().ToLower()))
+            .OrderBy(input.Sorting!)
+            .PageBy(input);
 
             var count = await AsyncExecuter.CountAsync(string.IsNullOrWhiteSpace(input.Filter) ? queryable : query);
             var advertisers = await AsyncExecuter.ToListAsync(query);
@@ -270,6 +281,63 @@ namespace CarShareAd.Advertisers
             {
                 throw new InvalidAdvertiserPhoneNumberFormatException();
             }
+        }
+
+        public async Task<List<AdvertiserUserDto>> GetAdvertiserUsersByIdAsync(Guid id)
+        {
+            var advertiser = await GetAsync(id);
+            var users = (await _identityRepository.GetListAsync())
+            .AsEnumerable()
+            .Where(e => e.ExtraProperties.ContainsKey("AdvertiserId") &&
+                 Guid.TryParse(e.ExtraProperties["AdvertiserId"]?.ToString(), out var advId) &&
+                 advId == advertiser.Id &&
+                 !e.IsDeleted)
+            .ToList();
+
+            return users.Select(user => new AdvertiserUserDto
+            {
+                Id = user.Id,
+                Name = user.Name,
+                Email = user.Email,
+                PhoneNumber = user.PhoneNumber,
+                CreationTime = user.CreationTime,
+                Active = user.IsActive
+            }).ToList();
+        }
+
+        public async Task<bool> LinkUserWithAdvertiser(Guid userId, Guid advertiserId)
+        {
+            var user = await _identityRepository.FirstOrDefaultAsync(e => e.Id == userId);
+            if (user == null || user.IsDeleted) throw new ChooseUserException();
+
+            user.SetProperty("AdvertiserId", advertiserId);
+            (await _identityUserManager.UpdateAsync(user)).CheckErrors();
+
+            return true;
+        }
+
+        public async Task<List<AdvertiserUserDto>> GetUsersAsync()
+        {
+            var roles = await _roleRepository.GetListAsync(includeDetails: true);
+
+            var adminRoleId = roles.FirstOrDefault(e => e.Name == "admin")?.Id;
+
+            var users = (await _identityRepository.GetListAsync(true))
+                .AsEnumerable()
+                .Where(e =>
+                    !e.IsDeleted &&
+                    !e.ExtraProperties.ContainsKey("AdvertiserId") &&
+                    (adminRoleId == null || !e.Roles.Any(r => r.RoleId == adminRoleId)))
+                .ToList();
+
+            return users.Select(user => new AdvertiserUserDto
+            {
+                Id = user.Id,
+                Name = user.Name,
+                Email = user.Email,
+                PhoneNumber = user.PhoneNumber,
+                CreationTime = user.CreationTime
+            }).ToList();
         }
     }
 }

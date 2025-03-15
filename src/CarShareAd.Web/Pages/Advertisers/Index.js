@@ -2,6 +2,9 @@
     var l = abp.localization.getResource('CarShareAd');
     var createModal = new abp.ModalManager(abp.appPath + 'Advertisers/CreateModal');
     var editModal = new abp.ModalManager(abp.appPath + 'Advertisers/EditModal');
+    var viewAdvertiserUsersModal = new abp.ModalManager(abp.appPath + 'Advertisers/UsersModal');
+    var linkUserWithAdvertiserModal = new abp.ModalManager(abp.appPath + 'Advertisers/LinkUserWithAdvertiserModal');
+
     var getFilter = function () {
         return {
             filter: $("input[name='Search']").val()
@@ -14,7 +17,7 @@
             order: [[4, "desc"]],
             searching: true,
             scrollX: true,
-            stateSave: true,
+            /*stateSave: true,*/
             ajax: abp.libs.datatables.createAjax(carShareAd.advertisers.advertiser.getList, getFilter),
             columnDefs: [
                 {
@@ -82,6 +85,24 @@
                                         window.location.href = "Advertisements?advertiserId="
                                             + data.record.id;
                                     }
+                                },
+                                {
+                                    text: l('ViewAdvertiserUsers'),
+                                    visible: true,
+                                    action: function (data) {
+                                        viewAdvertiserUsersModal.open({
+                                            id: data.record.id
+                                        });
+                                    }
+                                },
+                                {
+                                    text: l('LinkUserWithAdvertiser'),
+                                    visible: true,
+                                    action: function (data) {
+                                        linkUserWithAdvertiserModal.open({
+                                            id: data.record.id
+                                        });
+                                    }
                                 }
                             ]
                     }
@@ -104,5 +125,9 @@
     $('#NewAdvertiserButton').click(function (e) {
         e.preventDefault();
         createModal.open();
+    });
+    linkUserWithAdvertiserModal.onResult(function () {
+        abp.notify.success(l('UserLinkedToAdvertiserSuccessfully'));
+        dataTable.ajax.reload();
     });
 });

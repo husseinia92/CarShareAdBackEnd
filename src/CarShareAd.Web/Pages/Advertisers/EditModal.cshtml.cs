@@ -2,8 +2,6 @@ using System;
 using System.Threading.Tasks;
 using CarShareAd.Advertisers;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using Volo.Abp.ObjectMapping;
 
 namespace CarShareAd.Web.Pages.Advertisers
 {

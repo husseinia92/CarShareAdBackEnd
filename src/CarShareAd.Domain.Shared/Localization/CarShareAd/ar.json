@@ -391,6 +391,15 @@
     "ChooseTablet": "اختر الجهاز اللّوحي",
     "ScannedLeads": "مسح:",
     "AddedLeads": "العملاء:",
-    "CarShareAd:00031": "رقم الهاتف غير صحيح"
+    "CarShareAd:00031": "رقم الهاتف غير صحيح",
+    "ViewAdvertiserUsers": "عرض المستخدمين",
+    "AdvertiserUsers": "المستخدمين",
+    "CarShareAd:00032": "تم استخدام البريد الإلكتروني بالفعل",
+    "AdvertiserUsers_NoDataFound": "لم يتم العثور على أي بيانات",
+    "AdvertiserUserName": "اسم المستخدم",
+    "LinkUserWithAdvertiser": "ربط المعلن بمستخدم",
+    "SelectUser": "حدد المستخدم",
+    "CarShareAd:00033": "اختر المستخدم",
+    "UserLinkedToAdvertiserSuccessfully": "تم ربط المستخدم بالمعلن بنجاح"
   }
 }

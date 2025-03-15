@@ -16,7 +16,7 @@
             order: [[5, "desc"]],
             searching: true,
             scrollX: true,
-            stateSave: true,
+            /*stateSave: true,*/
             ajax: abp.libs.datatables.createAjax(carShareAd.vehicles.vehicle.getList, getFilter),
             columnDefs: [
                 {

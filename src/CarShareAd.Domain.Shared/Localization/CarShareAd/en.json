@@ -391,6 +391,15 @@
     "ChooseTablet": "Choose tablet",
     "ScannedLeads": "Scans:",
     "AddedLeads": "Leads:",
-    "CarShareAd:00031": "Invalid phone number"
+    "CarShareAd:00031": "Invalid phone number",
+    "ViewAdvertiserUsers": "View users",
+    "AdvertiserUsers": "Users",
+    "CarShareAd:00032": "Email is already used",
+    "AdvertiserUsers_NoDataFound": "No data found",
+    "AdvertiserUserName": "Username",
+    "LinkUserWithAdvertiser": "Link advertiser with user",
+    "SelectUser": "Select user",
+    "CarShareAd:00033": "Choose user",
+    "UserLinkedToAdvertiserSuccessfully": "User linked to advertiser successfully"
   }
 }
