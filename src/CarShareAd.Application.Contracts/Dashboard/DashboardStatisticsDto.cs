@@ -18,5 +18,6 @@
         public bool IsVoucherFeatureDisabled { get; set; }
         public bool IsExternalResourceURLFeatureDisabled { get; set; }
         public int LeadCountFiltered { get; set; } // Added leads
+        public bool IsAdvertisementExpired { get; set; }
     }
 }

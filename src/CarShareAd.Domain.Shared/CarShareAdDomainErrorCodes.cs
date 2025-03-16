@@ -35,4 +35,5 @@ public static class CarShareAdDomainErrorCodes
     public const string InvalidAdvertiserPhoneNumberFormat = "CarShareAd:00031";
     public const string AdvertiserEmailAlreadyUsed = "CarShareAd:00032";
     public const string ChooseUser = "CarShareAd:00033";
+    public const string ChooseAdvertisementDuration = "CarShareAd:00034";
 }

@@ -65,6 +65,7 @@ namespace CarShareAd.Advertisements
             await _tabletRepository.UpdateAsync(tablet);
             return ObjectMapper.Map<Advertisement, AdvertisementMobileDto>(data);
         }
+
         public async Task DeleteAsync(Guid id, Guid tabletId)
         {
             var data = await _repository.GetAsync(id);
@@ -84,6 +85,7 @@ namespace CarShareAd.Advertisements
             tablet.Advertisements.RemoveAll(tablet.Advertisements);
             await _tabletRepository.UpdateAsync(tablet);
         }
+
         public async Task<List<AdvertisementMobileDto>> List(GetAdvertisementListMobileDto input)
         {
             var date = DateTime.Now;

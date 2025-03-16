@@ -1,10 +1,7 @@
 ﻿using CarShareAd.Enums;
-using CarShareAd.Localization;
 using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Localization;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
 namespace CarShareAd.Advertisements
@@ -16,7 +13,7 @@ namespace CarShareAd.Advertisements
         [Required]
         public string Name { get; set; }
         [Required]
-        [Range(1, 60)]
+        //[Range(1, 5)]
         public int Duration { get; set; }
         [Required]
         [DataType(DataType.DateTime)]
@@ -25,7 +22,7 @@ namespace CarShareAd.Advertisements
         [DataType(DataType.DateTime)]
         public DateTime EndDate { get; set; }
         [Required]
-        [Range(1, 5000)]
+        //[Range(1, 5000)]
         public decimal Price { get; set; }
         [Required]
         public Guid AdvertiserId { get; set; }

@@ -291,7 +291,7 @@
     "IsDemoAdvertisement": "Is Demo Advertisement",
     "ShowDemoAdvertisementsOnly": "Show demo advertisements only",
     "ShowDemoTabletsOnly": "Show demo tablets only",
-    "ViewRunningAdvertisements": "View running advertisements",
+    "ViewRunningAdvertisements": "View active advertisements",
     "FlushTabletAdvertisements": "Flush tablet advertisements",
     "FlushTabletAdvertisementsConfirmationMessage": "Are you sure to flush all tablet advertisements for '{0}' tablet with unique number '{1}' for driver '{2}'?",
     "TabletsSuccessfullyFlushed": "Tablet advertisements successfully flushed",
@@ -314,8 +314,8 @@
     "TotalFacesDisplayed": "Total AD Displayed",
     "TotalAdTimeInSeconds": "Total AD Time",
     "LeadsCount": "Total AD Leads",
-    "TotalVoucherScans": "Total Voucher Scans",
-    "TotalVoucherDownloads": "Total Voucher Downloads",
+    "TotalVoucherScans": "Total AD Voucher Scans",
+    "TotalVoucherDownloads": "Total AD Voucher Downloads",
     "TotalFacesDisplayedPerDay": "Total AD Displayed Per Day",
     "LiveLocations": "Vehicle Live Locations",
     "TabletsAnalyzeUsage": "Tablets analyze usage",
@@ -400,6 +400,7 @@
     "LinkUserWithAdvertiser": "Link advertiser with user",
     "SelectUser": "Select user",
     "CarShareAd:00033": "Choose user",
-    "UserLinkedToAdvertiserSuccessfully": "User linked to advertiser successfully"
+    "UserLinkedToAdvertiserSuccessfully": "User linked to advertiser successfully",
+    "CarShareAd:00034": "Enter advertisement duration"
   }
 }

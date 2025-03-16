@@ -92,6 +92,10 @@ namespace CarShareAd.Advertisements
         {
             ValidateAdvertisementFileType(input.AdvertismentType, input.AdvertisementFile);
             ValidateAdvertisementDates(input.StartDate, input.EndDate);
+            if (input.Duration == 0)
+            {
+                throw new ChooseAdvertisementDurationException();
+            }
             if (input.EnableVoucher)
             {
                 ValidateVoucherFile(input.VoucherFile!);

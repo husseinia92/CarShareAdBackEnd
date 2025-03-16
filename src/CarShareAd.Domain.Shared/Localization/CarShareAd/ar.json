@@ -291,7 +291,7 @@
     "IsDemoAdvertisement": "إعلان تجريبي؟",
     "ShowDemoAdvertisementsOnly": "عرض الإعلانات التجريبية فقط",
     "ShowDemoTabletsOnly": "عرض الأجهزة اللّوحية التجريبية فقط",
-    "ViewRunningAdvertisements": "عرض الإعلانات الجارية",
+    "ViewRunningAdvertisements": "عرض الإعلانات الفعّالة",
     "FlushTabletAdvertisements": "إزالة جميع الإعلانات من الجهاز اللّوحي",
     "FlushTabletAdvertisementsConfirmationMessage": "هل أنت متأكد من إزالة جميع الإعلانات الخاصة بالجهاز اللّوحي المثبت على '{0}' برقم تعريف '{1}' للسائق '{2}'؟",
     "TabletsSuccessfullyFlushed": "تم إزالة جميع الإعلانات الخاصة بالجهاز اللّوحي",
@@ -400,6 +400,7 @@
     "LinkUserWithAdvertiser": "ربط المعلن بمستخدم",
     "SelectUser": "حدد المستخدم",
     "CarShareAd:00033": "اختر المستخدم",
-    "UserLinkedToAdvertiserSuccessfully": "تم ربط المستخدم بالمعلن بنجاح"
+    "UserLinkedToAdvertiserSuccessfully": "تم ربط المستخدم بالمعلن بنجاح",
+    "CarShareAd:00034": "أدخل مدة الإعلان"
   }
 }

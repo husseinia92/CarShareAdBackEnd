@@ -226,6 +226,11 @@ function setupSignalRConnection(adId, startDate, language) {
 
     connection.on("ReceiveTilesUpdate", function (message) {
         if (message) {
+            if (message.isAdvertisementExpired) {
+                location.reload(); 
+                return; 
+            }
+
             $('#total-vehicles-showing-ad').text(message.totalNumberOfVehicles);
             $('#total-faces-displayed').text(message.totalAdDisplay);
             $('#total-ad-time').text(message.formattedTotalAdTime);
@@ -438,11 +443,12 @@ fullscreenButton.addEventListener('mouseover', function () {
 //});
 
 function updateLocations(message) {
+    markers.forEach(function (marker) {
+        map.removeLayer(marker);
+    });
+    markers = [];
+
     if (message && message.length > 0) {
-        markers.forEach(function (marker) {
-            map.removeLayer(marker);
-        });
-        markers = [];
         message.forEach(function (location) {
             if (location.lat && location.lng) {
                 const marker = L.marker([location.lat, location.lng], { icon: vehicleIcon }).addTo(map);
@@ -451,6 +457,7 @@ function updateLocations(message) {
         });
     }
 }
+
 
 $('#AdvertisementId').select2({
     language: {
