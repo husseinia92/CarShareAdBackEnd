@@ -401,6 +401,7 @@
     "SelectUser": "حدد المستخدم",
     "CarShareAd:00033": "اختر المستخدم",
     "UserLinkedToAdvertiserSuccessfully": "تم ربط المستخدم بالمعلن بنجاح",
-    "CarShareAd:00034": "أدخل مدة الإعلان"
+    "CarShareAd:00034": "أدخل مدة الإعلان",
+    "DashboardWarningAdvertisementExpired": "لقد انتهت صلاحية إعلانك ({0})"
   }
 }

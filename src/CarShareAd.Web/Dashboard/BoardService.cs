@@ -53,10 +53,6 @@ namespace CarShareAd.Web.Dashboard
 
                             if (adId != Guid.Empty)
                             {
-                                var locations = await _dashboardAppService
-                                .GetVehiclesGeoLocationAsync(adId, filteredStartDate, currentDate);
-                                await _hubContext.Clients.Client(connectionId).SendAsync("ReceiveLocations", locations);
-
                                 var tilesData = await _dashboardAppService
                                     .GetAdvertisementStatisticsAsync(adId, filteredStartDate, currentDate);
                                 if (tilesData != null)
@@ -74,8 +70,12 @@ namespace CarShareAd.Web.Dashboard
                                 await _hubContext.Clients.Client(connectionId).SendAsync("ReceiveTilesUpdate", tilesData);
 
                                 var chartData = await _dashboardAppService.GetDailyStatisticsAsync(adId,
-                                    filteredStartDate, currentDate);
+                                   filteredStartDate, currentDate);
                                 await _hubContext.Clients.Client(connectionId).SendAsync("ReceiveChartUpdate", chartData);
+
+                                var locations = await _dashboardAppService
+                                .GetVehiclesGeoLocationAsync(adId, filteredStartDate, currentDate);
+                                await _hubContext.Clients.Client(connectionId).SendAsync("ReceiveLocations", locations);       
                             }
                         }
                     }

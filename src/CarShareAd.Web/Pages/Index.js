@@ -12,6 +12,7 @@ let connection;
 let isConnectionStarted = false;
 var isFirstLoad = true;
 let isLive = true;
+/*let isExpiredMsg = false;*/
 var isRTL = document.documentElement.dir === 'rtl';
 var ctx = document.getElementById('daily-statistics-chart').getContext('2d');
 var dailyStatisticsChart = new Chart(ctx, {
@@ -197,6 +198,16 @@ $('#AdvertisementId, #StartDate, #EndDate').change(function () {
                 setupSignalRConnection(adId, startDate, language);
             }
         }
+
+        //if (isExpiredMsg) {
+        //    divHubInfo.classList.add('active');
+        //    divHubInfo.setAttribute('data-tooltip', l('DisableHubUpdate'));
+        //    divHubInfo.style.backgroundColor = 'red';
+        //    divHubInfo.querySelector('.text').textContent = l('LIVE');
+        //    divHubInfo.style.removeProperty('pointer-events'); 
+        //    divHubInfo.style.removeProperty('cursor'); 
+        //    isExpiredMsg = false;
+        //}
     }
 });
 
@@ -227,10 +238,22 @@ function setupSignalRConnection(adId, startDate, language) {
     connection.on("ReceiveTilesUpdate", function (message) {
         if (message) {
             if (message.isAdvertisementExpired) {
-                location.reload(); 
-                return; 
+                location.reload();
+                return;
             }
-
+            //if (message.isAdvertisementExpired) {
+            //    if (isConnectionStarted) {
+            //        stopSignalRConnection();
+            //    }
+            //    divHubInfo.removeAttribute('data-tooltip');
+            //    divHubInfo.style.backgroundColor = '#e65100	';
+            //    divHubInfo.style.pointerEvents = 'none';
+            //    divHubInfo.style.cursor = 'not-allowed';
+            //    divHubInfo.querySelector('.text').textContent = abp.utils.formatString(l('DashboardWarningAdvertisementExpired'), message.advertisementName);
+            //    isExpiredMsg = true;
+            //    return;
+            //}  
+               
             $('#total-vehicles-showing-ad').text(message.totalNumberOfVehicles);
             $('#total-faces-displayed').text(message.totalAdDisplay);
             $('#total-ad-time').text(message.formattedTotalAdTime);

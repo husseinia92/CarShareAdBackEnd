@@ -19,5 +19,6 @@
         public bool IsExternalResourceURLFeatureDisabled { get; set; }
         public int LeadCountFiltered { get; set; } // Added leads
         public bool IsAdvertisementExpired { get; set; }
+        public string AdvertisementName { get; set; }
     }
 }
