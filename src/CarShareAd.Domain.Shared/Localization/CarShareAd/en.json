@@ -401,7 +401,7 @@
     "SelectUser": "Select user",
     "CarShareAd:00033": "Choose user",
     "UserLinkedToAdvertiserSuccessfully": "User linked to advertiser successfully",
-    "CarShareAd:00034": "Enter advertisement duration",
+    "CarShareAd:00034": "Enter valid advertisement duration",
     "DashboardWarningAdvertisementExpired": "Your advertisement ({0}) has been expired"
   }
 }
