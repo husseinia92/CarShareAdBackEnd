@@ -178,6 +178,10 @@ namespace CarShareAd.Advertisements
         [Authorize(CarShareAdPermissions.Advertisements.Edit)]
         public override async Task<AdvertisementDto> UpdateAsync(Guid id, UpdateAdvertisementDto input)
         {
+            if (input.Duration <= 0)
+            {
+                throw new ChooseAdvertisementDurationException();
+            }
             //ValidateAdvertisementDates(input.StartDate, input.EndDate);
             if (input.EnableVoucher && input.VoucherFile != null)
             {

@@ -13,7 +13,6 @@ namespace CarShareAd.Advertisements
         [Required]
         public string Name { get; set; }
         [Required]
-        //[Range(1, 5)]
         public int Duration { get; set; }
         [Required]
         [DataType(DataType.DateTime)]
@@ -22,7 +21,6 @@ namespace CarShareAd.Advertisements
         [DataType(DataType.DateTime)]
         public DateTime EndDate { get; set; }
         [Required]
-        //[Range(1, 5000)]
         public decimal Price { get; set; }
         [Required]
         public Guid AdvertiserId { get; set; }

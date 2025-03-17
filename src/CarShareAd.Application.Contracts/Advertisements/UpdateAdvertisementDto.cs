@@ -33,7 +33,6 @@ namespace CarShareAd.Advertisements
         [DataType(DataType.Url)]
         public string? ExternalResourceURL { get; set; }
         [Required]
-        [Range(1, 60)]
         public int Duration { get; set; }
         [Required]
         public bool IsDemoAdvertisement { get; set; }
